@@ -1,0 +1,383 @@
+{
+  "stageKey": "0x1D6189DA",
+  "locationKey": "0xC458F1EB",
+  "eraRule": "Era-dependent stages are the base name + \"_Child\" or \"_Adult\"; era-independent stages use the bare base name.",
+  "stages": [
+    {
+      "id": "DeathMountainCrater_02",
+      "name": "Death Mountain Crater",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "DeathMountainCrater_Child",
+      "name": "Death Mountain Crater (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "DeathMountainTrail_01",
+      "name": "Death Mountain Trail 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "DeathMountainTrail_02",
+      "name": "Death Mountain Trail 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "DeathMountainTrail_03",
+      "name": "Death Mountain Trail 03",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "DeathMountainTrail_Child",
+      "name": "Death Mountain Trail (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "DesertColossus_01",
+      "name": "Desert Colossus 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "DesertColossus_Child",
+      "name": "Desert Colossus (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "GanonCastle_01",
+      "name": "Ganon's Castle",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GanonCastle_02",
+      "name": "Ganon's Castle",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GerudoFortress_01",
+      "name": "Gerudo Fortress 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GerudoFortress_02",
+      "name": "Gerudo Fortress 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GerudoFortress_03",
+      "name": "Gerudo Fortress 03",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GerudoValley_01",
+      "name": "Gerudo Valley 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GoronCity_01",
+      "name": "Goron City 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GoronCity_02",
+      "name": "Goron City 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GoronCity_02_before",
+      "name": "Goron City 02 before",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "GoronCity_Child",
+      "name": "Goron City (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "Graveyard_01",
+      "name": "Graveyard",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "Graveyard_Child",
+      "name": "Graveyard (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "HyruleCastle",
+      "name": "Hyrule Castle",
+      "status": "seen in game"
+    },
+    {
+      "id": "HyruleCastle_01",
+      "name": "Hyrule Castle",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField",
+      "name": "Hyrule Field",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField_01",
+      "name": "Hyrule Field",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField_02",
+      "name": "Hyrule Field",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField_03",
+      "name": "Hyrule Field",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField_03_Land",
+      "name": "Hyrule Field 03 Land",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "HyruleField_Adult",
+      "name": "Hyrule Field (adult)",
+      "status": "seen in game"
+    },
+    {
+      "id": "HyruleField_Child",
+      "name": "Hyrule Field (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "IceCaven_01",
+      "name": "Ice Caven 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "IceCaven_02",
+      "name": "Ice Caven 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "InsideGanonCastle_01",
+      "name": "Ganon's Castle",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "InsideTheDekuTree_01",
+      "name": "Great Deku Tree",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "KakarikoVillage_01",
+      "name": "Kakariko Village 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "KakarikoVillage_02",
+      "name": "Kakariko Village 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "KakarikoVillage_Child",
+      "name": "Kakariko Village (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "Kokiri",
+      "name": "Kokiri",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "KokiriForest_01",
+      "name": "Kokiri Forest 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "LakeHylia_01",
+      "name": "Lake Hylia",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "LakeHylia_02",
+      "name": "Lake Hylia",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "LostWood",
+      "name": "Lost Woods",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "LostWood_01",
+      "name": "Lost Woods",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "LostWood_Child",
+      "name": "Lost Woods (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "Market",
+      "name": "Hyrule Castle Town",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "Market_01",
+      "name": "Hyrule Castle Town",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "Market_02",
+      "name": "Hyrule Castle Town",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "Market_03",
+      "name": "Hyrule Castle Town",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "Market_Child",
+      "name": "Hyrule Castle Town (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "SacredForestMeadow_01",
+      "name": "Sacred Forest Meadow 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "SacredForestMeadow_Child",
+      "name": "Sacred Forest Meadow (child)",
+      "status": "seen in game"
+    },
+    {
+      "id": "ShadowTemple_01",
+      "name": "Shadow Temple 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "SpiritTemple_01",
+      "name": "Spirit Temple 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "SpiritTemple_02",
+      "name": "Spirit Temple 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "UnderTheGrave_02",
+      "name": "Under The Grave 02",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "UndetTheGrave_01",
+      "name": "Undet The Grave 01",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "ZoraDomain_01",
+      "name": "Zora's Domain",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "ZoraFountain_01",
+      "name": "Zora's Fountain",
+      "status": "internal name from event keys (not a runtime stage name)"
+    },
+    {
+      "id": "ZoraRiver_01_Under",
+      "name": "Zora River 01 Under",
+      "status": "internal name from event keys (not a runtime stage name)"
+    }
+  ],
+  "areaGroups": [
+    {
+      "id": "BottomOfTheWell",
+      "name": "Bottom Of The Well"
+    },
+    {
+      "id": "DodongoCavern",
+      "name": "Dodongo's Cavern"
+    },
+    {
+      "id": "FireTemple",
+      "name": "Fire Temple"
+    },
+    {
+      "id": "ForestTemple",
+      "name": "Forest Temple"
+    },
+    {
+      "id": "GanonCastle",
+      "name": "Ganon's Castle"
+    },
+    {
+      "id": "GerudoFortress",
+      "name": "Gerudo Fortress"
+    },
+    {
+      "id": "GerudoValley",
+      "name": "Gerudo Valley"
+    },
+    {
+      "id": "HyruleCastle",
+      "name": "Hyrule Castle"
+    },
+    {
+      "id": "IceCavern",
+      "name": "Ice Cavern"
+    },
+    {
+      "id": "InsideGanonCastle",
+      "name": "Ganon's Castle"
+    },
+    {
+      "id": "InsideJabuJabuBelly",
+      "name": "Lord Jabu-Jabu's Belly"
+    },
+    {
+      "id": "InsideTheDekuTree",
+      "name": "Great Deku Tree"
+    },
+    {
+      "id": "LakeHylia",
+      "name": "Lake Hylia"
+    },
+    {
+      "id": "Market",
+      "name": "Hyrule Castle Town"
+    },
+    {
+      "id": "ShadowTemple",
+      "name": "Shadow Temple"
+    },
+    {
+      "id": "SpiritTemple",
+      "name": "Spirit Temple"
+    },
+    {
+      "id": "TimeTemple",
+      "name": "Hyrule Castle Town"
+    },
+    {
+      "id": "WaterTemple",
+      "name": "Water Temple"
+    }
+  ],
+  "subLocations": {
+    "GoronCity": [
+      "GoronCity"
+    ],
+    "HyruleField": [
+      "LakeHylia",
+      "LonLonRanch"
+    ],
+    "Market": [
+      "TimeTemple"
+    ]
+  }
+}

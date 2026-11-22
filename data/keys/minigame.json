@@ -1,0 +1,146 @@
+[
+  {
+    "hash": "0x084DA83F",
+    "name": "IsClear_Minigame_FindOutCucco",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Confirmed in play 2026-11-11: became true when the Lon Lon bottle was won from Talon (its dialogue flags are Minigame_FindOutCucco_Ready_Npc_Hylia_Talon_*). Replaces IsGet.Item_Bottle_Milk, which a cow could also set.",
+    "drives": [
+      "bottles.lon_lon_milk_bottle_talon"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x61CF7BA1",
+    "name": "MiniGame_BombchuBowling_ClearThirdTime",
+    "category": "Minigame",
+    "area": "market",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Market) names this flag: MiniGame_BombchuBowling_ClearThirdTime",
+    "drives": [
+      "heart_pieces.013"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7A7961C3",
+    "name": "MiniGame_CatchCucco_IsCompleted",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: MiniGame_CatchCucco_IsCompleted (the Kakariko Cucco-pen game; MiniGame_CatchCucco_PutsInFence tracks the 7 Cuccos). Fixed 2026-11-11: this row used IsClear_Minigame_FindOutCucco, which is Talon's game at Lon Lon Ranch.",
+    "drives": [
+      "bottles.cucco_lady_bottle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xB599AEED",
+    "name": "MiniGame_ChoiceTreasure_IsClear",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Market) names this flag: MiniGame_ChoiceTreasure_IsClear",
+    "drives": [
+      "heart_pieces.029"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xF1891F6E",
+    "name": "MiniGame_Fishing_GetHeartPiece",
+    "category": "Minigame",
+    "area": "lake-hylia",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: MiniGame_Fishing_GetHeartPiece",
+    "drives": [
+      "heart_pieces.006"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x8FFEC767",
+    "name": "MiniGame_FrogTenors_InsectRepellent",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in ZoraRiver) names this flag: MiniGame_FrogTenors_InsectRepellent",
+    "drives": [
+      "heart_pieces.028"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xD578DF95",
+    "name": "MiniGame_FrogTenors_StormSong",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in ZoraRiver) names this flag: MiniGame_FrogTenors_StormSong",
+    "drives": [
+      "heart_pieces.027"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x3F43245B",
+    "name": "MiniGame_HorsebackArchery_GotaHeart",
+    "category": "Minigame",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in GerudoFortress) names this flag: MiniGame_HorsebackArchery_GotaHeart",
+    "drives": [
+      "heart_pieces.031"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x1657D7D8",
+    "name": "Minigame_SkullKidSession_IsGetHeartPiece",
+    "category": "Minigame",
+    "area": "lost-woods",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in LostWood) names this flag: Minigame_SkullKidSession_IsGetHeartPiece",
+    "drives": [
+      "heart_pieces.008"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5A66513C",
+    "name": "UnderTheGrave_DampeRace_HeartGeted",
+    "category": "Minigame",
+    "area": "graveyard",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: UnderTheGrave_DampeRace_HeartGeted",
+    "drives": [
+      "heart_pieces.019"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  }
+]

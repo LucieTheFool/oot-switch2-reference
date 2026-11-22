@@ -1,0 +1,521 @@
+[
+  {
+    "id": "BottleItem",
+    "usedBy": [
+      "PlayerStatus.AssignableItem.BottleInfo.BottleA.BottleItem",
+      "PlayerStatus.AssignableItem.BottleInfo.BottleB.BottleItem",
+      "PlayerStatus.AssignableItem.BottleInfo.BottleC.BottleItem",
+      "PlayerStatus.AssignableItem.BottleInfo.BottleD.BottleItem",
+      "PlayerStatus.AssignableItem.BottleInfo.BottleE.BottleItem"
+    ],
+    "note": "Empty slot = 0xBE69DE49. Values are murmur3 of the value name.",
+    "values": [
+      {
+        "name": "AlarmCucco",
+        "hash": "0x6B20E6DE"
+      },
+      {
+        "name": "BigPoe",
+        "hash": "0xCDC21471"
+      },
+      {
+        "name": "BluePotion",
+        "hash": "0xF383D6E5"
+      },
+      {
+        "name": "Bomb",
+        "hash": "0xC0F40041"
+      },
+      {
+        "name": "Bombchu",
+        "hash": "0x98EECBDF"
+      },
+      {
+        "name": "Bug",
+        "hash": "0x74D62ECB"
+      },
+      {
+        "name": "CojiroCucco",
+        "hash": "0x06015CCF"
+      },
+      {
+        "name": "DekuNut",
+        "hash": "0x83D2E406"
+      },
+      {
+        "name": "DekuStick",
+        "hash": "0xF9E54315"
+      },
+      {
+        "name": "EggHatched",
+        "hash": "0x3E6C49BC"
+      },
+      {
+        "name": "Empty",
+        "hash": "0xBE69DE49"
+      },
+      {
+        "name": "EyeballFrog",
+        "hash": "0xFCAE10B1"
+      },
+      {
+        "name": "Fairy",
+        "hash": "0x6F49E357"
+      },
+      {
+        "name": "Fish",
+        "hash": "0x1E834EF8"
+      },
+      {
+        "name": "GreenPotion",
+        "hash": "0x049D37C1"
+      },
+      {
+        "name": "HalfMilk",
+        "hash": "0xEEF6E4B0"
+      },
+      {
+        "name": "Letter",
+        "hash": "0x0F24E808"
+      },
+      {
+        "name": "MagicBean",
+        "hash": "0xC51A84D9"
+      },
+      {
+        "name": "MaxMilk",
+        "hash": "0x73356827"
+      },
+      {
+        "name": "NormalLure",
+        "hash": "0xED604064"
+      },
+      {
+        "name": "OddMushroom",
+        "hash": "0x7AA43B67"
+      },
+      {
+        "name": "OddPowder",
+        "hash": "0xB386C0E6"
+      },
+      {
+        "name": "PocketCucco",
+        "hash": "0xB239AE0E"
+      },
+      {
+        "name": "PocketEgg",
+        "hash": "0x27F82799"
+      },
+      {
+        "name": "Poe",
+        "hash": "0x02084F9E"
+      },
+      {
+        "name": "Prescription",
+        "hash": "0x4C922EA3"
+      },
+      {
+        "name": "RedPotion",
+        "hash": "0xEABA6067"
+      },
+      {
+        "name": "SinkLure",
+        "hash": "0x80C8163D"
+      },
+      {
+        "name": "SinkingLure",
+        "hash": "0x0005FA8A"
+      },
+      {
+        "name": "Water",
+        "hash": "0xD21B65B6"
+      },
+      {
+        "name": "WeirdEgg",
+        "hash": "0xBF9564DA"
+      }
+    ]
+  },
+  {
+    "id": "PlayerStatus.EquipWeapon",
+    "usedBy": [
+      "PlayerStatus.EquipWeapon",
+      "PlayerStatus.AnotherEraEquipWeapon"
+    ],
+    "note": "String64 text, not a hash. The hash shown is only for matching enum tables.",
+    "values": [
+      {
+        "name": "Weapon_Base",
+        "hash": "0xCEF0D9FE",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Lure",
+        "hash": "0x27D2FDE5",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Range_Bow",
+        "hash": "0xEDA9B3D8",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Range_SlingShot",
+        "hash": "0xFE3EF78E",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_SinkingLure",
+        "hash": "0x791406DD",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Sword_Biggoron",
+        "hash": "0xA135A65C",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Sword_BrokenGiant",
+        "hash": "0x1E8BA898",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Sword_DarkLinkSword",
+        "hash": "0xFF39AFB1",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Sword_Giant",
+        "hash": "0xD8BF1A86",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Sword_Kokiri",
+        "hash": "0x67805FDC",
+        "status": "seen in a save"
+      },
+      {
+        "name": "Weapon_Sword_Master",
+        "hash": "0x788667A1",
+        "status": "candidate (from key names)"
+      }
+    ]
+  },
+  {
+    "id": "PlayerStatus.EquipShield",
+    "usedBy": [
+      "PlayerStatus.EquipShield",
+      "PlayerStatus.AnotherEraEquipShield"
+    ],
+    "note": "String64 text, not a hash. The hash shown is only for matching enum tables.",
+    "values": [
+      {
+        "name": "Weapon_Shield_DarkLinkShield",
+        "hash": "0x32218914",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Shield_Deku",
+        "hash": "0x63F5AAFB",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Weapon_Shield_Hylian",
+        "hash": "0x9C540F59",
+        "status": "seen in a save"
+      },
+      {
+        "name": "Weapon_Shield_Mirror",
+        "hash": "0x7463009D",
+        "status": "in the game enum table"
+      }
+    ]
+  },
+  {
+    "id": "Equipment (tunics, bracelets, masks, other head/boots)",
+    "usedBy": [],
+    "note": "Candidate item ids for the not-yet-identified head/armor records; short-form alternates also exist in the enum table.",
+    "values": [
+      {
+        "name": "Armor_Adult_Default_Head",
+        "hash": "0x0DEB8542",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_Gauntlet_Gold",
+        "hash": "0x165720D4",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_Gauntlet_Silver",
+        "hash": "0x348480E7",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_Goron",
+        "hash": "0x50B5CA70",
+        "status": "in the game enum table"
+      },
+      {
+        "name": "Armor_Adult_HeavyBoot",
+        "hash": "0xE8CD8170",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_HoverBoot",
+        "hash": "0x79D961B0",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_Normal",
+        "hash": "0xEE123AF9",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Adult_Zora",
+        "hash": "0xD140FE79",
+        "status": "in the game enum table"
+      },
+      {
+        "name": "Armor_Child_Default_Head",
+        "hash": "0x711A0D06",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Gauntlet_Goron",
+        "hash": "0x23745682",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Amiibo0",
+        "hash": "0x7405E423",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Amiibo1",
+        "hash": "0xB4B87B0E",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Bunny",
+        "hash": "0x938423B7",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Gerudo",
+        "hash": "0x01BA2992",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Goron",
+        "hash": "0xBFB786D0",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Keaton",
+        "hash": "0xB4EDEDDF",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Skull",
+        "hash": "0x25DEC978",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Spooky",
+        "hash": "0xA620B286",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Truth",
+        "hash": "0x4A4171C9",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Child_Mask_Zora",
+        "hash": "0x168B40D4",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_GlassTruth",
+        "hash": "0x52B6A71E",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "Armor_Mask_Base",
+        "hash": "0xD30AA7E7",
+        "status": "candidate (from key names)"
+      },
+      {
+        "name": "BunnyMask",
+        "hash": "0x6ADF66BF",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "GerudoMask",
+        "hash": "0x271EEF30",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "GoronMask",
+        "hash": "0x27A5B0B4",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "HeavyBoot",
+        "hash": "0xFFAD4BB9",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "HoverBoot",
+        "hash": "0x3118CF3D",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "KeatonMask",
+        "hash": "0xA0D31259",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "SkullMask",
+        "hash": "0xF7469FCE",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "SpookyMask",
+        "hash": "0x04427794",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "TruthMask",
+        "hash": "0x5A4F9388",
+        "status": "short form in the game enum table"
+      },
+      {
+        "name": "ZoraMask",
+        "hash": "0x081F0856",
+        "status": "short form in the game enum table"
+      }
+    ]
+  },
+  {
+    "id": "0x59979321",
+    "usedBy": [
+      "0x59979321"
+    ],
+    "values": [
+      {
+        "name": "High",
+        "hash": "0x165AF889"
+      },
+      {
+        "name": "Low",
+        "hash": "0xD9E40095"
+      },
+      {
+        "name": "Middle",
+        "hash": "0xB6A1CCDF"
+      },
+      {
+        "name": "None",
+        "hash": "0xB6EEDE09"
+      }
+    ]
+  },
+  {
+    "id": "Step_GatheringTokenGold",
+    "usedBy": [
+      "Step_GatheringTokenGold"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_Get_Epona",
+    "usedBy": [
+      "Step_Get_Epona"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_Meet_GreatFairy",
+    "usedBy": [
+      "Step_Meet_GreatFairy"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_SubEvent_GetScarecrow",
+    "usedBy": [
+      "Step_SubEvent_GetScarecrow"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_SubEvent_GetStormSong",
+    "usedBy": [
+      "Step_SubEvent_GetStormSong"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_SubEvent_GetSwordBigGoron",
+    "usedBy": [
+      "Step_SubEvent_GetSwordBigGoron"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_SubEvent_GhostShop",
+    "usedBy": [
+      "Step_SubEvent_GhostShop"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  },
+  {
+    "id": "Step_SubEvent_MaskSalesman",
+    "usedBy": [
+      "Step_SubEvent_MaskSalesman"
+    ],
+    "values": [
+      {
+        "name": "Complete",
+        "hash": "0x4C0A63F4"
+      }
+    ]
+  }
+]

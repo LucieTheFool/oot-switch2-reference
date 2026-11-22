@@ -1,0 +1,140 @@
+[
+  {
+    "hash": "0x6FD3DD83",
+    "name": "HavePlayedGetEvent.Armor_Child_Gauntlet_Goron",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x826DB2F9",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo0",
+    "category": "Where you got it",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x62B873A9",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo1",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4641175C",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Bunny",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xDE002422",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Gerudo",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x006614D5",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Goron",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xBCC6E7EE",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Keaton",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x52AD260A",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Skull",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xEBD0F400",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Spooky",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7B320777",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Truth",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xE47CE994",
+    "name": "HavePlayedGetEvent.Armor_Child_Mask_Zora",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xA879791F",
+    "name": "HavePlayedGetEvent.Item_Dungeon_SmallKey",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "usedBy": [
+      "recipe-candidate:room_keys"
+    ]
+  },
+  {
+    "hash": "0x99394E23",
+    "name": "HavePlayedGetEvent.Item_Scale_Gold",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x131029C2",
+    "name": "HavePlayedGetEvent.Item_Scale_Silver",
+    "category": "Where you got it",
+    "group": "Item-get events (HavePlayedGetEvent*)",
+    "type": "Bool",
+    "usedBy": [
+      "grant"
+    ]
+  }
+]

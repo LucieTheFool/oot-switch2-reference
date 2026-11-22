@@ -1,0 +1,399 @@
+[
+  {
+    "hash": "0x5E1801C3",
+    "name": "DefeatedEnemyNum.Enemy_DeadHand",
+    "category": "Enemies defeated (count)",
+    "area": "well",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.dead_hand"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x725379E3",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Barinade",
+    "category": "Enemies defeated (count)",
+    "area": "jabu",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Barinade ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.barinade",
+      "heart_containers.heart_container_barinade"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xB4396BB4",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.bongo",
+      "heart_containers.heart_container_bongo"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x1DA458D0",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo",
+    "category": "Enemies defeated (count)",
+    "area": "dodongo",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.king_dodongo",
+      "heart_containers.heart_container_king_dodongo"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x6D834709",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.ganon",
+      "dungeons.ganons_castle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xE349F29F",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf",
+    "category": "Enemies defeated (count)",
+    "area": "ganon-castle",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.ganondorf"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xEE850AD3",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma",
+    "category": "Enemies defeated (count)",
+    "area": "deku-tree",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Gohma ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.gohma"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x88461890",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Morpha",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Morpha ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.morpha",
+      "heart_containers.heart_container_morpha"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xC9175B2A",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.phantom_ganon",
+      "heart_containers.heart_container_phantom_ganon"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x76EB9D9E",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.twinrova",
+      "heart_containers.heart_container_twinrova"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xF6BBB871",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.volvagia",
+      "heart_containers.heart_container_volvagia"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x41670C47",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Black",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xBABAA2D1",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7E07F076",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_White",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x4F344BA7",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.big_octo"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x892D68DE",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_DarkLink",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.dark_link"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x8829B312",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.flare_dancer"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9C1A3136",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5BAD7333",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_02",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xBB39C40A",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_03",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x38F4D3D2",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_04",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xA3490368",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_IronKnuckle_Nabooru",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.iron_knuckle_nabooru"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x1381A973",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter for Meg, the last Poe Sister",
+    "drives": [
+      "mini_bosses.poe_sisters"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7FA0D226",
+    "name": "DefeatedEnemyNum.Enemy_Moblin_Club",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter for the club-wielding Moblin (the Sacred Forest Meadow giant)",
+    "drives": [
+      "mini_bosses.great_moblin"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x080C4764",
+    "name": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "usedBy": [
+      "recipe-candidate:gold_skulltulas"
+    ]
+  },
+  {
+    "hash": "0x38B6203F",
+    "name": "DefeatedEnemyNum.Enemy_Wolfos_White",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Kill counter (IceCavern_Room04_WhiteWolfos_Appear also exists)",
+    "drives": [
+      "mini_bosses.white_wolfos"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  }
+]

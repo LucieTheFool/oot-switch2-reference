@@ -1,0 +1,1100 @@
+[
+  {
+    "key": "0x02974596F92CF377",
+    "drives": [
+      "gold_skulltulas.071"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple GS Near Boss Key Chest\" (object id 186694424287048567). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the boulder corridor by the Boss Key room); VGC's dungeon list agrees.",
+    "label": "Water Temple"
+  },
+  {
+    "key": "0x032F42F523BE6425",
+    "drives": [
+      "gold_skulltulas.041"
+    ],
+    "confidence": "likely",
+    "evidence": "The only Gold Skulltula left in Graveyard after the matches above (placement 0x032F42F523BE6425)",
+    "label": "Graveyard"
+  },
+  {
+    "key": "0x0341F2C03598C861",
+    "drives": [
+      "gold_skulltulas.088"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Colossus GS Bean Patch\" (object id 234735562946824289), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Desert Colossus"
+  },
+  {
+    "key": "0x04BE4A8FF29F2099",
+    "drives": [
+      "gold_skulltulas.013"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0x04BE4A8FF29F2099",
+    "label": "Lon Lon Ranch"
+  },
+  {
+    "key": "0x04E03AC27985E328",
+    "drives": [
+      "gold_skulltulas.026"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMT GS Near Kak\" (object id 351345377871782696), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Trail"
+  },
+  {
+    "key": "0x07E6E21142CC54DB",
+    "drives": [
+      "gold_skulltulas.027"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GC GS Boulder Maze\" (object id 569390966671955163), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Goron City"
+  },
+  {
+    "key": "0x09ECB6A0150FEE97",
+    "drives": [
+      "heart_pieces.023"
+    ],
+    "confidence": "likely",
+    "evidence": "The only world heart piece left in DeathMountainTrail after the matches above (placement 0x09ECB6A0150FEE97)",
+    "label": "Death Mountain Trail"
+  },
+  {
+    "key": "0x0A564328FAF93C71",
+    "drives": [
+      "heart_pieces.024"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMC Volcano Freestanding PoH\" has object id 744856631664786545; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Death Mountain Crater"
+  },
+  {
+    "key": "0x0AF4D6F063D3AE9F",
+    "drives": [
+      "gold_skulltulas.074"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LH GS Tree\" (object id 789492162651991711), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lake Hylia"
+  },
+  {
+    "key": "0x0B8E43ABFA0B5F86",
+    "drives": [
+      "gold_skulltulas.060"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMT GS Falling Rocks Path\" (object id 832677387023638406), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Trail"
+  },
+  {
+    "key": "0x0D53E429A1EF383D",
+    "drives": [
+      "gold_skulltulas.052"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern GS Scarecrow\" (object id 960362013021648957), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Dodongo's Cavern"
+  },
+  {
+    "key": "0x10434342A3917EBD",
+    "drives": [
+      "gold_skulltulas.022"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern GS Side Room Near Lower Lizalfos\" (object id 1171854281537584829), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Dodongo's Cavern"
+  },
+  {
+    "key": "0x165FC0BC0ACA1F6C",
+    "drives": [
+      "gold_skulltulas.066"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Ice Cavern GS Heart Piece Room\" (object id 1612219105489330028), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Ice Cavern"
+  },
+  {
+    "key": "0x1BF5F0176EF03BDA",
+    "drives": [
+      "gold_skulltulas.051"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple GS Raised Island Courtyard\" (object id 2014780391754316762), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Forest Temple"
+  },
+  {
+    "key": "0x1DF0DBF50C1732B7",
+    "drives": [
+      "heart_pieces.017"
+    ],
+    "confidence": "likely",
+    "evidence": "The only world heart piece left in Graveyard after the matches above (placement 0x1DF0DBF50C1732B7)",
+    "label": "Graveyard"
+  },
+  {
+    "key": "0x1E38E8D23596EECF",
+    "drives": [
+      "gold_skulltulas.042"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"HF GS Lone Tree\" (object id 2177746409373494991), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Hyrule Field"
+  },
+  {
+    "key": "0x22C0F7DFF5EBB86D",
+    "drives": [
+      "gold_skulltulas.006"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0x22C0F7DFF5EBB86D",
+    "label": "Hyrule Castle"
+  },
+  {
+    "key": "0x25E6072D4DF023B3",
+    "drives": [
+      "gold_skulltulas.038"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LLR GS Tower\" (object id 2730878115209290675), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lon Lon Ranch"
+  },
+  {
+    "key": "0x2AA39F00AAA2D331",
+    "drives": [
+      "gold_skulltulas.050"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple GS Basement\" (object id 3072474196008424241), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Forest Temple"
+  },
+  {
+    "key": "0x2DF265292516BDF0",
+    "drives": [
+      "gold_skulltulas.096"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Kak GS Above Impas House\" (object id 3310819903461047792), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0x35FB354FAC262D36",
+    "drives": [
+      "gold_skulltulas.076"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Bottom of the Well GS Like Like Cage\" (object id 3889761319471426870), matched to this checklist number by its description and Zelda Central's numbering cited there. Skulltula tokens are saved under their object id.",
+    "label": "Bottom of the Well"
+  },
+  {
+    "key": "0x3A23B59EAEDC0510",
+    "drives": [
+      "heart_pieces.015"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR Near Domain Freestanding PoH\" has object id 4189391771527808272; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0x3C2B585AC5C0443E",
+    "drives": [
+      "gold_skulltulas.045"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LW GS Above Theater\" (object id 4335656213162247230), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lost Woods"
+  },
+  {
+    "key": "0x3D0DE5ADAEB73CC9",
+    "drives": [
+      "gold_skulltulas.073"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple GS Falling Platform Room\" (object id 4399424945134189769). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (behind the bombable wall, with the Shell Blades); VGC's dungeon list agrees.",
+    "label": "Water Temple"
+  },
+  {
+    "key": "0x3F5B150F16D84603",
+    "drives": [
+      "gold_skulltulas.023"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern GS Alcove Above Stairs\" (object id 4565265801822094851), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Dodongo's Cavern"
+  },
+  {
+    "key": "0x41811F125B1EEDD5",
+    "drives": [
+      "heart_containers.heart_container_twinrova"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple Twinrova Heart\" has object id 4720088048159616469; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Twinrova)"
+  },
+  {
+    "key": "0x4696B2730DE0516C",
+    "drives": [
+      "gold_skulltulas.095"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple GS Sun on Floor Room\" (object id 5086449036385341804). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the scarecrow by the statue's hand); VGC's dungeon list agrees.",
+    "label": "Spirit Temple"
+  },
+  {
+    "key": "0x4D1B7E35CA0C6484",
+    "drives": [
+      "gold_skulltulas.058"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple GS Scarecrow Climb\" (object id 5556173334779815044). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (top of the scarecrow climb, by the door); VGC's dungeon list agrees.",
+    "label": "Fire Temple"
+  },
+  {
+    "key": "0x4E13CC311CD04DF4",
+    "drives": [
+      "gold_skulltulas.043"
+    ],
+    "confidence": "likely",
+    "evidence": "The only Gold Skulltula left in Hyrule Castle (outside Ganon's Castle) after the matches above (placement 0x4E13CC311CD04DF4)",
+    "label": "Hyrule Castle (outside Ganon's Castle)"
+  },
+  {
+    "key": "0x5262CEA56C53554D",
+    "drives": [
+      "heart_containers.heart_container_king_dodongo"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern King Dodongo Heart\" has object id 5936534468710061389; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (King Dodongo)"
+  },
+  {
+    "key": "0x58C75BADF059CA54",
+    "drives": [
+      "gold_skulltulas.054"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMC GS Bean Patch\" (object id 6397182598322965076), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Crater"
+  },
+  {
+    "key": "0x5E3AE6A7CF3AC292",
+    "drives": [
+      "gold_skulltulas.055"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple GS Song of Time Room\" (object id 6789992996625105554). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the tile room behind the Song of Time block); VGC's dungeon list agrees.",
+    "label": "Fire Temple"
+  },
+  {
+    "key": "0x61576BEFD16C499A",
+    "drives": [
+      "gold_skulltulas.014"
+    ],
+    "confidence": "likely",
+    "evidence": "Soft-soil Skulltula (placement has IsMagicBeanSoil): the only one in Hyrule Field / Hyrule Field (near Gerudo Valley) / Lon Lon Ranch / Lake Hylia / Lake Hylia (Lakeside Laboratory) (placement 0x61576BEFD16C499A)",
+    "label": "Lake Hylia"
+  },
+  {
+    "key": "0x62C340F0B876C195",
+    "drives": [
+      "gold_skulltulas.044"
+    ],
+    "confidence": "confirmed",
+    "evidence": "The other Kokiri Forest spot once #16 was identified: 64-bit flag 0x62C340F0B876C195",
+    "label": "Kokiri Forest"
+  },
+  {
+    "key": "0x63446D12663DAA83",
+    "drives": [
+      "gold_skulltulas.035"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZF GS Above the Log\" (object id 7152962033963346563), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's Fountain"
+  },
+  {
+    "key": "0x63701A2CF70B201C",
+    "drives": [
+      "gold_skulltulas.064"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Ice Cavern GS Spinning Scythe Room\" (object id 7165255787572043804). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (high on the wall of the first, spinning-blade room); VGC's dungeon list agrees.",
+    "label": "Ice Cavern"
+  },
+  {
+    "key": "0x6689BDEBC95368EB",
+    "drives": [
+      "gold_skulltulas.068"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LH GS Lab Crate\" (object id 7388645484070660331), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lake Hylia (Lakeside Laboratory)"
+  },
+  {
+    "key": "0x6789388E9FB9C92C",
+    "drives": [
+      "gold_skulltulas.078"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Bottom of the Well GS West Inner Room\" (object id 7460556442932201772). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (behind the second locked door); VGC's dungeon list agrees.",
+    "label": "Bottom of the Well"
+  },
+  {
+    "key": "0x6A8D9B2373D08FCB",
+    "drives": [
+      "gold_skulltulas.009"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0x6A8D9B2373D08FCB",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0x6F736FC80F7B0ACA",
+    "drives": [
+      "heart_pieces.026"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZF Bottom Freestanding PoH\" has object id 8030885465575590602; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Zora's Fountain"
+  },
+  {
+    "key": "0x70B0FCA66CA4808A",
+    "drives": [
+      "gold_skulltulas.094"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple GS Boulder Room\" (object id 8120267919866495114), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Spirit Temple"
+  },
+  {
+    "key": "0x738F5746CC517702",
+    "drives": [
+      "gold_skulltulas.015"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GV GS Bean Patch\" (object id 8326970197618554626), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Valley"
+  },
+  {
+    "key": "0x758CE7B4868447FB",
+    "drives": [
+      "gold_skulltulas.021"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern GS Vines Above Stairs\" (object id 8470399761714006011), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Dodongo's Cavern"
+  },
+  {
+    "key": "0x781E0DE8EED42373",
+    "drives": [
+      "gold_skulltulas.098"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LH GS Small Island\" (object id 8655370827943125875), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lake Hylia"
+  },
+  {
+    "key": "0x78AE4FD90B3CFAAA",
+    "drives": [
+      "gold_skulltulas.029"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR GS Ladder\" (object id 8695975724114049706), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0x7A74BC651F9FE024",
+    "drives": [
+      "gold_skulltulas.082"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple GS Near Ship\" (object id 8823884712433934372). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the scarecrow before the boat); VGC's dungeon list agrees.",
+    "label": "Shadow Temple"
+  },
+  {
+    "key": "0x7C1A05315F83C34D",
+    "drives": [
+      "gold_skulltulas.005"
+    ],
+    "confidence": "likely",
+    "evidence": "The only Gold Skulltula left in Hyrule Castle Town after the matches above (placement 0x7C1A05315F83C34D)",
+    "label": "Hyrule Castle Town"
+  },
+  {
+    "key": "0x7D8EC14BDD1F6341",
+    "drives": [
+      "gold_skulltulas.099"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"HF GS Wetland Grotto Crate\" (object id 9047381233010434881), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Hyrule Field"
+  },
+  {
+    "key": "0x7F28485FA5D3688F",
+    "drives": [
+      "gold_skulltulas.075"
+    ],
+    "confidence": "confirmed",
+    "evidence": "The last spot of its group after the others were identified in the tracker: 64-bit flag 0x7F28485FA5D3688F",
+    "label": "Hyrule Castle"
+  },
+  {
+    "key": "0x7F498ADA1C2E9C7A",
+    "drives": [
+      "gold_skulltulas.059"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple GS Scarecrow Top\" (object id 9172014785497046138). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the room after the scarecrow climb); VGC's dungeon list agrees.",
+    "label": "Fire Temple"
+  },
+  {
+    "key": "0x8186BCB07D6C2CF9",
+    "drives": [
+      "gold_skulltulas.017"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0x8186BCB07D6C2CF9",
+    "label": "Lost Woods"
+  },
+  {
+    "key": "0x81ED4ED76699E3D8",
+    "drives": [
+      "gold_skulltulas.085"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GF GS Top Floor\" (object id 9362225887419425752), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Fortress"
+  },
+  {
+    "key": "0x8325FEA55EDFBE97",
+    "drives": [
+      "gold_skulltulas.097"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR GS Above Bridge\" (object id 9450239379321634455), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0x8389CAFB1277D318",
+    "drives": [
+      "heart_containers.heart_container_volvagia"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple Volvagia Heart\" has object id 9478330070473364248; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Volvagia)"
+  },
+  {
+    "key": "0x845BA51DC18C855E",
+    "drives": [
+      "gold_skulltulas.100"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZF GS Hidden Cave\" (object id 9537398183107003742), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's Fountain"
+  },
+  {
+    "key": "0x853B892663C0215D",
+    "drives": [
+      "gold_skulltulas.063"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZD GS Frozen Waterfall\" (object id 9600417828645642589), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's Domain"
+  },
+  {
+    "key": "0x858F5000AD57B2CC",
+    "drives": [
+      "gold_skulltulas.019"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"KF GS Bean Patch\" (object id 9623998892552467148), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Kokiri Forest"
+  },
+  {
+    "key": "0x88358AF5B5300AA9",
+    "drives": [
+      "heart_pieces.003"
+    ],
+    "confidence": "likely",
+    "evidence": "Recognised in the tracker from the area (Lon Lon Ranch) on 2026-11-12: collecting it set 64-bit flag 0x88358AF5B5300AA9",
+    "label": "Lon Lon Ranch"
+  },
+  {
+    "key": "0x8C8BB95471D20D02",
+    "drives": [
+      "gold_skulltulas.092"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple GS Hall After Sun Block Room\" (object id 10127391959410674946). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (above the stairs after the small-key chest, child side); VGC's dungeon list agrees.",
+    "label": "Spirit Temple"
+  },
+  {
+    "key": "0x8E87908CB035E950",
+    "drives": [
+      "gold_skulltulas.083"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple GS Triple Giant Pot\" (object id 10270336409167849808). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the three skull pots after the boat); VGC's dungeon list agrees.",
+    "label": "Shadow Temple"
+  },
+  {
+    "key": "0x8F5F3D3321AEB7CD",
+    "drives": [
+      "heart_pieces.011"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMC Wall Freestanding PoH\" has object id 10331043360028932045; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Death Mountain Crater"
+  },
+  {
+    "key": "0x9222E742B73D3D2C",
+    "drives": [
+      "gold_skulltulas.091"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple GS Metal Fence\" (object id 10530233152473742636), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Spirit Temple"
+  },
+  {
+    "key": "0x92FEAB9A9810C619",
+    "drives": [
+      "heart_pieces.032"
+    ],
+    "confidence": "likely",
+    "evidence": "The only world heart piece left in DesertColossus after the matches above (placement 0x92FEAB9A9810C619)",
+    "label": "Desert Colossus"
+  },
+  {
+    "key": "0x97824C2FFEAA877C",
+    "drives": [
+      "gold_skulltulas.062"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR GS Near Raised Grottos\" (object id 10917372215719266172), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0x984021BC20419EBE",
+    "drives": [
+      "gold_skulltulas.049"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple GS Level Island Courtyard\" (object id 10970805784153267902), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Forest Temple"
+  },
+  {
+    "key": "0x99CA89963485DF11",
+    "drives": [
+      "gold_skulltulas.047"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple GS First Room\" (object id 11081821111317815057), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Forest Temple"
+  },
+  {
+    "key": "0x9AE3D0AC392E6CDA",
+    "drives": [
+      "gold_skulltulas.090"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Colossus GS Hill\" (object id 11160993739666517210), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Desert Colossus"
+  },
+  {
+    "key": "0x9C95FD41B89C058A",
+    "drives": [
+      "gold_skulltulas.033"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Jabu Jabus Belly GS Lobby Basement Upper\" (object id 11283202900158580106). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the second B1 one, in the passage towards Big Octo); VGC's dungeon list agrees.",
+    "label": "Lord Jabu-Jabu's Belly"
+  },
+  {
+    "key": "0x9EFABD5B0516C341",
+    "drives": [
+      "heart_pieces.014"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR Near Open Grotto Freestanding PoH\" has object id 11455676800795329345; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0x9FC92497F014DBD5",
+    "drives": [
+      "gold_skulltulas.031"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Jabu Jabus Belly GS Water Switch Room\" (object id 11513774157335944149). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (on the wall above the vines, by the room of pots); VGC's dungeon list agrees.",
+    "label": "Lord Jabu-Jabu's Belly"
+  },
+  {
+    "key": "0xA017CE09904C2DCE",
+    "drives": [
+      "gold_skulltulas.067"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GV GS Pillar\" (object id 11535915511003753934), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Valley"
+  },
+  {
+    "key": "0xA0973706F6415ECD",
+    "drives": [
+      "gold_skulltulas.070"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple GS Central Pillar\" (object id 11571778270592589517). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the top of the central pillar); VGC's dungeon list agrees.",
+    "label": "Water Temple"
+  },
+  {
+    "key": "0xA1632E322C612B97",
+    "drives": [
+      "gold_skulltulas.012"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Kak GS Near Gate Guard\" (object id 11629189455828560791), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xA6A4E87DA18FA678",
+    "drives": [
+      "gold_skulltulas.039"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"HF GS Near Kak Grotto\" (object id 12007978132755687032), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Hyrule Field"
+  },
+  {
+    "key": "0xA8D6182A5C956E16",
+    "drives": [
+      "gold_skulltulas.077"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Bottom of the Well GS East Inner Room\" (object id 12165938013608963606). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (behind the first locked door, with the Keese); VGC's dungeon list agrees.",
+    "label": "Bottom of the Well"
+  },
+  {
+    "key": "0xABAD0E9F0D471156",
+    "drives": [
+      "gold_skulltulas.028"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZR GS Tree\" (object id 12370559827741970774), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's River"
+  },
+  {
+    "key": "0xAC2E26B5EC7DA3A2",
+    "drives": [
+      "heart_pieces.025"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZF Iceberg Freestanding PoH\" has object id 12406896586250888098; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Zora's Fountain"
+  },
+  {
+    "key": "0xB0F77B17CFB37458",
+    "drives": [
+      "gold_skulltulas.056"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple GS Boulder Maze\" (object id 12751796212121957464). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the bombable wall in the boulder maze); VGC's dungeon list agrees.",
+    "label": "Fire Temple"
+  },
+  {
+    "key": "0xB3D9F353599EEA53",
+    "drives": [
+      "gold_skulltulas.093"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Spirit Temple GS Lobby\" (object id 12959656942046734931). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (in the statue room's corner, no item needed); VGC's dungeon list agrees.",
+    "label": "Spirit Temple"
+  },
+  {
+    "key": "0xB4ECE769E6F3A206",
+    "drives": [
+      "gold_skulltulas.089"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GF GS Archery Range\" (object id 13037049463363052038), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Fortress"
+  },
+  {
+    "key": "0xB9D0070B468F26D2",
+    "drives": [
+      "heart_pieces.018"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Kak Windmill Freestanding PoH\" has object id 13389209437182306002; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xBAEC91D6ED8DD96B",
+    "drives": [
+      "heart_pieces.021"
+    ],
+    "confidence": "likely",
+    "evidence": "The other heart piece of its group (Lon Lon Ranch storage room crates) was recognised from the area on 2026-11-12, which leaves this flag: 0xBAEC91D6ED8DD96B",
+    "label": "Lake Hylia"
+  },
+  {
+    "key": "0xBC85EFCA2B222CD9",
+    "drives": [
+      "gold_skulltulas.084"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GV GS Behind Tent\" (object id 13584527502619061465), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Valley"
+  },
+  {
+    "key": "0xBCE05898CE61F1C0",
+    "drives": [
+      "gold_skulltulas.001"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Diff on 2026-11-10: collecting it set 64-bit flag 0xBCE05898CE61F1C0 (its placement id in InsideTheDekuTree)",
+    "label": "Great Deku Tree"
+  },
+  {
+    "key": "0xBDFE13C37F356829",
+    "drives": [
+      "gold_skulltulas.024"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Dodongos Cavern GS Back Room\" (object id 13690401647626643497), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Dodongo's Cavern"
+  },
+  {
+    "key": "0xC03F282FF60942B6",
+    "drives": [
+      "gold_skulltulas.032"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Jabu Jabus Belly GS Lobby Basement Lower\" (object id 13852835165271311030). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the first of the two B1 ones, in the cavern); VGC's dungeon list agrees.",
+    "label": "Lord Jabu-Jabu's Belly"
+  },
+  {
+    "key": "0xC1858A4FCD84A28E",
+    "drives": [
+      "gold_skulltulas.036"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LH GS Lab Wall\" (object id 13944703896577680014), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lake Hylia"
+  },
+  {
+    "key": "0xC3C68D0AC4B85831",
+    "drives": [
+      "gold_skulltulas.007"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0xC3C68D0AC4B85831",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xC835E1D03656BF46",
+    "drives": [
+      "heart_containers.heart_container_morpha"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple Morpha Heart\" has object id 14426685265732353862; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Morpha)"
+  },
+  {
+    "key": "0xC8DB3346F78EA31B",
+    "drives": [
+      "gold_skulltulas.046"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"SFM GS\" (object id 14473218207379268379), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Sacred Forest Meadow"
+  },
+  {
+    "key": "0xCC175A90E0014905",
+    "drives": [
+      "gold_skulltulas.057"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Fire Temple GS Boss Key Loop\" (object id 14706322686481615109). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the rocks the Megaton Hammer breaks); VGC's dungeon list agrees.",
+    "label": "Fire Temple"
+  },
+  {
+    "key": "0xCDB49F5D0A67FCF6",
+    "drives": [
+      "gold_skulltulas.065"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Ice Cavern GS Push Block Room\" (object id 14822647495538506998). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the ceiling of the sliding-block room); VGC's dungeon list agrees.",
+    "label": "Ice Cavern"
+  },
+  {
+    "key": "0xCEED596F17934971",
+    "drives": [
+      "gold_skulltulas.086"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Wasteland GS\" (object id 14910672274965350769), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Haunted Wasteland (Mirage Desert)"
+  },
+  {
+    "key": "0xD0F7E5FFA76BA288",
+    "drives": [
+      "gold_skulltulas.087"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Colossus GS Tree\" (object id 15057756765324812936), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Desert Colossus"
+  },
+  {
+    "key": "0xD1CEF51CF294FB86",
+    "drives": [
+      "gold_skulltulas.010"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0xD1CEF51CF294FB86",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xD23A7A2C9ECED9CE",
+    "drives": [
+      "gold_skulltulas.080"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple GS Falling Spikes Room\" (object id 15148554628675590606). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (beside the bars in the falling-spikes room); VGC's dungeon list agrees.",
+    "label": "Shadow Temple"
+  },
+  {
+    "key": "0xD3D86D3D6988ED8C",
+    "drives": [
+      "gold_skulltulas.040"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GV GS Small Bridge\" (object id 15265071047503310220), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Gerudo Valley"
+  },
+  {
+    "key": "0xD4883A16973B1D06",
+    "drives": [
+      "gold_skulltulas.008"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live): collecting it set 64-bit flag 0xD4883A16973B1D06",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xD731EA6A04D0FD01",
+    "drives": [
+      "gold_skulltulas.069"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple GS River\" (object id 15506432733081566465). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the river after the Longshot chest); VGC's dungeon list agrees.",
+    "label": "Water Temple"
+  },
+  {
+    "key": "0xD7FFBE169189E50D",
+    "drives": [
+      "gold_skulltulas.081"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple GS Single Giant Pot\" (object id 15564367841356014861). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the corridor with the fans); VGC's dungeon list agrees.",
+    "label": "Shadow Temple"
+  },
+  {
+    "key": "0xDC8113831C56B194",
+    "drives": [
+      "gold_skulltulas.037"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"LLR GS House Window\" (object id 15889002414176907668), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Lon Lon Ranch"
+  },
+  {
+    "key": "0xDDD260AFB6F2989A",
+    "drives": [
+      "gold_skulltulas.034"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Jabu Jabus Belly GS Near Boss\" (object id 15983944335296207002). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the vine pillar on the way to the boss); VGC's dungeon list agrees.",
+    "label": "Lord Jabu-Jabu's Belly"
+  },
+  {
+    "key": "0xDF73F3739CEF466B",
+    "drives": [
+      "gold_skulltulas.002"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live, Great Deku Tree): collecting it set 64-bit flag 0xDF73F3739CEF466B",
+    "label": "Great Deku Tree"
+  },
+  {
+    "key": "0xDFD66C63357CDEA7",
+    "drives": [
+      "heart_pieces.005"
+    ],
+    "confidence": "likely",
+    "evidence": "The only world heart piece left in GerudoValley after the matches above (placement 0xDFD66C63357CDEA7)",
+    "label": "Gerudo Valley"
+  },
+  {
+    "key": "0xE03A2965DF9F7B30",
+    "drives": [
+      "gold_skulltulas.072"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Water Temple GS Behind Gate\" (object id 16157272130665282352). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the basement under the central room, with the Iron Boots); VGC's dungeon list agrees.",
+    "label": "Water Temple"
+  },
+  {
+    "key": "0xE91F6BE796358FFC",
+    "drives": [
+      "gold_skulltulas.011"
+    ],
+    "confidence": "likely",
+    "evidence": "Soft-soil Skulltula (placement has IsMagicBeanSoil): the only one in Graveyard (placement 0xE91F6BE796358FFC)",
+    "label": "Graveyard"
+  },
+  {
+    "key": "0xEAFE60E592E9A3FB",
+    "drives": [
+      "gold_skulltulas.079"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple GS Invisible Blades Room\" (object id 16933078188088206331). Matched to this number from Zelda Central's numbered guide and Clawshot's room notes (the first one, above a chest); VGC's dungeon list agrees.",
+    "label": "Shadow Temple"
+  },
+  {
+    "key": "0xECDC46B409ED7D38",
+    "drives": [
+      "gold_skulltulas.016"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in game on 2026-11-12 (live, Kokiri Forest at night): collecting it set 64-bit flag 0xECDC46B409ED7D38",
+    "label": "Kokiri Forest"
+  },
+  {
+    "key": "0xF0DAC245E2FC448E",
+    "drives": [
+      "gold_skulltulas.030"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"ZF GS Tree\" (object id 17355397719442343054), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Zora's Fountain"
+  },
+  {
+    "key": "0xF1D32C06612DA232",
+    "drives": [
+      "gold_skulltulas.020"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMT GS Bean Patch\" (object id 17425319789138387506), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Trail"
+  },
+  {
+    "key": "0xF2E27D6A27026ACF",
+    "drives": [
+      "gold_skulltulas.004"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Last of the three Great Deku Tree spots after #2 and #3 were identified; collecting it on 2026-11-12 (live) set 64-bit flag 0xF2E27D6A27026ACF",
+    "label": "Great Deku Tree"
+  },
+  {
+    "key": "0xF43CCB260F5576DC",
+    "drives": [
+      "heart_containers.heart_container_bongo"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Shadow Temple Bongo Bongo Heart\" has object id 17599164808183510748; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Bongo)"
+  },
+  {
+    "key": "0xF45F5319D88E7AC7",
+    "drives": [
+      "heart_containers.heart_container_barinade"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Jabu Jabus Belly Barinade Heart\" has object id 17608884438514432711; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Barinade)"
+  },
+  {
+    "key": "0xF46B1710ED0620D1",
+    "drives": [
+      "gold_skulltulas.048"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple GS Lobby\" (object id 17612196129225973969), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Forest Temple"
+  },
+  {
+    "key": "0xF5359B24FC86AC22",
+    "drives": [
+      "gold_skulltulas.061"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMT GS Above Dodongos Cavern\" (object id 17669199296215821346), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Trail"
+  },
+  {
+    "key": "0xF6FA6EF0CA152948",
+    "drives": [
+      "gold_skulltulas.018"
+    ],
+    "confidence": "confirmed",
+    "evidence": "The last spot of its group after the others were identified in the tracker: 64-bit flag 0xF6FA6EF0CA152948",
+    "label": "Lost Woods"
+  },
+  {
+    "key": "0xF8C7601DA7DD887E",
+    "drives": [
+      "heart_pieces.012"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Kak Impas House Freestanding PoH\" has object id 17926402522258180222; loose heart pieces are saved under their object id (as the Gerudo Valley waterfall and Lon Lon Ranch pieces are in a real save).",
+    "label": "Kakariko Village"
+  },
+  {
+    "key": "0xF914FA367471A3E3",
+    "drives": [
+      "heart_containers.heart_container_gohma"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Deku Tree Queen Gohma Heart\" has object id 17948245526767051747; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Gohma)"
+  },
+  {
+    "key": "0xFAD8931A0011E1D4",
+    "drives": [
+      "gold_skulltulas.003"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Identified in the tracker on 2026-11-12 (live, Great Deku Tree): collecting it set 64-bit flag 0xFAD8931A0011E1D4",
+    "label": "Great Deku Tree"
+  },
+  {
+    "key": "0xFBBC2D490276C68E",
+    "drives": [
+      "gold_skulltulas.053"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"GC GS Center Platform\" (object id 18139423190738716302), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Goron City"
+  },
+  {
+    "key": "0xFCD7F04DCF755E8E",
+    "drives": [
+      "gold_skulltulas.025"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"DMC GS Crate\" (object id 18219295034534354574), matched to this checklist number by its description. Skulltula tokens are saved under their object id.",
+    "label": "Death Mountain Crater"
+  },
+  {
+    "key": "0xFF11593A22778E7E",
+    "drives": [
+      "heart_containers.heart_container_phantom_ganon"
+    ],
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Forest Temple Phantom Ganon Heart\" has object id 18379569660496940670; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "label": "Heart Container (Phantom Ganon)"
+  }
+]

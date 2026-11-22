@@ -1,0 +1,850 @@
+[
+  {
+    "hash": "0x40AE1183",
+    "name": "PouchData.Armor_Adult_Gauntlet_Gold.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Golden Gauntlets",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; not individually checked in the menus. [2026-11-18] The also[] write sets the strength enum (0x59979321, confirmed for the bracelet) to High. Silver/Golden Gauntlets presumably Middle/High (untested; adult). Grant via trainer pending the build.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x0012B8C0",
+    "name": "PouchData.Armor_Adult_Gauntlet_Silver.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Silver Gauntlets",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; not individually checked in the menus. [2026-11-18] The also[] write sets the strength enum (0x59979321, confirmed for the bracelet) to Middle. Silver/Golden Gauntlets presumably Middle/High (untested; adult). Grant via trainer pending the build.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x21ECBD19",
+    "name": "PouchData.Armor_Adult_Goron.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Goron Tunic",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x2BAD189A",
+    "name": "PouchData.Armor_Adult_HeavyBoot.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Iron Boots",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xC9220366",
+    "name": "PouchData.Armor_Adult_HoverBoot.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Hover Boots",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB816AF94",
+    "name": "PouchData.Armor_Adult_Zora.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Zora Tunic",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xD1317941",
+    "name": "PouchData.Armor_Child_Gauntlet_Goron.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Goron’s Bracelet",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; individually checked in game 2026-11-17 (user): shown in the inventory screen but the ability was not granted. [2026-11-18] STRENGTH MECHANISM CONFIRMED: the separate record is the unnamed live Enum 0x59979321 (values None/Low/Middle/High, from the GameDataList). Getting Goron's Bracelet normally set None→Low. Setting it to None live made bombs unholdable (pulled out, then put away) and bomb flowers unliftable, even with the bracelet owned. Setting it back to Low restored both. So holding a bomb needs strength ≥ Low. The also[] write grants the enum. Grant via trainer pending the build.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF5E647DA",
+    "name": "PouchData.Armor_Child_Mask_Amiibo0.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Fairy Kid Mask (amiibo A)",
+    "confidence": "confirmed",
+    "evidence": "In game (0.3.1, Hookshot, child era, 2026-11-18, user): the grant put the fairy kid mask in the inventory (user: \"It was the fairy kid mask\") - obtainable/appears confirmed; equip/effect was not reported separately. Keys verified by hash in slot_05/progress.sav: IsGet.Armor_Child_Mask_Amiibo0 (Bool), PouchData.Armor_Child_Mask_Amiibo0.StockNum (Int - the leaf record; the bare PouchData.Armor_Child_Mask_Amiibo0 is only a key prefix) and HavePlayedGetEvent.Armor_Child_Mask_Amiibo0 (Bool); the pickup event is written in also[]. Relabelled from the user's in-game description; not mapped to an unconfirmed amiibo name.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x486C59A4",
+    "name": "PouchData.Armor_Child_Mask_Amiibo1.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Young Zelda Mask (amiibo B)",
+    "confidence": "confirmed",
+    "evidence": "In game (0.3.1, Hookshot, child era, 2026-11-18, user): the grant gave her the mask - obtainable via grant confirmed. Per the user (from online sources) this is the Young Zelda mask, wearable as a child; relabelled from that identification (not mapped to an amiibo figure name). First-grant quirk (unexplained): in the same session, granted right after slot A (Fairy Kid) with identical live values (IsGet/StockNum/HavePlayedGetEvent all true) it did NOT appear; it appeared after reloading a save / granting on a file that did not already have the other amiibo mask. Untested idea (note, not a finding): the mask menu may only refresh on load. Keys verified by hash in slot_05/progress.sav: IsGet.Armor_Child_Mask_Amiibo1 (Bool), PouchData.Armor_Child_Mask_Amiibo1.StockNum (Int - leaf record) and HavePlayedGetEvent.Armor_Child_Mask_Amiibo1 (Bool); the pickup event is written in also[]. Row kept and confirmed.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7E607033",
+    "name": "PouchData.Armor_Child_Mask_Bunny.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Bunny Hood",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x0E94A8DF",
+    "name": "PouchData.Armor_Child_Mask_Gerudo.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Gerudo Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xFC508DA7",
+    "name": "PouchData.Armor_Child_Mask_Goron.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Goron Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB5C10899",
+    "name": "PouchData.Armor_Child_Mask_Keaton.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Keaton Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x47B2D775",
+    "name": "PouchData.Armor_Child_Mask_Skull.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Skull Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF046629E",
+    "name": "PouchData.Armor_Child_Mask_Spooky.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Spooky Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x96459CD3",
+    "name": "PouchData.Armor_Child_Mask_Truth.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Mask of Truth",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x924E9A46",
+    "name": "PouchData.Armor_Child_Mask_Zora.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Zora Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x49D1C374",
+    "name": "PouchData.Armor_GlassTruth.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Lens of Truth",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4E223C43",
+    "name": "PouchData.BottleA",
+    "category": "Pouch contents",
+    "meaning": "bottle A pouch entry",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xD53CE3A7",
+    "name": "PouchData.BottleA.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "bottle A held count",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x6E9DFE86",
+    "name": "PouchData.BottleB",
+    "category": "Pouch contents",
+    "meaning": "bottle B pouch entry",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xFCA29A04",
+    "name": "PouchData.BottleB.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "bottle B held count",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x50DEE82E",
+    "name": "PouchData.BottleC",
+    "category": "Pouch contents",
+    "meaning": "bottle C pouch entry",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x893216A1",
+    "name": "PouchData.BottleC.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "bottle C held count",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x578C41C6",
+    "name": "PouchData.BottleD",
+    "category": "Pouch contents",
+    "meaning": "bottle D pouch entry",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x5324F9D3",
+    "name": "PouchData.BottleD.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "bottle D held count",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x40D16731",
+    "name": "PouchData.BottleE",
+    "category": "Pouch contents",
+    "meaning": "bottle E pouch entry",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xC92B16BE",
+    "name": "PouchData.BottleE.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "bottle E held count",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xF3B14CE2",
+    "name": "PouchData.Item_AgonyStone.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Echo Gem (Stone of Agony)",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back. In game 2026-11-17 (user): works - the remake names it the Echo Gem.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x5E529AB9",
+    "name": "PouchData.Item_Arrow_Fire.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Fire arrows (count)",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x40735A8D",
+    "name": "PouchData.Item_Arrow_Ice.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Ice arrows (count)",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xBFB285C8",
+    "name": "PouchData.Item_Arrow_Light.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Light arrows (count)",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x518EC74B",
+    "name": "PouchData.Item_Arrow_Normal.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Arrows (count)",
+    "confidence": "likely",
+    "evidence": "How many normal arrows are held — the held amount. Lead from the NX2navi Trainer (github.com/Miragui/NX2navi-Trainer, MIT; same build as Hookshot), 2026-11-17: the name hashes to this key, present in the slot_05 save at 0. Store Int record. [2026-11-18] The max is now read from Capacity.Arrow (confirmed in a real save as 30 with the small quiver). lockable holds the count at the capacity. [pending: in-game] write effect unchecked.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xDB1BCD4F",
+    "name": "PouchData.Item_Bomb.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Bombs (count)",
+    "confidence": "confirmed",
+    "evidence": "How many bombs are held — the held amount. Lead from the NX2navi Trainer (github.com/Miragui/NX2navi-Trainer, MIT; same build as Hookshot), 2026-11-17: the name hashes to this key, present in the slot_05 save at 0. Store Int record. [2026-11-18] The max is now read from Capacity.Bomb (confirmed in a real save as 20 with the small bomb bag; written 30 live → bombchus worked). lockable holds the count at the capacity. Confirmed.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xDF7C517A",
+    "name": "PouchData.Item_Bombchu.StockNum",
+    "category": "Pouch contents",
+    "area": "market",
+    "type": "Int",
+    "meaning": "Bombchus (count)",
+    "confidence": "confirmed",
+    "evidence": "How many Bombchus are held — the held amount. Lead from the NX2navi Trainer (github.com/Miragui/NX2navi-Trainer, MIT; same build as Hookshot), 2026-11-17: the name hashes to this key, present in the slot_05 save at 0. Store Int record. [2026-11-18] CONFIRMED: bombchus are capped by Capacity.Bomb — count 50 dropped to 30 after one throw when the bomb capacity was 30. lockable holds the count at the capacity.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xA1D76D31",
+    "name": "PouchData.Item_Boomerang.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Boomerang",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); used in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF30D9F54",
+    "name": "PouchData.Item_DekuNut.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Deku Nuts",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); the count showed and went down with use (then capped by the nut capacity).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x5FADF7FC",
+    "name": "PouchData.Item_DekuSeed.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Deku Seeds",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); the count showed and went down with use (then capped by the seed capacity).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB9494411",
+    "name": "PouchData.Item_DekuStick.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Deku Sticks",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); the count showed in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB796C16D",
+    "name": "PouchData.Item_DinFire.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Din’s Fire",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x47F2CA87",
+    "name": "PouchData.Item_FaroreWind.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Farore’s Wind",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x1AAFDB66",
+    "name": "PouchData.Item_Hammer.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Megaton Hammer",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x8573D2CD",
+    "name": "PouchData.Item_Hookshot.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Hookshot",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x8499EA34",
+    "name": "PouchData.Item_Longshot.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Longshot",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Not individually confirmed in game: the Longshot slot on the Items screen showed the Hookshot icon (give-all test, user-confirmed observation). Shares the Hookshot slot on the Items screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB003124D",
+    "name": "PouchData.Item_MagicBean.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Magic Beans",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); 10 showed on the Items screen.",
+    "usedBy": [
+      "grant",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0x5CE254A6",
+    "name": "PouchData.Item_Medal_Fire.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Fire Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x692D57CB",
+    "name": "PouchData.Item_Medal_Forest.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Forest Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x235C7D9A",
+    "name": "PouchData.Item_Medal_Light.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Light Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x204D2063",
+    "name": "PouchData.Item_Medal_Shadow.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Shadow Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x0C7A5FD0",
+    "name": "PouchData.Item_Medal_Spirit.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Spirit Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x0151A68F",
+    "name": "PouchData.Item_Medal_Water.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Water Medallion",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF0828CD0",
+    "name": "PouchData.Item_NayruLove.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Nayru’s Love",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB7DF60F1",
+    "name": "PouchData.Item_Ocarina_Fairy.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Fairy Ocarina",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xB7DF60F1) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but the Fairy Ocarina stays on D-pad left and can be played — it's a fixed default binding. Clearing IsGet/StockNum/HavePlayedGetEvent live did not disable it; unnamed String64 0xB72CD3FC = \"Item_Ocarina_Fairy\" is the D-pad ICON (clearing it hid the icon but the button still worked; the game rewrote it on next save, so it's derived). A save + reload with every known ocarina value off still had the ocarina on the D-pad and playable. Hypothesis: tied to story progress (e.g. the Saria gift event). Follow-up tests: (diff a save before/after Fairy Ocarina received to find the story key; pending in-game).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x54E2A3D1",
+    "name": "PouchData.Item_Ocarina_Time.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Ocarina of Time",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4AEB140A",
+    "name": "PouchData.Item_Scale_Gold.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Golden Scale",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; individually checked in game 2026-11-17 (user): shown in the inventory screen but the weighing ability is not granted (same as Goron's Bracelet). The equipment/ability state is a separate record (RE pending). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x1240044B",
+    "name": "PouchData.Item_Scale_Silver.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Silver Scale",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; individually checked in game 2026-11-17 (user): shown in the inventory screen but the weighing ability is not granted (same as Goron's Bracelet). The equipment/ability state is a separate record (RE pending). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x600E29EB",
+    "name": "PouchData.Item_ScrubBusinessSeed.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "Scrub business seed (count)",
+    "confidence": "likely",
+    "evidence": "Held count for PouchData.Item_ScrubBusinessSeed. Lead from the NX2navi Trainer (github.com/Miragui/NX2navi-Trainer, MIT; same build as Hookshot), 2026-11-17: the name hashes to this key, present in the slot_05 save at 0. Store Int record written to both copies. Purpose unknown (the crossref only calls it 'seed stock'); it is NOT the slingshot ammo — that is Item_DekuSeed, whose capacity is the confirmed Capacity.DekuSeed key, driven by the bullet bag (in game 2026-11-17: 30 on the slingshot, 40 with the second bullet bag). Max 50 is a modest placeholder until tested. [pending: in-game] write effect, exact item, and real cap unchecked.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7D69AD47",
+    "name": "PouchData.Item_Stone_Fire.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Goron’s Ruby",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xCBD1E58C",
+    "name": "PouchData.Item_Stone_Forest.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Kokiri’s Emerald",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB8E3BF45",
+    "name": "PouchData.Item_Stone_Water.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Zora’s Sapphire",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xFEB4D56B",
+    "name": "PouchData.Item_Token_Gerudo.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Gerudo Pass (Gerudo’s Card)",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back. In game 2026-11-17 (user): works - the remake names it the Gerudo Pass.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x04735978",
+    "name": "PouchData.Item_Token_Gold.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "goldSkulltulaTokens",
+    "drives": [
+      "derived:goldSkulltulaTokens"
+    ],
+    "usedBy": [
+      "derived",
+      "grant",
+      "recipe-candidate:gold_skulltulas"
+    ],
+    "confidence": "likely",
+    "evidence": "Gold Skulltula token count — the slot_05 save showed 16 and the game caps this at 100. Lead from the NX2navi Trainer (github.com/Miragui/NX2navi-Trainer, MIT; same build as Hookshot), 2026-11-17: the name hashes to this key, present in the slot_05 save at 16. Store Int record written to both copies. [pending: in-game] write effect unchecked."
+  },
+  {
+    "hash": "0x51EC97B3",
+    "name": "PouchData.Obj_Heart_Piece.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "heartPiecesHeld",
+    "drives": [
+      "derived:heartPiecesHeld"
+    ],
+    "usedBy": [
+      "derived",
+      "recipe-candidate:heart_pieces"
+    ]
+  },
+  {
+    "hash": "0x938D56BF",
+    "name": "PouchData.Weapon_Range_Bow.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Fairy Bow",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen (arrow count needs the quiver size, which isn’t known yet).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x80D34CE9",
+    "name": "PouchData.Weapon_Range_SlingShot.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Fairy Slingshot",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); used in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7CA64F23",
+    "name": "PouchData.Weapon_Shield_Deku.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Deku Shield",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x7CA64F23) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x08BEFD3A",
+    "name": "PouchData.Weapon_Shield_Hylian.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Hylian Shield",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF58E0E2F",
+    "name": "PouchData.Weapon_Shield_Mirror.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Mirror Shield",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB0B3E399",
+    "name": "PouchData.Weapon_Sword_Biggoron.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Biggoron’s Sword",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x396A5C02",
+    "name": "PouchData.Weapon_Sword_Giant.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Giant's Knife",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x396A5C02) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xEEB495B9",
+    "name": "PouchData.Weapon_Sword_Kokiri.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Kokiri Sword",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xEEB495B9) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF1C45294",
+    "name": "PouchData.Weapon_Sword_Master.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "meaning": "held count: Master Sword",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "usedBy": [
+      "grant"
+    ]
+  }
+]
