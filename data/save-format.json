@@ -1,0 +1,210 @@
+{
+  "hashing": {
+    "algorithm": "MurmurHash3 x86_32",
+    "seed": 0,
+    "encoding": "UTF-8 bytes of the full key name, no terminator",
+    "output": "u32, written as 0x + 8 upper-case hex digits",
+    "alsoUsedFor": "Enum values: an Enum record holds murmur3(value name).",
+    "examples": [
+      {
+        "name": "AttackByWeapon",
+        "hash": "0xB58C29C3"
+      },
+      {
+        "name": "PlayerStatus.Life",
+        "hash": "0x31AB5580"
+      },
+      {
+        "name": "IsGet.Item_Boomerang",
+        "hash": "0x7F4CE38D"
+      }
+    ],
+    "bool64bitKey": "Placed-object flags (Skulltulas, some heart pieces, chests) use 64-bit keys that are not a hash of a known name; they are listed raw in keys64. Some objects keep a second key for the other age (key xor 2, unverified)."
+  },
+  "saveFormat": {
+    "files": "progress.sav (per slot; caption.sav, option.sav, account.sav use the same container)",
+    "endianness": "little",
+    "header": [
+      {
+        "offset": "0x00",
+        "type": "u32",
+        "field": "magic",
+        "value": "0x01020304"
+      },
+      {
+        "offset": "0x04",
+        "type": "u32",
+        "field": "format version",
+        "value": [
+          "0x002D80EB"
+        ]
+      },
+      {
+        "offset": "0x08",
+        "type": "u32",
+        "field": "start of the data area (end of the record table)"
+      },
+      {
+        "offset": "0x0C",
+        "type": "bytes[0x1C]",
+        "field": "zero"
+      }
+    ],
+    "records": "From 0x28 to the data area: 8-byte records {u32 key hash, u32 value}. A record with hash 0 starts a section; its value is the type id of the records that follow. The first section (Bool) has no separator.",
+    "inlineTypes": [
+      "Bool",
+      "Int",
+      "Float",
+      "Enum",
+      "UInt"
+    ],
+    "inlineNote": "Inline types keep the value in the record (Bool: non-zero = true; Enum: murmur3 of the value name). Every other type stores an offset into the data area; offsets ascend and each value ends where the next begins.",
+    "types": [
+      {
+        "id": 0,
+        "name": "Bool"
+      },
+      {
+        "id": 1,
+        "name": "BoolArray"
+      },
+      {
+        "id": 2,
+        "name": "Int"
+      },
+      {
+        "id": 3,
+        "name": "IntArray"
+      },
+      {
+        "id": 4,
+        "name": "Float"
+      },
+      {
+        "id": 5,
+        "name": "FloatArray"
+      },
+      {
+        "id": 6,
+        "name": "Enum"
+      },
+      {
+        "id": 7,
+        "name": "EnumArray"
+      },
+      {
+        "id": 8,
+        "name": "Vector2"
+      },
+      {
+        "id": 9,
+        "name": "Vector2Array"
+      },
+      {
+        "id": 10,
+        "name": "Vector3"
+      },
+      {
+        "id": 11,
+        "name": "Vector3Array"
+      },
+      {
+        "id": 12,
+        "name": "String16"
+      },
+      {
+        "id": 13,
+        "name": "String16Array"
+      },
+      {
+        "id": 14,
+        "name": "String32"
+      },
+      {
+        "id": 15,
+        "name": "String32Array"
+      },
+      {
+        "id": 16,
+        "name": "String64"
+      },
+      {
+        "id": 17,
+        "name": "String64Array"
+      },
+      {
+        "id": 18,
+        "name": "Binary"
+      },
+      {
+        "id": 19,
+        "name": "BinaryArray"
+      },
+      {
+        "id": 20,
+        "name": "UInt"
+      },
+      {
+        "id": 21,
+        "name": "UIntArray"
+      },
+      {
+        "id": 22,
+        "name": "Int64"
+      },
+      {
+        "id": 23,
+        "name": "Int64Array"
+      },
+      {
+        "id": 24,
+        "name": "UInt64"
+      },
+      {
+        "id": 25,
+        "name": "UInt64Array"
+      },
+      {
+        "id": 26,
+        "name": "WString16"
+      },
+      {
+        "id": 27,
+        "name": "WString16Array"
+      },
+      {
+        "id": 28,
+        "name": "WString32"
+      },
+      {
+        "id": 29,
+        "name": "WString32Array"
+      },
+      {
+        "id": 30,
+        "name": "WString64"
+      },
+      {
+        "id": 31,
+        "name": "WString64Array"
+      },
+      {
+        "id": 32,
+        "name": "Bool64bitKey"
+      }
+    ],
+    "encodings": {
+      "String16_32_64": "fixed 16/32/64-byte NUL-padded text",
+      "WString": "UTF-16, 2 bytes per char (WString16 = 32 bytes)",
+      "Vector2_3": "2 or 3 f32",
+      "Arrays": "u32 count, then the elements",
+      "BoolArray": "u32 bit count, then bits packed in u32 words (bit i = word i>>5, bit i&31)",
+      "Binary": "u32 size, then the bytes",
+      "Bool64bitKey": "one record; its offset points to an ascending list of u64 keys running to the end of the file. Only keys that are set are stored; offset 0 = none; a trailing 0 is padding."
+    },
+    "bool64Classes": {
+      "0x18": "permanent (Skulltulas, heart pieces)",
+      "0x58": "cleared again later (respawns)"
+    }
+  }
+}

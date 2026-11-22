@@ -1,0 +1,137 @@
+[
+  {
+    "hash": "0x8C5E9F84",
+    "name": "Step_GatheringTokenGold",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step Step_GatheringTokenGold = Complete (steps: CollectToken → Finish → Complete); no separate 100-token flag in the save",
+    "drives": [
+      "skulltula_rewards.100_tokens_gold_rupee_200_rupees_repeatable"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x92431C55",
+    "name": "Step_Get_Epona",
+    "category": "Quest / story progress",
+    "area": "lon-lon",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_Get_Epona = Complete (the game's own Get_Epona_IsCompleted_Exp expression is exactly this test)",
+    "drives": [
+      "side_quests.malons_friend"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x682D1169",
+    "name": "Step_Meet_GreatFairy",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_Meet_GreatFairy = Complete (steps: GoToTopOfMountain → GoToFountain → GetFairyBreath → GoToHyruleCastle)",
+    "drives": [
+      "side_quests.to_the_great_fairy"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9472302B",
+    "name": "Step_SubEvent_GetScarecrow",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_SubEvent_GetScarecrow = Complete (the game's own SubEvent_GetScarecrow_IsCompleted_Exp expression is exactly this test)",
+    "drives": [
+      "side_quests.stir_the_scarecrows_soul"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7A5B9537",
+    "name": "Step_SubEvent_GetStormSong",
+    "category": "Quest / story progress",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "The quest step enum 0x7A5B9537 is Step_SubEvent_GetStormSong (name found by hashing; its first step is ReadyForGetStormSong). Quests end at Complete.",
+    "drives": [
+      "side_quests.broken_windmill_dry_well"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x26A2E01C",
+    "name": "Step_SubEvent_GetSwordBigGoron",
+    "category": "Quest / story progress",
+    "area": "goron-city",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_SubEvent_GetSwordBigGoron = Complete (the game's own SubEvent_GetSwordBigGoron_IsCompleted_Exp expression is exactly this test)",
+    "drives": [
+      "side_quests.from_a_pocket_egg_comes"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x6E9B2539",
+    "name": "Step_SubEvent_GhostShop",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot): the Poe Collector's bottle is given when quest SubEvent_GhostShop completes (five Big Poes in the remake); its saved step is Step_SubEvent_GhostShop.",
+    "drives": [
+      "bottles.poe_collector_bottle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xEA010310",
+    "name": "Step_SubEvent_MaskSalesman",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_SubEvent_MaskSalesman = Complete (the game's own SubEvent_MaskSalesman_IsCompleted_Exp expression is exactly this test)",
+    "drives": [
+      "side_quests.happy_mask_shopkeeper"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xF2FAB510",
+    "name": "SubEvent_FindRichard_GetHeartPiece",
+    "category": "Quest / story progress",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Market) names this flag: SubEvent_FindRichard_GetHeartPiece",
+    "drives": [
+      "heart_pieces.007"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  }
+]

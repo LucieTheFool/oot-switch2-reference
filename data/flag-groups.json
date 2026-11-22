@@ -1,0 +1,97 @@
+[
+  {
+    "id": "items",
+    "label": "Items, gear & songs (IsGet.*)",
+    "count": 173
+  },
+  {
+    "id": "get-events",
+    "label": "Item-get events (HavePlayedGetEvent*)",
+    "count": 173
+  },
+  {
+    "id": "story-events",
+    "label": "Story events (HavePlayedEvent.*)",
+    "count": 1301
+  },
+  {
+    "id": "navi",
+    "label": "Navi balloon messages",
+    "count": 39
+  },
+  {
+    "id": "talked",
+    "label": "NPC talked to (HaveTalked.*)",
+    "count": 223
+  },
+  {
+    "id": "talked-special",
+    "label": "Special talks (HaveTalked_Special.*)",
+    "count": 403
+  },
+  {
+    "id": "locations",
+    "label": "Locations visited (IsVisitLocation.*)",
+    "count": 18
+  },
+  {
+    "id": "story-steps",
+    "label": "Story steps (Step_*)",
+    "count": 31
+  },
+  {
+    "id": "door-of-time",
+    "label": "Door of Time",
+    "count": 13
+  },
+  {
+    "id": "enemies",
+    "label": "Enemy defeats (DefeatedEnemyNum*)",
+    "count": 134
+  },
+  {
+    "id": "dungeons",
+    "label": "Dungeon info (DungeonInfo*)",
+    "count": 64
+  },
+  {
+    "id": "gossip-stones",
+    "label": "Gossip stones",
+    "count": 81
+  },
+  {
+    "id": "masks",
+    "label": "Masks (CanEquippedWithMask / HappyMaskShop)",
+    "count": 14
+  },
+  {
+    "id": "warps",
+    "label": "Warp / stage transition flags (Sequence_*Banc, WarpPoint, DungeonWarp)",
+    "count": 14
+  },
+  {
+    "id": "age-era",
+    "label": "Age / era (IsChildhood, AnotherEra*)",
+    "count": 3
+  },
+  {
+    "id": "map-ui",
+    "label": "Map UI state",
+    "count": 6
+  },
+  {
+    "id": "captions",
+    "label": "HUD captions (CaptionData.*)",
+    "count": 5
+  },
+  {
+    "id": "debug",
+    "label": "Debug params (DebugParam.*)",
+    "count": 2
+  },
+  {
+    "id": "options",
+    "label": "Options (OptionData*)",
+    "count": 4
+  }
+]

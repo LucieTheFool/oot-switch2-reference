@@ -1,0 +1,56 @@
+# Other
+
+Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo README](../README.md)
+
+
+| Name | Hash | Type | Meaning | Confidence |
+|---|---|---|---|---|
+| DeathMountain_Enemy_Scrub_Business_HeartPiece_01 | 0x6B8FC751 | Bool | heart_pieces.036 | likely |
+| FireTemple_GetSmallKey_01 | 0x57771BBD | Bool | owned: Small Key 1 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_02 | 0xF6544FD0 | Bool | owned: Small Key 2 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_03 | 0x6669C4EB | Bool | owned: Small Key 3 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_04 | 0x24EF10FF | Bool | owned: Small Key 4 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_05 | 0xBE0BE4F3 | Bool | owned: Small Key 5 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_06 | 0xF37FA0B2 | Bool | owned: Small Key 6 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_07 | 0x49EE141A | Bool | owned: Small Key 7 (Fire Temple) | likely |
+| FireTemple_GetSmallKey_08 | 0x7BA3C368 | Bool | owned: Small Key 8 (Fire Temple) | likely |
+| GoronLargePot_IsGetHeartPiece | 0x1D1793E9 | Bool | heart_pieces.010 | likely |
+| GraveYard_DiggingHoleTour_Drop_HeartPiece | 0xB5127E75 | Bool | heart_pieces.002 | likely |
+| HyruleField_Defeat_BigPoe_01 | 0xACDFEFEF |  |  |  |
+| HyruleField_Defeat_BigPoe_02 | 0xB00DEF69 |  |  |  |
+| HyruleField_Defeat_BigPoe_03 | 0x8A46F40E |  |  |  |
+| HyruleField_Defeat_BigPoe_04 | 0x491243A3 |  |  |  |
+| HyruleField_Defeat_BigPoe_05 | 0xB65C3302 |  |  |  |
+| HyruleField_Defeat_BigPoe_06 | 0x2B12BF2F |  |  |  |
+| HyruleField_Defeat_BigPoe_07 | 0x2BB74CC4 |  |  |  |
+| HyruleField_Defeat_BigPoe_08 | 0xE0666ED7 |  |  |  |
+| HyruleField_Defeat_BigPoe_09 | 0x9A8C2AF8 |  |  |  |
+| HyruleField_Defeat_BigPoe_10 | 0x7627AABB |  |  |  |
+| HyruleField_Enemy_Scrub_Business_HeartPiece_01 | 0xE41E1597 | Bool | heart_pieces.034 | likely |
+| InsideTheDekuTree_Heart_Container_Obtained | 0x98CA7AAB | Bool | heart_containers.heart_container_gohma | likely |
+| IsGet_SmallKey_GerudoFortress.SmallKey01 | 0xDC0010F6 | Bool | owned: Small Key 1 (Gerudo Fortress) | likely |
+| IsGet_SmallKey_GerudoFortress.SmallKey02 | 0x1EE8E249 | Bool | owned: Small Key 2 (Gerudo Fortress) | likely |
+| IsGet_SmallKey_GerudoFortress.SmallKey03 | 0x2815A352 | Bool | owned: Small Key 3 (Gerudo Fortress) | likely |
+| IsGet_SmallKey_GerudoFortress.SmallKey04 | 0x397957CA | Bool | owned: Small Key 4 (Gerudo Fortress) | likely |
+| KakarikoVillage_GatheringTokenGold_GetReward10 | 0x9086A22E | Bool | skulltula_rewards.10_tokens_adults_wallet | likely |
+| KakarikoVillage_GatheringTokenGold_GetReward20 | 0x39DAD76D | Bool | skulltula_rewards.20_tokens_echo_gem | likely |
+| KakarikoVillage_GatheringTokenGold_GetReward30 | 0xCDCC9ADD | Bool | skulltula_rewards.30_tokens_giants_wallet | likely |
+| KakarikoVillage_GatheringTokenGold_GetReward40 | 0x8DC37AC6 | Bool | skulltula_rewards.40_tokens_bombchus_20 | likely |
+| KakarikoVillage_GatheringTokenGold_GetReward50 | 0xE3C6E4A3 | Bool | heart_pieces.020, skulltula_rewards.50_tokens_piece_of_heart | likely |
+| KakarikoVillage_IsAfterSave_Npc_Hylia_025 | 0x85D8113A | Bool | heart_pieces.020 | likely |
+| Npc_Hylia_001_IsGetHeartPiece | 0xA666BAA8 | Bool | heart_pieces.001 | likely |
+| Npc_Hylia_045_HasDived | 0xAD7A21CE | Bool | heart_pieces.022 | likely |
+| Npc_SkullKid_Child_IsGetHeartPiece | 0x5FF7AA30 | Bool | heart_pieces.009 | likely |
+| *CurrentStage* | 0x1D6189DA | String64 | current stage name, e.g. "LostWood_Child" (also in the save) | confirmed |
+| ** | 0x3339DF55 | Binary | created on a real learn: Scarecrow's Song |  |
+| *Capacity.Arrow* | 0x418DB791 | Int | Arrow capacity | likely |
+| *Capacity.DekuStick* | 0x457616B0 | Int | Deku Stick capacity | confirmed |
+| ** | 0x59979321 | Enum |  |  |
+| ** | 0x7001F17C | Bool | heart_pieces.004 | likely |
+| *Capacity.DekuNut* | 0x735B00F7 | Int | Deku Nut capacity | confirmed |
+| *Capacity.DekuSeed* | 0xAE8CC742 | Int | Deku Seed capacity | confirmed |
+| *LocationList* | 0xC458F1EB | String64Array | where you are inside the stage, e.g. ["HyruleField","LakeHylia"] | confirmed |
+| ** | 0xCC535536 | UIntArray | notes: Scarecrow's Song |  |
+| *SunSongCount* | 0xD457EE3A | Int64 | goes up by one each time Sun's Song is played (cannot tell day from night) | confirmed |
+| *Capacity.Wallet* | 0xE0010A50 | Int | Wallet size | confirmed |
+| *Capacity.Bomb* | 0xE753508B | Int | Bomb capacity | confirmed |

@@ -1,0 +1,45 @@
+# Ocarina of Time (Switch 2) — reference
+
+What has been mapped of the game's GameData store: save file format, key hashes,
+names, types, what each key means, live process memory layout, and area/stage
+mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi ports).
+Everything here was found by observing saves and the running game, not decompiled.
+Facts taken from other sources are CC-licensed and cited where they appear.
+
+Counts: 404 identified keys, 122 64-bit keys, 6 game processes, 58 stages.
+
+Grant recipes (the exact writes that give each item) and per-location checklist
+recipes are specific to one project and live in
+[Boomerang Tracker's reference section](https://github.com/LucieTheFool/boomerang-tracker/tree/main/reference).
+
+## Start here
+
+| I want to know… | Read |
+|---|---|
+| How save files are laid out, and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
+| How to read the tables from the running game | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
+| What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 404) |
+| 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
+| What the integer/enum field values mean | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |
+| Stage ids, area groups, sub-locations | [docs/areas.md](docs/areas.md) · [data/areas.json](data/areas.json) · flag groups in [data/flag-groups.json](data/flag-groups.json) |
+| The adult/child stage-name vocabulary and alias table | [docs/area-names.md](docs/area-names.md) |
+
+## Confidence levels
+
+- **confirmed**: seen in game, or in a save diff at the right moment.
+- **likely**: the key name and the saves agree; not checked in game.
+- **guess**: indirect inference; needs a diff before use.
+- **verified in game** (grants): the write itself was tried in the running game and held.
+
+## Reading vs writing
+
+Reading a save or the live tables is safe. Writing live memory changes the running game: back up saves first, write only records you resolved through the hash map, check the vtable, write every copy and read it back. Write save files only with the game closed.
+
+## Layout
+
+`docs/` is human-readable; `data/` holds the same facts machine-readable.
+Generated — do not edit by hand; it is regenerated after data changes.
+
+## How to contribute corrections
+
+Found a key that behaves differently, a better name, or a confirmation? Open an issue or pull request with the key hash, the game build, what you did in game, and the before/after values (a save diff is ideal). Please send facts in your own words: no game files, assets or extracted text.

@@ -1,0 +1,2199 @@
+[
+  {
+    "hash": "0x40B68073",
+    "name": "IsGet.Animal_Fish_Blue",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Blue Fish",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x40B68073 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4506012D",
+    "name": "IsGet.Animal_Insect",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Insect",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x4506012D (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x3EF15EC4",
+    "name": "IsGet.Armor_Adult_Gauntlet_Gold",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Adult_Gauntlet_Gold",
+    "drives": [
+      "items.golden_gauntlets"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Golden Gauntlets"
+  },
+  {
+    "hash": "0x87E58DE3",
+    "name": "IsGet.Armor_Adult_Gauntlet_Silver",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Adult_Gauntlet_Silver",
+    "drives": [
+      "items.silver_gauntlets"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Silver Gauntlets"
+  },
+  {
+    "hash": "0xAE5611AF",
+    "name": "IsGet.Armor_Adult_Goron",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.goron_tunic"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Goron Tunic"
+  },
+  {
+    "hash": "0x5FA190E6",
+    "name": "IsGet.Armor_Adult_HeavyBoot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "dungeons.ice_cavern",
+      "equipment.iron_boots"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Iron Boots"
+  },
+  {
+    "hash": "0x1109C920",
+    "name": "IsGet.Armor_Adult_HoverBoot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.hover_boots"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Hover Boots"
+  },
+  {
+    "hash": "0xDE513ABD",
+    "name": "IsGet.Armor_Adult_Normal",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Adult Tunic",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xDE513ABD (murmur3 verified); Bool present in 24/24 saves (true×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4F5A929C",
+    "name": "IsGet.Armor_Adult_Zora",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.zora_tunic"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Zora Tunic"
+  },
+  {
+    "hash": "0x9880707E",
+    "name": "IsGet.Armor_Child_Gauntlet_Goron",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back; individually checked in game 2026-11-17 (user): shown in the inventory screen but the ability was not granted. [2026-11-18] STRENGTH MECHANISM CONFIRMED: the separate record is the unnamed live Enum 0x59979321 (values None/Low/Middle/High, from the GameDataList). Getting Goron's Bracelet normally set None→Low. Setting it to None live made bombs unholdable (pulled out, then put away) and bomb flowers unliftable, even with the bracelet owned. Setting it back to Low restored both. So holding a bomb needs strength ≥ Low. The also[] write grants the enum. Grant via trainer pending the build.",
+    "drives": [
+      "items.gorons_bracelet"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Goron’s Bracelet"
+  },
+  {
+    "hash": "0x06F13BB2",
+    "name": "IsGet.Armor_Child_Mask_Amiibo0",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "In game (0.3.1, Hookshot, child era, 2026-11-18, user): the grant put the fairy kid mask in the inventory (user: \"It was the fairy kid mask\") - obtainable/appears confirmed; equip/effect was not reported separately. Keys verified by hash in slot_05/progress.sav: IsGet.Armor_Child_Mask_Amiibo0 (Bool), PouchData.Armor_Child_Mask_Amiibo0.StockNum (Int - the leaf record; the bare PouchData.Armor_Child_Mask_Amiibo0 is only a key prefix) and HavePlayedGetEvent.Armor_Child_Mask_Amiibo0 (Bool); the pickup event is written in also[]. Relabelled from the user's in-game description; not mapped to an unconfirmed amiibo name.",
+    "drives": [
+      "amiibo_masks.young_link"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fairy Kid Mask (amiibo A)"
+  },
+  {
+    "hash": "0x09DF9D25",
+    "name": "IsGet.Armor_Child_Mask_Amiibo1",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "In game (0.3.1, Hookshot, child era, 2026-11-18, user): the grant gave her the mask - obtainable via grant confirmed. Per the user (from online sources) this is the Young Zelda mask, wearable as a child; relabelled from that identification (not mapped to an amiibo figure name). First-grant quirk (unexplained): in the same session, granted right after slot A (Fairy Kid) with identical live values (IsGet/StockNum/HavePlayedGetEvent all true) it did NOT appear; it appeared after reloading a save / granting on a file that did not already have the other amiibo mask. Untested idea (note, not a finding): the mask menu may only refresh on load. Keys verified by hash in slot_05/progress.sav: IsGet.Armor_Child_Mask_Amiibo1 (Bool), PouchData.Armor_Child_Mask_Amiibo1.StockNum (Int - leaf record) and HavePlayedGetEvent.Armor_Child_Mask_Amiibo1 (Bool); the pickup event is written in also[]. Row kept and confirmed.",
+    "drives": [
+      "amiibo_masks.young_zelda"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Young Zelda Mask (amiibo B)"
+  },
+  {
+    "hash": "0x65AEBE17",
+    "name": "IsGet.Armor_Child_Mask_Bunny",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Bunny",
+    "drives": [
+      "masks.bunny_hood"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Bunny Hood"
+  },
+  {
+    "hash": "0xB1FC4C1D",
+    "name": "IsGet.Armor_Child_Mask_Gerudo",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Gerudo Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xADFCCD91",
+    "name": "IsGet.Armor_Child_Mask_Goron",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Goron Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x35C60E1D",
+    "name": "IsGet.Armor_Child_Mask_Keaton",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Keaton",
+    "drives": [
+      "masks.keaton_mask"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Keaton Mask"
+  },
+  {
+    "hash": "0xD097482A",
+    "name": "IsGet.Armor_Child_Mask_Skull",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Skull",
+    "drives": [
+      "masks.skull_mask"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Skull Mask"
+  },
+  {
+    "hash": "0xC0CF68A7",
+    "name": "IsGet.Armor_Child_Mask_Spooky",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Spooky",
+    "drives": [
+      "masks.spooky_mask"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Spooky Mask"
+  },
+  {
+    "hash": "0xF7D5BD9C",
+    "name": "IsGet.Armor_Child_Mask_Truth",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Truth",
+    "drives": [
+      "masks.mask_of_truth"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Mask of Truth"
+  },
+  {
+    "hash": "0x280EB00E",
+    "name": "IsGet.Armor_Child_Mask_Zora",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Zora Mask",
+    "confidence": "likely",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7FE2A5B2",
+    "name": "IsGet.Armor_GlassTruth",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "dungeons.bottom_of_the_well",
+      "items.lenses_of_truth"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Lens of Truth"
+  },
+  {
+    "hash": "0xDD587ED8",
+    "name": "IsGet.Item_AgonyStone",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back. In game 2026-11-17 (user): works - the remake names it the Echo Gem.",
+    "drives": [
+      "items.echo_gem"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Echo Gem (Stone of Agony)"
+  },
+  {
+    "hash": "0x14909166",
+    "name": "IsGet.Item_AlarmCucco",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_AlarmCucco (\"AlarmCucco\" = the Wake-up Cucco)",
+    "drives": [
+      "child_trade.wake_up_cucco"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Alarm Cucco"
+  },
+  {
+    "hash": "0x4DB7EAE0",
+    "name": "IsGet.Item_Arrow_Fire",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "drives": [
+      "items.fire_arrow"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fire Arrows"
+  },
+  {
+    "hash": "0x5C8F3099",
+    "name": "IsGet.Item_Arrow_Ice",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "drives": [
+      "dungeons.gerudo_training_ground",
+      "items.ice_arrow"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Ice Arrows"
+  },
+  {
+    "hash": "0x8637BAB4",
+    "name": "IsGet.Item_Arrow_Light",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "drives": [
+      "items.light_arrow"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Light Arrows"
+  },
+  {
+    "hash": "0x572701EA",
+    "name": "IsGet.Item_Arrow_Normal",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Normal Arrows",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x518EC74B) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x2BB00768",
+    "name": "IsGet.Item_Bomb",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Bombs",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xDB1BCD4F) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x968A5A79",
+    "name": "IsGet.Item_BombBag_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BombBag_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.biggest_bomb_bag"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Large Bomb Bag"
+  },
+  {
+    "hash": "0xB2C478DA",
+    "name": "IsGet.Item_BombBag_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BombBag_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.bigger_bomb_bag"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Medium Bomb Bag"
+  },
+  {
+    "hash": "0xA63F1E2D",
+    "name": "IsGet.Item_BombBag_Small",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BombBag_Small (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.bomb_bag",
+      "items.bomb_bag"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Small Bomb Bag"
+  },
+  {
+    "hash": "0x5AB49C8E",
+    "name": "IsGet.Item_Bombchu",
+    "category": "Item owned",
+    "area": "market",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Bombchu",
+    "drives": [
+      "items.bombchus"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Bombchus"
+  },
+  {
+    "hash": "0x7F4CE38D",
+    "name": "IsGet.Item_Boomerang",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); used in game.",
+    "drives": [
+      "items.boomerang"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Boomerang"
+  },
+  {
+    "hash": "0x1106B082",
+    "name": "IsGet.Item_Bottle",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Empty Bottle",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag (0x36B5156A) present in the 11,925-entry reference save. PouchData.Item_Bottle.StockNum does NOT exist in the reference save — bottles use the five BottleA–E slot records (all present, 0). Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x03463AB6",
+    "name": "IsGet.Item_Bottle_BigPoe",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Big Poe Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x03463AB6 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x53DB16A6",
+    "name": "IsGet.Item_Bottle_BlueFire",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Blue Fire Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x53DB16A6 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xEA0729FE",
+    "name": "IsGet.Item_Bottle_BluePotion",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Blue Potion Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xEA0729FE (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xCF2D3DB4",
+    "name": "IsGet.Item_Bottle_Bug",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Bug Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xCF2D3DB4 (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x124C4D3A",
+    "name": "IsGet.Item_Bottle_Fairy",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Fairy Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x124C4D3A (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB46A0394",
+    "name": "IsGet.Item_Bottle_Fish",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Fish Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xB46A0394 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x75ABC14B",
+    "name": "IsGet.Item_Bottle_GreenPotion",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Green Potion Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x75ABC14B (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x21FE9FFA",
+    "name": "IsGet.Item_Bottle_HalfMilk",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Half-Milk Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x21FE9FFA (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x170B5DF2",
+    "name": "IsGet.Item_Bottle_Letter",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Bottle_Letter. Slot_05 has it and one bottle slot in use",
+    "drives": [
+      "bottles.rutos_letter_bottle"
+    ],
+    "usedBy": [
+      "bottles",
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Letter Bottle"
+  },
+  {
+    "hash": "0xF1232980",
+    "name": "IsGet.Item_Bottle_Milk",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Milk Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xF1232980 (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF2001CFD",
+    "name": "IsGet.Item_Bottle_Poe",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Poe Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xF2001CFD (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xD8FFAFD1",
+    "name": "IsGet.Item_Bottle_RedPotion",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Red Potion Bottle",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xD8FFAFD1 (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "bottles",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x645A8175",
+    "name": "IsGet.Item_BrokenSword",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BrokenSword",
+    "drives": [
+      "adult_trade.broken_gorons_sword"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Broken Sword"
+  },
+  {
+    "hash": "0xB669F025",
+    "name": "IsGet.Item_BulletBag_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BulletBag_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.biggest_deku_seed_bag"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Large Bullet Bag"
+  },
+  {
+    "hash": "0xE6CD55D2",
+    "name": "IsGet.Item_BulletBag_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_BulletBag_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.bigger_deku_seed_bag"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Medium Bullet Bag"
+  },
+  {
+    "hash": "0x488CA1BE",
+    "name": "IsGet.Item_BulletBag_Small",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Small Bullet Bag",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag present in the 11,925-entry reference save. Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x8B54E680",
+    "name": "IsGet.Item_ClaimCheck",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_ClaimCheck",
+    "drives": [
+      "adult_trade.claim_check"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Claim Check"
+  },
+  {
+    "hash": "0xFB4442DE",
+    "name": "IsGet.Item_CojiroCucco",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_CojiroCucco",
+    "drives": [
+      "adult_trade.cojiro"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Cojiro"
+  },
+  {
+    "hash": "0x00C2EE37",
+    "name": "IsGet.Item_DekuNut",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Nuts\" snapshot and nowhere else. Flag name from game files: IsGet.Item_DekuNut",
+    "drives": [
+      "items.deku_nuts"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Deku Nuts"
+  },
+  {
+    "hash": "0x29888E1E",
+    "name": "IsGet.Item_DekuSeed",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Deku Seeds",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); the count showed and went down with use (then capped by the seed capacity).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xC4E21AC2",
+    "name": "IsGet.Item_DekuStick",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-deku-stick\" snapshot and nowhere else. Flag name from game files: IsGet.Item_DekuStick",
+    "drives": [
+      "items.deku_sticks"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Deku Sticks"
+  },
+  {
+    "hash": "0xFA04E611",
+    "name": "IsGet.Item_DinFire",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "drives": [
+      "great_fairies.death_mountain_summit_magic_meter_dins_fire",
+      "items.dins_fire"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Din’s Fire"
+  },
+  {
+    "hash": "0x6AC27606",
+    "name": "IsGet.Item_Dungeon_BossKey",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Boss Key",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x6AC27606 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x14FCC563",
+    "name": "IsGet.Item_Dungeon_Compass",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Compass",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x14FCC563 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xFFE25805",
+    "name": "IsGet.Item_Dungeon_Map",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Dungeon Map",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xFFE25805 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x154EF588",
+    "name": "IsGet.Item_Dungeon_SmallKey",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Small Key",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x154EF588 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant",
+      "recipe-candidate:room_keys"
+    ]
+  },
+  {
+    "hash": "0xB7BDD577",
+    "name": "IsGet.Item_EyeDrop",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_EyeDrop",
+    "drives": [
+      "adult_trade.worlds_finest_eye_drops"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Eyedropper"
+  },
+  {
+    "hash": "0x8E02D1CA",
+    "name": "IsGet.Item_EyeballFrog",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_EyeballFrog",
+    "drives": [
+      "adult_trade.eyeball_frog"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Eyeball Frog"
+  },
+  {
+    "hash": "0x944B78BE",
+    "name": "IsGet.Item_FairyBless_DefenseDouble",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) plans/03-game-data.md: the Ganon's Castle fountain runs Dm_FairyFountain_Courage and gives Item_FairyBless_DefenseDouble (damage halved).",
+    "drives": [
+      "great_fairies.outside_ganons_castle_adult_double_defense_halved_damage"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Double Defense"
+  },
+  {
+    "hash": "0xB1309073",
+    "name": "IsGet.Item_FairyBless_MP",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) plans/03-game-data.md: the Hyrule Castle fountain runs Dm_FairyFountain_Power and gives Item_FairyBless_MP (the stronger spin attack).",
+    "drives": [
+      "great_fairies.hyrule_castle_grounds_child_enhanced_charged_spin_attack"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Magic Meter"
+  },
+  {
+    "hash": "0x87CA4826",
+    "name": "IsGet.Item_FairyBless_MPDouble",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) plans/03-game-data.md: the Death Mountain Crater fountain runs Dm_FairyFountain_Wisdom and gives Item_FairyBless_MPDouble (double magic).",
+    "drives": [
+      "great_fairies.death_mountain_crater_double_magic",
+      "items.double_magic"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Double Magic"
+  },
+  {
+    "hash": "0xFFABF058",
+    "name": "IsGet.Item_FaroreWind",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "drives": [
+      "great_fairies.zoras_fountain_farores_wind",
+      "items.farores_wind"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Farore’s Wind"
+  },
+  {
+    "hash": "0x10C5B9BF",
+    "name": "IsGet.Item_FishingRod",
+    "category": "Item owned",
+    "area": "lake-hylia",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Fishing Rod",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x10C5B9BF (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x7227EFD8",
+    "name": "IsGet.Item_Hammer",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "drives": [
+      "items.megaton_hammer"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Megaton Hammer"
+  },
+  {
+    "hash": "0xAF176AB2",
+    "name": "IsGet.Item_Hat_FishingPondOwner",
+    "category": "Item owned",
+    "area": "lake-hylia",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Fishing Hat",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xAF176AB2 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xFF98ED58",
+    "name": "IsGet.Item_Hookshot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen.",
+    "drives": [
+      "items.hookshot"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Hookshot"
+  },
+  {
+    "hash": "0x38AEA3BB",
+    "name": "IsGet.Item_Longshot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Longshot",
+    "drives": [
+      "items.longshot"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Longshot"
+  },
+  {
+    "hash": "0x6D39C600",
+    "name": "IsGet.Item_MagicBean",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); 10 showed on the Items screen.",
+    "drives": [
+      "items.magic_bean"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Magic Beans"
+  },
+  {
+    "hash": "0x103A0DC7",
+    "name": "IsGet.Item_Medal_Fire",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.fire_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fire Medallion"
+  },
+  {
+    "hash": "0xFCD8D653",
+    "name": "IsGet.Item_Medal_Forest",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.forest_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Forest Medallion"
+  },
+  {
+    "hash": "0x9026C187",
+    "name": "IsGet.Item_Medal_Light",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.light_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Light Medallion"
+  },
+  {
+    "hash": "0x12D63AC6",
+    "name": "IsGet.Item_Medal_Shadow",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.shadow_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Shadow Medallion"
+  },
+  {
+    "hash": "0xE269DF38",
+    "name": "IsGet.Item_Medal_Spirit",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.spirit_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Spirit Medallion"
+  },
+  {
+    "hash": "0xCF64E780",
+    "name": "IsGet.Item_Medal_Water",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.water_medallion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Water Medallion"
+  },
+  {
+    "hash": "0xB492AC33",
+    "name": "IsGet.Item_Melody_EponaSong",
+    "category": "Item owned",
+    "area": "lon-lon",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.eponas_song"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Epona’s Song"
+  },
+  {
+    "hash": "0x49041AB9",
+    "name": "IsGet.Item_Melody_FireBolero",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.bolero_of_fire"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Bolero of Fire"
+  },
+  {
+    "hash": "0xDC0A0B54",
+    "name": "IsGet.Item_Melody_ForestMinuet",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.minuet_of_forest"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Minuet of Forest"
+  },
+  {
+    "hash": "0xD6320BA4",
+    "name": "IsGet.Item_Melody_LightPrelude",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "slot_02 → slot_03 diff: set together with Market_Adult_GetLightPrelude and AllSage_MeetSheikCount 1→2",
+    "drives": [
+      "songs.prelude_of_light"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Prelude of Light"
+  },
+  {
+    "hash": "0xD3F8BFCC",
+    "name": "IsGet.Item_Melody_SariaSong",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.sarias_song"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Saria’s Song"
+  },
+  {
+    "hash": "0x5E86FB4D",
+    "name": "IsGet.Item_Melody_ScarecrowSong",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Melody_ScarecrowSong",
+    "drives": [
+      "songs.scarecrows_song"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xC2FB95F4",
+    "name": "IsGet.Item_Melody_ShadowNocturne",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.nocturne_of_shadow"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Nocturne of Shadow"
+  },
+  {
+    "hash": "0x802A36A8",
+    "name": "IsGet.Item_Melody_SpiritRequiem",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.requiem_of_spirit"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Requiem of Spirit"
+  },
+  {
+    "hash": "0x2B39DD4F",
+    "name": "IsGet.Item_Melody_StormSong",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.song_of_storms"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Song of Storms"
+  },
+  {
+    "hash": "0x165DD1AD",
+    "name": "IsGet.Item_Melody_SunSong",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.suns_song"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Sun’s Song"
+  },
+  {
+    "hash": "0x03B3450E",
+    "name": "IsGet.Item_Melody_TimeSong",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.song_of_time"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Song of Time"
+  },
+  {
+    "hash": "0x3FA63986",
+    "name": "IsGet.Item_Melody_WaterSerenade",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.serenade_of_water"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Serenade of Water"
+  },
+  {
+    "hash": "0x01C20002",
+    "name": "IsGet.Item_Melody_ZeldaLullaby",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "songs.zeldas_lullaby"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Zelda’s Lullaby"
+  },
+  {
+    "hash": "0x00B44241",
+    "name": "IsGet.Item_NayruLove",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen; can’t be used without magic.",
+    "drives": [
+      "great_fairies.desert_colossus_nayrus_love",
+      "items.nayrus_love"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Nayru’s Love"
+  },
+  {
+    "hash": "0x7215060C",
+    "name": "IsGet.Item_NormalBoot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Kokiri Boots",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x7215060C (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x9A5DB0B6",
+    "name": "IsGet.Item_NutBag_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_NutBag_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.deku_nut_capacity_40"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x960820DB",
+    "name": "IsGet.Item_NutBag_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_NutBag_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.deku_nut_capacity_30"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x42BD296F",
+    "name": "IsGet.Item_Ocarina_Fairy",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Ocarina_Fairy",
+    "drives": [
+      "items.fairy_ocarina"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fairy Ocarina"
+  },
+  {
+    "hash": "0x1DA2C511",
+    "name": "IsGet.Item_Ocarina_Time",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen.",
+    "drives": [
+      "items.ocarina_of_time"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Ocarina of Time"
+  },
+  {
+    "hash": "0xCBD7852A",
+    "name": "IsGet.Item_OddMushroom",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_OddMushroom",
+    "drives": [
+      "adult_trade.odd_mushroom"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Odd Mushroom"
+  },
+  {
+    "hash": "0xB75ACAAD",
+    "name": "IsGet.Item_OddPowder",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_OddPowder",
+    "drives": [
+      "adult_trade.odd_potion"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Odd Powder"
+  },
+  {
+    "hash": "0x888D5059",
+    "name": "IsGet.Item_PoacherSaw",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_PoacherSaw",
+    "drives": [
+      "adult_trade.poachers_saw"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Poacher's Saw"
+  },
+  {
+    "hash": "0xE82E6413",
+    "name": "IsGet.Item_PocketCucco",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_PocketCucco",
+    "drives": [
+      "adult_trade.pocket_cucco"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Pocket Cucco"
+  },
+  {
+    "hash": "0xEC9C3136",
+    "name": "IsGet.Item_PocketEgg",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_PocketEgg",
+    "drives": [
+      "adult_trade.pocket_egg"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Pocket Egg"
+  },
+  {
+    "hash": "0xD8F1521E",
+    "name": "IsGet.Item_Prescription",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Prescription",
+    "drives": [
+      "adult_trade.prescription"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Prescription"
+  },
+  {
+    "hash": "0x21985B09",
+    "name": "IsGet.Item_Quiver_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Quiver_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.biggest_quiver"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Large Quiver"
+  },
+  {
+    "hash": "0x9D872202",
+    "name": "IsGet.Item_Quiver_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Quiver_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.bigger_quiver"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Medium Quiver"
+  },
+  {
+    "hash": "0x0A550531",
+    "name": "IsGet.Item_Quiver_Small",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Small Quiver",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag present in the 11,925-entry reference save. [2026-11-18] The also[] write sets Capacity.Arrow to 30 — confirmed in a real save (30 with the small quiver). Grant via trainer pending the build.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xCCC1909A",
+    "name": "IsGet.Item_Scale_Gold",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Scale_Gold",
+    "drives": [
+      "items.golden_scale"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Golden Scale"
+  },
+  {
+    "hash": "0x1208FB3E",
+    "name": "IsGet.Item_Scale_Silver",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Scale_Silver",
+    "drives": [
+      "items.silver_scale"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Silver Scale"
+  },
+  {
+    "hash": "0xCFBB16F6",
+    "name": "IsGet.Item_ScrubBusinessSeed",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Scrub Seeds",
+    "confidence": "likely",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x600E29EB) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xA10F2DCF",
+    "name": "IsGet.Item_StickBag_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_StickBag_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.deku_stick_capacity_30"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xCBF00480",
+    "name": "IsGet.Item_StickBag_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_StickBag_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.deku_stick_capacity_20"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x8908D6AD",
+    "name": "IsGet.Item_Stone_Fire",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.gorons_ruby"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Goron’s Ruby"
+  },
+  {
+    "hash": "0x110B83EC",
+    "name": "IsGet.Item_Stone_Forest",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.kokiris_emerald"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Kokiri’s Emerald"
+  },
+  {
+    "hash": "0xEEC383F5",
+    "name": "IsGet.Item_Stone_Water",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown in the Collection screen. Doesn’t advance the story (the Door of Time stays shut).",
+    "drives": [
+      "stones_medallions.zoras_sapphire"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Zora’s Sapphire"
+  },
+  {
+    "hash": "0x0E6264C7",
+    "name": "IsGet.Item_Token_Gerudo",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); written and read back. In game 2026-11-17 (user): works - the remake names it the Gerudo Pass.",
+    "drives": [
+      "key_items.gerudo_membership_card"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Gerudo Pass (Gerudo’s Card)"
+  },
+  {
+    "hash": "0x6BA394FE",
+    "name": "IsGet.Item_Token_Gold",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Skulltula Token",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x6BA394FE (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB5031190",
+    "name": "IsGet.Item_Wallet_Large",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Wallet_Large (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.giants_wallet"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Large Wallet"
+  },
+  {
+    "hash": "0xD1360DE8",
+    "name": "IsGet.Item_Wallet_Medium",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_Wallet_Medium (detected by capacity level, as the checklist asks)",
+    "drives": [
+      "capacity.adults_wallet"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Medium Wallet"
+  },
+  {
+    "hash": "0xB6E5A3A5",
+    "name": "IsGet.Item_Wallet_Small",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Small Wallet",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xB6E5A3A5 (murmur3 verified); Bool present in 24/24 saves (true×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x44AB1487",
+    "name": "IsGet.Item_WeirdEgg",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_WeirdEgg (\"AlarmCucco\" = the Wake-up Cucco)",
+    "drives": [
+      "child_trade.weird_egg"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Weird Egg"
+  },
+  {
+    "hash": "0xF19393B5",
+    "name": "IsGet.Item_ZeldaLetter",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Item_ZeldaLetter (\"AlarmCucco\" = the Wake-up Cucco)",
+    "drives": [
+      "child_trade.zeldas_letter"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Letter from Zelda"
+  },
+  {
+    "hash": "0xBB4E20C9",
+    "name": "IsGet.Obj_Heart_Container",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Heart Container",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xBB4E20C9 (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xE6AAAB65",
+    "name": "IsGet.Obj_Heart_Piece",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Heart Piece",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xE6AAAB65 (murmur3 verified); Bool present in 24/24 saves (true×21, false×3); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x8F7916A0",
+    "name": "IsGet.Obj_MiniGame_SmallKey",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Small Key (Treasure Chest)",
+    "confidence": "likely",
+    "evidence": "OOTRR cross-ref candidate (actor Obj_MiniGame_SmallKey). MURMUR3(IsGet.Obj_MiniGame_SmallKey)=0x8F7916A0 recomputed+verified; present in 24/24 local/backup saves as a Bool (IsGet possession flag), all off. Distinct from Item_Dungeon_SmallKey (the dungeon small key). [pending: in-game] Grant not yet confirmed to hand over the Treasure Chest minigame key in the running game.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xE044B44F",
+    "name": "IsGet.Weapon_Lure",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Lure",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xE044B44F (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x69EC28BE",
+    "name": "IsGet.Weapon_Range_Bow",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Items screen (arrow count needs the quiver size, which isn’t known yet).",
+    "drives": [
+      "items.fairy_bow"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fairy Bow"
+  },
+  {
+    "hash": "0x0EC22EE1",
+    "name": "IsGet.Weapon_Range_SlingShot",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Slingshot\" snapshot and nowhere else. Flag name from game files: IsGet.Weapon_Range_SlingShot",
+    "drives": [
+      "items.fairy_slingshot"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Fairy Slingshot"
+  },
+  {
+    "hash": "0x24570B07",
+    "name": "IsGet.Weapon_Shield_DarkLinkShield",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Dark Link's Shield",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x24570B07 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x5217DA1E",
+    "name": "IsGet.Weapon_Shield_Deku",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Shield\" snapshot and nowhere else. Flag name from game files: IsGet.Weapon_Shield_Deku",
+    "drives": [
+      "equipment.deku_shield"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Deku Shield"
+  },
+  {
+    "hash": "0x2F817D54",
+    "name": "IsGet.Weapon_Shield_Hylian",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.hylian_shield"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Hylian Shield"
+  },
+  {
+    "hash": "0x75E94E42",
+    "name": "IsGet.Weapon_Shield_Mirror",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.mirror_shield"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Mirror Shield"
+  },
+  {
+    "hash": "0x474F9EB9",
+    "name": "IsGet.Weapon_SinkingLure",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Sinking Lure",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x474F9EB9 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x33466812",
+    "name": "IsGet.Weapon_Sword_Biggoron",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.biggorons_sword"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Biggoron’s Sword"
+  },
+  {
+    "hash": "0x720DF203",
+    "name": "IsGet.Weapon_Sword_BrokenGiant",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Giant's Sword (broken)",
+    "confidence": "likely",
+    "evidence": "Catalog key 0x720DF203 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xA54698C9",
+    "name": "IsGet.Weapon_Sword_DarkLinkSword",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "meaning": "owned: Dark Link's Sword",
+    "confidence": "likely",
+    "evidence": "Catalog key 0xA54698C9 (murmur3 verified); Bool present in 24/24 saves (false×24); grant effect [pending: in-game]",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x1E824EFA",
+    "name": "IsGet.Weapon_Sword_Giant",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from game files: IsGet.Weapon_Sword_Giant",
+    "drives": [
+      "equipment.giants_knife"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Giant's Knife"
+  },
+  {
+    "hash": "0x405D8A0F",
+    "name": "IsGet.Weapon_Sword_Kokiri",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Kokiri-Sword\" snapshot and nowhere else. Flag name from game files: IsGet.Weapon_Sword_Kokiri",
+    "drives": [
+      "equipment.kokiri_sword"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Kokiri Sword"
+  },
+  {
+    "hash": "0x7AE38E5B",
+    "name": "IsGet.Weapon_Sword_Master",
+    "category": "Item owned",
+    "group": "Items, gear & songs (IsGet.*)",
+    "type": "Bool",
+    "confidence": "confirmed",
+    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies); shown on the Equipment screen.",
+    "drives": [
+      "equipment.master_sword"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ],
+    "meaning": "owned: Master Sword"
+  }
+]

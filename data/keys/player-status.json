@@ -1,0 +1,168 @@
+[
+  {
+    "hash": "0x2342B619",
+    "name": "PlayerStatus.AnotherEraEquipShield",
+    "category": "Player status",
+    "group": "Age / era (IsChildhood, AnotherEra*)",
+    "type": "String64",
+    "meaning": "equipped item id kept for the other era",
+    "confidence": "likely",
+    "evidence": "Same text format as the this-era record.",
+    "usedBy": [
+      "equipment"
+    ]
+  },
+  {
+    "hash": "0xA1F7EE2B",
+    "name": "PlayerStatus.AnotherEraEquipWeapon",
+    "category": "Player status",
+    "group": "Age / era (IsChildhood, AnotherEra*)",
+    "type": "String64",
+    "meaning": "equipped item id kept for the other era",
+    "confidence": "likely",
+    "evidence": "Same text format as the this-era record.",
+    "usedBy": [
+      "equipment"
+    ]
+  },
+  {
+    "hash": "0x7D48DF76",
+    "name": "PlayerStatus.AssignableItem.BottleInfo.BottleA.BottleItem",
+    "category": "Player status",
+    "type": "Enum",
+    "meaning": "bottle A content (BottleItem enum)",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x1EDD164A",
+    "name": "PlayerStatus.AssignableItem.BottleInfo.BottleB.BottleItem",
+    "category": "Player status",
+    "type": "Enum",
+    "meaning": "bottle B content (BottleItem enum)",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xB80C70A8",
+    "name": "PlayerStatus.AssignableItem.BottleInfo.BottleC.BottleItem",
+    "category": "Player status",
+    "type": "Enum",
+    "meaning": "bottle C content (BottleItem enum)",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xE4C1B1FC",
+    "name": "PlayerStatus.AssignableItem.BottleInfo.BottleD.BottleItem",
+    "category": "Player status",
+    "type": "Enum",
+    "meaning": "bottle D content (BottleItem enum)",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0x365E1953",
+    "name": "PlayerStatus.AssignableItem.BottleInfo.BottleE.BottleItem",
+    "category": "Player status",
+    "type": "Enum",
+    "meaning": "bottle E content (BottleItem enum)",
+    "usedBy": [
+      "bottles"
+    ]
+  },
+  {
+    "hash": "0xA77921D7",
+    "name": "PlayerStatus.CurrentRupee",
+    "category": "Player status",
+    "type": "Int",
+    "meaning": "Rupees",
+    "confidence": "confirmed",
+    "evidence": "Hookshot, 2026-11-17: 37 → 99 via the store showed in game, and picking up a rupee then made it 100.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xEE463235",
+    "name": "PlayerStatus.EquipShield",
+    "category": "Player status",
+    "type": "String64",
+    "meaning": "equipped item id (plain text, this era)",
+    "confidence": "confirmed",
+    "evidence": "Plain item id text seen in a save (e.g. Weapon_Sword_Kokiri).",
+    "usedBy": [
+      "equipment"
+    ]
+  },
+  {
+    "hash": "0xA95A3521",
+    "name": "PlayerStatus.EquipWeapon",
+    "category": "Player status",
+    "type": "String64",
+    "meaning": "equipped item id (plain text, this era)",
+    "confidence": "confirmed",
+    "evidence": "Plain item id text seen in a save (e.g. Weapon_Sword_Kokiri).",
+    "usedBy": [
+      "equipment"
+    ]
+  },
+  {
+    "hash": "0x31AB5580",
+    "name": "PlayerStatus.Life",
+    "category": "Player status",
+    "type": "Int",
+    "meaning": "Hearts (quarter-hearts)",
+    "confidence": "confirmed",
+    "evidence": "Hookshot, 2026-11-17: the store record is a per-frame copy (writes snapped back). Writing the game’s own value object (vtable 0x84b83438, key hash at +0xC) healed Link in game, the HUD followed, and later damage was normal. Same layout after a game restart. The “Infinite health” lock held through 30 damage refills with 0 failures (local/probe/lock.log, user-confirmed).",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x76B18200",
+    "name": "PlayerStatus.MP",
+    "category": "Player status",
+    "type": "Int",
+    "meaning": "Magic (meter units)",
+    "confidence": "likely",
+    "evidence": "Magic bar value. Located 2026-11-18 by save RE (parseGameData + the game's own name table, local/names.json): Int key PlayerStatus.MP (hash 0x76B18200), present in every captured save. A full meter reads 240 (slot_05 baseline fixture 2026-11-10: MP=240, MPMax=240, re-parsed 2026-11-18); a meter-less character reads 0. The value is the reliable indicator - the IsGet.Item_FairyBless_MP flag was false in that 240/240 save. [pending: in-game] the live write path (store vs engine value object) is unchecked.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x12D63A97",
+    "name": "PlayerStatus.MPMax",
+    "category": "Player status",
+    "type": "Int",
+    "meaning": "Magic meter (meter units)",
+    "confidence": "likely",
+    "evidence": "Magic meter size (how much the bar can hold). Located 2026-11-18 by save RE (the game's own name table): Int key PlayerStatus.MPMax (hash 0x12D63A97). A full single meter is 240 (slot_05 baseline fixture 2026-11-10, re-parsed 2026-11-18); a meter-less character is 0. Double magic is presumed 480 (2x) - unconfirmed, no double-magic capture. Presets are single=240 / double=480. [pending: in-game] whether a value write is live (the store record may be a per-frame copy that snaps back, as with PlayerStatus.Life) is unchecked.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xFBE01DA1",
+    "name": "PlayerStatus.MaxLife",
+    "category": "Player status",
+    "type": "Int",
+    "meaning": "maxHearts (value × 0.25)",
+    "drives": [
+      "derived:maxHearts"
+    ],
+    "usedBy": [
+      "derived",
+      "grant",
+      "recipe-candidate:heart_containers",
+      "recipe-candidate:heart_pieces"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Read from the game's own value object, right after Life with the same vtable; matches the save. [2026-11-18] User wants heart containers settable freely (Hookshot, 2026-11-18). Engine write untested in game — likely. min 4 (1 heart ×4 quarter-hearts), max 80 (20 hearts ×4)."
+  }
+]
