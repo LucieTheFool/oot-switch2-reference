@@ -1,6 +1,6 @@
 # Cutscene / event seen
 
-Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo README](../README.md)
+Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo README](../../README.md)
 
 
 | Name | Hash | Type | Meaning | Confidence |
