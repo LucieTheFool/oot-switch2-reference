@@ -29,6 +29,7 @@ recipes are specific to one project and live in
 | The adult/child stage-name vocabulary and alias table | [docs/area-names.md](docs/area-names.md) |
 | Zelda Notes medal counters and Hall of the Fallen Foes keys | [docs/achievements.md](docs/achievements.md) · [data/achievements.json](data/achievements.json) |
 | Every Threads of Time entry (20) with its `Step_*` key, step values, and the `HavePlayedEvent.*` keys that complete it; what `Step_AllSage` means | [docs/threads-of-time.md](docs/threads-of-time.md) · [data/threads-of-time.json](data/threads-of-time.json) |
+| What each check needs (region, age, items, songs; tricks off), the region graph and warp songs, bean patches, quest-chain turn-ins, dungeon maps and compasses, and where the remake differs from N64 | [docs/logic.md](docs/logic.md) · [data/logic.json](data/logic.json) |
 
 ## Confidence levels
 
