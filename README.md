@@ -23,6 +23,7 @@ recipes are specific to one project and live in
 | What the integer/enum field values mean | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |
 | Stage ids, area groups, sub-locations | [docs/areas.md](docs/areas.md) · [data/areas.json](data/areas.json) · flag groups in [data/flag-groups.json](data/flag-groups.json) |
 | The adult/child stage-name vocabulary and alias table | [docs/area-names.md](docs/area-names.md) |
+| Zelda Notes medal counters and Hall of the Fallen Foes keys | [docs/achievements.md](docs/achievements.md) · [data/achievements.json](data/achievements.json) |
 
 ## Confidence levels
 
