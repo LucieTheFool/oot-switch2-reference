@@ -5,7 +5,7 @@ How keys are hashed and laid out: [save-format.md](save-format.md), [live-memory
 
 ## Medals
 
-MEDALS (Zelda Notes > Medals). Each one was checked by doing the action in game with a read-only
+Each one was checked by doing the action in game with a read-only
 memory watcher running and seeing the value rise by exactly one step. All only ever go up.
 
 | Medal | Key | Type | What counts | Bronze / Silver / Gold / Master |
