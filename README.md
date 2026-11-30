@@ -16,7 +16,7 @@ recipes are specific to one project and live in
 
 | I want to know… | Read |
 |---|---|
-| How save files are laid out, and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
+| How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
 | How to read the tables from the running game | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
 | What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 404) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
