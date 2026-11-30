@@ -25,7 +25,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=3194609225, resetType=on_new_game"
   },
   {
     "hash": "0x2342B619",
@@ -69,7 +71,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=3194609225, resetType=on_new_game"
   },
   {
     "hash": "0x76B18200",
@@ -97,7 +101,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=3194609225, resetType=on_new_game"
   },
   {
     "hash": "0xA1F7EE2B",
@@ -156,7 +162,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=3194609225, resetType=on_new_game"
   },
   {
     "hash": "0xE4C1B1FC",
@@ -169,7 +177,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=3194609225, resetType=on_new_game"
   },
   {
     "hash": "0xEE463235",
