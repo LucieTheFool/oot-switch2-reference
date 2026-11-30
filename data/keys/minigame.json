@@ -142,5 +142,18 @@
     "usedBy": [
       "checklist"
     ]
+  },
+  {
+    "hash": "0x99BE8C0B",
+    "name": "MiniGame_CatchCucco_PutsInFence",
+    "category": "Minigame",
+    "confidence": "likely",
+    "evidence": "MiniGame_CatchCucco_PutsInFence is the 7-element Cucco fence array (names from the game files): all 7 set while the Cuccos are in the pen. The array resets after the bottle is granted (2026-11-23 saves: IsCompleted true, array all false), so the row also accepts the persistent MiniGame_CatchCucco_IsCompleted flag, which the game sets when all seven are back.",
+    "drives": [
+      "bottles.seven_cuccos_returned"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   }
 ]

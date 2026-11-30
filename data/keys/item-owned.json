@@ -241,7 +241,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Keaton",
     "drives": [
       "masks.keaton_mask"
@@ -258,7 +258,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Skull",
     "drives": [
       "masks.skull_mask"
@@ -275,7 +275,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Armor_Child_Mask_Spooky",
     "drives": [
       "masks.spooky_mask"
@@ -357,7 +357,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_AlarmCucco (\"AlarmCucco\" = the Wake-up Cucco)",
     "drives": [
       "child_trade.wake_up_cucco"
@@ -452,7 +452,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_BombBag_Large (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.biggest_bomb_bag"
@@ -469,7 +469,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_BombBag_Medium (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.bigger_bomb_bag"
@@ -486,7 +486,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_BombBag_Small (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.bomb_bag",
@@ -741,7 +741,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_BulletBag_Large (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.biggest_deku_seed_bag"
@@ -758,7 +758,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_BulletBag_Medium (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.bigger_deku_seed_bag"
@@ -1493,7 +1493,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_NutBag_Large (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.deku_nut_capacity_40"
@@ -1508,7 +1508,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_NutBag_Medium (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.deku_nut_capacity_30"
@@ -1659,7 +1659,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_Quiver_Large (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.biggest_quiver"
@@ -1676,7 +1676,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_Quiver_Medium (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.bigger_quiver"
@@ -1753,7 +1753,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_StickBag_Large (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.deku_stick_capacity_30"
@@ -1768,7 +1768,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_StickBag_Medium (detected by capacity level, as the checklist asks)",
     "drives": [
       "capacity.deku_stick_capacity_20"
@@ -1911,7 +1911,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_WeirdEgg (\"AlarmCucco\" = the Wake-up Cucco)",
     "drives": [
       "child_trade.weird_egg"
@@ -1928,7 +1928,7 @@
     "category": "Item owned",
     "group": "Items, gear & songs (IsGet.*)",
     "type": "Bool",
-    "confidence": "likely",
+    "confidence": "confirmed",
     "evidence": "Flag name from game files: IsGet.Item_ZeldaLetter (\"AlarmCucco\" = the Wake-up Cucco)",
     "drives": [
       "child_trade.zeldas_letter"

@@ -1,0 +1,197 @@
+[
+  {
+    "hash": "0xE573F564",
+    "label": "Citizen of Hyrule",
+    "category": "Zelda Notes stats (medals)",
+    "type": "UInt",
+    "meaning": "Citizen of Hyrule medal counter",
+    "confidence": "confirmed",
+    "evidence": "u32 field 0xE573F564 (no name in the key table) increases by exactly the wall-clock time between same-slot snapshots: slot_00 367->716->1385 (23:01:20/23:06:57/23:18:05, 2026-11-10), slot_05 799->1153->1456 (23:08:23/23:14:17/23:19:29); a fresh 2026-11-15 save reads 187-282 seconds right after the intro. zootr-nx (MIT) reads the same constant as PLAY_TIME (zootr@night.rs:142). Units: seconds of wall-clock time; AFK counts. The related Int64 0xCE97845E tracks it minus a session-constant offset (156 on 2026-11-10, 158 on 2026-11-15) and is not the canonical value. Confirmed in game 2026-11-29: matches Zelda Notes > My Play Data. Now mapped to 'Citizen of Hyrule' achievement medal with bronze/silver/gold/master tiers (10h/20h/40h/60h).",
+    "drives": [
+      "my_play_data_citizen_of_hyrule"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF7CB0EE2",
+    "label": "Monster's Bane",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Monster's Bane medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-30: killing one Blue Tektite raised this Int64 600 -> 601 at the same moment as DefeatedEnemyNum.Enemy_Tektite_Blue 33 -> 34. It's the game's own total; the sum of the per-enemy keys came out lower (582 on the same save) because not every enemy type is in our list.",
+    "drives": [
+      "my_play_data_monsters_bane"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x0B7F5726",
+    "label": "Wealthy One",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Wealthy One medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. rupees earned: +1 with a green rupee (twice), 0 -> 1 on a fresh save; spending doesn't lower it. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_wealthy_one"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x3EEAFADD",
+    "label": "Distance Trekker",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Distance Trekker medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. distance: +10 every ~2.4 s while walking, still while standing; read as metres. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_distance_trekker"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x1957B8C5",
+    "label": "Lover of Luxury",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Lover of Luxury medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. consumables used: +1 when a Deku Nut was thrown (stock 25 -> 24) and per Slingshot seed. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_lover_of_luxury"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x55EEF6BB",
+    "label": "Economizer",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Economizer medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. special item uses: +1 per Boomerang throw and per Slingshot shot. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_economizer"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF5F1954D",
+    "label": "Magic User",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Magic User medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. magic power used: +2 per second exactly as PlayerStatus.MP drained with the Lens of Truth. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_magic_user"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4766A777",
+    "label": "Treasure Hunter",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Treasure Hunter medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. chests opened: 0 -> 1 on the first Kokiri Forest chest of a fresh save. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_treasure_hunter"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x64B98A4E",
+    "label": "Social Butterfly",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Social Butterfly medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. people spoken to: +1 the first time a new Zora was talked to (all conversations are counted separately in 0x578AD591). Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_social_butterfly"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x3F31AD53",
+    "label": "Game Player",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Game Player medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. minigames played: +1 when the Slingshot gallery was paid for and started. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_game_player"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xCAA00E60",
+    "label": "Angler",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Angler medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. fish caught: 5 -> 6 on a catch at the fishing pond. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_angler"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2A24450A",
+    "label": "Grass Slasher",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Grass Slasher medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. grass cut: +1 per patch cut. Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_grass_slasher"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xCB183657",
+    "label": "Crusher",
+    "category": "Zelda Notes stats (medals)",
+    "type": "Int64",
+    "meaning": "Crusher medal counter",
+    "confidence": "confirmed",
+    "evidence": "Live watcher 2026-11-29/30 (read-only): the key rose exactly with the action, once per action; Int64 that only rises. pots destroyed: +1 per pot (3 pots). Confirmed by doing the action in game and watching the value rise (Zelda Notes can't be read on this port).",
+    "drives": [
+      "my_play_data_crusher"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  }
+]

@@ -15,3 +15,4 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | MiniGame_HorsebackArchery_GotaHeart | 0x3F43245B | Bool | heart_pieces.031 | likely |
 | Minigame_SkullKidSession_IsGetHeartPiece | 0x1657D7D8 | Bool | heart_pieces.008 | likely |
 | UnderTheGrave_DampeRace_HeartGeted | 0x5A66513C | Bool | heart_pieces.019 | likely |
+| MiniGame_CatchCucco_PutsInFence | 0x99BE8C0B |  | bottles.seven_cuccos_returned | likely |

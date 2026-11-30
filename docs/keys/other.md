@@ -54,3 +54,17 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | *SunSongCount* | 0xD457EE3A | Int64 | goes up by one each time Sun's Song is played (cannot tell day from night) | confirmed |
 | *Capacity.Wallet* | 0xE0010A50 | Int | Wallet size | confirmed |
 | *Capacity.Bomb* | 0xE753508B | Int | Bomb capacity | confirmed |
+| *Magic Bean patch planted: Zora's River (by the bean seller)* | 0x5EEA40A6 |  | magic_beans_planted, magic_beans_planted.001 | confirmed |
+| *Magic Bean patch planted: Kokiri Forest (by the shop)* | 0xB55ACADD |  | magic_beans_planted, magic_beans_planted.002 | confirmed |
+| *Magic Bean patch planted: Graveyard (northwest corner)* | 0x274B7E3D |  | magic_beans_planted, magic_beans_planted.003 | confirmed |
+| *Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)* | 0xF2CEBA92 |  | magic_beans_planted, magic_beans_planted.004 | confirmed |
+| *Magic Bean patch planted: Lost Woods (by the Skull Kid)* | 0x610EB13C |  | magic_beans_planted, magic_beans_planted.005 | likely |
+| *Magic Bean patch planted: Lost Woods (by the Deku Theater)* | 0x5EBF7C8B |  | magic_beans_planted, magic_beans_planted.006 | likely |
+| *Magic Bean patch planted: Lake Hylia (by the laboratory)* | 0xB0377637 |  | magic_beans_planted, magic_beans_planted.007 | confirmed |
+| *Magic Bean patch planted: Gerudo Valley (below the second bridge)* | 0x50A1775E |  | magic_beans_planted, magic_beans_planted.008 | confirmed |
+| *Magic Bean patch planted: Death Mountain Crater (Bolero of Fire)* | 0x562FAB76 |  | magic_beans_planted, magic_beans_planted.009 | confirmed |
+| *Magic Bean patch planted: Desert Colossus (Spirit Temple)* | 0x2A1C58CE |  | magic_beans_planted, magic_beans_planted.010 | likely |
+| *Big Poe points sold (counter)* | 0x40772671 |  | big_poes, big_poes.001, big_poes.002 | confirmed |
+| *Conversations (all)* | 0x578AD591 | Int64 | every conversation, +1 per talk (People Spoken To counts only new NPCs) | likely |
+| *Current area number* | 0x73736CDE | Int64 | number of the area Link is in; changes on area transitions (looked like Places Visited at first) | likely |
+| *Previous area number* | 0x37C3F735 | Int64 | set to the area you came from on each transition (-1 at load) | likely |

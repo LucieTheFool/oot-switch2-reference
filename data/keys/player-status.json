@@ -130,7 +130,7 @@
     "type": "Int",
     "meaning": "Magic (meter units)",
     "confidence": "likely",
-    "evidence": "Magic bar value. Located 2026-11-18 by save RE (parseGameData + the game's own name table, local/names.json): Int key PlayerStatus.MP (hash 0x76B18200), present in every captured save. A full meter reads 240 (slot_05 baseline fixture 2026-11-10: MP=240, MPMax=240, re-parsed 2026-11-18); a meter-less character reads 0. The value is the reliable indicator - the IsGet.Item_FairyBless_MP flag was false in that 240/240 save. [pending: in-game] the live write path (store vs engine value object) is unchecked.",
+    "evidence": "Magic bar value. Located 2026-11-18 by save RE (parseGameData + the game's own name table): Int key PlayerStatus.MP (hash 0x76B18200), present in every captured save. A full meter reads 240 (slot_05 baseline fixture 2026-11-10: MP=240, MPMax=240, re-parsed 2026-11-18); a meter-less character reads 0. The value is the reliable indicator - the IsGet.Item_FairyBless_MP flag was false in that 240/240 save. [pending: in-game] the live write path (store vs engine value object) is unchecked.",
     "usedBy": [
       "grant"
     ]

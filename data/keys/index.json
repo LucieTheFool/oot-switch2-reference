@@ -1,9 +1,9 @@
 {
-  "count": 404,
+  "count": 550,
   "files": {
     "cutscene-event-seen": {
       "category": "Cutscene / event seen",
-      "count": 14
+      "count": 15
     },
     "dungeon-map-compass-keys": {
       "category": "Dungeon map, compass & keys",
@@ -11,7 +11,7 @@
     },
     "enemies-defeated-count": {
       "category": "Enemies defeated (count)",
-      "count": 26
+      "count": 82
     },
     "item-owned": {
       "category": "Item owned",
@@ -19,11 +19,11 @@
     },
     "minigame": {
       "category": "Minigame",
-      "count": 10
+      "count": 11
     },
     "other": {
       "category": "Other (uncategorized)",
-      "count": 49
+      "count": 63
     },
     "player-status": {
       "category": "Player status",
@@ -31,11 +31,11 @@
     },
     "pouch-contents": {
       "category": "Pouch contents",
-      "count": 72
+      "count": 85
     },
     "quest-story-progress": {
       "category": "Quest / story progress",
-      "count": 9
+      "count": 12
     },
     "room-door-puzzle": {
       "category": "Room, door & puzzle",
@@ -49,9 +49,17 @@
       "category": "Shop",
       "count": 1
     },
+    "time-of-day": {
+      "category": "Time of day",
+      "count": 45
+    },
     "where-you-got-it": {
       "category": "Where you got it",
       "count": 14
+    },
+    "zelda-notes-stats": {
+      "category": "Zelda Notes stats (medals)",
+      "count": 13
     }
   },
   "keys": [
@@ -136,6 +144,12 @@
     {
       "hash": "0x65F3BA2E",
       "name": "HavePlayedEvent.Dm_WaterTemple_BossOut",
+      "category": "Cutscene / event seen",
+      "file": "data/keys/cutscene-event-seen.json"
+    },
+    {
+      "hash": "0xFB7C9B2C",
+      "name": "HavePlayedEvent.Get_StoneOfWater_JabuJabuEat",
       "category": "Cutscene / event seen",
       "file": "data/keys/cutscene-event-seen.json"
     },
@@ -448,6 +462,342 @@
     {
       "hash": "0x38B6203F",
       "name": "DefeatedEnemyNum.Enemy_Wolfos_White",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x56AA5977",
+      "name": "DefeatedEnemyNum.Enemy_SkullKid",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xAE3DDB40",
+      "name": "DefeatedEnemyNum.Enemy_Scrub_Deku",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC9FDD347",
+      "name": "DefeatedEnemyNum.Enemy_Gohma_Larva",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xD1B8C5CD",
+      "name": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x4A37FB5D",
+      "name": "DefeatedEnemyNum.Enemy_Dekubaba",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x49B2B9DB",
+      "name": "DefeatedEnemyNum.Enemy_Floormaster",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xD6A7672B",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Joelle",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xE4E1E1A1",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Beth",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xF0AD6EBF",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Amy",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC5FBBDAA",
+      "name": "DefeatedEnemyNum.Enemy_Wallmaster",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x8E7FA890",
+      "name": "DefeatedEnemyNum.Enemy_Wolfos",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC102B496",
+      "name": "DefeatedEnemyNum.Enemy_Stalfos",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xA6CE17F2",
+      "name": "DefeatedEnemyNum.Enemy_Octorok",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xAD0C0B76",
+      "name": "DefeatedEnemyNum.Enemy_Tektite_Red",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x2BF40C25",
+      "name": "DefeatedEnemyNum.Enemy_BabyDodongo",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xF7CEFBF2",
+      "name": "DefeatedEnemyNum.Enemy_Beamos",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xFE25DFF2",
+      "name": "DefeatedEnemyNum.Enemy_Amos",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xEE50ECB3",
+      "name": "DefeatedEnemyNum.Enemy_Keese_Fire",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x96751A0D",
+      "name": "DefeatedEnemyNum.Enemy_Lizalfos",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xA839C6A9",
+      "name": "DefeatedEnemyNum.Enemy_TorchSlug",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x098213C6",
+      "name": "DefeatedEnemyNum.Enemy_Bubble_Red",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xDCB9F374",
+      "name": "DefeatedEnemyNum.Enemy_TrickyDoor",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x40E20D5F",
+      "name": "DefeatedEnemyNum.Enemy_Tektite_Blue",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x3874FCC4",
+      "name": "DefeatedEnemyNum.Enemy_Biri",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xAC49EDDF",
+      "name": "DefeatedEnemyNum.Enemy_Bari",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xADC31692",
+      "name": "DefeatedEnemyNum.Enemy_Stinger",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xD48AE7E8",
+      "name": "DefeatedEnemyNum.Enemy_ShellBlade",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC8660894",
+      "name": "DefeatedEnemyNum.Enemy_Spike",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x04BF3D6D",
+      "name": "DefeatedEnemyNum.Enemy_Freezard",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xB39575EE",
+      "name": "DefeatedEnemyNum.Enemy_Keese_Ice",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xE62BE826",
+      "name": "DefeatedEnemyNum.Enemy_FlyingPot",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x2D66B94D",
+      "name": "DefeatedEnemyNum.Enemy_Guay",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x0882BFEE",
+      "name": "DefeatedEnemyNum.Enemy_Bubble_Green",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x5ED9D3A0",
+      "name": "DefeatedEnemyNum.Enemy_Leever",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xF21B25E2",
+      "name": "DefeatedEnemyNum.Enemy_Leever_Big",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x2F78F392",
+      "name": "DefeatedEnemyNum.Enemy_Bubble_White",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x3FC1CE29",
+      "name": "DefeatedEnemyNum.Enemy_LikeLike",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x1F6CC8EC",
+      "name": "DefeatedEnemyNum.Enemy_Anubis",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xA6CB460A",
+      "name": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x5E40B3FB",
+      "name": "DefeatedEnemyNum.Enemy_ReDead",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xBC42404C",
+      "name": "DefeatedEnemyNum.Enemy_Keese",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xBB6515FD",
+      "name": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC08A0BD6",
+      "name": "DefeatedEnemyNum.Enemy_Bubble_Blue",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x5DC62B78",
+      "name": "DefeatedEnemyNum.Enemy_Gibdo",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xC263500C",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Sharp",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xB14626BF",
+      "name": "DefeatedEnemyNum.Enemy_Poe",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x55D0A7A2",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Big",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x4735EF69",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x4675978D",
+      "name": "DefeatedEnemyNum.Enemy_Poe_Flat",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x6A7C6C29",
+      "name": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x95276133",
+      "name": "DefeatedEnemyNum.Enemy_Peahat",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xDEF6E001",
+      "name": "DefeatedEnemyNum.Enemy_Moblin",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x16FA66F9",
+      "name": "DefeatedEnemyNum.Enemy_Scrub_Business",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xF061F15C",
+      "name": "DefeatedEnemyNum.Enemy_Skullwalltula",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0xDCCA4695",
+      "name": "DefeatedEnemyNum.Enemy_Skulltula",
+      "category": "Enemies defeated (count)",
+      "file": "data/keys/enemies-defeated-count.json"
+    },
+    {
+      "hash": "0x361B83AD",
+      "name": "DefeatedEnemyNum.Enemy_Stalchild",
       "category": "Enemies defeated (count)",
       "file": "data/keys/enemies-defeated-count.json"
     },
@@ -1340,297 +1690,334 @@
       "file": "data/keys/minigame.json"
     },
     {
+      "hash": "0x99BE8C0B",
+      "name": "MiniGame_CatchCucco_PutsInFence",
+      "category": "Minigame",
+      "file": "data/keys/minigame.json"
+    },
+    {
       "hash": "0x6B8FC751",
       "name": "DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x57771BBD",
       "name": "FireTemple_GetSmallKey_01",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xF6544FD0",
       "name": "FireTemple_GetSmallKey_02",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x6669C4EB",
       "name": "FireTemple_GetSmallKey_03",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x24EF10FF",
       "name": "FireTemple_GetSmallKey_04",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xBE0BE4F3",
       "name": "FireTemple_GetSmallKey_05",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xF37FA0B2",
       "name": "FireTemple_GetSmallKey_06",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x49EE141A",
       "name": "FireTemple_GetSmallKey_07",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x7BA3C368",
       "name": "FireTemple_GetSmallKey_08",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x1D1793E9",
       "name": "GoronLargePot_IsGetHeartPiece",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xB5127E75",
       "name": "GraveYard_DiggingHoleTour_Drop_HeartPiece",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xACDFEFEF",
       "name": "HyruleField_Defeat_BigPoe_01",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xB00DEF69",
       "name": "HyruleField_Defeat_BigPoe_02",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x8A46F40E",
       "name": "HyruleField_Defeat_BigPoe_03",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x491243A3",
       "name": "HyruleField_Defeat_BigPoe_04",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xB65C3302",
       "name": "HyruleField_Defeat_BigPoe_05",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x2B12BF2F",
       "name": "HyruleField_Defeat_BigPoe_06",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x2BB74CC4",
       "name": "HyruleField_Defeat_BigPoe_07",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xE0666ED7",
       "name": "HyruleField_Defeat_BigPoe_08",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x9A8C2AF8",
       "name": "HyruleField_Defeat_BigPoe_09",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x7627AABB",
       "name": "HyruleField_Defeat_BigPoe_10",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xE41E1597",
       "name": "HyruleField_Enemy_Scrub_Business_HeartPiece_01",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x98CA7AAB",
       "name": "InsideTheDekuTree_Heart_Container_Obtained",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xDC0010F6",
       "name": "IsGet_SmallKey_GerudoFortress.SmallKey01",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x1EE8E249",
       "name": "IsGet_SmallKey_GerudoFortress.SmallKey02",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x2815A352",
       "name": "IsGet_SmallKey_GerudoFortress.SmallKey03",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x397957CA",
       "name": "IsGet_SmallKey_GerudoFortress.SmallKey04",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x9086A22E",
       "name": "KakarikoVillage_GatheringTokenGold_GetReward10",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x39DAD76D",
       "name": "KakarikoVillage_GatheringTokenGold_GetReward20",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xCDCC9ADD",
       "name": "KakarikoVillage_GatheringTokenGold_GetReward30",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x8DC37AC6",
       "name": "KakarikoVillage_GatheringTokenGold_GetReward40",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xE3C6E4A3",
       "name": "KakarikoVillage_GatheringTokenGold_GetReward50",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x85D8113A",
       "name": "KakarikoVillage_IsAfterSave_Npc_Hylia_025",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xA666BAA8",
       "name": "Npc_Hylia_001_IsGetHeartPiece",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xAD7A21CE",
       "name": "Npc_Hylia_045_HasDived",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x5FF7AA30",
       "name": "Npc_SkullKid_Child_IsGetHeartPiece",
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x1D6189DA",
-      "name": null,
-      "category": "other",
+      "label": "CurrentStage",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x3339DF55",
-      "name": null,
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x418DB791",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.Arrow",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x457616B0",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.DekuStick",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x59979321",
-      "name": null,
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x7001F17C",
-      "name": null,
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0x735B00F7",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.DekuNut",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xAE8CC742",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.DekuSeed",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xC458F1EB",
-      "name": null,
-      "category": "other",
+      "label": "LocationList",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xCC535536",
-      "name": null,
-      "category": "other",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xD457EE3A",
-      "name": null,
-      "category": "other",
+      "label": "SunSongCount",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xE0010A50",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.Wallet",
       "file": "data/keys/other.json"
     },
     {
       "hash": "0xE753508B",
-      "name": null,
-      "category": "other",
+      "label": "Capacity.Bomb",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x5EEA40A6",
+      "label": "Magic Bean patch planted: Zora's River (by the bean seller)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0xB55ACADD",
+      "label": "Magic Bean patch planted: Kokiri Forest (by the shop)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x274B7E3D",
+      "label": "Magic Bean patch planted: Graveyard (northwest corner)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0xF2CEBA92",
+      "label": "Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x610EB13C",
+      "label": "Magic Bean patch planted: Lost Woods (by the Skull Kid)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x5EBF7C8B",
+      "label": "Magic Bean patch planted: Lost Woods (by the Deku Theater)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0xB0377637",
+      "label": "Magic Bean patch planted: Lake Hylia (by the laboratory)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x50A1775E",
+      "label": "Magic Bean patch planted: Gerudo Valley (below the second bridge)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x562FAB76",
+      "label": "Magic Bean patch planted: Death Mountain Crater (Bolero of Fire)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x2A1C58CE",
+      "label": "Magic Bean patch planted: Desert Colossus (Spirit Temple)",
+      "category": "Magic beans",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x40772671",
+      "label": "Big Poe points sold (counter)",
+      "category": "Other (uncategorized)",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x578AD591",
+      "label": "Conversations (all)",
+      "category": "Other (uncategorized)",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x73736CDE",
+      "label": "Current area number",
+      "category": "Other (uncategorized)",
+      "file": "data/keys/other.json"
+    },
+    {
+      "hash": "0x37C3F735",
+      "label": "Previous area number",
+      "category": "Other (uncategorized)",
       "file": "data/keys/other.json"
     },
     {
@@ -2150,6 +2537,84 @@
       "file": "data/keys/pouch-contents.json"
     },
     {
+      "hash": "0x24596E8E",
+      "name": "PouchData.Item_WeirdEgg.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0xB6CA6093",
+      "name": "PouchData.Item_AlarmCucco.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x6BE5C3B0",
+      "name": "PouchData.Item_ZeldaLetter.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x07F10AAF",
+      "name": "PouchData.Item_PocketEgg.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x0165E7CA",
+      "name": "PouchData.Item_PocketCucco.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x51D89EF0",
+      "name": "PouchData.Item_CojiroCucco.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x07DE3E6F",
+      "name": "PouchData.Item_OddMushroom.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x58C9BC78",
+      "name": "PouchData.Item_OddPowder.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0xA862D276",
+      "name": "PouchData.Item_PoacherSaw.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x2815C82A",
+      "name": "PouchData.Item_BrokenSword.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x897CF7EB",
+      "name": "PouchData.Item_Prescription.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x919EA324",
+      "name": "PouchData.Item_EyeballFrog.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
+      "hash": "0x5C41A6B1",
+      "name": "PouchData.Item_EyeDrop.StockNum",
+      "category": "Pouch contents",
+      "file": "data/keys/pouch-contents.json"
+    },
+    {
       "hash": "0x8C5E9F84",
       "name": "Step_GatheringTokenGold",
       "category": "Quest / story progress",
@@ -2200,6 +2665,24 @@
     {
       "hash": "0xF2FAB510",
       "name": "SubEvent_FindRichard_GetHeartPiece",
+      "category": "Quest / story progress",
+      "file": "data/keys/quest-story-progress.json"
+    },
+    {
+      "hash": "0x7D3ACD77",
+      "name": "IsAfterSell_Mask_Bunny",
+      "category": "Quest / story progress",
+      "file": "data/keys/quest-story-progress.json"
+    },
+    {
+      "hash": "0x118FF3F1",
+      "name": "Get_StoneOfWater_TalkedZoraAboutRutoLetter",
+      "category": "Quest / story progress",
+      "file": "data/keys/quest-story-progress.json"
+    },
+    {
+      "hash": "0x290A6222",
+      "name": "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped",
       "category": "Quest / story progress",
       "file": "data/keys/quest-story-progress.json"
     },
@@ -2396,6 +2879,276 @@
       "file": "data/keys/shop.json"
     },
     {
+      "hash": "0x1C1244B1",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x5065C00D",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x573A8B74",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x5BDBEC4F",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x64D0868A",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x82776B45",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x890BE694",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x8A17044B",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x8AE114D6",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x8C32F08A",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x8F031101",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x994295F8",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xAB37AB4C",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xB0697CA1",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xBC374315",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xC9930170",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xE30B7F5C",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xE98E03E3",
+      "label": "True by day",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x0EA180A0",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x349A713A",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x39DC434B",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x41A00B17",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x44906FDE",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x49BAAF7B",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x4ED735F4",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x54ED3A38",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x568FEEE3",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x5B704FDE",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x5D679E65",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x627D3AE3",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x66AE4906",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x6A0F20C1",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x7900B17A",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x7F9C5BF5",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x9DAC4663",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xA29BDD92",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xBA1B284F",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xBF7DDAEC",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xC05D9FFD",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xC1986A61",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xCA209563",
+      "label": "True at night",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x7D758371",
+      "label": "Night-only actor",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0x9EFB8684",
+      "label": "Night-only actor",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xD417FA52",
+      "label": "Night-only actor",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
+      "hash": "0xD5BECBBD",
+      "label": "Night-only actor",
+      "category": "Time of day",
+      "file": "data/keys/time-of-day.json"
+    },
+    {
       "hash": "0x6FD3DD83",
       "name": "HavePlayedGetEvent.Armor_Child_Gauntlet_Goron",
       "category": "Where you got it",
@@ -2478,6 +3231,84 @@
       "name": "HavePlayedGetEvent.Item_Scale_Silver",
       "category": "Where you got it",
       "file": "data/keys/where-you-got-it.json"
+    },
+    {
+      "hash": "0xE573F564",
+      "label": "Citizen of Hyrule",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0xF7CB0EE2",
+      "label": "Monster's Bane",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x0B7F5726",
+      "label": "Wealthy One",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x3EEAFADD",
+      "label": "Distance Trekker",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x1957B8C5",
+      "label": "Lover of Luxury",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x55EEF6BB",
+      "label": "Economizer",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0xF5F1954D",
+      "label": "Magic User",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x4766A777",
+      "label": "Treasure Hunter",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x64B98A4E",
+      "label": "Social Butterfly",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x3F31AD53",
+      "label": "Game Player",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0xCAA00E60",
+      "label": "Angler",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0x2A24450A",
+      "label": "Grass Slasher",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
+    },
+    {
+      "hash": "0xCB183657",
+      "label": "Crusher",
+      "category": "Zelda Notes stats (medals)",
+      "file": "data/keys/zelda-notes-stats.json"
     }
   ]
 }

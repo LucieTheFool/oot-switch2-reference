@@ -395,5 +395,846 @@
     "usedBy": [
       "checklist"
     ]
+  },
+  {
+    "hash": "0x56AA5977",
+    "name": "DefeatedEnemyNum.Enemy_SkullKid",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.skull_kid"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xAE3DDB40",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Deku",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.deku_scrub"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC9FDD347",
+    "name": "DefeatedEnemyNum.Enemy_Gohma_Larva",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.gohma_larva"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xD1B8C5CD",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.mad_scrub"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4A37FB5D",
+    "name": "DefeatedEnemyNum.Enemy_Dekubaba",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.deku_baba"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x49B2B9DB",
+    "name": "DefeatedEnemyNum.Enemy_Floormaster",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.floormaster"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xD6A7672B",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Joelle",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Jo appears to match Joelle in the key name list",
+    "drives": [
+      "hall_of_fallen_foes.jo_second_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xE4E1E1A1",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Beth",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.beth_third_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF0AD6EBF",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Amy",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.amy_fourth_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC5FBBDAA",
+    "name": "DefeatedEnemyNum.Enemy_Wallmaster",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.wallmaster"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x8E7FA890",
+    "name": "DefeatedEnemyNum.Enemy_Wolfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.wolfos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC102B496",
+    "name": "DefeatedEnemyNum.Enemy_Stalfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Warrior and Knight variants may share the same counter",
+    "drives": [
+      "hall_of_fallen_foes.stalfos_knight",
+      "hall_of_fallen_foes.stalfos_warrior"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xA6CE17F2",
+    "name": "DefeatedEnemyNum.Enemy_Octorok",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1 (single statue for both colors per DreamWorldPlate_Enemy_Octorok)",
+    "drives": [
+      "hall_of_fallen_foes.octorok"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xAD0C0B76",
+    "name": "DefeatedEnemyNum.Enemy_Tektite_Red",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.tektite_red"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2BF40C25",
+    "name": "DefeatedEnemyNum.Enemy_BabyDodongo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.dodongo_baby"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF7CEFBF2",
+    "name": "DefeatedEnemyNum.Enemy_Beamos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.beamos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xFE25DFF2",
+    "name": "DefeatedEnemyNum.Enemy_Amos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.armos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xEE50ECB3",
+    "name": "DefeatedEnemyNum.Enemy_Keese_Fire",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.fire_keese"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x96751A0D",
+    "name": "DefeatedEnemyNum.Enemy_Lizalfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be Enemy_Lizalfos or Enemy_MiddleBoss_Lizalfos",
+    "drives": [
+      "hall_of_fallen_foes.lizalfos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xA839C6A9",
+    "name": "DefeatedEnemyNum.Enemy_TorchSlug",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.torch_slug"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x098213C6",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Red",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.red_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xDCB9F374",
+    "name": "DefeatedEnemyNum.Enemy_TrickyDoor",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "guess",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be TrickyDoor or variant-specific",
+    "drives": [
+      "hall_of_fallen_foes.false_door_fire"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x40E20D5F",
+    "name": "DefeatedEnemyNum.Enemy_Tektite_Blue",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.tektite_blue"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x3874FCC4",
+    "name": "DefeatedEnemyNum.Enemy_Biri",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.biri"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xAC49EDDF",
+    "name": "DefeatedEnemyNum.Enemy_Bari",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.bari"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xADC31692",
+    "name": "DefeatedEnemyNum.Enemy_Stinger",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.stinger"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xD48AE7E8",
+    "name": "DefeatedEnemyNum.Enemy_ShellBlade",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.shellblade"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC8660894",
+    "name": "DefeatedEnemyNum.Enemy_Spike",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.spike"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x04BF3D6D",
+    "name": "DefeatedEnemyNum.Enemy_Freezard",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.freezard"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xB39575EE",
+    "name": "DefeatedEnemyNum.Enemy_Keese_Ice",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.ice_keese"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xE62BE826",
+    "name": "DefeatedEnemyNum.Enemy_FlyingPot",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Multiple variants exist in the key name list",
+    "drives": [
+      "hall_of_fallen_foes.flying_pot"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2D66B94D",
+    "name": "DefeatedEnemyNum.Enemy_Guay",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.guay"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x0882BFEE",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Green",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.green_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5ED9D3A0",
+    "name": "DefeatedEnemyNum.Enemy_Leever",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.leever"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF21B25E2",
+    "name": "DefeatedEnemyNum.Enemy_Leever_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.leever_big"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2F78F392",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_White",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.white_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x3FC1CE29",
+    "name": "DefeatedEnemyNum.Enemy_LikeLike",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.like_like"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x1F6CC8EC",
+    "name": "DefeatedEnemyNum.Enemy_Anubis",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.anubis"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xA6CB460A",
+    "name": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.false_door_spirit"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5E40B3FB",
+    "name": "DefeatedEnemyNum.Enemy_ReDead",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.redead"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xBC42404C",
+    "name": "DefeatedEnemyNum.Enemy_Keese",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.keese"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xBB6515FD",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.green_bubble_large"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC08A0BD6",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Blue",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.blue_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5DC62B78",
+    "name": "DefeatedEnemyNum.Enemy_Gibdo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.gibdo"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC263500C",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Sharp",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.sharp_the_elder"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xB14626BF",
+    "name": "DefeatedEnemyNum.Enemy_Poe",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be base Poe or a variant",
+    "drives": [
+      "hall_of_fallen_foes.poe_graveyard"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x55D0A7A2",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.big_poe"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4735EF69",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.poe_field"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4675978D",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Flat",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.flat_the_younger"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x6A7C6C29",
+    "name": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.peahat_larva"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x95276133",
+    "name": "DefeatedEnemyNum.Enemy_Peahat",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.peahat"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xDEF6E001",
+    "name": "DefeatedEnemyNum.Enemy_Moblin",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.moblin"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x16FA66F9",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Business",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.business_scrub"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF061F15C",
+    "name": "DefeatedEnemyNum.Enemy_Skullwalltula",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.skullwalltula"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xDCCA4695",
+    "name": "DefeatedEnemyNum.Enemy_Skulltula",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.skulltula"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x361B83AD",
+    "name": "DefeatedEnemyNum.Enemy_Stalchild",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.stalchild"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   }
 ]
