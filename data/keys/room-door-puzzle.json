@@ -1,112 +1,12 @@
 [
   {
-    "hash": "0x8028323F",
-    "name": "BottomOfTheWell_Level_Room_03_Get_SmallKey",
+    "hash": "0x04C4A067",
+    "name": "Gimmick_MagicBeanSoil_ZoraRiver02",
     "category": "Room, door & puzzle",
-    "area": "well",
     "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.bottom_of_the_well_1"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 1 (Bottom of the Well)"
-  },
-  {
-    "hash": "0xDAF141E8",
-    "name": "ForestTemple_Room00_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "forest-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
-    "drives": [
-      "room_keys.forest_temple_1"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 1 (Forest Temple)"
-  },
-  {
-    "hash": "0xA31DB95B",
-    "name": "ForestTemple_Room06_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "forest-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
-    "drives": [
-      "room_keys.forest_temple_2"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 2 (Forest Temple)"
-  },
-  {
-    "hash": "0x5CB887DC",
-    "name": "ForestTemple_Room09_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "forest-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
-    "drives": [
-      "room_keys.forest_temple_3"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 3 (Forest Temple)"
-  },
-  {
-    "hash": "0x21B0BD71",
-    "name": "ForestTemple_Room12_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "forest-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
-    "drives": [
-      "room_keys.forest_temple_4"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 4 (Forest Temple)"
-  },
-  {
-    "hash": "0xFBFD2CCC",
-    "name": "ForestTemple_Room18_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "forest-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
-    "drives": [
-      "room_keys.forest_temple_5"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 5 (Forest Temple)"
-  },
-  {
-    "hash": "0x8287759F",
-    "name": "Gimmick_MagicBeanSoil_DeathMountainCrater",
-    "category": "Room, door & puzzle",
-    "area": "crater",
-    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
     ],
@@ -116,11 +16,32 @@
     ]
   },
   {
-    "hash": "0x74F0A711",
-    "name": "Gimmick_MagicBeanSoil_DeathMountainTrail",
+    "hash": "0x0EC96F6D",
+    "name": "WaterTemple_Room20_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "death-mountain",
     "type": "Bool",
+    "meaning": "owned: Small Key 6 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.water_temple_6"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x1294BB19",
+    "name": "Gimmick_MagicBeanSoil_LakeHylia",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
     ],
@@ -133,8 +54,10 @@
     "hash": "0x1502F669",
     "name": "Gimmick_MagicBeanSoil_DesertColossus",
     "category": "Room, door & puzzle",
-    "area": "colossus",
     "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
     ],
@@ -144,109 +67,70 @@
     ]
   },
   {
-    "hash": "0xBBEB76D9",
-    "name": "Gimmick_MagicBeanSoil_GerudoValley",
+    "hash": "0x177ADC78",
+    "name": "WaterTemple_Room21_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "gerudo-valley",
     "type": "Bool",
+    "meaning": "owned: Small Key 7 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
-      "counter:magic_beans_planted"
+      "room_keys.water_temple_7"
     ],
     "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
+      "checklist",
+      "grant"
     ]
   },
   {
-    "hash": "0xAA592991",
-    "name": "Gimmick_MagicBeanSoil_Graveyard",
+    "hash": "0x21B0BD71",
+    "name": "ForestTemple_Room12_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "graveyard",
     "type": "Bool",
+    "meaning": "owned: Small Key 4 (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
     "drives": [
-      "counter:magic_beans_planted"
+      "room_keys.forest_temple_4"
     ],
     "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
+      "checklist",
+      "grant"
     ]
   },
   {
-    "hash": "0xC591DE36",
-    "name": "Gimmick_MagicBeanSoil_KokiriForest",
+    "hash": "0x24D15EA2",
+    "name": "WaterTemple_Room17_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "kokiri-forest",
     "type": "Bool",
+    "meaning": "owned: Small Key 4 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
-      "counter:magic_beans_planted"
+      "room_keys.water_temple_4"
     ],
     "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
-    ]
-  },
-  {
-    "hash": "0xED6F23F4",
-    "name": "Gimmick_MagicBeanSoil_KokiriForest_LostWood",
-    "category": "Room, door & puzzle",
-    "area": "kokiri-forest",
-    "type": "Bool",
-    "drives": [
-      "counter:magic_beans_planted"
-    ],
-    "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
-    ]
-  },
-  {
-    "hash": "0x1294BB19",
-    "name": "Gimmick_MagicBeanSoil_LakeHylia",
-    "category": "Room, door & puzzle",
-    "area": "lake-hylia",
-    "type": "Bool",
-    "drives": [
-      "counter:magic_beans_planted"
-    ],
-    "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
-    ]
-  },
-  {
-    "hash": "0xFEADCC3E",
-    "name": "Gimmick_MagicBeanSoil_LostWood01",
-    "category": "Room, door & puzzle",
-    "area": "lost-woods",
-    "type": "Bool",
-    "drives": [
-      "counter:magic_beans_planted"
-    ],
-    "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
-    ]
-  },
-  {
-    "hash": "0x8B226009",
-    "name": "Gimmick_MagicBeanSoil_LostWood02",
-    "category": "Room, door & puzzle",
-    "area": "lost-woods",
-    "type": "Bool",
-    "drives": [
-      "counter:magic_beans_planted"
-    ],
-    "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
+      "checklist",
+      "grant"
     ]
   },
   {
     "hash": "0x4CD73236",
     "name": "Gimmick_MagicBeanSoil_ZoraRiver",
     "category": "Room, door & puzzle",
-    "area": "zora-river",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
     ],
@@ -256,17 +140,58 @@
     ]
   },
   {
-    "hash": "0x04C4A067",
-    "name": "Gimmick_MagicBeanSoil_ZoraRiver02",
+    "hash": "0x4D62DE75",
+    "name": "Market_Item_Bottle_TutorialEvent_Cleared",
     "category": "Room, door & puzzle",
-    "area": "zora-river",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: the Market bottle \"tutorial\" event (catch the escaped bug) cleared",
     "drives": [
-      "counter:magic_beans_planted"
+      "bottles.potion_shop_bottle"
     ],
     "usedBy": [
-      "counter",
-      "recipe-candidate:magic_beans_planted"
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x588AB25F",
+    "name": "WaterTemple_Room18_GetSmallKey",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "meaning": "owned: Small Key 5 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.water_temple_5"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x5CB887DC",
+    "name": "ForestTemple_Room09_GetSmallKey",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "meaning": "owned: Small Key 3 (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
+    "drives": [
+      "room_keys.forest_temple_3"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
     ]
   },
   {
@@ -284,14 +209,81 @@
     ]
   },
   {
-    "hash": "0xDA9DFF2C",
-    "name": "IsTreasureBoxOpen.2967378296224661060",
+    "hash": "0x74F0A711",
+    "name": "Gimmick_MagicBeanSoil_DeathMountainTrail",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "drives": [
+      "counter:magic_beans_planted"
+    ],
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0x8028323F",
+    "name": "BottomOfTheWell_Level_Room_03_Get_SmallKey",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "meaning": "owned: Small Key 1 (Bottom of the Well)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.bottom_of_the_well_1"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x8287759F",
+    "name": "Gimmick_MagicBeanSoil_DeathMountainCrater",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "drives": [
+      "counter:magic_beans_planted"
+    ],
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0x8B226009",
+    "name": "Gimmick_MagicBeanSoil_LostWood02",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "drives": [
+      "counter:magic_beans_planted"
+    ],
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0x9C89C565",
+    "name": "IsTreasureBoxOpen.9622128545943056087",
     "category": "Room, door & puzzle",
     "type": "Bool",
     "confidence": "likely",
-    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Hyrule Field Chest (Obj_Heart_Piece)\" has object id 2967378296224661060; a chest's open state is the Bool IsTreasureBoxOpen.2967378296224661060 (the same rule gives the Gerudo Valley chest's flag 0x7001F17C, seen in play).",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Graveyard Heart Piece Grave Chest\" has object id 9622128545943056087; a chest's open state is the Bool IsTreasureBoxOpen.9622128545943056087 (the same rule gives the Gerudo Valley chest's flag 0x7001F17C, seen in play).",
     "drives": [
-      "heart_pieces.035"
+      "heart_pieces.033"
     ],
     "usedBy": [
       "checklist"
@@ -312,40 +304,65 @@
     ]
   },
   {
-    "hash": "0x9C89C565",
-    "name": "IsTreasureBoxOpen.9622128545943056087",
+    "hash": "0xA31DB95B",
+    "name": "ForestTemple_Room06_GetSmallKey",
     "category": "Room, door & puzzle",
     "type": "Bool",
+    "meaning": "owned: Small Key 2 (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Graveyard Heart Piece Grave Chest\" has object id 9622128545943056087; a chest's open state is the Bool IsTreasureBoxOpen.9622128545943056087 (the same rule gives the Gerudo Valley chest's flag 0x7001F17C, seen in play).",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
     "drives": [
-      "heart_pieces.033"
+      "room_keys.forest_temple_2"
     ],
     "usedBy": [
-      "checklist"
+      "checklist",
+      "grant"
     ]
   },
   {
-    "hash": "0x4D62DE75",
-    "name": "Market_Item_Bottle_TutorialEvent_Cleared",
+    "hash": "0xAA592991",
+    "name": "Gimmick_MagicBeanSoil_Graveyard",
     "category": "Room, door & puzzle",
-    "area": "market",
     "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: the Market bottle \"tutorial\" event (catch the escaped bug) cleared",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
     "drives": [
-      "bottles.potion_shop_bottle"
+      "counter:magic_beans_planted"
     ],
     "usedBy": [
-      "checklist"
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0xBBEB76D9",
+    "name": "Gimmick_MagicBeanSoil_GerudoValley",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "drives": [
+      "counter:magic_beans_planted"
+    ],
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
     ]
   },
   {
     "hash": "0xC56265F6",
     "name": "WaterTemple_Room02_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "water-temple",
     "type": "Bool",
+    "meaning": "owned: Small Key 1 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -354,15 +371,33 @@
     "usedBy": [
       "checklist",
       "grant"
+    ]
+  },
+  {
+    "hash": "0xC591DE36",
+    "name": "Gimmick_MagicBeanSoil_KokiriForest",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "drives": [
+      "counter:magic_beans_planted"
     ],
-    "meaning": "owned: Small Key 1 (Water Temple)"
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
   },
   {
     "hash": "0xD492A7AF",
     "name": "WaterTemple_Room08_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "water-temple",
     "type": "Bool",
+    "meaning": "owned: Small Key 2 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -371,15 +406,50 @@
     "usedBy": [
       "checklist",
       "grant"
+    ]
+  },
+  {
+    "hash": "0xDA9DFF2C",
+    "name": "IsTreasureBoxOpen.2967378296224661060",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Hyrule Field Chest (Obj_Heart_Piece)\" has object id 2967378296224661060; a chest's open state is the Bool IsTreasureBoxOpen.2967378296224661060 (the same rule gives the Gerudo Valley chest's flag 0x7001F17C, seen in play).",
+    "drives": [
+      "heart_pieces.035"
     ],
-    "meaning": "owned: Small Key 2 (Water Temple)"
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xDAF141E8",
+    "name": "ForestTemple_Room00_GetSmallKey",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "meaning": "owned: Small Key 1 (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
+    "drives": [
+      "room_keys.forest_temple_1"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
   },
   {
     "hash": "0xE331F321",
     "name": "WaterTemple_Room16_GetSmallKey",
     "category": "Room, door & puzzle",
-    "area": "water-temple",
     "type": "Bool",
+    "meaning": "owned: Small Key 3 (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -388,75 +458,57 @@
     "usedBy": [
       "checklist",
       "grant"
-    ],
-    "meaning": "owned: Small Key 3 (Water Temple)"
+    ]
   },
   {
-    "hash": "0x24D15EA2",
-    "name": "WaterTemple_Room17_GetSmallKey",
+    "hash": "0xED6F23F4",
+    "name": "Gimmick_MagicBeanSoil_KokiriForest_LostWood",
     "category": "Room, door & puzzle",
-    "area": "water-temple",
     "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "drives": [
-      "room_keys.water_temple_4"
+      "counter:magic_beans_planted"
+    ],
+    "usedBy": [
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
+  },
+  {
+    "hash": "0xFBFD2CCC",
+    "name": "ForestTemple_Room18_GetSmallKey",
+    "category": "Room, door & puzzle",
+    "type": "Bool",
+    "meaning": "owned: Small Key 5 (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
+    "drives": [
+      "room_keys.forest_temple_5"
     ],
     "usedBy": [
       "checklist",
       "grant"
-    ],
-    "meaning": "owned: Small Key 4 (Water Temple)"
+    ]
   },
   {
-    "hash": "0x588AB25F",
-    "name": "WaterTemple_Room18_GetSmallKey",
+    "hash": "0xFEADCC3E",
+    "name": "Gimmick_MagicBeanSoil_LostWood01",
     "category": "Room, door & puzzle",
-    "area": "water-temple",
     "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
     "drives": [
-      "room_keys.water_temple_5"
+      "counter:magic_beans_planted"
     ],
     "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 5 (Water Temple)"
-  },
-  {
-    "hash": "0x0EC96F6D",
-    "name": "WaterTemple_Room20_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "water-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.water_temple_6"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 6 (Water Temple)"
-  },
-  {
-    "hash": "0x177ADC78",
-    "name": "WaterTemple_Room21_GetSmallKey",
-    "category": "Room, door & puzzle",
-    "area": "water-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.water_temple_7"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 7 (Water Temple)"
+      "counter",
+      "recipe-candidate:magic_beans_planted"
+    ]
   }
 ]

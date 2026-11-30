@@ -1,5 +1,17 @@
 [
   {
+    "hash": "0x0EA180A0",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
     "hash": "0x1C1244B1",
     "label": "True by day",
     "category": "Time of day",
@@ -12,11 +24,109 @@
     ]
   },
   {
+    "hash": "0x349A713A",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x39DC434B",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x41A00B17",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x44906FDE",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x49BAAF7B",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x4ED735F4",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
     "hash": "0x5065C00D",
-    "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x54ED3A38",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x568FEEE3",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
@@ -36,11 +146,49 @@
     ]
   },
   {
+    "hash": "0x5B704FDE",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
     "hash": "0x5BDBEC4F",
-    "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
+    "default": false,
+    "resetType": "type9",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x5D679E65",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x627D3AE3",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
@@ -49,10 +197,72 @@
   },
   {
     "hash": "0x64D0868A",
-    "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
+    "default": false,
+    "resetType": "type10",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x66AE4906",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x6A0F20C1",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x7900B17A",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x7D758371",
+    "label": "Night-only actor",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "went false when night turned to day; probably a night-only NPC or enemy",
+    "confidence": "guess",
+    "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x7F9C5BF5",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
@@ -144,6 +354,42 @@
     ]
   },
   {
+    "hash": "0x9DAC4663",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0x9EFB8684",
+    "label": "Night-only actor",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "went false when night turned to day; probably a night-only NPC or enemy",
+    "confidence": "guess",
+    "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0xA29BDD92",
+    "label": "True at night",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
     "hash": "0xAB37AB4C",
     "label": "True by day",
     "category": "Time of day",
@@ -168,275 +414,23 @@
     ]
   },
   {
-    "hash": "0xBC374315",
-    "label": "True by day",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true during the day, false at night (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xC9930170",
-    "label": "True by day",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true during the day, false at night (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xE30B7F5C",
-    "label": "True by day",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true during the day, false at night (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xE98E03E3",
-    "label": "True by day",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true during the day, false at night (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x0EA180A0",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x349A713A",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x39DC434B",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x41A00B17",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x44906FDE",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x49BAAF7B",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x4ED735F4",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x54ED3A38",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x568FEEE3",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x5B704FDE",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x5D679E65",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x627D3AE3",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x66AE4906",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x6A0F20C1",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x7900B17A",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x7F9C5BF5",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x9DAC4663",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xA29BDD92",
-    "label": "True at night",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
     "hash": "0xBA1B284F",
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0xBC374315",
+    "label": "True by day",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true during the day, false at night (flips with Sun's Song)",
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
@@ -480,11 +474,11 @@
     ]
   },
   {
-    "hash": "0xCA209563",
-    "label": "True at night",
+    "hash": "0xC9930170",
+    "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
-    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "meaning": "true during the day, false at night (flips with Sun's Song)",
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
@@ -492,25 +486,13 @@
     ]
   },
   {
-    "hash": "0x7D758371",
-    "label": "Night-only actor",
+    "hash": "0xCA209563",
+    "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
-    "meaning": "went false when night turned to day; probably a night-only NPC or enemy",
-    "confidence": "guess",
-    "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x9EFB8684",
-    "label": "Night-only actor",
-    "category": "Time of day",
-    "type": "Bool",
-    "meaning": "went false when night turned to day; probably a night-only NPC or enemy",
-    "confidence": "guess",
-    "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
+    "meaning": "true at night, false during the day (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
     ]
@@ -535,6 +517,30 @@
     "meaning": "went false when night turned to day; probably a night-only NPC or enemy",
     "confidence": "guess",
     "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0xE30B7F5C",
+    "label": "True by day",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true during the day, false at night (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0xE98E03E3",
+    "label": "True by day",
+    "category": "Time of day",
+    "type": "Bool",
+    "meaning": "true during the day, false at night (flips with Sun's Song)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
     ]
