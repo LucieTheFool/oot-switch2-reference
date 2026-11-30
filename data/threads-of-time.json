@@ -1,0 +1,4816 @@
+{
+  "meta": {
+    "gameVersion": "1.1.1",
+    "entryCount": 20,
+    "about": "Every entry of the pause-menu Threads of Time log (one text file per entry in the game's message archive), with its step key and the events that complete it. Step values are the murmur3 of the step name (see enums.json); the log text shown is selected by the step value.",
+    "evidenceKey": {
+      "late6": "number of the six late-game saves in which the key is true",
+      "early6": "same for six earlier saves"
+    },
+    "confidence": "confirmed = seen flipping between saves or in a change log; likely = names and saves agree; guess = indirect (flow membership, numbering)"
+  },
+  "entries": [
+    {
+      "id": "Meet_DekuTree",
+      "kind": "story",
+      "title": "Link Wakes Up",
+      "malsFile": "ChallengeMsg/Info_Meet_DekuTree",
+      "stepKey": {
+        "name": "Step_Meet_DekuTree",
+        "hash": "0x3372689B",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 6
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Meet_DekuTree_IsCompleted_Exp",
+          "hash": "0x1204C6CC"
+        }
+      ],
+      "summary": "Opening chapter: the Deku Tree summons Link; Mido blocks the path until Link owns a sword and shield.",
+      "stages": [],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": false
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": false
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_Kokiri_0070",
+          "hash": "0x97137664",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Kokiri_0075",
+          "hash": "0x5AB867FF",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "KokiriForest_Meet_DekuTree_BoughtDekuShield",
+          "hash": "0x1EC2CF04"
+        },
+        {
+          "key": "KokiriForest_Meet_DekuTree_OpenDekuTreeMouth",
+          "hash": "0x9A60A460"
+        }
+      ],
+      "notes": "Only the name and the Complete text exist; Step01 to Step03 have no text of their own. The two KokiriForest_Meet_DekuTree_* flags are true in every save and are the likely markers for the shield and the tree opening.",
+      "openQuestions": [
+        "Which cutscene flips Step_Meet_DekuTree to Complete (the flow holds Dm_Kokiri_0070 and Dm_Kokiri_0075)."
+      ]
+    },
+    {
+      "id": "Get_StoneOfForest",
+      "kind": "story",
+      "title": "The Great Deku Tree",
+      "malsFile": "ChallengeMsg/Info_Get_StoneOfForest",
+      "stepKey": {
+        "name": "Step_Get_StoneOfForest",
+        "hash": "0x7D776B61",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 8
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Get_StoneOfForest_IsCompleted_Exp",
+          "hash": "0xDC8D6E41"
+        }
+      ],
+      "summary": "Deku Tree dungeon and Gohma, ending with the Kokiri Emerald.",
+      "stages": [
+        {
+          "value": "GoInside",
+          "meaning": "enter the tree"
+        },
+        {
+          "value": "MeetBoss",
+          "meaning": "reach the boss"
+        },
+        {
+          "value": "GoToBossRoom",
+          "meaning": "boss room reached"
+        },
+        {
+          "value": "DefeatBoss",
+          "meaning": "Gohma beaten"
+        },
+        {
+          "value": "GoToWarpPoint",
+          "meaning": "leave through the warp pad"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "GoInside",
+          "hash": "0xD6266E42",
+          "hasText": false
+        },
+        {
+          "name": "MeetBoss",
+          "hash": "0xEBE0B5B7",
+          "hasText": false
+        },
+        {
+          "name": "GoToBossRoom",
+          "hash": "0xB5DF43CB",
+          "hasText": false
+        },
+        {
+          "name": "DefeatBoss",
+          "hash": "0x576277FA",
+          "hasText": false
+        },
+        {
+          "name": "GoToWarpPoint",
+          "hash": "0xD52B1014",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Deku_BossOut",
+          "hash": "0x5882768C",
+          "role": "moves the step chain forward after Gohma",
+          "confidence": "confirmed",
+          "evidence": "change log of the Gohma fight: the step advanced together with this cutscene",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_Deku_BossIn",
+          "hash": "0x00C0A2F6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Deku_BossOut",
+          "hash": "0x5882768C",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Kokiri_0063",
+          "hash": "0x78525C68",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Deku_0003",
+          "hash": "0x7F08ACDB",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "Get_StoneOfForest_Complete_Mido_TalkEnd",
+          "hash": "0x356BD37B"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Gohma",
+          "hash": "0xC866BDAA"
+        }
+      ],
+      "notes": "Eight values, none with log text. Complete is written after the warp pad; Get_StoneOfForest_Complete_Mido_TalkEnd is true in every save.",
+      "openQuestions": [
+        "Exact cutscene that writes Complete (after DefeatBoss and GoToWarpPoint)."
+      ]
+    },
+    {
+      "id": "Goto_HyruleCastle",
+      "kind": "story",
+      "title": "Princess of Hyrule Castle",
+      "malsFile": "ChallengeMsg/Info_Goto_HyruleCastle",
+      "stepKey": {
+        "name": "Step_Goto_HyruleCastle",
+        "hash": "0xDB89C1A9",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 10
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Goto_HyruleCastle_IsCompleted_Exp",
+          "hash": "0x0FDEAA7A"
+        }
+      ],
+      "summary": "Walk to Hyrule Castle, wake Talon with the cucco, meet Zelda.",
+      "stages": [
+        {
+          "value": "Step02",
+          "meaning": "owl hint, leave the forest"
+        },
+        {
+          "value": "Step02_01",
+          "meaning": "reach Castle Town"
+        },
+        {
+          "value": "Step03",
+          "meaning": "meet Malon, promise to wake Talon"
+        },
+        {
+          "value": "Step04",
+          "meaning": "Talon woken with the cucco"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": false
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Step02_01",
+          "hash": "0x608637DF",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step03_01",
+          "hash": "0x14376953",
+          "hasText": false
+        },
+        {
+          "name": "Step03_02",
+          "hash": "0xD932A31C",
+          "hasText": false
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0060",
+          "hash": "0x8E15FFD6",
+          "role": "highest-numbered castle cutscene in the flow",
+          "confidence": "guess",
+          "evidence": "numbering only; the saves cannot separate it from the other castle cutscenes",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0010",
+          "hash": "0xD4EF7853",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0045",
+          "hash": "0x9DFB0473",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0050",
+          "hash": "0xE618C0F1",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Kokiri_0150",
+          "hash": "0xD711A296",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Kokiri_0155",
+          "hash": "0xD78D5AF7",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0060",
+          "hash": "0x8E15FFD6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_BancChangeArrive_HyruleField",
+          "hash": "0x9FBA5E7E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0035",
+          "hash": "0x26D2802C",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0005",
+          "hash": "0xA1D82E4F",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0020",
+          "hash": "0xB9D7D709",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0000",
+          "hash": "0xD35D3F12",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlCastle_0030",
+          "hash": "0xF07A3BE3",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_GetInEvent",
+          "hash": "0xDBFF29B4",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "HaveTalked_Special.Goto_HyruleCastle_Goto_HyruleCastle_AfterMalonAppear_Event38",
+          "hash": "0x004F5535"
+        }
+      ],
+      "notes": "Flow cutscenes: Dm_HrlField_0000/0005/0010, Dm_HrlCastle_0020/0030/0035/0045/0050/0060, Dm_Kokiri_0150/0155, Dm_SY_BancChangeArrive_HyruleField. All true in every save. Step03_01, Step03_02 have no text.",
+      "openQuestions": [
+        "Which cutscene writes Complete (meeting Zelda); needs a save just before and after."
+      ]
+    },
+    {
+      "id": "Get_StoneOfFire",
+      "kind": "story",
+      "title": "Spiritual Stone of Fire",
+      "malsFile": "ChallengeMsg/Info_Get_StoneOfFire",
+      "stepKey": {
+        "name": "Step_Get_StoneOfFire",
+        "hash": "0x1002B466",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 21
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Get_StoneOfFire_IsCompleted_Exp",
+          "hash": "0x93064625"
+        }
+      ],
+      "summary": "Kakariko, Death Mountain, Goron City, Saria's Song for Darunia, Dodongo's Cavern, Goron's Ruby.",
+      "stages": [
+        {
+          "value": "KakarikoVillageNpc",
+          "meaning": "Impa sends Link to Kakariko"
+        },
+        {
+          "value": "DeathMtTrailIn",
+          "meaning": "gate guard lets Link up the mountain"
+        },
+        {
+          "value": "GoronCityDarniaroomNpcTalk01",
+          "meaning": "in Goron City"
+        },
+        {
+          "value": "DarniaRoomKokiriTalk",
+          "meaning": "Darunia will not listen"
+        },
+        {
+          "value": "DodongoCavernOpne",
+          "meaning": "Saria's Song works; cavern assigned (spelling as in the game)"
+        },
+        {
+          "value": "EscapeDungeon",
+          "meaning": "King Dodongo beaten, leave the cavern"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "KakarikoVillageNpc",
+          "hash": "0x4011C4AA",
+          "hasText": true
+        },
+        {
+          "name": "KakarikoVillageLetter",
+          "hash": "0x4D329EC9",
+          "hasText": false
+        },
+        {
+          "name": "DeathMtTrailIn",
+          "hash": "0x1D5E4B01",
+          "hasText": true
+        },
+        {
+          "name": "DeathMtTrailNpc",
+          "hash": "0xF05C8740",
+          "hasText": false
+        },
+        {
+          "name": "GoronCityIn",
+          "hash": "0x4968C687",
+          "hasText": false
+        },
+        {
+          "name": "GoronCityDarniaroomNpcTalk01",
+          "hash": "0x49A9BC8C",
+          "hasText": true
+        },
+        {
+          "name": "GoronCityDarniaroomOpen",
+          "hash": "0xE4167A6A",
+          "hasText": false
+        },
+        {
+          "name": "GoronCityDarniaTalk",
+          "hash": "0xFA1D363A",
+          "hasText": false
+        },
+        {
+          "name": "DarniaRoomKokiriTalk",
+          "hash": "0xDF107A36",
+          "hasText": true
+        },
+        {
+          "name": "KokiriForestNPCTalk",
+          "hash": "0xF8649356",
+          "hasText": false
+        },
+        {
+          "name": "KokiriForestFire",
+          "hash": "0x70E44053",
+          "hasText": false
+        },
+        {
+          "name": "KokiriForestIn",
+          "hash": "0xFEF39213",
+          "hasText": false
+        },
+        {
+          "name": "SariaMelodyGet",
+          "hash": "0x19E79AC0",
+          "hasText": false
+        },
+        {
+          "name": "SariaMelodyPlay",
+          "hash": "0xC9879474",
+          "hasText": false
+        },
+        {
+          "name": "DodongoCavernOpne",
+          "hash": "0x1DFB4AB5",
+          "hasText": true
+        },
+        {
+          "name": "DungeonStart",
+          "hash": "0x22A0FC04",
+          "hasText": false
+        },
+        {
+          "name": "BossBattle",
+          "hash": "0xB83D269B",
+          "hasText": false
+        },
+        {
+          "name": "EscapeDungeon",
+          "hash": "0x3ECD8C01",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_DodongoCave_BossOut",
+          "hash": "0x764B65D6",
+          "role": "moves the step to EscapeDungeon",
+          "confidence": "confirmed",
+          "evidence": "change log of the boss fight",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Get_StoneOfFire_DefeatBoss",
+          "hash": "0xC1DF671E",
+          "role": "set with the boss-out cutscene",
+          "confidence": "confirmed",
+          "evidence": "same change log",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Goron_0025",
+          "hash": "0x7BE282FB",
+          "role": "Goron scene in the flow after the boss",
+          "confidence": "guess",
+          "evidence": "flow list only",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_DeathMtTrail_0010",
+          "hash": "0x273A73E9",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_DodongoCave_BossIn",
+          "hash": "0xA3003CE0",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Goron_0030",
+          "hash": "0xE88F015E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Goron_0020",
+          "hash": "0xBA23B4EE",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Goron_0028",
+          "hash": "0xD3643DF1",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Goron_0025",
+          "hash": "0x7BE282FB",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_DodongoCave_BossOut",
+          "hash": "0x764B65D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Get_StoneOfFire_DefeatBoss",
+          "hash": "0xC1DF671E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Dodongo",
+          "hash": "0xE4E3FDB8"
+        },
+        {
+          "key": "Get_StoneOfFire_Darunia_PlayOcarina_IsReacted",
+          "hash": "0x32B215A7"
+        }
+      ],
+      "notes": "21 values; values with a log text are marked in the data. The step also passes through Kokiri Forest states (KokiriForestNPCTalk, KokiriForestIn, SariaMelodyGet/Play) for Saria's Song.",
+      "openQuestions": [
+        "Which cutscene follows EscapeDungeon to Complete (the stone hand-over)."
+      ]
+    },
+    {
+      "id": "Get_StoneOfWater",
+      "kind": "story",
+      "title": "Spiritual Stone of Water",
+      "malsFile": "ChallengeMsg/Info_Get_StoneOfWater",
+      "stepKey": {
+        "name": "Step_Get_StoneOfWater",
+        "hash": "0x5BCA02A6",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 20
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Get_StoneOfWater_IsCompleted_Exp",
+          "hash": "0x75B83388"
+        }
+      ],
+      "summary": "Impa's hint, Zora's River and Domain, Ruto's letter, Jabu-Jabu's Belly, Barinade, Zora's Sapphire.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "Impa names the Zora"
+        },
+        {
+          "value": "Step03",
+          "meaning": "waterfall opened with the royal song"
+        },
+        {
+          "value": "Step04",
+          "meaning": "King Zora: Ruto is missing"
+        },
+        {
+          "value": "Step06",
+          "meaning": "Ruto's bottle at the lake"
+        },
+        {
+          "value": "Step07",
+          "meaning": "letter shown, Jabu-Jabu path opened"
+        },
+        {
+          "value": "Step09",
+          "meaning": "swallowed by Jabu-Jabu"
+        },
+        {
+          "value": "Step11",
+          "meaning": "Ruto found inside"
+        },
+        {
+          "value": "Step12",
+          "meaning": "stone found, Ruto separated"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": false
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step03_Impa",
+          "hash": "0x8B4B69E2",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": false
+        },
+        {
+          "name": "Step05_01",
+          "hash": "0xEC4C4A24",
+          "hasText": false
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": false
+        },
+        {
+          "name": "Step09",
+          "hash": "0x5DAECA58",
+          "hasText": true
+        },
+        {
+          "name": "Step10",
+          "hash": "0x0BE69809",
+          "hasText": false
+        },
+        {
+          "name": "Step11",
+          "hash": "0x02428C32",
+          "hasText": true
+        },
+        {
+          "name": "Step12",
+          "hash": "0xC25A29D8",
+          "hasText": true
+        },
+        {
+          "name": "Step13",
+          "hash": "0x2F0ED242",
+          "hasText": false
+        },
+        {
+          "name": "Step13_01",
+          "hash": "0xA6447454",
+          "hasText": false
+        },
+        {
+          "name": "Step14",
+          "hash": "0x84BE6FF1",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_BossOut",
+          "hash": "0x8AD33D7F",
+          "role": "boss scene before the stone is given",
+          "confidence": "guess",
+          "evidence": "flow list; the saves cannot order it",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_ZoraFountain_0010",
+          "hash": "0x4113DAD1",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_0000",
+          "hash": "0x543721F7",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_0010",
+          "hash": "0x24AF0E99",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ZoraRiver_0010",
+          "hash": "0x2E7DB943",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Zora_0010",
+          "hash": "0xBF9DFC7E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ZoraRiver_0000",
+          "hash": "0x6359AEC6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_0020",
+          "hash": "0xCDB26061",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_0030",
+          "hash": "0xEA0510F1",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_BossIn",
+          "hash": "0x5C3D744E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideJabu_Jabu_BossOut",
+          "hash": "0x8AD33D7F",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0020",
+          "hash": "0x53EFE6F6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "Get_StoneOfWater_MeetImpa",
+          "hash": "0xA5C7AEBF"
+        },
+        {
+          "key": "Get_StoneOfWater_GetRutoLetter",
+          "hash": "0x77DC0488"
+        },
+        {
+          "key": "Get_StoneOfWater_DiscoveryStone",
+          "hash": "0x3CCBCD59"
+        },
+        {
+          "key": "Get_StoneOfWater_BigOctoDefeat",
+          "hash": "0x26C6448D"
+        },
+        {
+          "key": "Get_StoneOfWater_ReadRutoLetter",
+          "hash": "0xBAC58593"
+        }
+      ],
+      "notes": "A change log shows Ready to Step01 with the Impa talk (confirmed). Step13, Step13_01 and Step14 have no text. Get_StoneOfWater_ReadRutoLetter and _TalkedKingZora stay false even in complete saves, so they are not completion flags.",
+      "openQuestions": [
+        "Meaning of Step13, Step13_01, Step14 (no text)."
+      ]
+    },
+    {
+      "id": "DoorOfTime",
+      "kind": "story",
+      "title": "Three Spiritual Stones",
+      "malsFile": "ChallengeMsg/Info_DoorOfTime",
+      "stepKey": {
+        "name": "Step_DoorOfTime",
+        "hash": "0x378913CA",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 12
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "DoorOfTime_IsCompleted_Exp",
+          "hash": "0xE59CA50F"
+        }
+      ],
+      "summary": "Entry titled Three Spiritual Stones: Zelda's request, Zelda's Lullaby, the stones, the Ocarina of Time scene, opening the Door of Time.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "promise to Zelda"
+        },
+        {
+          "value": "Step02",
+          "meaning": "Impa teaches Zelda's Lullaby"
+        },
+        {
+          "value": "Step2_1",
+          "meaning": "Goron Ruby obtained first"
+        },
+        {
+          "value": "Srep2_1_1",
+          "meaning": "same, second hint (spelling as in the game)"
+        },
+        {
+          "value": "Step2_2",
+          "meaning": "Zora Sapphire obtained first"
+        },
+        {
+          "value": "Step03",
+          "meaning": "all three stones collected"
+        },
+        {
+          "value": "Step04",
+          "meaning": "Impa and Zelda flee on horseback"
+        },
+        {
+          "value": "Step05",
+          "meaning": "Ocarina of Time and Song of Time"
+        },
+        {
+          "value": "Step06",
+          "meaning": "stones placed, Door of Time opens"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Step2_1",
+          "hash": "0xD984A45E",
+          "hasText": true
+        },
+        {
+          "name": "Srep2_1_1",
+          "hash": "0x38170256",
+          "hasText": true
+        },
+        {
+          "name": "Step2_2",
+          "hash": "0xB5294BDD",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0020",
+          "hash": "0x53EFE6F6",
+          "role": "Impa/Zelda field send-off; the door stays shut until it has played",
+          "confidence": "likely",
+          "evidence": "earlier research note plus its presence in this flow",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0040",
+          "hash": "0x3E78EDD3",
+          "role": "temple scene in the flow",
+          "confidence": "guess",
+          "evidence": "flow list only",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0020",
+          "hash": "0x53EFE6F6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0060",
+          "hash": "0x60992704",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Time",
+          "hash": "0xEE47DF95",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0010",
+          "hash": "0xB81F590C",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0040",
+          "hash": "0x3E78EDD3",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0000",
+          "hash": "0xF910D29E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0030",
+          "hash": "0x29CAB581",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0005",
+          "hash": "0x04E7832D",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Zelda",
+          "hash": "0x2CD669E8",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0020",
+          "hash": "0x3215216D",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "DoorOfTime_AfterAwakeInpa",
+          "hash": "0x5F3EE76A"
+        }
+      ],
+      "notes": "This entry covers the three stones; it is not Step_AllSage. Step_DoorOfTime is Complete in every save we hold. DoorOfTime_AfterAwakeInpa is true only in the late saves.",
+      "openQuestions": [
+        "Whether Step2_1, Srep2_1_1 and Step2_2 are order-of-stones branches (their texts agree)."
+      ]
+    },
+    {
+      "id": "SageOfForest",
+      "kind": "story",
+      "title": "Forest Temple Mysteries",
+      "malsFile": "ChallengeMsg/Info_SageOfForest",
+      "stepKey": {
+        "name": "Step_SageOfForest",
+        "hash": "0xA9632CCA",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 16
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SageOfForest_IsCompleted_Exp",
+          "hash": "0x51C6AB41"
+        }
+      ],
+      "summary": "Forest Temple chain: Sheik's hint, Kakariko graveyard Hookshot, the temple, Phantom Ganon, Saria.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "Sheik names the tool in Kakariko"
+        },
+        {
+          "value": "Step03",
+          "meaning": "graveyard challenge"
+        },
+        {
+          "value": "Step04",
+          "meaning": "Hookshot obtained"
+        },
+        {
+          "value": "Step05",
+          "meaning": "Sacred Forest Meadow"
+        },
+        {
+          "value": "Step06",
+          "meaning": "inside the temple"
+        },
+        {
+          "value": "Step06_2",
+          "meaning": "four ghosts beaten"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": false
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step06_1_0",
+          "hash": "0x40794CA8",
+          "hasText": false
+        },
+        {
+          "name": "Step06_1_1",
+          "hash": "0x277EFD68",
+          "hasText": false
+        },
+        {
+          "name": "Step06_1_2",
+          "hash": "0xE34876D6",
+          "hasText": false
+        },
+        {
+          "name": "Step06_2",
+          "hash": "0xF03E3072",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": false
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": false
+        },
+        {
+          "name": "Step09",
+          "hash": "0x5DAECA58",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Awake_Forest_Get",
+          "hash": "0xEFA43A16",
+          "role": "Saria awakens and hands over the Forest Medallion",
+          "confidence": "likely",
+          "evidence": "true in every late save; same pattern as Shadow and Spirit where the flip was seen",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_ForestTemple_BossOut",
+          "hash": "0xDA2C0485",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Forest",
+          "hash": "0x5A4ADF3F",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_LostWood_0015",
+          "hash": "0xB68EB220",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ForestTemple_0016",
+          "hash": "0x54B3425C",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_LostWood_0021",
+          "hash": "0x7FA71BE2",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_LostWood_0025",
+          "hash": "0xE0FC0275",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ForestTemple_BossIn",
+          "hash": "0x06C2973A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "ForestTemple_SageOfForest_BossAppearance",
+          "hash": "0xD99E718A"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_PhantomGanon",
+          "hash": "0x92CB86BB"
+        }
+      ],
+      "notes": "16 values; Step06_1_0, _1_1, _1_2 and Step07 to Step09 have no text.",
+      "openQuestions": [
+        "Meaning of Step06_1_x and Step07 to Step09."
+      ]
+    },
+    {
+      "id": "SageOfFire",
+      "kind": "story",
+      "title": "Disaster in Goron City",
+      "malsFile": "ChallengeMsg/Info_SageOfFire",
+      "stepKey": {
+        "name": "Step_SageOfFire",
+        "hash": "0xEEA87AEC",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 14
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SageOfFire_IsCompleted_Exp",
+          "hash": "0xACF493FF"
+        }
+      ],
+      "summary": "Goron City after seven years, Darunia's son, Fire Temple, Volvagia, Fire Medallion.",
+      "stages": [
+        {
+          "value": "StopDaruniaJr",
+          "meaning": "meets Darunia's son"
+        },
+        {
+          "value": "MoveStatue",
+          "meaning": "shortcut learned"
+        },
+        {
+          "value": "MeetDarunia",
+          "meaning": "Death Mountain Crater"
+        },
+        {
+          "value": "GetBossKey",
+          "meaning": "Darunia heads for the boss"
+        },
+        {
+          "value": "MeetBoss",
+          "meaning": "Gorons rescued"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "StopDaruniaJr",
+          "hash": "0xA4C817B4",
+          "hasText": true
+        },
+        {
+          "name": "TalkDaruniaJr",
+          "hash": "0x570698A8",
+          "hasText": false
+        },
+        {
+          "name": "MoveStatue",
+          "hash": "0xB489CA02",
+          "hasText": true
+        },
+        {
+          "name": "EnterCrater",
+          "hash": "0x76464840",
+          "hasText": false
+        },
+        {
+          "name": "MeetSheik",
+          "hash": "0xD29EC1C0",
+          "hasText": false
+        },
+        {
+          "name": "EnterTemple",
+          "hash": "0x2A0E89C3",
+          "hasText": false
+        },
+        {
+          "name": "MeetDarunia",
+          "hash": "0x961C1579",
+          "hasText": true
+        },
+        {
+          "name": "GetBossKey",
+          "hash": "0x0F0F0D43",
+          "hasText": true
+        },
+        {
+          "name": "MeetBoss",
+          "hash": "0xEBE0B5B7",
+          "hasText": true
+        },
+        {
+          "name": "DefeatBoss",
+          "hash": "0x576277FA",
+          "hasText": false
+        },
+        {
+          "name": "GoToWarpPoint",
+          "hash": "0xD52B1014",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Awake_Fire_Get",
+          "hash": "0x6631263D",
+          "role": "Darunia awakens and hands over the Fire Medallion",
+          "confidence": "likely",
+          "evidence": "true in every late save; same pattern as Shadow and Spirit",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_FireTemple_0000",
+          "hash": "0x6E0C6821",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FireTemple_0010",
+          "hash": "0x864DA3E3",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Fire",
+          "hash": "0x00A58FEE",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FireTemple_BossIn",
+          "hash": "0xDFE6BA57",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FireTemple_BossOut",
+          "hash": "0x9AED592A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_GetInEvent",
+          "hash": "0xDBFF29B4",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.SageOfFire_CityIn",
+          "hash": "0x9DAE4EB7",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.SageOfFire_DefeatBoss",
+          "hash": "0x19B706F1",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "SageOfFire_GenerateDaruniaJr",
+          "hash": "0x07BAC3CE"
+        },
+        {
+          "key": "SageOfFire_Step02_DoorOpen",
+          "hash": "0x56F40096"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Volvagia",
+          "hash": "0xE46A9E97"
+        }
+      ],
+      "notes": "14 values; TalkDaruniaJr, EnterCrater, MeetSheik, EnterTemple, DefeatBoss and GoToWarpPoint have no text.",
+      "openQuestions": []
+    },
+    {
+      "id": "SageOfWater",
+      "kind": "story",
+      "title": "Disaster in Zora Domain",
+      "malsFile": "ChallengeMsg/Info_SageOfWater",
+      "stepKey": {
+        "name": "Step_SageOfWater",
+        "hash": "0x560A64AF",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 15
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SageOfWater_IsCompleted_Exp",
+          "hash": "0x8FAEDF45"
+        }
+      ],
+      "summary": "Frozen Zora's Domain, Ice Cavern, Water Temple, Morpha, Water Medallion.",
+      "stages": [
+        {
+          "value": "Step00",
+          "meaning": "lake dried, Zora Domain sealed"
+        },
+        {
+          "value": "Step01",
+          "meaning": "Zora Domain frozen"
+        },
+        {
+          "value": "Step03",
+          "meaning": "cold traced to the Ice Cavern"
+        },
+        {
+          "value": "Step04",
+          "meaning": "Sheik in the cavern"
+        },
+        {
+          "value": "Step05",
+          "meaning": "King Zora freed, Serenade of Water"
+        },
+        {
+          "value": "Step06",
+          "meaning": "Iron Boots, entering the temple"
+        },
+        {
+          "value": "Step07",
+          "meaning": "meets Ruto inside"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step00",
+          "hash": "0x98635BAD",
+          "hasText": true
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step07_00",
+          "hash": "0xFB707EF9",
+          "hasText": false
+        },
+        {
+          "name": "Step07_1",
+          "hash": "0x23C23C52",
+          "hasText": false
+        },
+        {
+          "name": "Step07_1_Safety",
+          "hash": "0x144BDEA0",
+          "hasText": false
+        },
+        {
+          "name": "Step07_2",
+          "hash": "0xB6355E0C",
+          "hasText": false
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Awake_Water_Get",
+          "hash": "0xC83F6E66",
+          "role": "Ruto awakens and hands over the Water Medallion",
+          "confidence": "likely",
+          "evidence": "true in every late save; same pattern as Shadow and Spirit",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_0010",
+          "hash": "0x95228E5A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_BossIn",
+          "hash": "0xFE39C09C",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_BossOut",
+          "hash": "0x65F3BA2E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_0020",
+          "hash": "0xFA859B8A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_0021",
+          "hash": "0xFAD74095",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_0022",
+          "hash": "0x0EB2BEB3",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_WaterTemple_0015",
+          "hash": "0x4A022DE3",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Water",
+          "hash": "0xE6A9843D",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Zora_0010",
+          "hash": "0xBF9DFC7E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_GetInEvent",
+          "hash": "0xDBFF29B4",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "SageOfWater_GetWaterSerenade",
+          "hash": "0x85114AE5"
+        },
+        {
+          "key": "SageOfWater_EscapeFromWaterTemple",
+          "hash": "0x668C0F45"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Morpha",
+          "hash": "0x4C96EB50"
+        }
+      ],
+      "notes": "15 values; Step07_00, Step07_1, Step07_1_Safety, Step07_2 and Step08 have no text.",
+      "openQuestions": []
+    },
+    {
+      "id": "SageOfShadow",
+      "kind": "story",
+      "title": "Creature of Darkness",
+      "malsFile": "ChallengeMsg/Info_SageOfShadow",
+      "stepKey": {
+        "name": "Step_SageOfShadow",
+        "hash": "0x7A91DBD5",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 11
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "confirmed",
+        "evidence": "earlier saves hold a lower value, late saves hold Complete; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SageOfShadow_IsCompleted_Exp",
+          "hash": "0x6148AD2B"
+        }
+      ],
+      "summary": "Kakariko under attack, Lens of Truth, Nocturne of Shadow, Shadow Temple, Bongo Bongo, Impa as Shadow Sage.",
+      "stages": [
+        {
+          "value": "GoToDungeon",
+          "meaning": "need the eyes of truth"
+        },
+        {
+          "value": "GotGlassTruth",
+          "meaning": "hint: Nocturne of Shadow"
+        },
+        {
+          "value": "GetGlassTruth",
+          "meaning": "Lens obtained"
+        },
+        {
+          "value": "MeetBoss",
+          "meaning": "inside the temple before the boss"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "GoToDungeon",
+          "hash": "0xF3B75B4A",
+          "hasText": true
+        },
+        {
+          "name": "GotGlassTruth",
+          "hash": "0x6A0E9E21",
+          "hasText": true
+        },
+        {
+          "name": "GetGlassTruth",
+          "hash": "0xC83991EC",
+          "hasText": true
+        },
+        {
+          "name": "MeetBoss",
+          "hash": "0xEBE0B5B7",
+          "hasText": true
+        },
+        {
+          "name": "BattleOnShip",
+          "hash": "0xE5463507",
+          "hasText": false
+        },
+        {
+          "name": "BeforeBossRoom",
+          "hash": "0x50D665B4",
+          "hasText": false
+        },
+        {
+          "name": "DefeatBoss",
+          "hash": "0x576277FA",
+          "hasText": false
+        },
+        {
+          "name": "GoToWarpPoint",
+          "hash": "0xD52B1014",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete",
+          "MeetBoss"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Awake_Shadow_Get",
+          "hash": "0x213CDEF4",
+          "role": "Impa awakens and hands over the Shadow Medallion",
+          "confidence": "confirmed",
+          "evidence": "one earlier save sits at MeetBoss with every Shadow Temple cutscene and Dm_Awake_Shadow(_Get) false; the other five earlier saves and all late saves read Complete with them true",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 5
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ShadowTemple_BossOut",
+          "hash": "0x3DFBF016",
+          "role": "boss scene; flips in the same saves",
+          "confidence": "likely",
+          "evidence": "same pair of saves",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 5
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_ShadowTemple_BossOut",
+          "hash": "0x3DFBF016",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 5
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ShadowTemple_BossIn",
+          "hash": "0x9789A176",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 5
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_ShadowTemple_0010",
+          "hash": "0xABE09C14",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 5
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_BongoBongo",
+          "hash": "0xA386FB13"
+        }
+      ],
+      "notes": "BattleOnShip, BeforeBossRoom, DefeatBoss and GoToWarpPoint have no text.",
+      "openQuestions": [
+        "The saves cannot order the boss-out scene, the medallion scene and the write of Complete against each other."
+      ]
+    },
+    {
+      "id": "SageOfSpirit",
+      "kind": "story",
+      "title": "Missing in the Desert",
+      "malsFile": "ChallengeMsg/Info_SageOfSpirit",
+      "stepKey": {
+        "name": "Step_SageOfSpirit",
+        "hash": "0x19189E9D",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 20
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "confirmed",
+        "evidence": "earlier saves hold a lower value, late saves hold Complete; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SageOfSpirit_IsCompleted_Exp",
+          "hash": "0xE98FB9F3"
+        }
+      ],
+      "summary": "Gerudo Fortress carpenters, desert crossing, Requiem of Spirit, Spirit Temple (child and adult halves), Twinrova, Nabooru.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "master carpenter, four captives"
+        },
+        {
+          "value": "Step02",
+          "meaning": "captives freed"
+        },
+        {
+          "value": "Step03",
+          "meaning": "desert gate open"
+        },
+        {
+          "value": "Step04",
+          "meaning": "across the desert"
+        },
+        {
+          "value": "Step05",
+          "meaning": "Requiem of Spirit, temple entered"
+        },
+        {
+          "value": "Step06",
+          "meaning": "Nabooru met as a child"
+        },
+        {
+          "value": "Step07",
+          "meaning": "Silver Gauntlets, Nabooru kidnapped"
+        },
+        {
+          "value": "Step08_01",
+          "meaning": "gauntlets used"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step05_01",
+          "hash": "0xEC4C4A24",
+          "hasText": true
+        },
+        {
+          "name": "Step05_02",
+          "hash": "0x1281A968",
+          "hasText": true
+        },
+        {
+          "name": "Step05_03",
+          "hash": "0x4236A72E",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step07_pre00",
+          "hash": "0x3EF71C9D",
+          "hasText": true
+        },
+        {
+          "name": "Step07_00",
+          "hash": "0xFB707EF9",
+          "hasText": true
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": false
+        },
+        {
+          "name": "Step08_01",
+          "hash": "0xD677164B",
+          "hasText": true
+        },
+        {
+          "name": "Step09",
+          "hash": "0x5DAECA58",
+          "hasText": false
+        },
+        {
+          "name": "Step09_01",
+          "hash": "0xD2F8ADD5",
+          "hasText": false
+        },
+        {
+          "name": "Step10",
+          "hash": "0x0BE69809",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Step02"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_Awake_Spirit_Get",
+          "hash": "0xBD121691",
+          "role": "Nabooru awakens and hands over the Spirit Medallion",
+          "confidence": "confirmed",
+          "evidence": "all six earlier saves sit at Step02 with every Dm_SpiritTemple_*, Dm_DesertColossus_* and Dm_Awake_Spirit* false; all six late saves read Complete with them true",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_DesertColossus_0030",
+          "hash": "0x2BE7FCF9",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SpiritTemple_BossIn",
+          "hash": "0xAE65C8F6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SpiritTemple_0030",
+          "hash": "0x8191398D",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SpiritTemple_BossOut",
+          "hash": "0x9C48FB26",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_DesertColossus_0020",
+          "hash": "0x3452914A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SpiritTemple_0010",
+          "hash": "0xDB9DB545",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SpiritTemple_0020",
+          "hash": "0x2CA554FA",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Gerudo_0010",
+          "hash": "0xB3585160",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Gerudo_0025",
+          "hash": "0xB8CF4439",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_DesertColossus_0025",
+          "hash": "0xBBA5040B",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_BancChangeArrive_GerudoValley_01",
+          "hash": "0x92279B91",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0086",
+          "hash": "0xF840A744",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_BancChangeGo",
+          "hash": "0x8C93D8EC",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0087",
+          "hash": "0x1878F44E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "SageOfSpirit_BossIn",
+          "hash": "0xFADC6F48"
+        },
+        {
+          "key": "SageOfSpirit_DungeonBoss_KotakeKoume_Off",
+          "hash": "0xC2A38CD0"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Twinrova",
+          "hash": "0x4FE914E3"
+        }
+      ],
+      "notes": "20 values; Step09, Step09_01 and Step10 have no text of their own.",
+      "openQuestions": []
+    },
+    {
+      "id": "AllSage",
+      "kind": "story",
+      "title": "Awakening the Five Sages",
+      "malsFile": "ChallengeMsg/Info_AllSage",
+      "stepKey": {
+        "name": "Step_AllSage",
+        "hash": "0x003694B5",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 11
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "confirmed",
+        "evidence": "earlier saves hold a lower value, late saves hold Complete; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [],
+      "summary": "Entry for awakening all five sages and returning to the Temple of Time; ends with Zelda's reveal. It is not the stones entry.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "start: Sheik asks for the five sages"
+        },
+        {
+          "value": "Step01_00",
+          "meaning": "text variant: Forest sage awakened"
+        },
+        {
+          "value": "Step01_00_01",
+          "meaning": "text variant: two sages"
+        },
+        {
+          "value": "Step01_00_02",
+          "meaning": "text variant: three sages"
+        },
+        {
+          "value": "Step01_00_03",
+          "meaning": "text variant: Shadow sage awakened"
+        },
+        {
+          "value": "Step01_01",
+          "meaning": "Prelude of Light taught, remaining temples listed"
+        },
+        {
+          "value": "Step02",
+          "meaning": "all five awakened, go to the Temple of Time"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step01_00",
+          "hash": "0x0D56921E",
+          "hasText": true
+        },
+        {
+          "name": "Step01_00_01",
+          "hash": "0xAF77288B",
+          "hasText": true
+        },
+        {
+          "name": "Step01_00_02",
+          "hash": "0x5448F7A0",
+          "hasText": true
+        },
+        {
+          "name": "Step01_00_03",
+          "hash": "0x2BDE024D",
+          "hasText": true
+        },
+        {
+          "name": "Step01_01",
+          "hash": "0x93E1D7D7",
+          "hasText": true
+        },
+        {
+          "name": "Step01_02",
+          "hash": "0x55CA3A61",
+          "hasText": false
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Step01_01"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0010",
+          "hash": "0x9D5BF985",
+          "role": "Zelda's reveal scene at the Temple of Time",
+          "confidence": "confirmed",
+          "evidence": "six earlier saves read Step01_01 with it false; six late saves read Complete with it true",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0135",
+          "hash": "0x0ACD9540",
+          "role": "Temple of Time scene of the same sequence",
+          "confidence": "likely",
+          "evidence": "false in earlier saves, true in late saves",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0090",
+          "hash": "0xFC835FB0",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0095",
+          "hash": "0x0C143657",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0110",
+          "hash": "0x280C4C1A",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0115",
+          "hash": "0x9A8B7436",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0125",
+          "hash": "0x5ED43C81",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0130",
+          "hash": "0x01D0A36B",
+          "role": "same sequence",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0090",
+          "hash": "0xFC835FB0",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0095",
+          "hash": "0x0C143657",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0110",
+          "hash": "0x280C4C1A",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0115",
+          "hash": "0x9A8B7436",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0130",
+          "hash": "0x01D0A36B",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0050",
+          "hash": "0x490DEF9E",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0010",
+          "hash": "0x9D5BF985",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0055",
+          "hash": "0x72BB19F5",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Shine",
+          "hash": "0xAC5D3561",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0135",
+          "hash": "0x0ACD9540",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_TimeTemple_0125",
+          "hash": "0x5ED43C81",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Spilit",
+          "hash": "0xA7BB21FB",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "AllSage_AwakeSageCount",
+          "hash": "0xBF5F1321"
+        },
+        {
+          "key": "AllSage_MeetSheikCount",
+          "hash": "0xC96DDD27"
+        },
+        {
+          "key": "AllSage_MeetSheik_And_Gone",
+          "hash": "0xE7836D43"
+        }
+      ],
+      "notes": "The earlier saves already had Forest, Water, Fire (and in five of six Shadow) awakened yet read Step01_01, so Step01_00 to _03 are not a plain sage counter and Complete needs the fifth sage plus the return. AllSage_AwakeSageCount reads 0 in late saves and 1-2 in earlier ones: it counts sages awakened but not yet reported, it does not count up to 5. AllSage_MeetSheikCount is 3 early, 4 late.",
+      "openQuestions": [
+        "What Step01_00 to Step01_00_03 and Step01_02 mean exactly (never seen in a diff).",
+        "Which value Step02 takes in practice (never observed in our saves)."
+      ]
+    },
+    {
+      "id": "Defeat_Ganon",
+      "kind": "story",
+      "title": "Light and Darkness",
+      "malsFile": "ChallengeMsg/Info_Defeat_Ganon",
+      "stepKey": {
+        "name": "Step_Defeat_Ganon",
+        "hash": "0x746F47C0",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 12
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "guess",
+        "evidence": "no save we hold reaches Complete for this entry; by analogy with every other entry and the log text for Complete"
+      },
+      "expressions": [],
+      "summary": "Ganon's Castle, six barrier areas, Ganondorf, the collapsing castle, Ganon.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "Zelda revealed, light arrows"
+        },
+        {
+          "value": "Step02",
+          "meaning": "Rauru's bridge"
+        },
+        {
+          "value": "Step03",
+          "meaning": "castle entered, six barriers"
+        },
+        {
+          "value": "Step04",
+          "meaning": "six barriers cleansed"
+        },
+        {
+          "value": "Step05",
+          "meaning": "Ganondorf waiting at the top"
+        },
+        {
+          "value": "Step06",
+          "meaning": "Ganondorf beaten"
+        },
+        {
+          "value": "Step07",
+          "meaning": "escape from the castle"
+        },
+        {
+          "value": "Step08",
+          "meaning": "Ganon appears"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": true
+        },
+        {
+          "name": "Step09",
+          "hash": "0x5DAECA58",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": false
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Step04"
+        ],
+        "early": [
+          "Ready"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Light",
+          "hash": "0x21CB4C92",
+          "role": "one of six barrier flags",
+          "confidence": "likely",
+          "evidence": "true only in the late saves (Step04)",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Forest",
+          "hash": "0x4CB4F6CE",
+          "role": "barrier flag",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Water",
+          "hash": "0x6D1C0287",
+          "role": "barrier flag",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Shadow",
+          "hash": "0x32571ECE",
+          "role": "barrier flag",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Fire",
+          "hash": "0x4D80C496",
+          "role": "barrier flag",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Spirit",
+          "hash": "0xE54A2050",
+          "role": "barrier flag",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Ending_0000",
+          "hash": "0xCEB8B52E",
+          "role": "ending, expected near Complete",
+          "confidence": "guess",
+          "evidence": "not set in any save we hold",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0000",
+          "hash": "0xCC66A0F5",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Light",
+          "hash": "0x21CB4C92",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0070",
+          "hash": "0x1CC76AE2",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Forest",
+          "hash": "0x4CB4F6CE",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0020",
+          "hash": "0x7E387F72",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Water",
+          "hash": "0x6D1C0287",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0030",
+          "hash": "0x4F437B74",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Shadow",
+          "hash": "0x32571ECE",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0010",
+          "hash": "0x64C6AEE7",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Fire",
+          "hash": "0x4D80C496",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0050",
+          "hash": "0x655142F5",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.InsideGanonCastle_Dungeon_BarrierRemove_Spirit",
+          "hash": "0xE54A2050",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0080",
+          "hash": "0x72925BAF",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0090",
+          "hash": "0xA77C636F",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_BossIn",
+          "hash": "0x5DB588A6",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_BossOut",
+          "hash": "0x378B8B02",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FinalBattle_BossIn",
+          "hash": "0x2814399E",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FinalBattle_BossOut",
+          "hash": "0x44DB9A38",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_StaffCredit_0000",
+          "hash": "0x37E2E1C9",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0020",
+          "hash": "0x524E5EE6",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_Ending_0000",
+          "hash": "0xCEB8B52E",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0110",
+          "hash": "0x8B864FB4",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0003",
+          "hash": "0x455AD970",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FinalBattle_0010",
+          "hash": "0xA86EA3CB",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_StaffCredit_0005",
+          "hash": "0x65B2F8B7",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_StaffCredit_0007",
+          "hash": "0x59B90C86",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0025",
+          "hash": "0x59437954",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0032",
+          "hash": "0x37778BAC",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0015",
+          "hash": "0x88A82D65",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0055",
+          "hash": "0xFD4A30F5",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0075",
+          "hash": "0x13327E34",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0085",
+          "hash": "0xA97F9DC4",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FinalBattle_0005",
+          "hash": "0xCF1BB1CB",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0025",
+          "hash": "0x0D8236C1",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SageRoom_0027",
+          "hash": "0x0E7A03BD",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Treasurebox",
+          "hash": "0x68E613D6",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_InsideGanonCastle_0006",
+          "hash": "0x13D8C890",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FinalBattle_0030",
+          "hash": "0x04020D45",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Ganondorf",
+          "hash": "0x0C3743B0"
+        },
+        {
+          "key": "HaveDefeatedEnemy_Enemy_DungeonBoss_Ganon",
+          "hash": "0xE84B960E"
+        },
+        {
+          "key": "Step_EscapeFromCrumblingGanonCastle",
+          "hash": "0x4661F050"
+        }
+      ],
+      "notes": "Earlier saves read Ready (before the castle), late saves read Step04. Step05 to Step09 and Complete are unobserved; Step09 has no text.",
+      "openQuestions": [
+        "Which cutscenes write Step05 to Step09 and Complete (Dm_FinalBattle_*, Dm_Ending_0000); none is set in any save we hold."
+      ]
+    },
+    {
+      "id": "Get_Epona",
+      "kind": "story",
+      "title": "Malon's Friend",
+      "malsFile": "ChallengeMsg/Info_Get_Epona",
+      "stepKey": {
+        "name": "Step_Get_Epona",
+        "hash": "0x92431C55",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 11
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "Get_Epona_IsCompleted_Exp",
+          "hash": "0xC736C801"
+        }
+      ],
+      "summary": "Malon, Epona's Song, Ingo's ranch, winning Epona.",
+      "stages": [
+        {
+          "value": "GuideToLonLonRanch",
+          "meaning": "Malon invites Link"
+        },
+        {
+          "value": "ReadyForGetEponaSong",
+          "meaning": "Epona introduced"
+        },
+        {
+          "value": "AfterGetEponaSong",
+          "meaning": "Epona's Song learned"
+        },
+        {
+          "value": "ReadyForGambleRace",
+          "meaning": "ranch changed hands"
+        },
+        {
+          "value": "AfterTalkMalon",
+          "meaning": "Ingo plans to sell Epona"
+        },
+        {
+          "value": "AfterWonGambleRace",
+          "meaning": "race won, locked in the arena"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "GuideToLonLonRanch",
+          "hash": "0x43B92C8F",
+          "hasText": true
+        },
+        {
+          "name": "GuideToLonLonRanchAdult",
+          "hash": "0xD512C4E6",
+          "hasText": true
+        },
+        {
+          "name": "ReadyForGetEponaSong",
+          "hash": "0x87C38B24",
+          "hasText": true
+        },
+        {
+          "name": "AfterGetEponaSong",
+          "hash": "0xCFBD3BF2",
+          "hasText": true
+        },
+        {
+          "name": "ReadyForGambleRace",
+          "hash": "0x4A78580E",
+          "hasText": true
+        },
+        {
+          "name": "AfterTalkMalon",
+          "hash": "0x9C643D4A",
+          "hasText": true
+        },
+        {
+          "name": "GambleRacePlaying",
+          "hash": "0x085D18F0",
+          "hasText": false
+        },
+        {
+          "name": "AfterWonGambleRace",
+          "hash": "0xDAC3768F",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Epona",
+          "hash": "0xDB8433F7",
+          "role": "Epona's Song scene (own flow SubEvent_GetEponaSong)",
+          "confidence": "likely",
+          "evidence": "flow list; true in every save",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0072",
+          "hash": "0x0FBA19E9",
+          "role": "one of four field cutscenes in the flow; the 0070, 0071 and 0073 variants are unplayed in every save",
+          "confidence": "guess",
+          "evidence": "save counts only",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_LonLon_0020",
+          "hash": "0xF1826D42",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_LonLon_0030",
+          "hash": "0xA5D8B51D",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_LonLon_0040",
+          "hash": "0x88163DFF",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0070",
+          "hash": "0xA6B0C301",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0073",
+          "hash": "0x13F3C149",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0072",
+          "hash": "0x0FBA19E9",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_HrlField_0071",
+          "hash": "0x3690868D",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Epona",
+          "hash": "0xDB8433F7",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "Get_Epona_RidingEpona",
+          "hash": "0x71551C24"
+        },
+        {
+          "key": "Get_Epona_Ingo_IsTalkAboutLonLonRanch",
+          "hash": "0x8811E37D"
+        },
+        {
+          "key": "Get_Epona_AfterWonGambleRaceAndBeforeTalonBacked",
+          "hash": "0x10F16021"
+        }
+      ],
+      "notes": "GambleRacePlaying has no text. Get_Epona_AfterWonGambleRaceAndBeforeTalonBacked is true in earlier saves and false in late ones (transient).",
+      "openQuestions": [
+        "Which cutscene writes Complete."
+      ]
+    },
+    {
+      "id": "Meet_GreatFairy",
+      "kind": "story",
+      "title": "To the Great Fairy",
+      "malsFile": "ChallengeMsg/Info_Meet_GreatFairy",
+      "stepKey": {
+        "name": "Step_Meet_GreatFairy",
+        "hash": "0x682D1169",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 7
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "confirmed",
+        "evidence": "earlier saves hold a lower value, late saves hold Complete; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [],
+      "summary": "The six Great Fairy fountains; Complete only when the last one is visited.",
+      "stages": [
+        {
+          "value": "GoToTopOfMountain",
+          "meaning": "Darunia advises visiting"
+        },
+        {
+          "value": "GoToFountain",
+          "meaning": "climb Death Mountain"
+        },
+        {
+          "value": "GetFairyBreath",
+          "meaning": "(no text)"
+        },
+        {
+          "value": "GoToHyruleCastle",
+          "meaning": "Din's power received; more fountains remain"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "GoToTopOfMountain",
+          "hash": "0xC09327B7",
+          "hasText": true
+        },
+        {
+          "name": "GoToFountain",
+          "hash": "0xFC199032",
+          "hasText": true
+        },
+        {
+          "name": "GetFairyBreath",
+          "hash": "0x4B5DAA62",
+          "hasText": false
+        },
+        {
+          "name": "GoToHyruleCastle",
+          "hash": "0x880256BB",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "GoToHyruleCastle"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_FairyFountain_Courage",
+          "hash": "0x1330A253",
+          "role": "one of the last two fountain scenes",
+          "confidence": "likely",
+          "evidence": "six earlier saves hold four fountains (Din, Power, Wisdom, Frore), step GoToHyruleCastle, RemainNumber 2; six late saves hold all six, Complete, RemainNumber 0",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_FairyFountain_Nayru",
+          "hash": "0x75B6F007",
+          "role": "one of the last two fountain scenes",
+          "confidence": "likely",
+          "evidence": "same",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 0
+          }
+        }
+      ],
+      "eventsInFlow": [],
+      "relatedKeys": [
+        {
+          "key": "Meet_GreatFairy_RemainNumber",
+          "hash": "0x53C5F0EA"
+        },
+        {
+          "key": "Meet_GreatFairy_CompleteMessage",
+          "hash": "0x2FE03182"
+        },
+        {
+          "key": "GreatFairy_MeetFirst",
+          "hash": "0x508B472D"
+        }
+      ],
+      "notes": "A change log shows the step moving GoToFountain, GetFairyBreath, GoToHyruleCastle at the first fountain (confirmed). Complete matches RemainNumber reaching 0, not the first fairy. Meet_GreatFairy_CompleteMessage is true in late saves only.",
+      "openQuestions": []
+    },
+    {
+      "id": "SubEvent_GetMelodySun",
+      "kind": "subevent",
+      "title": "A Song of the Royal Family",
+      "malsFile": "ChallengeMsg/Info_SubEvent_GetMelodySun",
+      "stepKey": {
+        "name": "Step_SubEvent_GetMelodySun",
+        "hash": "0x44063C4E",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 4
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [],
+      "summary": "Playing Zelda's Lullaby at the royal tomb to learn Sun's Song.",
+      "stages": [
+        {
+          "value": "GetMelodySun",
+          "meaning": "tomb opened"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "GetMelodySun",
+          "hash": "0x39B8B0E3",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Sun",
+          "hash": "0x35925FB8",
+          "role": "Sun's Song learned",
+          "confidence": "likely",
+          "evidence": "true in every save; flow MelodyGet_Sun_SubEvent covers the tomb scene",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Sun_03",
+          "hash": "0xA9413095",
+          "role": "related scene",
+          "confidence": "guess",
+          "evidence": "save counts only",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [],
+      "relatedKeys": [
+        {
+          "key": "IsGet.Item_Melody_SunSong",
+          "hash": "0x165DD1AD"
+        }
+      ],
+      "notes": "Complete in every save we hold, so no transition was seen.",
+      "openQuestions": [
+        "Whether Complete is written at tomb opening or when the song is learned."
+      ]
+    },
+    {
+      "id": "SubEvent_GetScarecrow",
+      "kind": "subevent",
+      "title": "Stir the Scarecrow's Soul!",
+      "malsFile": "ChallengeMsg/Info_SubEvent_GetScarecrow",
+      "stepKey": {
+        "name": "Step_SubEvent_GetScarecrow",
+        "hash": "0x9472302B",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 8
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SubEvent_GetScarecrow_IsCompleted_Exp",
+          "hash": "0x8568E5A6"
+        }
+      ],
+      "summary": "Teaching Bonooru a song as a child and meeting Pierre as an adult.",
+      "stages": [
+        {
+          "value": "MeetPierre",
+          "meaning": "child meets Pierre"
+        },
+        {
+          "value": "MeetBonooru",
+          "meaning": "meets Bonooru"
+        },
+        {
+          "value": "IntoThePast",
+          "meaning": "adult, song forgotten"
+        },
+        {
+          "value": "PlayScarecrowSong",
+          "meaning": "song played"
+        },
+        {
+          "value": "IntoTheFuture",
+          "meaning": "adult again, song forgotten"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "MeetPierre",
+          "hash": "0x1D5FFDB0",
+          "hasText": true
+        },
+        {
+          "name": "MeetBonooru",
+          "hash": "0x093D3446",
+          "hasText": true
+        },
+        {
+          "name": "IntoThePast",
+          "hash": "0x481353DF",
+          "hasText": true
+        },
+        {
+          "name": "PlayScarecrowSong",
+          "hash": "0x85BD4D84",
+          "hasText": true
+        },
+        {
+          "name": "IntoTheFuture",
+          "hash": "0x48B1D388",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [],
+      "eventsInFlow": [],
+      "relatedKeys": [
+        {
+          "key": "IsGet.Item_Melody_ScarecrowSong",
+          "hash": "0x5E86FB4D"
+        },
+        {
+          "key": "SubEvent_GetScarecrow_Pierre_Appear",
+          "hash": "0x05EE2222"
+        }
+      ],
+      "notes": "SubEvent_GetScarecrow_Pierre_Appear is false in every save, including those with Step Complete, so it is not a completion flag. Complete in every save we hold.",
+      "openQuestions": [
+        "Which action writes Complete (the adult replay in front of Bonooru is the text's end state)."
+      ]
+    },
+    {
+      "id": "SubEvent_GetStormSong",
+      "kind": "subevent",
+      "title": "Broken Windmill, Dry Well",
+      "malsFile": "ChallengeMsg/Info_SubEvent_GetStormSong",
+      "stepKey": {
+        "name": "Step_SubEvent_GetStormSong",
+        "hash": "0x7A5B9537",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 9
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [],
+      "summary": "Windmill man teaches Song of Storms; child visit shows the cause; Bottom of the Well.",
+      "stages": [
+        {
+          "value": "ReadyForGetStormSong",
+          "meaning": "adult talks to the music man"
+        },
+        {
+          "value": "step02",
+          "meaning": "song learned"
+        },
+        {
+          "value": "step03",
+          "meaning": "child visit"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "ReadyForGetStormSong",
+          "hash": "0x775F2CBA",
+          "hasText": true
+        },
+        {
+          "name": "step02",
+          "hash": "0x102F4382",
+          "hasText": true
+        },
+        {
+          "name": "step03",
+          "hash": "0xC41E738F",
+          "hasText": true
+        },
+        {
+          "name": "BeforeBossRoom",
+          "hash": "0x50D665B4",
+          "hasText": false
+        },
+        {
+          "name": "step04",
+          "hash": "0x9BDDD011",
+          "hasText": false
+        },
+        {
+          "name": "step05",
+          "hash": "0x5373E724",
+          "hasText": false
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Storm",
+          "hash": "0x9E1EFBA1",
+          "role": "Song of Storms learned",
+          "confidence": "likely",
+          "evidence": "true in every save",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_MelodyGet_Storm",
+          "hash": "0x9E1EFBA1",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        },
+        {
+          "key": "HavePlayedEvent.Dm_SY_Ocarina",
+          "hash": "0x6F0E7935",
+          "savesTrue": {
+            "late6": 6,
+            "early6": 6
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "IsGet.Item_Melody_StormSong",
+          "hash": "0x2B39DD4F"
+        }
+      ],
+      "notes": "The enum also has BeforeBossRoom, step04 and step05 with no text. Complete in every save we hold.",
+      "openQuestions": [
+        "Meaning of BeforeBossRoom, step04, step05; the Complete text also covers the Lens of Truth, so it may wait on the Bottom of the Well."
+      ]
+    },
+    {
+      "id": "SubEvent_GetSwordBigGoron",
+      "kind": "subevent",
+      "title": "From a Pocket Egg Comes...",
+      "malsFile": "ChallengeMsg/Info_SubEvent_GetSwordBigGoron",
+      "stepKey": {
+        "name": "Step_SubEvent_GetSwordBigGoron",
+        "hash": "0x26A2E01C",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 27
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "confirmed",
+        "evidence": "earlier saves hold a lower value, late saves hold Complete; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SubEvent_GetSwordBigGoron_IsCompleted_Exp",
+          "hash": "0xBC2C61B7"
+        }
+      ],
+      "summary": "Trading sequence from the pocket egg to the Biggoron Sword.",
+      "stages": [
+        {
+          "value": "StartSubEvent",
+          "meaning": "pocket egg received"
+        },
+        {
+          "value": "Step01_01",
+          "meaning": "cucco hatched, Talon woken"
+        },
+        {
+          "value": "Step02",
+          "meaning": "Talon runs home"
+        },
+        {
+          "value": "Step03",
+          "meaning": "Cojiro received"
+        },
+        {
+          "value": "Step04",
+          "meaning": "mushroom request"
+        },
+        {
+          "value": "Step05",
+          "meaning": "poultice"
+        },
+        {
+          "value": "Step06",
+          "meaning": "poacher saw"
+        },
+        {
+          "value": "Step07",
+          "meaning": "broken Goron sword"
+        },
+        {
+          "value": "Step08",
+          "meaning": "prescription"
+        },
+        {
+          "value": "Step09",
+          "meaning": "eyeball frog"
+        },
+        {
+          "value": "Step10",
+          "meaning": "eye drops"
+        },
+        {
+          "value": "Step11",
+          "meaning": "Biggoron receipt"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "StartSubEvent",
+          "hash": "0xD157B76F",
+          "hasText": true
+        },
+        {
+          "name": "WaitEggHatch",
+          "hash": "0x777EA18C",
+          "hasText": false
+        },
+        {
+          "name": "EggHatched",
+          "hash": "0x3E6C49BC",
+          "hasText": false
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": false
+        },
+        {
+          "name": "Step01_01",
+          "hash": "0x93E1D7D7",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step03_01",
+          "hash": "0x14376953",
+          "hasText": true
+        },
+        {
+          "name": "Step03_02",
+          "hash": "0xD932A31C",
+          "hasText": true
+        },
+        {
+          "name": "Step03_03",
+          "hash": "0x057EF5F8",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step05_01",
+          "hash": "0xEC4C4A24",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "Step06_01",
+          "hash": "0xD7A3DEFB",
+          "hasText": true
+        },
+        {
+          "name": "Step06_02",
+          "hash": "0x6EF85D0F",
+          "hasText": true
+        },
+        {
+          "name": "Step06_03",
+          "hash": "0x03C56929",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": true
+        },
+        {
+          "name": "Step08_01",
+          "hash": "0xD677164B",
+          "hasText": true
+        },
+        {
+          "name": "Step09",
+          "hash": "0x5DAECA58",
+          "hasText": true
+        },
+        {
+          "name": "Step09_01",
+          "hash": "0xD2F8ADD5",
+          "hasText": true
+        },
+        {
+          "name": "Step10",
+          "hash": "0x0BE69809",
+          "hasText": true
+        },
+        {
+          "name": "Step11",
+          "hash": "0x02428C32",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "EggHatched",
+          "Ready",
+          "Step02",
+          "Step03"
+        ]
+      },
+      "completionEvents": [],
+      "eventsInFlow": [],
+      "relatedKeys": [
+        {
+          "key": "IsGet.Weapon_Sword_Biggoron",
+          "hash": "0x33466812"
+        },
+        {
+          "key": "GetSwordBigGoron_ElapsedTime",
+          "hash": "0x5F25CAFB"
+        }
+      ],
+      "notes": "27 values. Earlier saves read Step02, Ready, Step03, Step03, EggHatched, EggHatched; late saves read Complete. GetSwordBigGoron_ElapsedTime is 0 early and 111175 late (the spoilage timer).",
+      "openQuestions": []
+    },
+    {
+      "id": "SubEvent_MaskSalesman",
+      "kind": "subevent",
+      "title": "Happy Mask Shopkeeper",
+      "malsFile": "ChallengeMsg/Info_SubEvent_MaskSalesman",
+      "stepKey": {
+        "name": "Step_SubEvent_MaskSalesman",
+        "hash": "0xEA010310",
+        "type": "Enum",
+        "default": "NotReady",
+        "valueCount": 19
+      },
+      "completeValue": {
+        "name": "Complete",
+        "hash": "0x4C0A63F4",
+        "confidence": "likely",
+        "evidence": "saves hold Complete; no lower value seen for this entry in our saves; the log text for Complete is the full-story summary and the menu has an \"Info_Complete\" label"
+      },
+      "expressions": [
+        {
+          "name": "SubEvent_MaskSalesman_IsCompleted_Exp",
+          "hash": "0x3FF081D5"
+        }
+      ],
+      "summary": "Happy Mask Shop: borrow and sell Keaton, Skull, Spooky and Bunny Hood in order, then Mask of Truth.",
+      "stages": [
+        {
+          "value": "Step01",
+          "meaning": "Keaton Mask to sell"
+        },
+        {
+          "value": "Step02",
+          "meaning": "Keaton sold"
+        },
+        {
+          "value": "Step03",
+          "meaning": "Skull Mask borrowed"
+        },
+        {
+          "value": "Step04",
+          "meaning": "Skull sold"
+        },
+        {
+          "value": "Step05",
+          "meaning": "Spooky borrowed"
+        },
+        {
+          "value": "Step06",
+          "meaning": "Spooky sold"
+        },
+        {
+          "value": "Step07",
+          "meaning": "Bunny Hood borrowed"
+        },
+        {
+          "value": "Step08",
+          "meaning": "Bunny Hood sold"
+        }
+      ],
+      "values": [
+        {
+          "name": "NotReady",
+          "hash": "0x57B849F0",
+          "hasText": false
+        },
+        {
+          "name": "Ready",
+          "hash": "0x17BFAA46",
+          "hasText": false
+        },
+        {
+          "name": "UntilRentMaskOfKeaton",
+          "hash": "0x60C72303",
+          "hasText": true
+        },
+        {
+          "name": "Step01_Hint",
+          "hash": "0x08AFCA92",
+          "hasText": true
+        },
+        {
+          "name": "Step01",
+          "hash": "0xEB62ADD9",
+          "hasText": true
+        },
+        {
+          "name": "Step02",
+          "hash": "0x0E5AFAD8",
+          "hasText": true
+        },
+        {
+          "name": "UntilRentMaskOfSkull",
+          "hash": "0x129D5E69",
+          "hasText": true
+        },
+        {
+          "name": "Step03_Hint",
+          "hash": "0x99929480",
+          "hasText": true
+        },
+        {
+          "name": "Step03",
+          "hash": "0x6F917DFE",
+          "hasText": true
+        },
+        {
+          "name": "Step04",
+          "hash": "0x27F660FE",
+          "hasText": true
+        },
+        {
+          "name": "UntilRentMaskOfSpooky",
+          "hash": "0xB2F4850C",
+          "hasText": true
+        },
+        {
+          "name": "Step05_Hint",
+          "hash": "0x0B956482",
+          "hasText": true
+        },
+        {
+          "name": "Step05",
+          "hash": "0x5CDE171F",
+          "hasText": true
+        },
+        {
+          "name": "Step06",
+          "hash": "0x21D6FA38",
+          "hasText": true
+        },
+        {
+          "name": "UntilRentMaskOfBunny",
+          "hash": "0x57867810",
+          "hasText": true
+        },
+        {
+          "name": "Step07_Hint",
+          "hash": "0x93FAC001",
+          "hasText": true
+        },
+        {
+          "name": "Step07",
+          "hash": "0xEE867C27",
+          "hasText": true
+        },
+        {
+          "name": "Step08",
+          "hash": "0xA594ED54",
+          "hasText": true
+        },
+        {
+          "name": "Complete",
+          "hash": "0x4C0A63F4",
+          "hasText": true
+        }
+      ],
+      "textLabelsNotInEnum": [],
+      "savesSeen": {
+        "late": [
+          "Complete"
+        ],
+        "early": [
+          "Complete"
+        ]
+      },
+      "completionEvents": [],
+      "eventsInFlow": [
+        {
+          "key": "HavePlayedEvent.Dm_Kakariko_0060",
+          "hash": "0x3238C43E",
+          "savesTrue": {
+            "late6": 0,
+            "early6": 0
+          }
+        }
+      ],
+      "relatedKeys": [
+        {
+          "key": "IsAfterSell_Mask_Bunny",
+          "hash": "0x7D3ACD77"
+        },
+        {
+          "key": "IsGet.Armor_Child_Mask_Truth",
+          "hash": "0xF7D5BD9C"
+        },
+        {
+          "key": "HavePlayedGetEvent.Armor_Child_Mask_Truth",
+          "hash": "0x7B320777"
+        }
+      ],
+      "notes": "The Hint steps are the states before the matching sale. Complete in every save we hold; Mask of Truth is owned in all of them.",
+      "openQuestions": []
+    }
+  ],
+  "stepKeysWithoutEntry": [
+    {
+      "name": "Step_EscapeFromCrumblingGanonCastle",
+      "hash": "0x4661F050",
+      "valueCount": 17,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_GatheringTokenGold",
+      "hash": "0x8C5E9F84",
+      "valueCount": 5,
+      "seen": [
+        "CollectToken",
+        "Complete"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_BombchuBowling",
+      "hash": "0x7A6D0096",
+      "valueCount": 6,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_DampeRace",
+      "hash": "0xE73DAF62",
+      "valueCount": 10,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_DiggingHole",
+      "hash": "0x37A4567E",
+      "valueCount": 5,
+      "seen": [
+        "Wait"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_Diving",
+      "hash": "0xA4ED3902",
+      "valueCount": 6,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_Fishing",
+      "hash": "0xF6E99816",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_FrogTenors",
+      "hash": "0x916E55C8",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_GambleRace",
+      "hash": "0x4969F026",
+      "valueCount": 5,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_HitTarget",
+      "hash": "0xA3404532",
+      "valueCount": 6,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_HorseRace",
+      "hash": "0xD601EE20",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_MiniGame_SequentialChoiceTreasure",
+      "hash": "0x1193A73E",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_Minigame_CatchCucco",
+      "hash": "0x147138E3",
+      "valueCount": 5,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_Minigame_FindOutCucco",
+      "hash": "0x3E7D10C0",
+      "valueCount": 7,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_Minigame_HorsebackArchery",
+      "hash": "0x55BFDDFA",
+      "valueCount": 5,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_Minigame_SkullKidSession",
+      "hash": "0x474F4CA5",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_SageOfLight",
+      "hash": "0x606C3207",
+      "valueCount": 3,
+      "seen": [
+        "Complete"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_AllBossBattle",
+      "hash": "0xBE19D91A",
+      "valueCount": 6,
+      "seen": [
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_FindRichard",
+      "hash": "0x93E84EE3",
+      "valueCount": 4,
+      "seen": [
+        "Complete"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_GetFireArrow",
+      "hash": "0x110F26E4",
+      "valueCount": 6,
+      "seen": [
+        "Complete"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_GetGlassTruth",
+      "hash": "0x4DD52013",
+      "valueCount": 7,
+      "seen": [
+        "Step07"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_GetIceArrow",
+      "hash": "0xF7176A52",
+      "valueCount": 5,
+      "seen": [
+        "Complete",
+        "Ready"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_GhostShop",
+      "hash": "0x6E9B2539",
+      "valueCount": 4,
+      "seen": [
+        "Complete"
+      ]
+    },
+    {
+      "name": "Step_SubEvent_RunningRace",
+      "hash": "0xF6EB33A1",
+      "valueCount": 4,
+      "seen": [
+        "Ready"
+      ]
+    }
+  ],
+  "openQuestions": [
+    "How many lines the pause-menu list shows and in what order: the message archive holds 20 entry files, public guides list 13 headings; grouping and order are not in the data tables we can read.",
+    "Whether the Quest Challenger medal (thresholds 5/10/15/complete) counts these entries; 20 entries would fit 'complete' = 20. Unverified.",
+    "Event flows list their cutscenes in string-table order, not execution order; only the entries marked confirmed separate the completing cutscene from the rest.",
+    "Step values with no log text (see hasText in the data) have no known on-screen meaning; they may be silent hand-off states."
+  ]
+}
