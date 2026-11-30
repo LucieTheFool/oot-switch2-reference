@@ -1,0 +1,1983 @@
+{
+  "meta": {
+    "saveFormatVersion": "0x002D80EB",
+    "hashing": "Key = Murmur3 x86_32, seed 0, of the key name (e.g. murmur3(\"DefeatedEnemyNum.Enemy_SkullKid\")). Keys without a known name are given as the hash only.",
+    "saveContainer": "progress.sav: header 0x28 bytes, then 8-byte records {u32 hash, u32 value} grouped by type (a record with hash 0 starts a section; its value is the type id). Inline types keep the value in the record; Int64/UInt64 records hold an offset to 8 bytes in the data area. Record offsets differ between saves only if the key set changes; look keys up by hash.",
+    "memory": "Same GameData store live: one typed record array per type (every record starts with the type's vtable pointer), preceded by a hash map {u32 key hash, u32 record index}. Value offsets per type are given on each entry. Rekarina maps guest = host (code at 0x70_0000_0000); the tables are found by scanning, not at a fixed address.",
+    "gameVersion": "1.1.1 (Rekarina 2.0.2 install; same keys and layout seen on Hookshot/Longshot saves of this game)",
+    "notFound": "Quest Challenger, Traveler, Hero of Historic Battles, Explorer, amiibo Enthusiast, Hall Conqueror: no key found yet. 0x73736CDE looked like Traveler but is the current area number; 0x37C3F735 is the previous area.",
+    "hallOfTheFallenFoes": "One s32 Int key per enemy type, DefeatedEnemyNum.Enemy_<Name>, counting kills (it rises on every kill). A statue counts as unlocked once its key is >= 1. Five statues have no key in our list yet (keyName null).",
+    "exampleValues": "exampleValue comes from one ~24 h save of this game version.",
+    "checkedHow": "Each medal key was found with a read-only watcher on the running game: doing the action once raised the value by exactly one step, and nothing else moved with it. Zelda Notes itself was not readable on the PC ports, so the shown totals were not compared."
+  },
+  "medals": [
+    {
+      "medal": "Citizen of Hyrule",
+      "unitShown": "seconds",
+      "status": "verified in game",
+      "key": "0xE573F564",
+      "keyName": null,
+      "storedUnit": "seconds",
+      "howItCounts": "seconds of play time (wall clock, idle counts); thresholds are 10/20/40/60 h",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 36000
+        },
+        {
+          "name": "silver",
+          "threshold": 72000
+        },
+        {
+          "name": "gold",
+          "threshold": 144000
+        },
+        {
+          "name": "master",
+          "threshold": 216000
+        }
+      ],
+      "inSave": true,
+      "type": "UInt",
+      "typeId": 20,
+      "size": "u32",
+      "exampleValue": 88104,
+      "memory": "not confirmed live; read from the save"
+    },
+    {
+      "medal": "Monster's Bane",
+      "unitShown": "enemies",
+      "status": "verified in game",
+      "key": "0xF7CB0EE2",
+      "keyName": null,
+      "storedUnit": "enemies",
+      "howItCounts": "game's total of enemies defeated, +1 per kill",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 100
+        },
+        {
+          "name": "silver",
+          "threshold": 300
+        },
+        {
+          "name": "gold",
+          "threshold": 500
+        },
+        {
+          "name": "master",
+          "threshold": 1000
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "600",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Wealthy One",
+      "unitShown": "rupees",
+      "status": "verified in game",
+      "key": "0x0B7F5726",
+      "keyName": null,
+      "storedUnit": "rupees",
+      "howItCounts": "rupees earned, +1 per rupee picked up, never goes down when spending",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 500
+        },
+        {
+          "name": "silver",
+          "threshold": 1000
+        },
+        {
+          "name": "gold",
+          "threshold": 1500
+        },
+        {
+          "name": "master",
+          "threshold": 3000
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "4918",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Distance Trekker",
+      "unitShown": "meters",
+      "status": "verified in game",
+      "key": "0x3EEAFADD",
+      "keyName": null,
+      "storedUnit": "about 1 per metre (+10 every ~2.4 s of walking; the medal thresholds 30/50/100/150 km match this scale)",
+      "howItCounts": "distance moved, about +1 per metre (+10 every ~2.4 s of walking), still while standing; thresholds 30/50/100/150 km",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 30000
+        },
+        {
+          "name": "silver",
+          "threshold": 50000
+        },
+        {
+          "name": "gold",
+          "threshold": 100000
+        },
+        {
+          "name": "master",
+          "threshold": 150000
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "150191",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Lover of Luxury",
+      "unitShown": "items",
+      "status": "verified in game",
+      "key": "0x1957B8C5",
+      "keyName": null,
+      "storedUnit": "items",
+      "howItCounts": "consumable items used, +1 per Deku Nut thrown or Slingshot seed fired",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 200
+        },
+        {
+          "name": "silver",
+          "threshold": 300
+        },
+        {
+          "name": "gold",
+          "threshold": 500
+        },
+        {
+          "name": "master",
+          "threshold": 700
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "830",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Economizer",
+      "unitShown": "uses",
+      "status": "verified in game",
+      "key": "0x55EEF6BB",
+      "keyName": null,
+      "storedUnit": "uses",
+      "howItCounts": "special item uses, +1 per Boomerang throw or Slingshot shot",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 100
+        },
+        {
+          "name": "silver",
+          "threshold": 200
+        },
+        {
+          "name": "gold",
+          "threshold": 500
+        },
+        {
+          "name": "master",
+          "threshold": 1000
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "1412",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Magic User",
+      "unitShown": "magic",
+      "status": "verified in game",
+      "key": "0xF5F1954D",
+      "keyName": null,
+      "storedUnit": "magic",
+      "howItCounts": "magic power used, +1 per magic point spent (Lens of Truth: +2 per second)",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 20
+        },
+        {
+          "name": "silver",
+          "threshold": 40
+        },
+        {
+          "name": "gold",
+          "threshold": 60
+        },
+        {
+          "name": "master",
+          "threshold": 100
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "6320",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Treasure Hunter",
+      "unitShown": "chests",
+      "status": "verified in game",
+      "key": "0x4766A777",
+      "keyName": null,
+      "storedUnit": "chests",
+      "howItCounts": "chests opened, +1 per chest (0 -> 1 on a new save's first chest)",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 50
+        },
+        {
+          "name": "silver",
+          "threshold": 100
+        },
+        {
+          "name": "gold",
+          "threshold": 150
+        },
+        {
+          "name": "master",
+          "threshold": "complete (the stat's maximum)"
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "164",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Quest Challenger",
+      "unitShown": "events",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "events",
+      "howItCounts": "Events completed counter (side quests: Biggoron sword trade, skull mask shop, frog choir, etc.). No EventCompleted or QuestCount counter found. Many HavePlayedEvent.* and SubEvent_* Bool flags exist, but no Int counter. Master tier threshold: all events (Complete). To verify in game: note current value, complete an event (e.g. frog choir song), check for Int +1.",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 5
+        },
+        {
+          "name": "silver",
+          "threshold": 10
+        },
+        {
+          "name": "gold",
+          "threshold": 15
+        },
+        {
+          "name": "master",
+          "threshold": "complete (the stat's maximum)"
+        }
+      ]
+    },
+    {
+      "medal": "Token Collector",
+      "unitShown": "tokens",
+      "status": "verified in game",
+      "key": "0x04735978",
+      "keyName": "PouchData.Item_Token_Gold.StockNum",
+      "storedUnit": "tokens",
+      "howItCounts": "Gold Skulltula tokens held (Int)",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 20
+        },
+        {
+          "name": "silver",
+          "threshold": 40
+        },
+        {
+          "name": "gold",
+          "threshold": 50
+        },
+        {
+          "name": "master",
+          "threshold": 100
+        }
+      ],
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 100,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "medal": "Traveler",
+      "unitShown": "locations",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "locations",
+      "howItCounts": "Not mapped. 0x73736CDE looked like places visited (20 -> 21 entering the Lost Woods for the first time) but went back to 20 on returning to Kokiri Forest, so it's the current area's number (0x37C3F735 is the previous area's).",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 10
+        },
+        {
+          "name": "silver",
+          "threshold": 20
+        },
+        {
+          "name": "gold",
+          "threshold": 30
+        },
+        {
+          "name": "master",
+          "threshold": "complete (the stat's maximum)"
+        }
+      ]
+    },
+    {
+      "medal": "Social Butterfly",
+      "unitShown": "npcs",
+      "status": "verified in game",
+      "key": "0x64B98A4E",
+      "keyName": null,
+      "storedUnit": "npcs",
+      "howItCounts": "people spoken to, +1 the first time you talk to a new NPC (every conversation is counted separately in 0x578AD591)",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 20
+        },
+        {
+          "name": "silver",
+          "threshold": 50
+        },
+        {
+          "name": "gold",
+          "threshold": 100
+        },
+        {
+          "name": "master",
+          "threshold": 150
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "86",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Hero of Historic Battles",
+      "unitShown": "battles",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "battles",
+      "howItCounts": "Hall of Fallen Foes battles fought counter. No HallBattle or BossRush counter found in the key name list. Related keys: Npc_Dream_BossRush_SetStatue (0x3B91BD0A), DreamWorld_CompleteStatue (0x94250BD9), DreamWorld_ResultMilliSecond (0x073A5E85), DreamWorld_BossRushResultMilliSecond (0x0801F5CE), DreamWorld_BossrushBestTime_01 (0x09B4C038). Likely an Int tracking total attempts/completions. Master tier threshold: 100 battles. To verify in game: play one Hall battle, check change log for Int +1.",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 10
+        },
+        {
+          "name": "silver",
+          "threshold": 30
+        },
+        {
+          "name": "gold",
+          "threshold": 50
+        },
+        {
+          "name": "master",
+          "threshold": 100
+        }
+      ]
+    },
+    {
+      "medal": "Game Player",
+      "unitShown": "games",
+      "status": "verified in game",
+      "key": "0x3F31AD53",
+      "keyName": null,
+      "storedUnit": "games",
+      "howItCounts": "minigames played, +1 when a minigame starts (paid)",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 5
+        },
+        {
+          "name": "silver",
+          "threshold": 10
+        },
+        {
+          "name": "gold",
+          "threshold": 20
+        },
+        {
+          "name": "master",
+          "threshold": 50
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "37",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Angler",
+      "unitShown": "fish",
+      "status": "verified in game",
+      "key": "0xCAA00E60",
+      "keyName": null,
+      "storedUnit": "fish",
+      "howItCounts": "fish caught, +1 per catch",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 5
+        },
+        {
+          "name": "silver",
+          "threshold": 10
+        },
+        {
+          "name": "gold",
+          "threshold": 20
+        },
+        {
+          "name": "master",
+          "threshold": 50
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "6",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Grass Slasher",
+      "unitShown": "grass",
+      "status": "verified in game",
+      "key": "0x2A24450A",
+      "keyName": null,
+      "storedUnit": "grass",
+      "howItCounts": "grass cut, +1 per patch",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 100
+        },
+        {
+          "name": "silver",
+          "threshold": 300
+        },
+        {
+          "name": "gold",
+          "threshold": 500
+        },
+        {
+          "name": "master",
+          "threshold": 1000
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "2760",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Crusher",
+      "unitShown": "pots",
+      "status": "verified in game",
+      "key": "0xCB183657",
+      "keyName": null,
+      "storedUnit": "pots",
+      "howItCounts": "pots destroyed, +1 per pot",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 50
+        },
+        {
+          "name": "silver",
+          "threshold": 100
+        },
+        {
+          "name": "gold",
+          "threshold": 200
+        },
+        {
+          "name": "master",
+          "threshold": 300
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "366",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Musician",
+      "unitShown": "songs",
+      "status": "verified in game",
+      "key": "0xD457EE3A",
+      "keyName": null,
+      "storedUnit": "songs",
+      "howItCounts": "ocarina performances, +1 per song played",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 10
+        },
+        {
+          "name": "silver",
+          "threshold": 20
+        },
+        {
+          "name": "gold",
+          "threshold": 50
+        },
+        {
+          "name": "master",
+          "threshold": 100
+        }
+      ],
+      "inSave": true,
+      "type": "Int64",
+      "typeId": 22,
+      "size": "s64",
+      "exampleValue": "204",
+      "memory": {
+        "stride": "0x30",
+        "value": "s64 at +0x20 (copy at +0x28)"
+      }
+    },
+    {
+      "medal": "Explorer",
+      "unitShown": "percent",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "percent",
+      "howItCounts": "Map completion percentage. No MapCompletion or MapPercent found. The 100% value suggests it's a percentage (Float 0.0–1.0, or Int 0–100). Completion likely tracks areas discovered or map tiles revealed. Master tier threshold: 100%. To verify in game: check if the value changes when entering a new area or revealing a new map section.",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 25
+        },
+        {
+          "name": "silver",
+          "threshold": 50
+        },
+        {
+          "name": "gold",
+          "threshold": 75
+        },
+        {
+          "name": "master",
+          "threshold": 100
+        }
+      ]
+    },
+    {
+      "medal": "amiibo Enthusiast",
+      "unitShown": "scans",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "scans",
+      "howItCounts": "Times amiibo were used counter. amiibo mask keys exist (IsGet.Armor_Child_Mask_Amiibo0 0x06F13BB2 and IsGet.Armor_Child_Mask_Amiibo1 0x09DF9D25 confirmed in key catalog), and AmiiboActionGuide (0x08015B93) Bool seen in the key name list. PouchData.Pouch_Amiibo.StockNum (0x20820479) is inventory count, not times used. No AmiiboUseCount Int found. Master tier threshold: 50 scans. To verify in game: scan an amiibo 5 times, check for Int +5.",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 5
+        },
+        {
+          "name": "silver",
+          "threshold": 10
+        },
+        {
+          "name": "gold",
+          "threshold": 20
+        },
+        {
+          "name": "master",
+          "threshold": 50
+        }
+      ]
+    },
+    {
+      "medal": "Hall Conqueror",
+      "unitShown": "medals",
+      "status": "not found yet",
+      "key": null,
+      "keyName": null,
+      "storedUnit": "medals",
+      "howItCounts": "Hall of Fallen Foes medals obtained counter. This tracks medals earned within the Hall boss-rush mode (separate from the My Play Data medals). No HallMedal or BossRushMedal counter found. Related keys: same DreamWorld* keys as hero_of_historic_battles. Master tier threshold: all medals (Complete). To verify in game: earn a Hall medal, check for Int +1.",
+      "tiers": [
+        {
+          "name": "bronze",
+          "threshold": 20
+        },
+        {
+          "name": "silver",
+          "threshold": 40
+        },
+        {
+          "name": "gold",
+          "threshold": 60
+        },
+        {
+          "name": "master",
+          "threshold": "complete (the stat's maximum)"
+        }
+      ]
+    }
+  ],
+  "hallOfTheFallenFoes": [
+    {
+      "statue": "Skull Kid",
+      "keyName": "DefeatedEnemyNum.Enemy_SkullKid",
+      "key": "0x56AA5977",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Deku Scrub",
+      "keyName": "DefeatedEnemyNum.Enemy_Scrub_Deku",
+      "key": "0xAE3DDB40",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 5,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Gohma Larva",
+      "keyName": "DefeatedEnemyNum.Enemy_Gohma_Larva",
+      "key": "0xC9FDD347",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Mad Scrub",
+      "keyName": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+      "key": "0xD1B8C5CD",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Deku Baba",
+      "keyName": "DefeatedEnemyNum.Enemy_Dekubaba",
+      "key": "0x4A37FB5D",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 4,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Floormaster",
+      "keyName": "DefeatedEnemyNum.Enemy_Floormaster",
+      "key": "0x49B2B9DB",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 7,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Jo, Second Born",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Joelle",
+      "key": "0xD6A7672B",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Beth, Third Born",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Beth",
+      "key": "0xE4E1E1A1",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Amy, Fourth Born",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Amy",
+      "key": "0xF0AD6EBF",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Wallmaster",
+      "keyName": "DefeatedEnemyNum.Enemy_Wallmaster",
+      "key": "0xC5FBBDAA",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 7,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Wolfos",
+      "keyName": "DefeatedEnemyNum.Enemy_Wolfos",
+      "key": "0x8E7FA890",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 5,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Meg, Firstborn",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg",
+      "key": "0x1381A973",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Stalfos (Warrior)",
+      "keyName": "DefeatedEnemyNum.Enemy_Stalfos",
+      "key": "0xC102B496",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 8,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Gohma",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma",
+      "key": "0xEE850AD3",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Phantom Ganon",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon",
+      "key": "0xC9175B2A",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Octorok",
+      "keyName": "DefeatedEnemyNum.Enemy_Octorok",
+      "key": "0xA6CE17F2",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Tektite (Red)",
+      "keyName": "DefeatedEnemyNum.Enemy_Tektite_Red",
+      "key": "0xAD0C0B76",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 15,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Baby Dodongo",
+      "keyName": "DefeatedEnemyNum.Enemy_BabyDodongo",
+      "key": "0x2BF40C25",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 17,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Dodongo",
+      "keyName": null,
+      "key": null,
+      "unlockedWhen": null,
+      "status": "unmapped"
+    },
+    {
+      "statue": "Beamos",
+      "keyName": "DefeatedEnemyNum.Enemy_Beamos",
+      "key": "0xF7CEFBF2",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 19,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Armos",
+      "keyName": "DefeatedEnemyNum.Enemy_Amos",
+      "key": "0xFE25DFF2",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 7,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Fire Keese",
+      "keyName": "DefeatedEnemyNum.Enemy_Keese_Fire",
+      "key": "0xEE50ECB3",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 33,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Lizalfos",
+      "keyName": "DefeatedEnemyNum.Enemy_Lizalfos",
+      "key": "0x96751A0D",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Flare Dancer",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer",
+      "key": "0x8829B312",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Torch Slug",
+      "keyName": "DefeatedEnemyNum.Enemy_TorchSlug",
+      "key": "0xA839C6A9",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 17,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Red Bubble",
+      "keyName": "DefeatedEnemyNum.Enemy_Bubble_Red",
+      "key": "0x098213C6",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "False Door (Fire Temple)",
+      "keyName": "DefeatedEnemyNum.Enemy_TrickyDoor",
+      "key": "0xDCB9F374",
+      "unlockedWhen": "count >= 1",
+      "status": "guess",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Flying Tile",
+      "keyName": null,
+      "key": null,
+      "unlockedWhen": null,
+      "status": "unmapped"
+    },
+    {
+      "statue": "King Dodongo",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo",
+      "key": "0x1DA458D0",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Volvagia",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia",
+      "key": "0xF6BBB871",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Tektite (Blue)",
+      "keyName": "DefeatedEnemyNum.Enemy_Tektite_Blue",
+      "key": "0x40E20D5F",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 33,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Tailpasaran",
+      "keyName": null,
+      "key": null,
+      "unlockedWhen": null,
+      "status": "unmapped"
+    },
+    {
+      "statue": "Biri",
+      "keyName": "DefeatedEnemyNum.Enemy_Biri",
+      "key": "0x3874FCC4",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 12,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Bari",
+      "keyName": "DefeatedEnemyNum.Enemy_Bari",
+      "key": "0xAC49EDDF",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Bigocto",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto",
+      "key": "0x4F344BA7",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Stinger",
+      "keyName": "DefeatedEnemyNum.Enemy_Stinger",
+      "key": "0xADC31692",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 8,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Shellblade",
+      "keyName": "DefeatedEnemyNum.Enemy_ShellBlade",
+      "key": "0xD48AE7E8",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 3,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Spike",
+      "keyName": "DefeatedEnemyNum.Enemy_Spike",
+      "key": "0xC8660894",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 3,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "White Wolfos",
+      "keyName": "DefeatedEnemyNum.Enemy_Wolfos_White",
+      "key": "0x38B6203F",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 3,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Freezard",
+      "keyName": "DefeatedEnemyNum.Enemy_Freezard",
+      "key": "0x04BF3D6D",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 8,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Ice Keese",
+      "keyName": "DefeatedEnemyNum.Enemy_Keese_Ice",
+      "key": "0xB39575EE",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 5,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Dark Link",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_DarkLink",
+      "key": "0x892D68DE",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Barinade",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Barinade",
+      "key": "0x725379E3",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Morpha",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Morpha",
+      "key": "0x88461890",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Flying Pot",
+      "keyName": "DefeatedEnemyNum.Enemy_FlyingPot",
+      "key": "0xE62BE826",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 19,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Guay",
+      "keyName": "DefeatedEnemyNum.Enemy_Guay",
+      "key": "0x2D66B94D",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 5,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Green Bubble",
+      "keyName": "DefeatedEnemyNum.Enemy_Bubble_Green",
+      "key": "0x0882BFEE",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 4,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Leever",
+      "keyName": "DefeatedEnemyNum.Enemy_Leever",
+      "key": "0x5ED9D3A0",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Leever (Big)",
+      "keyName": "DefeatedEnemyNum.Enemy_Leever_Big",
+      "key": "0xF21B25E2",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "White Bubble",
+      "keyName": "DefeatedEnemyNum.Enemy_Bubble_White",
+      "key": "0x2F78F392",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Like Like",
+      "keyName": "DefeatedEnemyNum.Enemy_LikeLike",
+      "key": "0x3FC1CE29",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 11,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Anubis",
+      "keyName": "DefeatedEnemyNum.Enemy_Anubis",
+      "key": "0x1F6CC8EC",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 4,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "False Door (Spirit Temple)",
+      "keyName": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
+      "key": "0xA6CB460A",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 7,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Gerudo Thief",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief",
+      "key": "0x9C1A3136",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 4,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Iron Knuckle",
+      "keyName": null,
+      "key": null,
+      "unlockedWhen": null,
+      "status": "unmapped"
+    },
+    {
+      "statue": "Iron Knuckle (Nabooru)",
+      "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_IronKnuckle_Nabooru",
+      "key": "0xA3490368",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Twinrova",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova",
+      "key": "0x76EB9D9E",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "ReDead",
+      "keyName": "DefeatedEnemyNum.Enemy_ReDead",
+      "key": "0x5E40B3FB",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 10,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Keese",
+      "keyName": "DefeatedEnemyNum.Enemy_Keese",
+      "key": "0xBC42404C",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 34,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Green Bubble (Large)",
+      "keyName": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
+      "key": "0xBB6515FD",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Blue Bubble",
+      "keyName": "DefeatedEnemyNum.Enemy_Bubble_Blue",
+      "key": "0xC08A0BD6",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 8,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Gibdo",
+      "keyName": "DefeatedEnemyNum.Enemy_Gibdo",
+      "key": "0x5DC62B78",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 7,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Sharp the Elder",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Sharp",
+      "key": "0xC263500C",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Poe (Graveyard)",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe",
+      "key": "0xB14626BF",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 4,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Big Poe",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Big",
+      "key": "0x55D0A7A2",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 10,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Poe (Field)",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+      "key": "0x4735EF69",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 6,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Flat the Younger",
+      "keyName": "DefeatedEnemyNum.Enemy_Poe_Flat",
+      "key": "0x4675978D",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Stalfos (Knight)",
+      "keyName": "DefeatedEnemyNum.Enemy_Stalfos",
+      "key": "0xC102B496",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 8,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Dead Hand",
+      "keyName": "DefeatedEnemyNum.Enemy_DeadHand",
+      "key": "0x5E1801C3",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Bongo Bongo",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo",
+      "key": "0xB4396BB4",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Peahat Larva",
+      "keyName": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+      "key": "0x6A7C6C29",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 3,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Peahat",
+      "keyName": "DefeatedEnemyNum.Enemy_Peahat",
+      "key": "0x95276133",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Moblin",
+      "keyName": "DefeatedEnemyNum.Enemy_Moblin",
+      "key": "0xDEF6E001",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Great Moblin",
+      "keyName": "DefeatedEnemyNum.Enemy_Moblin_Club",
+      "key": "0x7FA0D226",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 3,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Business Scrub",
+      "keyName": "DefeatedEnemyNum.Enemy_Scrub_Business",
+      "key": "0x16FA66F9",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 13,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Skullwalltula",
+      "keyName": "DefeatedEnemyNum.Enemy_Skullwalltula",
+      "key": "0xF061F15C",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 26,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Skulltula",
+      "keyName": "DefeatedEnemyNum.Enemy_Skulltula",
+      "key": "0xDCCA4695",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 25,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Gold Skulltula",
+      "keyName": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
+      "key": "0x080C4764",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 100,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Stalchild",
+      "keyName": "DefeatedEnemyNum.Enemy_Stalchild",
+      "key": "0x361B83AD",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 24,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Iron Knuckle (Castle)",
+      "keyName": null,
+      "key": null,
+      "unlockedWhen": null,
+      "status": "unmapped"
+    },
+    {
+      "statue": "Ganondorf",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf",
+      "key": "0xE349F29F",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Ganon",
+      "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon",
+      "key": "0x6D834709",
+      "unlockedWhen": "count >= 1",
+      "status": "confirmed",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
+    }
+  ]
+}
