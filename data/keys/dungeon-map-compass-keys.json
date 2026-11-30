@@ -1,15 +1,185 @@
 [
   {
-    "hash": "0x9D6EFAAC",
-    "name": "DungeonInfo.BottomOfTheWell.IsGetCompass",
+    "hash": "0x06C51FF2",
+    "name": "DungeonInfo.InsideTheDekuTree.IsGetCompass",
     "category": "Dungeon map, compass & keys",
-    "area": "well",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.BottomOfTheWell.IsGetCompass",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Tree-Compass\" snapshot and nowhere else. Flag name from game files: DungeonInfo.InsideTheDekuTree.IsGetCompass",
     "drives": [
-      "dungeon_items.bottom_of_the_well_compass"
+      "dungeon_items.great_deku_tree_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x0AA068B6",
+    "name": "DungeonInfo.FireTemple.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.FireTemple.IsGetCompass",
+    "drives": [
+      "dungeon_items.fire_temple_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x1984C03F",
+    "name": "DungeonInfo.SpiritTemple.IsGetBossKey",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "meaning": "owned: Boss Key (Spirit Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetBossKey",
+    "drives": [
+      "dungeon_items.spirit_temple_boss_key"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x1E2FEEC5",
+    "name": "DungeonInfo.ShadowTemple.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.ShadowTemple.IsGetCompass",
+    "drives": [
+      "dungeon_items.shadow_temple_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x2E82C8FE",
+    "name": "DungeonInfo.WaterTemple.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetCompass",
+    "drives": [
+      "dungeon_items.water_temple_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x2FD59293",
+    "name": "DungeonInfo.InsideGanonCastle.IsGetBossKey",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "meaning": "owned: Boss Key (Ganon's Castle)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.InsideGanonCastle.IsGetBossKey",
+    "drives": [
+      "dungeon_items.ganons_castle_boss_key"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x322F2A94",
+    "name": "DungeonInfo.IceCavern.IsGetMap",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.IceCavern.IsGetMap",
+    "drives": [
+      "dungeon_items.ice_cavern_map"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x427333A0",
+    "name": "DungeonInfo.ForestTemple.IsGetBossKey",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "meaning": "owned: Boss Key (Forest Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.ForestTemple.IsGetBossKey",
+    "drives": [
+      "dungeon_items.forest_temple_boss_key"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x4A4402AB",
+    "name": "DungeonInfo.WaterTemple.IsGetMap",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetMap",
+    "drives": [
+      "dungeon_items.water_temple_map"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5B3AC0BA",
+    "name": "DungeonInfo.FireTemple.IsGetMap",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.FireTemple.IsGetMap",
+    "drives": [
+      "dungeon_items.fire_temple_map"
     ],
     "usedBy": [
       "checklist"
@@ -19,9 +189,11 @@
     "hash": "0x77C47EC9",
     "name": "DungeonInfo.BottomOfTheWell.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "well",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.BottomOfTheWell.IsGetMap",
     "drives": [
@@ -32,12 +204,51 @@
     ]
   },
   {
+    "hash": "0x79DAF80A",
+    "name": "DungeonInfo.WaterTemple.IsGetBossKey",
+    "category": "Dungeon map, compass & keys",
+    "type": "Bool",
+    "meaning": "owned: Boss Key (Water Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetBossKey",
+    "drives": [
+      "dungeon_items.water_temple_boss_key"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x89787395",
+    "name": "DungeonInfo.InsideTheDekuTree.IsGetMap",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Tree-Dungeon-map\" snapshot and nowhere else. Flag name from game files: DungeonInfo.InsideTheDekuTree.IsGetMap",
+    "drives": [
+      "dungeon_items.great_deku_tree_map"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
     "hash": "0x8B93EDF9",
     "name": "DungeonInfo.DodongoCavern.IsGetCompass",
     "category": "Dungeon map, compass & keys",
-    "area": "dodongo",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.DodongoCavern.IsGetCompass",
     "drives": [
@@ -48,12 +259,68 @@
     ]
   },
   {
+    "hash": "0x9A2218DB",
+    "name": "DungeonInfo.InsideJabuJabuBelly.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.InsideJabuJabuBelly.IsGetCompass",
+    "drives": [
+      "dungeon_items.lord_jabu_jabus_belly_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9BD1181C",
+    "name": "DungeonInfo.SpiritTemple.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetCompass",
+    "drives": [
+      "dungeon_items.spirit_temple_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9D6EFAAC",
+    "name": "DungeonInfo.BottomOfTheWell.IsGetCompass",
+    "category": "Dungeon map, compass & keys",
+    "group": "Dungeon info (DungeonInfo*)",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: DungeonInfo.BottomOfTheWell.IsGetCompass",
+    "drives": [
+      "dungeon_items.bottom_of_the_well_compass"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
     "hash": "0xA52C3A19",
     "name": "DungeonInfo.DodongoCavern.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "dodongo",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.DodongoCavern.IsGetMap",
     "drives": [
@@ -67,9 +334,12 @@
     "hash": "0xB72D73DF",
     "name": "DungeonInfo.FireTemple.IsGetBossKey",
     "category": "Dungeon map, compass & keys",
-    "area": "fire-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "meaning": "owned: Boss Key (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.FireTemple.IsGetBossKey",
     "drives": [
@@ -78,82 +348,55 @@
     "usedBy": [
       "checklist",
       "grant"
-    ],
-    "meaning": "owned: Boss Key (Fire Temple)"
+    ]
   },
   {
-    "hash": "0x0AA068B6",
-    "name": "DungeonInfo.FireTemple.IsGetCompass",
+    "hash": "0xB85002BA",
+    "name": "DungeonInfo.SpiritTemple.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "fire-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.FireTemple.IsGetCompass",
+    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetMap",
     "drives": [
-      "dungeon_items.fire_temple_compass"
+      "dungeon_items.spirit_temple_map"
     ],
     "usedBy": [
       "checklist"
     ]
   },
   {
-    "hash": "0x5B3AC0BA",
-    "name": "DungeonInfo.FireTemple.IsGetMap",
+    "hash": "0xC33C66CF",
+    "name": "DungeonInfo.ShadowTemple.IsGetBossKey",
     "category": "Dungeon map, compass & keys",
-    "area": "fire-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "meaning": "owned: Boss Key (Shadow Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.FireTemple.IsGetMap",
+    "evidence": "Flag name from game files: DungeonInfo.ShadowTemple.IsGetBossKey",
     "drives": [
-      "dungeon_items.fire_temple_map"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x427333A0",
-    "name": "DungeonInfo.ForestTemple.IsGetBossKey",
-    "category": "Dungeon map, compass & keys",
-    "area": "forest-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.ForestTemple.IsGetBossKey",
-    "drives": [
-      "dungeon_items.forest_temple_boss_key"
+      "dungeon_items.shadow_temple_boss_key"
     ],
     "usedBy": [
       "checklist",
       "grant"
-    ],
-    "meaning": "owned: Boss Key (Forest Temple)"
-  },
-  {
-    "hash": "0xF240EEB2",
-    "name": "DungeonInfo.ForestTemple.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "forest-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.ForestTemple.IsGetCompass",
-    "drives": [
-      "dungeon_items.forest_temple_compass"
-    ],
-    "usedBy": [
-      "checklist"
     ]
   },
   {
     "hash": "0xE704F9B4",
     "name": "DungeonInfo.ForestTemple.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "forest-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.ForestTemple.IsGetMap",
     "drives": [
@@ -167,9 +410,11 @@
     "hash": "0xEA1846E6",
     "name": "DungeonInfo.IceCavern.IsGetCompass",
     "category": "Dungeon map, compass & keys",
-    "area": "ice-cavern",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.IceCavern.IsGetCompass",
     "drives": [
@@ -180,132 +425,18 @@
     ]
   },
   {
-    "hash": "0x322F2A94",
-    "name": "DungeonInfo.IceCavern.IsGetMap",
+    "hash": "0xF240EEB2",
+    "name": "DungeonInfo.ForestTemple.IsGetCompass",
     "category": "Dungeon map, compass & keys",
-    "area": "ice-cavern",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.IceCavern.IsGetMap",
+    "evidence": "Flag name from game files: DungeonInfo.ForestTemple.IsGetCompass",
     "drives": [
-      "dungeon_items.ice_cavern_map"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x2FD59293",
-    "name": "DungeonInfo.InsideGanonCastle.IsGetBossKey",
-    "category": "Dungeon map, compass & keys",
-    "area": "ganon-castle",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.InsideGanonCastle.IsGetBossKey",
-    "drives": [
-      "dungeon_items.ganons_castle_boss_key"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Boss Key (Ganon's Castle)"
-  },
-  {
-    "hash": "0x9A2218DB",
-    "name": "DungeonInfo.InsideJabuJabuBelly.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "jabu",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.InsideJabuJabuBelly.IsGetCompass",
-    "drives": [
-      "dungeon_items.lord_jabu_jabus_belly_compass"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xFCADD210",
-    "name": "DungeonInfo.InsideJabuJabuBelly.IsGetMap",
-    "category": "Dungeon map, compass & keys",
-    "area": "jabu",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.InsideJabuJabuBelly.IsGetMap",
-    "drives": [
-      "dungeon_items.lord_jabu_jabus_belly_map"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x06C51FF2",
-    "name": "DungeonInfo.InsideTheDekuTree.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "deku-tree",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "confirmed",
-    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Tree-Compass\" snapshot and nowhere else. Flag name from game files: DungeonInfo.InsideTheDekuTree.IsGetCompass",
-    "drives": [
-      "dungeon_items.great_deku_tree_compass"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x89787395",
-    "name": "DungeonInfo.InsideTheDekuTree.IsGetMap",
-    "category": "Dungeon map, compass & keys",
-    "area": "deku-tree",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "confirmed",
-    "evidence": "Snapshots 2026-11-10 (fresh save): became true in the \"After-Deku-Tree-Dungeon-map\" snapshot and nowhere else. Flag name from game files: DungeonInfo.InsideTheDekuTree.IsGetMap",
-    "drives": [
-      "dungeon_items.great_deku_tree_map"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xC33C66CF",
-    "name": "DungeonInfo.ShadowTemple.IsGetBossKey",
-    "category": "Dungeon map, compass & keys",
-    "area": "shadow-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.ShadowTemple.IsGetBossKey",
-    "drives": [
-      "dungeon_items.shadow_temple_boss_key"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Boss Key (Shadow Temple)"
-  },
-  {
-    "hash": "0x1E2FEEC5",
-    "name": "DungeonInfo.ShadowTemple.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "shadow-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.ShadowTemple.IsGetCompass",
-    "drives": [
-      "dungeon_items.shadow_temple_compass"
+      "dungeon_items.forest_temple_compass"
     ],
     "usedBy": [
       "checklist"
@@ -315,9 +446,11 @@
     "hash": "0xF6177B93",
     "name": "DungeonInfo.ShadowTemple.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "shadow-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: DungeonInfo.ShadowTemple.IsGetMap",
     "drives": [
@@ -328,99 +461,18 @@
     ]
   },
   {
-    "hash": "0x1984C03F",
-    "name": "DungeonInfo.SpiritTemple.IsGetBossKey",
+    "hash": "0xFCADD210",
+    "name": "DungeonInfo.InsideJabuJabuBelly.IsGetMap",
     "category": "Dungeon map, compass & keys",
-    "area": "spirit-temple",
     "group": "Dungeon info (DungeonInfo*)",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetBossKey",
+    "evidence": "Flag name from game files: DungeonInfo.InsideJabuJabuBelly.IsGetMap",
     "drives": [
-      "dungeon_items.spirit_temple_boss_key"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Boss Key (Spirit Temple)"
-  },
-  {
-    "hash": "0x9BD1181C",
-    "name": "DungeonInfo.SpiritTemple.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "spirit-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetCompass",
-    "drives": [
-      "dungeon_items.spirit_temple_compass"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xB85002BA",
-    "name": "DungeonInfo.SpiritTemple.IsGetMap",
-    "category": "Dungeon map, compass & keys",
-    "area": "spirit-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.SpiritTemple.IsGetMap",
-    "drives": [
-      "dungeon_items.spirit_temple_map"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x79DAF80A",
-    "name": "DungeonInfo.WaterTemple.IsGetBossKey",
-    "category": "Dungeon map, compass & keys",
-    "area": "water-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetBossKey",
-    "drives": [
-      "dungeon_items.water_temple_boss_key"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Boss Key (Water Temple)"
-  },
-  {
-    "hash": "0x2E82C8FE",
-    "name": "DungeonInfo.WaterTemple.IsGetCompass",
-    "category": "Dungeon map, compass & keys",
-    "area": "water-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetCompass",
-    "drives": [
-      "dungeon_items.water_temple_compass"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x4A4402AB",
-    "name": "DungeonInfo.WaterTemple.IsGetMap",
-    "category": "Dungeon map, compass & keys",
-    "area": "water-temple",
-    "group": "Dungeon info (DungeonInfo*)",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: DungeonInfo.WaterTemple.IsGetMap",
-    "drives": [
-      "dungeon_items.water_temple_map"
+      "dungeon_items.lord_jabu_jabus_belly_map"
     ],
     "usedBy": [
       "checklist"

@@ -1,150 +1,11 @@
 [
   {
-    "hash": "0x6B8FC751",
-    "name": "DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
-    "area": "death-mountain",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in DeathMountainCrater) names this flag: DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
-    "drives": [
-      "heart_pieces.036"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x57771BBD",
-    "name": "FireTemple_GetSmallKey_01",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_1"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 1 (Fire Temple)"
-  },
-  {
-    "hash": "0xF6544FD0",
-    "name": "FireTemple_GetSmallKey_02",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_2"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 2 (Fire Temple)"
-  },
-  {
-    "hash": "0x6669C4EB",
-    "name": "FireTemple_GetSmallKey_03",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_3"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 3 (Fire Temple)"
-  },
-  {
-    "hash": "0x24EF10FF",
-    "name": "FireTemple_GetSmallKey_04",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_4"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 4 (Fire Temple)"
-  },
-  {
-    "hash": "0xBE0BE4F3",
-    "name": "FireTemple_GetSmallKey_05",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_5"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 5 (Fire Temple)"
-  },
-  {
-    "hash": "0xF37FA0B2",
-    "name": "FireTemple_GetSmallKey_06",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_6"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 6 (Fire Temple)"
-  },
-  {
-    "hash": "0x49EE141A",
-    "name": "FireTemple_GetSmallKey_07",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_7"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 7 (Fire Temple)"
-  },
-  {
-    "hash": "0x7BA3C368",
-    "name": "FireTemple_GetSmallKey_08",
-    "area": "fire-temple",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.fire_temple_8"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 8 (Fire Temple)"
-  },
-  {
     "hash": "0x1D1793E9",
     "name": "GoronLargePot_IsGetHeartPiece",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in GoronCity) names this flag: GoronLargePot_IsGetHeartPiece",
     "drives": [
@@ -155,148 +16,26 @@
     ]
   },
   {
-    "hash": "0xB5127E75",
-    "name": "GraveYard_DiggingHoleTour_Drop_HeartPiece",
-    "area": "graveyard",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Graveyard) names this flag: GraveYard_DiggingHoleTour_Drop_HeartPiece",
-    "drives": [
-      "heart_pieces.002"
-    ],
+    "hash": "0x1D6189DA",
+    "type": "String64",
+    "meaning": "current stage name, e.g. \"LostWood_Child\" (also in the save)",
+    "default": "",
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "Read live and from saves.",
     "usedBy": [
-      "checklist"
+      "live"
     ]
-  },
-  {
-    "hash": "0xACDFEFEF",
-    "name": "HyruleField_Defeat_BigPoe_01",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0xB00DEF69",
-    "name": "HyruleField_Defeat_BigPoe_02",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x8A46F40E",
-    "name": "HyruleField_Defeat_BigPoe_03",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x491243A3",
-    "name": "HyruleField_Defeat_BigPoe_04",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0xB65C3302",
-    "name": "HyruleField_Defeat_BigPoe_05",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x2B12BF2F",
-    "name": "HyruleField_Defeat_BigPoe_06",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x2BB74CC4",
-    "name": "HyruleField_Defeat_BigPoe_07",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0xE0666ED7",
-    "name": "HyruleField_Defeat_BigPoe_08",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x9A8C2AF8",
-    "name": "HyruleField_Defeat_BigPoe_09",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0x7627AABB",
-    "name": "HyruleField_Defeat_BigPoe_10",
-    "area": "hyrule-field",
-    "usedBy": [
-      "recipe-candidate:big_poes"
-    ]
-  },
-  {
-    "hash": "0xE41E1597",
-    "name": "HyruleField_Enemy_Scrub_Business_HeartPiece_01",
-    "area": "hyrule-field",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: HyruleField_Enemy_Scrub_Business_HeartPiece_01",
-    "drives": [
-      "heart_pieces.034"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x98CA7AAB",
-    "name": "InsideTheDekuTree_Heart_Container_Obtained",
-    "area": "deku-tree",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Deku Tree Queen Gohma Heart\" has object id 17948245526767051747; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
-    "drives": [
-      "heart_containers.heart_container_gohma"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xDC0010F6",
-    "name": "IsGet_SmallKey_GerudoFortress.SmallKey01",
-    "area": "gerudo-fortress",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
-    "drives": [
-      "room_keys.gerudo_fortress_1"
-    ],
-    "usedBy": [
-      "checklist",
-      "grant"
-    ],
-    "meaning": "owned: Small Key 1 (Gerudo Fortress)"
   },
   {
     "hash": "0x1EE8E249",
     "name": "IsGet_SmallKey_GerudoFortress.SmallKey02",
-    "area": "gerudo-fortress",
     "type": "Bool",
+    "meaning": "owned: Small Key 2 (Gerudo Fortress)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -305,14 +44,48 @@
     "usedBy": [
       "checklist",
       "grant"
+    ]
+  },
+  {
+    "hash": "0x24EF10FF",
+    "name": "FireTemple_GetSmallKey_04",
+    "type": "Bool",
+    "meaning": "owned: Small Key 4 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_4"
     ],
-    "meaning": "owned: Small Key 2 (Gerudo Fortress)"
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x274B7E3D",
+    "label": "Magic Bean patch planted: Graveyard (northwest corner)",
+    "category": "Magic beans",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log: planted 2026-11-20 18:48 in the Graveyard (bean count 2->1). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.003"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   },
   {
     "hash": "0x2815A352",
     "name": "IsGet_SmallKey_GerudoFortress.SmallKey03",
-    "area": "gerudo-fortress",
     "type": "Bool",
+    "meaning": "owned: Small Key 3 (Gerudo Fortress)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -321,14 +94,72 @@
     "usedBy": [
       "checklist",
       "grant"
+    ]
+  },
+  {
+    "hash": "0x2A1C58CE",
+    "label": "Magic Bean patch planted: Desert Colossus (Spirit Temple)",
+    "category": "Magic beans",
+    "confidence": "likely",
+    "evidence": "Change log 2026-11-28T20:28:33Z in DesertColossus_Child: Bool 0x2A1C58CE turned true at the same moment PouchData.Item_MagicBean.StockNum went 1 -> 0, matching the pattern of the other nine patches. True in all six current slots.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.010"
     ],
-    "meaning": "owned: Small Key 3 (Gerudo Fortress)"
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2B12BF2F",
+    "name": "HyruleField_Defeat_BigPoe_06",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0x2BB74CC4",
+    "name": "HyruleField_Defeat_BigPoe_07",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0x3339DF55",
+    "type": "Binary",
+    "meaning": "created on a real learn: Scarecrow's Song",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x37C3F735",
+    "label": "Previous area number",
+    "category": "Other (uncategorized)",
+    "type": "Int64",
+    "meaning": "set to the area you came from on each transition (-1 at load)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load).",
+    "usedBy": [
+      "live"
+    ]
   },
   {
     "hash": "0x397957CA",
     "name": "IsGet_SmallKey_GerudoFortress.SmallKey04",
-    "area": "gerudo-fortress",
     "type": "Bool",
+    "meaning": "owned: Small Key 4 (Gerudo Fortress)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
@@ -337,28 +168,15 @@
     "usedBy": [
       "checklist",
       "grant"
-    ],
-    "meaning": "owned: Small Key 4 (Gerudo Fortress)"
-  },
-  {
-    "hash": "0x9086A22E",
-    "name": "KakarikoVillage_GatheringTokenGold_GetReward10",
-    "area": "kakariko",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward10 (reward claimed)",
-    "drives": [
-      "skulltula_rewards.10_tokens_adults_wallet"
-    ],
-    "usedBy": [
-      "checklist"
     ]
   },
   {
     "hash": "0x39DAD76D",
     "name": "KakarikoVillage_GatheringTokenGold_GetReward20",
-    "area": "kakariko",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward20 (reward claimed)",
     "drives": [
@@ -369,119 +187,26 @@
     ]
   },
   {
-    "hash": "0xCDCC9ADD",
-    "name": "KakarikoVillage_GatheringTokenGold_GetReward30",
-    "area": "kakariko",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward30 (reward claimed)",
-    "drives": [
-      "skulltula_rewards.30_tokens_giants_wallet"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x8DC37AC6",
-    "name": "KakarikoVillage_GatheringTokenGold_GetReward40",
-    "area": "kakariko",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward40 (reward claimed)",
-    "drives": [
-      "skulltula_rewards.40_tokens_bombchus_20"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xE3C6E4A3",
-    "name": "KakarikoVillage_GatheringTokenGold_GetReward50",
-    "area": "kakariko",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
-    "drives": [
-      "heart_pieces.020",
-      "skulltula_rewards.50_tokens_piece_of_heart"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x85D8113A",
-    "name": "KakarikoVillage_IsAfterSave_Npc_Hylia_025",
-    "area": "kakariko",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
-    "drives": [
-      "heart_pieces.020"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xA666BAA8",
-    "name": "Npc_Hylia_001_IsGetHeartPiece",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: Npc_Hylia_001_IsGetHeartPiece",
-    "drives": [
-      "heart_pieces.001"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xAD7A21CE",
-    "name": "Npc_Hylia_045_HasDived",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: Npc_Hylia_045_HasDived",
-    "drives": [
-      "heart_pieces.022"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x5FF7AA30",
-    "name": "Npc_SkullKid_Child_IsGetHeartPiece",
-    "area": "lost-woods",
-    "type": "Bool",
-    "confidence": "likely",
-    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in LostWood) names this flag: Npc_SkullKid_Child_IsGetHeartPiece",
-    "drives": [
-      "heart_pieces.009"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x1D6189DA",
-    "label": "CurrentStage",
-    "type": "String64",
-    "meaning": "current stage name, e.g. \"LostWood_Child\" (also in the save)",
+    "hash": "0x40772671",
+    "label": "Big Poe points sold (counter)",
+    "category": "Other (uncategorized)",
     "confidence": "confirmed",
-    "evidence": "Read live and from saves.",
+    "evidence": "2026-11-20 in-game snapshot diff (the maintainer's run; all 10 Big Poes killed and sold in one session): the sold flag 0x40772671[index 1] flips true in the snapshot taken after the Poe here was sold (2026-11-20_211747-slot_01-Killed-and-bottled-big-poe-just-beside-the-sign-between-hyru.sav); the still-alive flag 0xec52c09a[index 1] flipped false at the kill.",
+    "drives": [
+      "big_poes",
+      "big_poes.001",
+      "big_poes.002",
+      "big_poes.003",
+      "big_poes.004",
+      "big_poes.005",
+      "big_poes.006",
+      "big_poes.007",
+      "big_poes.008",
+      "big_poes.009",
+      "big_poes.010"
+    ],
     "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0x3339DF55",
-    "type": "Binary",
-    "meaning": "created on a real learn: Scarecrow's Song",
-    "usedBy": [
-      "grant"
+      "tracker"
     ]
   },
   {
@@ -507,194 +232,32 @@
     ]
   },
   {
-    "hash": "0x59979321",
-    "type": "Enum",
-    "usedBy": [
-      "grant"
-    ]
-  },
-  {
-    "hash": "0x7001F17C",
+    "hash": "0x491243A3",
+    "name": "HyruleField_Defeat_BigPoe_04",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0x49EE141A",
+    "name": "FireTemple_GetSmallKey_07",
+    "type": "Bool",
+    "meaning": "owned: Small Key 7 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Chest heart piece. Snapshot 2026-11-11: Bool 0x7001F17C turned true the moment the chest was opened in Gerudo Valley (with IsGet.Obj_Heart_Piece and the heart-piece count 0->1); false in every earlier save, including a file that already had another heart piece.",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
-      "heart_pieces.004"
+      "room_keys.fire_temple_7"
     ],
     "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x735B00F7",
-    "label": "Capacity.DekuNut",
-    "type": "Int",
-    "meaning": "Deku Nut capacity",
-    "confidence": "confirmed",
-    "evidence": "Separate unnamed Int key (0x735b00f7), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 20). The “clamped back to 20” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The nut bag’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
-    "usedBy": [
+      "checklist",
       "grant"
-    ]
-  },
-  {
-    "hash": "0xAE8CC742",
-    "label": "Capacity.DekuSeed",
-    "type": "Int",
-    "meaning": "Deku Seed capacity",
-    "confidence": "confirmed",
-    "evidence": "Separate unnamed Int key (0xae8cc742), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 30 on getting the slingshot; 40 with the second bullet bag). The “clamped back to 40” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The seed pouch’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
-    "usedBy": [
-      "grant"
-    ]
-  },
-  {
-    "hash": "0xC458F1EB",
-    "label": "LocationList",
-    "type": "String64Array",
-    "meaning": "where you are inside the stage, e.g. [\"HyruleField\",\"LakeHylia\"]",
-    "confidence": "confirmed",
-    "evidence": "Read live and from saves.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xCC535536",
-    "type": "UIntArray",
-    "meaning": "notes: Scarecrow's Song",
-    "usedBy": [
-      "grant"
-    ]
-  },
-  {
-    "hash": "0xD457EE3A",
-    "label": "SunSongCount",
-    "type": "Int64",
-    "meaning": "goes up by one each time Sun's Song is played (cannot tell day from night)",
-    "confidence": "confirmed",
-    "evidence": "Watched over a whole game day.",
-    "usedBy": [
-      "live"
-    ]
-  },
-  {
-    "hash": "0xE0010A50",
-    "label": "Capacity.Wallet",
-    "type": "Int",
-    "meaning": "Wallet size",
-    "confidence": "confirmed",
-    "evidence": "Confirmed in game: writing this key live to 999, the user saw 99/999 in game. Separate unnamed Int key (0xe0010a50), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 500 for the adult wallet). The earlier “stayed /500” observation happened before this key was known — the large wallet’s IsGet/Pouch flags do nothing, even after save+reload.",
-    "usedBy": [
-      "grant"
-    ]
-  },
-  {
-    "hash": "0xE753508B",
-    "label": "Capacity.Bomb",
-    "type": "Int",
-    "meaning": "Bomb capacity",
-    "confidence": "confirmed",
-    "evidence": "Separate unnamed Int key (0xe753508b, from the GameDataList Struct section) set by the game when the bomb bag is obtained (Hookshot, 2026-11-18 confirmed). Bomb capacity = 20 in a real save with the small bomb bag. Written 30 live: bombchus then worked. Bombchus are capped by the BOMB capacity: count 50 dropped to 30 after one throw.",
-    "usedBy": [
-      "grant"
-    ]
-  },
-  {
-    "hash": "0x5EEA40A6",
-    "label": "Magic Bean patch planted: Zora's River (by the bean seller)",
-    "category": "Magic beans",
-    "confidence": "confirmed",
-    "evidence": "Rekarina change log: planted 2026-11-20 17:20 at Zora's River (bean count 1->0). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.001"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xB55ACADD",
-    "label": "Magic Bean patch planted: Kokiri Forest (by the shop)",
-    "category": "Magic beans",
-    "confidence": "confirmed",
-    "evidence": "Rekarina change log: planted 2026-11-20 19:29 in Kokiri Forest (bean count 1->0). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.002"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x274B7E3D",
-    "label": "Magic Bean patch planted: Graveyard (northwest corner)",
-    "category": "Magic beans",
-    "confidence": "confirmed",
-    "evidence": "Rekarina change log: planted 2026-11-20 18:48 in the Graveyard (bean count 2->1). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.003"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xF2CEBA92",
-    "label": "Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)",
-    "category": "Magic beans",
-    "confidence": "confirmed",
-    "evidence": "Rekarina change log: planted 2026-11-21 01:04 on Death Mountain Trail (bean count 2->1). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.004"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x610EB13C",
-    "label": "Magic Bean patch planted: Lost Woods (by the Skull Kid)",
-    "category": "Magic beans",
-    "confidence": "likely",
-    "evidence": "Rekarina change log: planted 2026-11-21 01:00:57 in the Lost Woods (bean count 4->3); the maintainer recalls this was the patch by the Skull Kid. Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.005"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x5EBF7C8B",
-    "label": "Magic Bean patch planted: Lost Woods (by the Deku Theater)",
-    "category": "Magic beans",
-    "confidence": "likely",
-    "evidence": "Rekarina change log: planted 2026-11-21 01:03:09 in the Lost Woods (bean count 3->2); the maintainer recalls this was the patch by the Deku Theater. Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.006"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xB0377637",
-    "label": "Magic Bean patch planted: Lake Hylia (by the laboratory)",
-    "category": "Magic beans",
-    "confidence": "confirmed",
-    "evidence": "Rekarina change log: planted 2026-11-20 18:22 at Lake Hylia (bean count 4->3). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
-    "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.007"
-    ],
-    "usedBy": [
-      "tracker"
     ]
   },
   {
@@ -726,40 +289,21 @@
     ]
   },
   {
-    "hash": "0x2A1C58CE",
-    "label": "Magic Bean patch planted: Desert Colossus (Spirit Temple)",
-    "category": "Magic beans",
+    "hash": "0x57771BBD",
+    "name": "FireTemple_GetSmallKey_01",
+    "type": "Bool",
+    "meaning": "owned: Small Key 1 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Change log 2026-11-28T20:28:33Z in DesertColossus_Child: Bool 0x2A1C58CE turned true at the same moment PouchData.Item_MagicBean.StockNum went 1 -> 0, matching the pattern of the other nine patches. True in all six current slots.",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
     "drives": [
-      "magic_beans_planted",
-      "magic_beans_planted.010"
+      "room_keys.fire_temple_1"
     ],
     "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x40772671",
-    "label": "Big Poe points sold (counter)",
-    "category": "Other (uncategorized)",
-    "confidence": "confirmed",
-    "evidence": "2026-11-20 in-game snapshot diff (the maintainer's run; all 10 Big Poes killed and sold in one session): the sold flag 0x40772671[index 1] flips true in the snapshot taken after the Poe here was sold (2026-11-20_211747-slot_01-Killed-and-bottled-big-poe-just-beside-the-sign-between-hyru.sav); the still-alive flag 0xec52c09a[index 1] flipped false at the kill.",
-    "drives": [
-      "big_poes",
-      "big_poes.001",
-      "big_poes.002",
-      "big_poes.003",
-      "big_poes.004",
-      "big_poes.005",
-      "big_poes.006",
-      "big_poes.007",
-      "big_poes.008",
-      "big_poes.009",
-      "big_poes.010"
-    ],
-    "usedBy": [
-      "tracker"
+      "checklist",
+      "grant"
     ]
   },
   {
@@ -775,6 +319,128 @@
     ]
   },
   {
+    "hash": "0x59979321",
+    "type": "Enum",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x5EBF7C8B",
+    "label": "Magic Bean patch planted: Lost Woods (by the Deku Theater)",
+    "category": "Magic beans",
+    "confidence": "likely",
+    "evidence": "Rekarina change log: planted 2026-11-21 01:03:09 in the Lost Woods (bean count 3->2); the maintainer recalls this was the patch by the Deku Theater. Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.006"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5EEA40A6",
+    "label": "Magic Bean patch planted: Zora's River (by the bean seller)",
+    "category": "Magic beans",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log: planted 2026-11-20 17:20 at Zora's River (bean count 1->0). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.001"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5FF7AA30",
+    "name": "Npc_SkullKid_Child_IsGetHeartPiece",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in LostWood) names this flag: Npc_SkullKid_Child_IsGetHeartPiece",
+    "drives": [
+      "heart_pieces.009"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x610EB13C",
+    "label": "Magic Bean patch planted: Lost Woods (by the Skull Kid)",
+    "category": "Magic beans",
+    "confidence": "likely",
+    "evidence": "Rekarina change log: planted 2026-11-21 01:00:57 in the Lost Woods (bean count 4->3); the maintainer recalls this was the patch by the Skull Kid. Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.005"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x6669C4EB",
+    "name": "FireTemple_GetSmallKey_03",
+    "type": "Bool",
+    "meaning": "owned: Small Key 3 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_3"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x6B8FC751",
+    "name": "DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in DeathMountainCrater) names this flag: DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
+    "drives": [
+      "heart_pieces.036"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7001F17C",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Chest heart piece. Snapshot 2026-11-11: Bool 0x7001F17C turned true the moment the chest was opened in Gerudo Valley (with IsGet.Obj_Heart_Piece and the heart-piece count 0->1); false in every earlier save, including a file that already had another heart piece.",
+    "drives": [
+      "heart_pieces.004"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x735B00F7",
+    "label": "Capacity.DekuNut",
+    "type": "Int",
+    "meaning": "Deku Nut capacity",
+    "confidence": "confirmed",
+    "evidence": "Separate unnamed Int key (0x735b00f7), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 20). The “clamped back to 20” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The nut bag’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
     "hash": "0x73736CDE",
     "label": "Current area number",
     "category": "Other (uncategorized)",
@@ -787,15 +453,436 @@
     ]
   },
   {
-    "hash": "0x37C3F735",
-    "label": "Previous area number",
-    "category": "Other (uncategorized)",
-    "type": "Int64",
-    "meaning": "set to the area you came from on each transition (-1 at load)",
+    "hash": "0x7627AABB",
+    "name": "HyruleField_Defeat_BigPoe_10",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0x7BA3C368",
+    "name": "FireTemple_GetSmallKey_08",
+    "type": "Bool",
+    "meaning": "owned: Small Key 8 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load).",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_8"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0x85D8113A",
+    "name": "KakarikoVillage_IsAfterSave_Npc_Hylia_025",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
+    "drives": [
+      "heart_pieces.020"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x8A46F40E",
+    "name": "HyruleField_Defeat_BigPoe_03",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0x8DC37AC6",
+    "name": "KakarikoVillage_GatheringTokenGold_GetReward40",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward40 (reward claimed)",
+    "drives": [
+      "skulltula_rewards.40_tokens_bombchus_20"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9086A22E",
+    "name": "KakarikoVillage_GatheringTokenGold_GetReward10",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward10 (reward claimed)",
+    "drives": [
+      "skulltula_rewards.10_tokens_adults_wallet"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x98CA7AAB",
+    "name": "InsideTheDekuTree_Heart_Container_Obtained",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Deku Tree Queen Gohma Heart\" has object id 17948245526767051747; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
+    "drives": [
+      "heart_containers.heart_container_gohma"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9A8C2AF8",
+    "name": "HyruleField_Defeat_BigPoe_09",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0xA666BAA8",
+    "name": "Npc_Hylia_001_IsGetHeartPiece",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: Npc_Hylia_001_IsGetHeartPiece",
+    "drives": [
+      "heart_pieces.001"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xACDFEFEF",
+    "name": "HyruleField_Defeat_BigPoe_01",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0xAD7A21CE",
+    "name": "Npc_Hylia_045_HasDived",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: Npc_Hylia_045_HasDived",
+    "drives": [
+      "heart_pieces.022"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xAE8CC742",
+    "label": "Capacity.DekuSeed",
+    "type": "Int",
+    "meaning": "Deku Seed capacity",
+    "confidence": "confirmed",
+    "evidence": "Separate unnamed Int key (0xae8cc742), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 30 on getting the slingshot; 40 with the second bullet bag). The “clamped back to 40” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The seed pouch’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xB00DEF69",
+    "name": "HyruleField_Defeat_BigPoe_02",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0xB0377637",
+    "label": "Magic Bean patch planted: Lake Hylia (by the laboratory)",
+    "category": "Magic beans",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log: planted 2026-11-20 18:22 at Lake Hylia (bean count 4->3). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.007"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xB5127E75",
+    "name": "GraveYard_DiggingHoleTour_Drop_HeartPiece",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Graveyard) names this flag: GraveYard_DiggingHoleTour_Drop_HeartPiece",
+    "drives": [
+      "heart_pieces.002"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xB55ACADD",
+    "label": "Magic Bean patch planted: Kokiri Forest (by the shop)",
+    "category": "Magic beans",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log: planted 2026-11-20 19:29 in Kokiri Forest (bean count 1->0). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.002"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xB65C3302",
+    "name": "HyruleField_Defeat_BigPoe_05",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0xBE0BE4F3",
+    "name": "FireTemple_GetSmallKey_05",
+    "type": "Bool",
+    "meaning": "owned: Small Key 5 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_5"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xC458F1EB",
+    "label": "LocationList",
+    "type": "String64Array",
+    "meaning": "where you are inside the stage, e.g. [\"HyruleField\",\"LakeHylia\"]",
+    "confidence": "confirmed",
+    "evidence": "Read live and from saves.",
     "usedBy": [
       "live"
+    ]
+  },
+  {
+    "hash": "0xCC535536",
+    "type": "UIntArray",
+    "meaning": "notes: Scarecrow's Song",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xCDCC9ADD",
+    "name": "KakarikoVillage_GatheringTokenGold_GetReward30",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward30 (reward claimed)",
+    "drives": [
+      "skulltula_rewards.30_tokens_giants_wallet"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xD457EE3A",
+    "label": "SunSongCount",
+    "type": "Int64",
+    "meaning": "goes up by one each time Sun's Song is played (cannot tell day from night)",
+    "confidence": "confirmed",
+    "evidence": "Watched over a whole game day.",
+    "usedBy": [
+      "live"
+    ]
+  },
+  {
+    "hash": "0xDC0010F6",
+    "name": "IsGet_SmallKey_GerudoFortress.SmallKey01",
+    "type": "Bool",
+    "meaning": "owned: Small Key 1 (Gerudo Fortress)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.gerudo_fortress_1"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xE0010A50",
+    "label": "Capacity.Wallet",
+    "type": "Int",
+    "meaning": "Wallet size",
+    "confidence": "confirmed",
+    "evidence": "Confirmed in game: writing this key live to 999, the user saw 99/999 in game. Separate unnamed Int key (0xe0010a50), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 500 for the adult wallet). The earlier “stayed /500” observation happened before this key was known — the large wallet’s IsGet/Pouch flags do nothing, even after save+reload.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xE0666ED7",
+    "name": "HyruleField_Defeat_BigPoe_08",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:big_poes"
+    ]
+  },
+  {
+    "hash": "0xE3C6E4A3",
+    "name": "KakarikoVillage_GatheringTokenGold_GetReward50",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
+    "drives": [
+      "heart_pieces.020",
+      "skulltula_rewards.50_tokens_piece_of_heart"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xE41E1597",
+    "name": "HyruleField_Enemy_Scrub_Business_HeartPiece_01",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: HyruleField_Enemy_Scrub_Business_HeartPiece_01",
+    "drives": [
+      "heart_pieces.034"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xE753508B",
+    "label": "Capacity.Bomb",
+    "type": "Int",
+    "meaning": "Bomb capacity",
+    "confidence": "confirmed",
+    "evidence": "Separate unnamed Int key (0xe753508b, from the GameDataList Struct section) set by the game when the bomb bag is obtained (Hookshot, 2026-11-18 confirmed). Bomb capacity = 20 in a real save with the small bomb bag. Written 30 live: bombchus then worked. Bombchus are capped by the BOMB capacity: count 50 dropped to 30 after one throw.",
+    "usedBy": [
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF2CEBA92",
+    "label": "Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)",
+    "category": "Magic beans",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log: planted 2026-11-21 01:04 on Death Mountain Trail (bean count 2->1). Each patch has its own unnamed Bool that turns true when a bean is planted there and stays true (true in all six of her current slots, false in a fresh save). The Gimmick_MagicBeanSoil_<area> flags are NOT planted state: they turn on when you enter the area and off when you leave.",
+    "drives": [
+      "magic_beans_planted",
+      "magic_beans_planted.004"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF37FA0B2",
+    "name": "FireTemple_GetSmallKey_06",
+    "type": "Bool",
+    "meaning": "owned: Small Key 6 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_6"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
+    ]
+  },
+  {
+    "hash": "0xF6544FD0",
+    "name": "FireTemple_GetSmallKey_02",
+    "type": "Bool",
+    "meaning": "owned: Small Key 2 (Fire Temple)",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
+    "drives": [
+      "room_keys.fire_temple_2"
+    ],
+    "usedBy": [
+      "checklist",
+      "grant"
     ]
   }
 ]

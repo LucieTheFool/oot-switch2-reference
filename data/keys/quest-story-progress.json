@@ -1,33 +1,54 @@
 [
   {
-    "hash": "0x8C5E9F84",
-    "name": "Step_GatheringTokenGold",
+    "hash": "0x118FF3F1",
+    "name": "Get_StoneOfWater_TalkedZoraAboutRutoLetter",
+    "category": "Quest / story progress",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (talked to the Zora about the Ruto letter). 2026-11-23 saves: the letter already picked up (Get_StoneOfWater_GetRutoLetter true) while this flag was still false, so it was not yet watched flipping. 2026-11-26 review: the talk flag reads false on the real Rekarina saves although Jabu-Jabu is done (all six slots: HavePlayedEvent.Get_StoneOfWater_JabuJabuEat true while Get_StoneOfWater_TalkedZoraAboutRutoLetter, Get_StoneOfWater_ReadRutoLetter and Get_StoneOfWater_TalkedKingZora are all false), so the row also accepts the Jabu-Jabu completion flag.",
+    "drives": [
+      "bottles.rutos_letter_shown"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x26A2E01C",
+    "name": "Step_SubEvent_GetSwordBigGoron",
     "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Quest step Step_GatheringTokenGold = Complete (steps: CollectToken → Finish → Complete); no separate 100-token flag in the save",
+    "evidence": "Quest step enum Step_SubEvent_GetSwordBigGoron = Complete (the game's own SubEvent_GetSwordBigGoron_IsCompleted_Exp expression is exactly this test)",
     "drives": [
-      "skulltula_rewards.100_tokens_gold_rupee_200_rupees_repeatable"
+      "side_quests.from_a_pocket_egg_comes"
     ],
     "usedBy": [
       "checklist"
     ]
   },
   {
-    "hash": "0x92431C55",
-    "name": "Step_Get_Epona",
+    "hash": "0x290A6222",
+    "name": "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped",
     "category": "Quest / story progress",
-    "area": "lon-lon",
-    "group": "Story steps (Step_*)",
-    "type": "Enum",
-    "confidence": "likely",
-    "evidence": "Quest step enum Step_Get_Epona = Complete (the game's own Get_Epona_IsCompleted_Exp expression is exactly this test)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "Rekarina save 2026-11-20 (all four guards beaten, Gerudo Membership Card received): DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief = 4 and GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped = 4, while the per-cell counters _02/_03/_04 stay 0 (the game counts all four guards on the first counter). The old rule needed all four per-cell counters, so it never ticked.",
     "drives": [
-      "side_quests.malons_friend"
+      "mini_bosses.gerudo_guards_carpenter_cells"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
@@ -36,6 +57,9 @@
     "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Quest step enum Step_Meet_GreatFairy = Complete (steps: GoToTopOfMountain → GoToFountain → GetFairyBreath → GoToHyruleCastle)",
     "drives": [
@@ -46,15 +70,18 @@
     ]
   },
   {
-    "hash": "0x9472302B",
-    "name": "Step_SubEvent_GetScarecrow",
+    "hash": "0x6E9B2539",
+    "name": "Step_SubEvent_GhostShop",
     "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Quest step enum Step_SubEvent_GetScarecrow = Complete (the game's own SubEvent_GetScarecrow_IsCompleted_Exp expression is exactly this test)",
+    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot): the Poe Collector's bottle is given when quest SubEvent_GhostShop completes (five Big Poes in the remake); its saved step is Step_SubEvent_GhostShop.",
     "drives": [
-      "side_quests.stir_the_scarecrows_soul"
+      "bottles.poe_collector_bottle"
     ],
     "usedBy": [
       "checklist"
@@ -75,31 +102,71 @@
     ]
   },
   {
-    "hash": "0x26A2E01C",
-    "name": "Step_SubEvent_GetSwordBigGoron",
+    "hash": "0x7D3ACD77",
+    "name": "IsAfterSell_Mask_Bunny",
     "category": "Quest / story progress",
-    "area": "goron-city",
+    "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (IsAfterSell_Mask_Bunny = after the Bunny Hood was sold). 2026-11-23 saves: true together with Bunny StockNum 0, Mask of Truth held and Step_SubEvent_MaskSalesman == Complete; the sale moment was not in a diff at hand.",
+    "drives": [
+      "masks.bunny_hood_sold"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x8C5E9F84",
+    "name": "Step_GatheringTokenGold",
+    "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Quest step enum Step_SubEvent_GetSwordBigGoron = Complete (the game's own SubEvent_GetSwordBigGoron_IsCompleted_Exp expression is exactly this test)",
+    "evidence": "Quest step Step_GatheringTokenGold = Complete (steps: CollectToken → Finish → Complete); no separate 100-token flag in the save",
     "drives": [
-      "side_quests.from_a_pocket_egg_comes"
+      "skulltula_rewards.100_tokens_gold_rupee_200_rupees_repeatable"
     ],
     "usedBy": [
       "checklist"
     ]
   },
   {
-    "hash": "0x6E9B2539",
-    "name": "Step_SubEvent_GhostShop",
+    "hash": "0x92431C55",
+    "name": "Step_Get_Epona",
     "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot): the Poe Collector's bottle is given when quest SubEvent_GhostShop completes (five Big Poes in the remake); its saved step is Step_SubEvent_GhostShop.",
+    "evidence": "Quest step enum Step_Get_Epona = Complete (the game's own Get_Epona_IsCompleted_Exp expression is exactly this test)",
     "drives": [
-      "bottles.poe_collector_bottle"
+      "side_quests.malons_friend"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x9472302B",
+    "name": "Step_SubEvent_GetScarecrow",
+    "category": "Quest / story progress",
+    "group": "Story steps (Step_*)",
+    "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Quest step enum Step_SubEvent_GetScarecrow = Complete (the game's own SubEvent_GetScarecrow_IsCompleted_Exp expression is exactly this test)",
+    "drives": [
+      "side_quests.stir_the_scarecrows_soul"
     ],
     "usedBy": [
       "checklist"
@@ -111,6 +178,9 @@
     "category": "Quest / story progress",
     "group": "Story steps (Step_*)",
     "type": "Enum",
+    "default": 1471695344,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Quest step enum Step_SubEvent_MaskSalesman = Complete (the game's own SubEvent_MaskSalesman_IsCompleted_Exp expression is exactly this test)",
     "drives": [
@@ -125,6 +195,9 @@
     "name": "SubEvent_FindRichard_GetHeartPiece",
     "category": "Quest / story progress",
     "type": "Bool",
+    "default": false,
+    "resetType": "on_new_game",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Market) names this flag: SubEvent_FindRichard_GetHeartPiece",
     "drives": [
@@ -132,45 +205,6 @@
     ],
     "usedBy": [
       "checklist"
-    ]
-  },
-  {
-    "hash": "0x7D3ACD77",
-    "name": "IsAfterSell_Mask_Bunny",
-    "category": "Quest / story progress",
-    "confidence": "likely",
-    "evidence": "Flag name from the game files (IsAfterSell_Mask_Bunny = after the Bunny Hood was sold). 2026-11-23 saves: true together with Bunny StockNum 0, Mask of Truth held and Step_SubEvent_MaskSalesman == Complete; the sale moment was not in a diff at hand.",
-    "drives": [
-      "masks.bunny_hood_sold"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x118FF3F1",
-    "name": "Get_StoneOfWater_TalkedZoraAboutRutoLetter",
-    "category": "Quest / story progress",
-    "confidence": "likely",
-    "evidence": "Flag name from the game files (talked to the Zora about the Ruto letter). 2026-11-23 saves: the letter already picked up (Get_StoneOfWater_GetRutoLetter true) while this flag was still false, so it was not yet watched flipping. 2026-11-26 review: the talk flag reads false on the real Rekarina saves although Jabu-Jabu is done (all six slots: HavePlayedEvent.Get_StoneOfWater_JabuJabuEat true while Get_StoneOfWater_TalkedZoraAboutRutoLetter, Get_StoneOfWater_ReadRutoLetter and Get_StoneOfWater_TalkedKingZora are all false), so the row also accepts the Jabu-Jabu completion flag.",
-    "drives": [
-      "bottles.rutos_letter_shown"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x290A6222",
-    "name": "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped",
-    "category": "Quest / story progress",
-    "confidence": "confirmed",
-    "evidence": "Rekarina save 2026-11-20 (all four guards beaten, Gerudo Membership Card received): DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief = 4 and GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped = 4, while the per-cell counters _02/_03/_04 stay 0 (the game counts all four guards on the first counter). The old rule needed all four per-cell counters, so it never ticked.",
-    "drives": [
-      "mini_bosses.gerudo_guards_carpenter_cells"
-    ],
-    "usedBy": [
-      "tracker"
     ]
   }
 ]

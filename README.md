@@ -6,7 +6,7 @@ mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi po
 Everything here was found by observing saves and the running game, not decompiled.
 Facts taken from other sources are CC-licensed and cited where they appear.
 
-Counts: 404 identified keys, 122 64-bit keys, 6 game processes, 58 stages.
+Counts: 966 identified keys, 122 64-bit keys, 6 game processes, 58 stages.
 
 Grant recipes (the exact writes that give each item) and per-location checklist
 recipes are specific to one project and live in

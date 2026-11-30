@@ -1,60 +1,200 @@
 [
   {
-    "hash": "0x5E1801C3",
-    "name": "DefeatedEnemyNum.Enemy_DeadHand",
+    "hash": "0x04BF3D6D",
+    "name": "DefeatedEnemyNum.Enemy_Freezard",
     "category": "Enemies defeated (count)",
-    "area": "well",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "mini_bosses.dead_hand"
+      "hall_of_fallen_foes.freezard"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x054E22F4",
+    "name": "DefeatedEnemyNum.Npc_SkullChild_001",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x080C4764",
+    "name": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "usedBy": [
+      "recipe-candidate:gold_skulltulas"
+    ]
+  },
+  {
+    "hash": "0x0882BFEE",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Green",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.green_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x098213C6",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Red",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.red_bubble"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x0A3E937D",
+    "name": "DefeatedEnemyNum.Enemy_FlyingPot_IceCavern",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x0EFF5B34",
+    "name": "DefeatedEnemyNum.Enemy_Guay_Fixed",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x0F8FA7FD",
+    "name": "DefeatedEnemyNum.Npc_SkullChild_003",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x122414F6",
+    "name": "DefeatedEnemyNum.Enemy_Tailpasaran",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x1381A973",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter for Meg, the last Poe Sister",
+    "drives": [
+      "mini_bosses.poe_sisters"
     ],
     "usedBy": [
       "checklist"
     ]
   },
   {
-    "hash": "0x725379E3",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Barinade",
+    "hash": "0x14EFBAF2",
+    "name": "DefeatedEnemyNum.Enemy_Tentacle_Red",
     "category": "Enemies defeated (count)",
-    "area": "jabu",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x16FA66F9",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Business",
+    "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Barinade ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.barinade",
-      "heart_containers.heart_container_barinade"
+      "hall_of_fallen_foes.business_scrub"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0xB4396BB4",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo",
+    "hash": "0x1BB635CC",
+    "name": "DefeatedEnemyNum.Enemy_Shabom_BigOctoChild",
     "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
-    "drives": [
-      "bosses.bongo",
-      "heart_containers.heart_container_bongo"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
   },
   {
     "hash": "0x1DA458D0",
     "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo",
     "category": "Enemies defeated (count)",
-    "area": "dodongo",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
     "drives": [
@@ -66,247 +206,162 @@
     ]
   },
   {
-    "hash": "0x6D834709",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon",
+    "hash": "0x1F6CC8EC",
+    "name": "DefeatedEnemyNum.Enemy_Anubis",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.ganon",
-      "dungeons.ganons_castle"
+      "hall_of_fallen_foes.anubis"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0xE349F29F",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf",
+    "hash": "0x2934EBCD",
+    "name": "DefeatedEnemyNum.Enemy_Guay_Boss",
     "category": "Enemies defeated (count)",
-    "area": "ganon-castle",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x2BF40C25",
+    "name": "DefeatedEnemyNum.Enemy_BabyDodongo",
+    "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.ganondorf"
+      "hall_of_fallen_foes.dodongo_baby"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0xEE850AD3",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma",
+    "hash": "0x2D66B94D",
+    "name": "DefeatedEnemyNum.Enemy_Guay",
     "category": "Enemies defeated (count)",
-    "area": "deku-tree",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Gohma ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.gohma"
+      "hall_of_fallen_foes.guay"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0x88461890",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Morpha",
+    "hash": "0x2EC2638C",
+    "name": "DefeatedEnemyNum.Enemy_Guay_Flock",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x2F78F392",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_White",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Morpha ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.morpha",
-      "heart_containers.heart_container_morpha"
+      "hall_of_fallen_foes.white_bubble"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0xC9175B2A",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon",
+    "hash": "0x33B0077E",
+    "name": "DefeatedEnemyNum.Enemy_Stalfos_AlwaysRespawn",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x361B83AD",
+    "name": "DefeatedEnemyNum.Enemy_Stalchild",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.phantom_ganon",
-      "heart_containers.heart_container_phantom_ganon"
+      "hall_of_fallen_foes.stalchild"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0x76EB9D9E",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova",
+    "hash": "0x3874FCC4",
+    "name": "DefeatedEnemyNum.Enemy_Biri",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "bosses.twinrova",
-      "heart_containers.heart_container_twinrova"
+      "hall_of_fallen_foes.biri"
     ],
     "usedBy": [
-      "checklist"
+      "tracker"
     ]
   },
   {
-    "hash": "0xF6BBB871",
-    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia",
+    "hash": "0x38B6203F",
+    "name": "DefeatedEnemyNum.Enemy_Wolfos_White",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "evidence": "Kill counter (IceCavern_Room04_WhiteWolfos_Appear also exists)",
     "drives": [
-      "bosses.volvagia",
-      "heart_containers.heart_container_volvagia"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x41670C47",
-    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Black",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
-    "drives": [
-      "mini_bosses.iron_knuckle"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xBABAA2D1",
-    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
-    "drives": [
-      "mini_bosses.iron_knuckle"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x7E07F076",
-    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_White",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
-    "drives": [
-      "mini_bosses.iron_knuckle"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x4F344BA7",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter",
-    "drives": [
-      "mini_bosses.big_octo"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x892D68DE",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_DarkLink",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter",
-    "drives": [
-      "mini_bosses.dark_link"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x8829B312",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter",
-    "drives": [
-      "mini_bosses.flare_dancer"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x9C1A3136",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "All four carpenter-cell guard counters",
-    "drives": [
-      "mini_bosses.gerudo_guards_carpenter_cells"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x5BAD7333",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_02",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "All four carpenter-cell guard counters",
-    "drives": [
-      "mini_bosses.gerudo_guards_carpenter_cells"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0xBB39C40A",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_03",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "All four carpenter-cell guard counters",
-    "drives": [
-      "mini_bosses.gerudo_guards_carpenter_cells"
+      "mini_bosses.white_wolfos"
     ],
     "usedBy": [
       "checklist"
@@ -318,6 +373,793 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x39F1A0FD",
+    "name": "DefeatedEnemyNum.Enemy_Beamos_For_High_Place",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x3FC1CE29",
+    "name": "DefeatedEnemyNum.Enemy_LikeLike",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.like_like"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x40E20D5F",
+    "name": "DefeatedEnemyNum.Enemy_Tektite_Blue",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.tektite_blue"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x41670C47",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Black",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x465E1A54",
+    "name": "DefeatedEnemyNum.Enemy_Stinger_UnderWater",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x4675978D",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Flat",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.flat_the_younger"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4735EF69",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.poe_field"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x49B2B9DB",
+    "name": "DefeatedEnemyNum.Enemy_Floormaster",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.floormaster"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4A37FB5D",
+    "name": "DefeatedEnemyNum.Enemy_Dekubaba",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.deku_baba"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x4F344BA7",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.big_octo"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5302C191",
+    "name": "DefeatedEnemyNum.Dm_Enemy_DungeonBoss_Volvagia",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x55D0A7A2",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.big_poe"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x56AA5977",
+    "name": "DefeatedEnemyNum.Enemy_SkullKid",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.skull_kid"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5BAD7333",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_02",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5DC62B78",
+    "name": "DefeatedEnemyNum.Enemy_Gibdo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.gibdo"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5E1801C3",
+    "name": "DefeatedEnemyNum.Enemy_DeadHand",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.dead_hand"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x5E40B3FB",
+    "name": "DefeatedEnemyNum.Enemy_ReDead",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.redead"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5E838E7D",
+    "name": "DefeatedEnemyNum.Enemy_Dodongo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x5ED9D3A0",
+    "name": "DefeatedEnemyNum.Enemy_Leever",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.leever"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x623C3437",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Business_Seed",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x628BE485",
+    "name": "DefeatedEnemyNum.Enemy_Dekubaba_Withered",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x62BB9E32",
+    "name": "DefeatedEnemyNum.Enemy_Leever_Fixed",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x636C7647",
+    "name": "DefeatedEnemyNum.Enemy_Floormaster_Truth",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x641E0375",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon_SecondHalfBattle",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x69F24E56",
+    "name": "DefeatedEnemyNum.Npc_SkullChild_005",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x6A7C6C29",
+    "name": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.peahat_larva"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x6CE6DACD",
+    "name": "DefeatedEnemyNum.Enemy_FlyingPot_ShadowTemple",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x6D834709",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.ganon",
+      "dungeons.ganons_castle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x6DA4B720",
+    "name": "DefeatedEnemyNum.Enemy_Stalchild_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x725379E3",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Barinade",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Barinade ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.barinade",
+      "heart_containers.heart_container_barinade"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x75F18C8F",
+    "name": "DefeatedEnemyNum.Enemy_Tentacle_Green",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x76EB9D9E",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.twinrova",
+      "heart_containers.heart_container_twinrova"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x79ACD153",
+    "name": "DefeatedEnemyNum.Enemy_Tentacle_Blue",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x7C087199",
+    "name": "DefeatedEnemyNum.Enemy_CrazyFloorTile",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x7E07F076",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_White",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x7FA0D226",
+    "name": "DefeatedEnemyNum.Enemy_Moblin_Club",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter for the club-wielding Moblin (the Sacred Forest Meadow giant)",
+    "drives": [
+      "mini_bosses.great_moblin"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x826845E7",
+    "name": "DefeatedEnemyNum.Enemy_Amos_AlwaysRespawn",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x829AC371",
+    "name": "DefeatedEnemyNum.Enemy_Poe_SistersBase",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x870DEA86",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma_Egg",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x8829B312",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.flare_dancer"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x88461890",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Morpha",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Morpha ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.morpha",
+      "heart_containers.heart_container_morpha"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x892D68DE",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_DarkLink",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter",
+    "drives": [
+      "mini_bosses.dark_link"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0x89AFD37A",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Base",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x8B5B9983",
+    "name": "DefeatedEnemyNum.Enemy_Stalfos_Weak",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x8B842556",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Lizalfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x8E7FA890",
+    "name": "DefeatedEnemyNum.Enemy_Wolfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.wolfos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x8EB2B81D",
+    "name": "DefeatedEnemyNum.Enemy_ReDead_AlwaysRespawn",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x8FA73A19",
+    "name": "DefeatedEnemyNum.Enemy_ReDead_ClimaxOnly",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0x95276133",
+    "name": "DefeatedEnemyNum.Enemy_Peahat",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.peahat"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x96751A0D",
+    "name": "DefeatedEnemyNum.Enemy_Lizalfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be Enemy_Lizalfos or Enemy_MiddleBoss_Lizalfos",
+    "drives": [
+      "hall_of_fallen_foes.lizalfos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x9C1A3136",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "All four carpenter-cell guard counters",
     "drives": [
@@ -333,6 +1175,9 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "Kill counter",
     "drives": [
@@ -343,235 +1188,18 @@
     ]
   },
   {
-    "hash": "0x1381A973",
-    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg",
+    "hash": "0xA6CB460A",
+    "name": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter for Meg, the last Poe Sister",
-    "drives": [
-      "mini_bosses.poe_sisters"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x7FA0D226",
-    "name": "DefeatedEnemyNum.Enemy_Moblin_Club",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter for the club-wielding Moblin (the Sacred Forest Meadow giant)",
-    "drives": [
-      "mini_bosses.great_moblin"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x080C4764",
-    "name": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "usedBy": [
-      "recipe-candidate:gold_skulltulas"
-    ]
-  },
-  {
-    "hash": "0x38B6203F",
-    "name": "DefeatedEnemyNum.Enemy_Wolfos_White",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "Kill counter (IceCavern_Room04_WhiteWolfos_Appear also exists)",
-    "drives": [
-      "mini_bosses.white_wolfos"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
-    "hash": "0x56AA5977",
-    "name": "DefeatedEnemyNum.Enemy_SkullKid",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.skull_kid"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xAE3DDB40",
-    "name": "DefeatedEnemyNum.Enemy_Scrub_Deku",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.deku_scrub"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC9FDD347",
-    "name": "DefeatedEnemyNum.Enemy_Gohma_Larva",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.gohma_larva"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xD1B8C5CD",
-    "name": "DefeatedEnemyNum.Enemy_Scrub_Mad",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.mad_scrub"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x4A37FB5D",
-    "name": "DefeatedEnemyNum.Enemy_Dekubaba",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.deku_baba"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x49B2B9DB",
-    "name": "DefeatedEnemyNum.Enemy_Floormaster",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.floormaster"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xD6A7672B",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Joelle",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "DefeatedEnemyNum counter >= 1. Note: Jo appears to match Joelle in the key name list",
-    "drives": [
-      "hall_of_fallen_foes.jo_second_born"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xE4E1E1A1",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Beth",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.beth_third_born"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xF0AD6EBF",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Amy",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.amy_fourth_born"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC5FBBDAA",
-    "name": "DefeatedEnemyNum.Enemy_Wallmaster",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.wallmaster"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x8E7FA890",
-    "name": "DefeatedEnemyNum.Enemy_Wolfos",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.wolfos"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC102B496",
-    "name": "DefeatedEnemyNum.Enemy_Stalfos",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "DefeatedEnemyNum counter >= 1. Note: Warrior and Knight variants may share the same counter",
-    "drives": [
-      "hall_of_fallen_foes.stalfos_knight",
-      "hall_of_fallen_foes.stalfos_warrior"
+      "hall_of_fallen_foes.false_door_spirit"
     ],
     "usedBy": [
       "tracker"
@@ -583,100 +1211,13 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "DefeatedEnemyNum counter >= 1 (single statue for both colors per DreamWorldPlate_Enemy_Octorok)",
     "drives": [
       "hall_of_fallen_foes.octorok"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xAD0C0B76",
-    "name": "DefeatedEnemyNum.Enemy_Tektite_Red",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.tektite_red"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x2BF40C25",
-    "name": "DefeatedEnemyNum.Enemy_BabyDodongo",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.dodongo_baby"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xF7CEFBF2",
-    "name": "DefeatedEnemyNum.Enemy_Beamos",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.beamos"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xFE25DFF2",
-    "name": "DefeatedEnemyNum.Enemy_Amos",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.armos"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xEE50ECB3",
-    "name": "DefeatedEnemyNum.Enemy_Keese_Fire",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.fire_keese"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x96751A0D",
-    "name": "DefeatedEnemyNum.Enemy_Lizalfos",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be Enemy_Lizalfos or Enemy_MiddleBoss_Lizalfos",
-    "drives": [
-      "hall_of_fallen_foes.lizalfos"
     ],
     "usedBy": [
       "tracker"
@@ -688,70 +1229,13 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
       "hall_of_fallen_foes.torch_slug"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x098213C6",
-    "name": "DefeatedEnemyNum.Enemy_Bubble_Red",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.red_bubble"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xDCB9F374",
-    "name": "DefeatedEnemyNum.Enemy_TrickyDoor",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "guess",
-    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be TrickyDoor or variant-specific",
-    "drives": [
-      "hall_of_fallen_foes.false_door_fire"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x40E20D5F",
-    "name": "DefeatedEnemyNum.Enemy_Tektite_Blue",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.tektite_blue"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x3874FCC4",
-    "name": "DefeatedEnemyNum.Enemy_Biri",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.biri"
     ],
     "usedBy": [
       "tracker"
@@ -763,10 +1247,31 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
       "hall_of_fallen_foes.bari"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xAD0C0B76",
+    "name": "DefeatedEnemyNum.Enemy_Tektite_Red",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.tektite_red"
     ],
     "usedBy": [
       "tracker"
@@ -778,6 +1283,9 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
@@ -788,285 +1296,18 @@
     ]
   },
   {
-    "hash": "0xD48AE7E8",
-    "name": "DefeatedEnemyNum.Enemy_ShellBlade",
+    "hash": "0xAE3DDB40",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Deku",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.shellblade"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC8660894",
-    "name": "DefeatedEnemyNum.Enemy_Spike",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.spike"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x04BF3D6D",
-    "name": "DefeatedEnemyNum.Enemy_Freezard",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.freezard"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xB39575EE",
-    "name": "DefeatedEnemyNum.Enemy_Keese_Ice",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.ice_keese"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xE62BE826",
-    "name": "DefeatedEnemyNum.Enemy_FlyingPot",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "likely",
-    "evidence": "DefeatedEnemyNum counter >= 1. Note: Multiple variants exist in the key name list",
-    "drives": [
-      "hall_of_fallen_foes.flying_pot"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x2D66B94D",
-    "name": "DefeatedEnemyNum.Enemy_Guay",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.guay"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x0882BFEE",
-    "name": "DefeatedEnemyNum.Enemy_Bubble_Green",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.green_bubble"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x5ED9D3A0",
-    "name": "DefeatedEnemyNum.Enemy_Leever",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.leever"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xF21B25E2",
-    "name": "DefeatedEnemyNum.Enemy_Leever_Big",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.leever_big"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x2F78F392",
-    "name": "DefeatedEnemyNum.Enemy_Bubble_White",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.white_bubble"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x3FC1CE29",
-    "name": "DefeatedEnemyNum.Enemy_LikeLike",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.like_like"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x1F6CC8EC",
-    "name": "DefeatedEnemyNum.Enemy_Anubis",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.anubis"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xA6CB460A",
-    "name": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.false_door_spirit"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x5E40B3FB",
-    "name": "DefeatedEnemyNum.Enemy_ReDead",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.redead"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xBC42404C",
-    "name": "DefeatedEnemyNum.Enemy_Keese",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.keese"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xBB6515FD",
-    "name": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.green_bubble_large"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC08A0BD6",
-    "name": "DefeatedEnemyNum.Enemy_Bubble_Blue",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.blue_bubble"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0x5DC62B78",
-    "name": "DefeatedEnemyNum.Enemy_Gibdo",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.gibdo"
-    ],
-    "usedBy": [
-      "tracker"
-    ]
-  },
-  {
-    "hash": "0xC263500C",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Sharp",
-    "category": "Enemies defeated (count)",
-    "group": "Enemy defeats (DefeatedEnemyNum*)",
-    "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
-    "drives": [
-      "hall_of_fallen_foes.sharp_the_elder"
+      "hall_of_fallen_foes.deku_scrub"
     ],
     "usedBy": [
       "tracker"
@@ -1078,6 +1319,9 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
     "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be base Poe or a variant",
     "drives": [
@@ -1088,120 +1332,441 @@
     ]
   },
   {
-    "hash": "0x55D0A7A2",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Big",
+    "hash": "0xB39575EE",
+    "name": "DefeatedEnemyNum.Enemy_Keese_Ice",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.big_poe"
+      "hall_of_fallen_foes.ice_keese"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0x4735EF69",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+    "hash": "0xB4396BB4",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.bongo",
+      "heart_containers.heart_container_bongo"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xB52088AB",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Koume",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xB6362534",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Deku_Brothers",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xB7568EAA",
+    "name": "DefeatedEnemyNum.Enemy_Stalfos_ForChild",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xBABAA2D1",
+    "name": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Any of the game's three plain Iron Knuckle kill counters (Silver, Black, White); Nabooru's has its own. Whichever colour the Spirit Temple's is, defeating one counts.",
+    "drives": [
+      "mini_bosses.iron_knuckle"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xBB39C40A",
+    "name": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief_03",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "All four carpenter-cell guard counters",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xBB6515FD",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.poe_field"
+      "hall_of_fallen_foes.green_bubble_large"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0x4675978D",
-    "name": "DefeatedEnemyNum.Enemy_Poe_Flat",
+    "hash": "0xBBA195C3",
+    "name": "DefeatedEnemyNum.Npc_SkullChild_002",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xBC42404C",
+    "name": "DefeatedEnemyNum.Enemy_Keese",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.flat_the_younger"
+      "hall_of_fallen_foes.keese"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0x6A7C6C29",
-    "name": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+    "hash": "0xBEDBA038",
+    "name": "DefeatedEnemyNum.Enemy_Keese_Truth",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xC054BCF9",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Kotake",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xC08A0BD6",
+    "name": "DefeatedEnemyNum.Enemy_Bubble_Blue",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.peahat_larva"
+      "hall_of_fallen_foes.blue_bubble"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0x95276133",
-    "name": "DefeatedEnemyNum.Enemy_Peahat",
+    "hash": "0xC102B496",
+    "name": "DefeatedEnemyNum.Enemy_Stalfos",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Warrior and Knight variants may share the same counter",
     "drives": [
-      "hall_of_fallen_foes.peahat"
+      "hall_of_fallen_foes.stalfos_knight",
+      "hall_of_fallen_foes.stalfos_warrior"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0xDEF6E001",
-    "name": "DefeatedEnemyNum.Enemy_Moblin",
+    "hash": "0xC263500C",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Sharp",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.moblin"
+      "hall_of_fallen_foes.sharp_the_elder"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0x16FA66F9",
-    "name": "DefeatedEnemyNum.Enemy_Scrub_Business",
+    "hash": "0xC5FBBDAA",
+    "name": "DefeatedEnemyNum.Enemy_Wallmaster",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.business_scrub"
+      "hall_of_fallen_foes.wallmaster"
     ],
     "usedBy": [
       "tracker"
     ]
   },
   {
-    "hash": "0xF061F15C",
-    "name": "DefeatedEnemyNum.Enemy_Skullwalltula",
+    "hash": "0xC8660894",
+    "name": "DefeatedEnemyNum.Enemy_Spike",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.skullwalltula"
+      "hall_of_fallen_foes.spike"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xC9175B2A",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.phantom_ganon",
+      "heart_containers.heart_container_phantom_ganon"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xC9FDD347",
+    "name": "DefeatedEnemyNum.Enemy_Gohma_Larva",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.gohma_larva"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xCA089568",
+    "name": "DefeatedEnemyNum.Enemy_FlyingPot_SpiritTemple",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xCD62FB52",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xD0E32092",
+    "name": "DefeatedEnemyNum.Enemy_Peahat_Larva_Independent",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xD1B8C5CD",
+    "name": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.mad_scrub"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xD2488E9B",
+    "name": "DefeatedEnemyNum.Npc_SkullChild_004",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xD48AE7E8",
+    "name": "DefeatedEnemyNum.Enemy_ShellBlade",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.shellblade"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xD6A7672B",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Joelle",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Jo appears to match Joelle in the key name list",
+    "drives": [
+      "hall_of_fallen_foes.jo_second_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xDB58CC69",
+    "name": "DefeatedEnemyNum.Enemy_Peahat_AircraftCarrier",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xDCB9F374",
+    "name": "DefeatedEnemyNum.Enemy_TrickyDoor",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "guess",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Could be TrickyDoor or variant-specific",
+    "drives": [
+      "hall_of_fallen_foes.false_door_fire"
     ],
     "usedBy": [
       "tracker"
@@ -1213,6 +1778,9 @@
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
@@ -1223,18 +1791,316 @@
     ]
   },
   {
-    "hash": "0x361B83AD",
-    "name": "DefeatedEnemyNum.Enemy_Stalchild",
+    "hash": "0xDE2C6037",
+    "name": "DefeatedEnemyNum.Npc_Hylia_MSP_Default",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xDEF6E001",
+    "name": "DefeatedEnemyNum.Enemy_Moblin",
     "category": "Enemies defeated (count)",
     "group": "Enemy defeats (DefeatedEnemyNum*)",
     "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "DefeatedEnemyNum counter >= 1",
     "drives": [
-      "hall_of_fallen_foes.stalchild"
+      "hall_of_fallen_foes.moblin"
     ],
     "usedBy": [
       "tracker"
     ]
+  },
+  {
+    "hash": "0xE349F29F",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.ganondorf"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xE489EB00",
+    "name": "DefeatedEnemyNum.Enemy_Shabom",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xE4E1E1A1",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Beth",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.beth_third_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xE5BCB450",
+    "name": "DefeatedEnemyNum.Enemy_Shabom_AlwaysRespawn",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xE62BE826",
+    "name": "DefeatedEnemyNum.Enemy_FlyingPot",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "DefeatedEnemyNum counter >= 1. Note: Multiple variants exist in the key name list",
+    "drives": [
+      "hall_of_fallen_foes.flying_pot"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xE8956295",
+    "name": "DefeatedEnemyNum.Enemy_Skulltula_Truth",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xEE50ECB3",
+    "name": "DefeatedEnemyNum.Enemy_Keese_Fire",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.fire_keese"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xEE850AD3",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Gohma ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.gohma"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xF061F15C",
+    "name": "DefeatedEnemyNum.Enemy_Skullwalltula",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.skullwalltula"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF0AD6EBF",
+    "name": "DefeatedEnemyNum.Enemy_Poe_Amy",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.amy_fourth_born"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF21B25E2",
+    "name": "DefeatedEnemyNum.Enemy_Leever_Big",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.leever_big"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xF6BBB871",
+    "name": "DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "drives": [
+      "bosses.volvagia",
+      "heart_containers.heart_container_volvagia"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  },
+  {
+    "hash": "0xF7CEFBF2",
+    "name": "DefeatedEnemyNum.Enemy_Beamos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.beamos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xFDF2E83E",
+    "name": "DefeatedEnemyNum.Enemy_Gohma_Egg",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xFE25DFF2",
+    "name": "DefeatedEnemyNum.Enemy_Amos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeats (DefeatedEnemyNum*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "confirmed",
+    "evidence": "DefeatedEnemyNum counter >= 1",
+    "drives": [
+      "hall_of_fallen_foes.armos"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xFE5931A5",
+    "name": "DefeatedEnemyNum.Npc_SkullDad",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xFE8353AF",
+    "name": "DefeatedEnemyNum.Enemy_Dinolfos",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
+  },
+  {
+    "hash": "0xFFCB924E",
+    "name": "DefeatedEnemyNum.Enemy_Freezard_Fixed",
+    "category": "Enemies defeated (count)",
+    "group": "Enemy defeat counters (DefeatedEnemyNum.*)",
+    "type": "Int",
+    "default": 0,
+    "resetType": "type24",
+    "saveFile": 0,
+    "confidence": "likely",
+    "evidence": "GameDataList entry type=Int, default=0, reset=24, saveFile=0"
   }
 ]
