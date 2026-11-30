@@ -1,5 +1,7 @@
 ## Areas
 
+The full scene table (80 stages), area numbers and dungeon rooms are in [rooms.md](rooms.md).
+
 Current stage: String64 key 0x1D6189DA; position inside the stage: String64Array key 0xC458F1EB. Era-dependent stages are the base name + "_Child" or "_Adult"; era-independent stages use the bare base name.
 
 | Stage id | Name | Status |

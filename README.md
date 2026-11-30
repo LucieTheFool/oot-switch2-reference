@@ -6,7 +6,7 @@ mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi po
 Everything here was found by observing saves and the running game, not decompiled.
 Facts taken from other sources are CC-licensed and cited where they appear.
 
-Counts: 966 identified keys, 122 64-bit keys, 6 game processes, 58 stages.
+Counts: 966 identified keys, 122 64-bit keys, 6 game processes, 80 stages, 12 dungeons with 274 rooms.
 
 Grant recipes (the exact writes that give each item) and per-location checklist
 recipes are specific to one project and live in
@@ -24,6 +24,7 @@ recipes are specific to one project and live in
 | Allowed values of every Enum key (144 keys: bottles, steps, options, UI, appearance) and the equipment text ids | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |
 | Items, pouch contents and equipment: row names, key names, capacity steps, slots, amiibo masks | [docs/items.md](docs/items.md) · [data/items.json](data/items.json) |
 | Stage ids, area groups, sub-locations | [docs/areas.md](docs/areas.md) · [data/areas.json](data/areas.json) · flag groups in [data/flag-groups.json](data/flag-groups.json) |
+| Every stage id with its area number, rooms per dungeon (with their chests, Skulltulas and named room keys), and how the minimap is picked | [docs/rooms.md](docs/rooms.md) · [data/areas.json](data/areas.json) |
 | The adult/child stage-name vocabulary and alias table | [docs/area-names.md](docs/area-names.md) |
 | Zelda Notes medal counters and Hall of the Fallen Foes keys | [docs/achievements.md](docs/achievements.md) · [data/achievements.json](data/achievements.json) |
 
