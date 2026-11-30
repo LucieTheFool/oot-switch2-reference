@@ -19,35 +19,111 @@
         "hash": "0x7F4CE38D"
       }
     ],
-    "bool64bitKey": "Placed-object flags (Skulltulas, some heart pieces, chests) use 64-bit keys that are not a hash of a known name; they are listed raw in keys64. Some objects keep a second key for the other age (key xor 2, unverified)."
+    "bool64bitKey": "Placed-object flags (Skulltulas, some heart pieces, chests) use 64-bit keys that are not a hash of a known name; they are listed raw in keys64. Some objects keep a second key for the other age (key xor 2, unverified).",
+    "fileKindHashes": {
+      "Game": "0xA3DB7114",
+      "Option": "0xA60BA395",
+      "Caption": "0x26F3523B",
+      "Account": "0xBE9F04BD"
+    },
+    "fileKindNote": "murmur3 of the file-kind name; equals the data list metadata hash of each save file and the hash of the one Bool64bitKey record in that file (progress.sav = Game).",
+    "extraExamples": [
+      {
+        "name": "Normal",
+        "hash": "0x390B012D"
+      },
+      {
+        "name": "CaptionData.Date.Year",
+        "hash": "0x9811A3F7"
+      }
+    ]
+  },
+  "gameDataList": {
+    "revision": 110,
+    "formatVersion": 1,
+    "files": [
+      {
+        "index": 0,
+        "path": "slot_%02d/progress.sav",
+        "kind": "Game",
+        "typeHash": "0xA3DB7114",
+        "dataStart": 95704,
+        "maxSize": 703884,
+        "keysSaved": 11925,
+        "bool64KeySpace": 11657
+      },
+      {
+        "index": 1,
+        "path": "option.sav",
+        "kind": "Option",
+        "typeHash": "0xA60BA395",
+        "dataStart": 672,
+        "maxSize": 44660,
+        "keysSaved": 46,
+        "bool64KeySpace": 0
+      },
+      {
+        "index": 2,
+        "path": "slot_%02d/caption.sav",
+        "kind": "Caption",
+        "typeHash": "0x26F3523B",
+        "dataStart": 672,
+        "maxSize": 42356,
+        "keysSaved": 46,
+        "bool64KeySpace": 0
+      },
+      {
+        "index": 3,
+        "path": "account.sav",
+        "kind": "Account",
+        "typeHash": "0xBE9F04BD",
+        "dataStart": 320,
+        "maxSize": 320,
+        "keysSaved": 2,
+        "bool64KeySpace": 0
+      }
+    ],
+    "allDataSaveOffset": 106216,
+    "allDataSaveSize": 842876,
+    "confidence": "confirmed",
+    "evidence": "GameDataList metadata read directly; dataStart equals header field 0x08 in all 28 saves; every save is no larger than maxSize; each typeHash is murmur3 of its kind name.",
+    "note": "maxSize looks like a buffer upper bound (real files are smaller, except account.sav which is exactly 320). allDataSaveOffset/Size meaning unknown (guess)."
   },
   "saveFormat": {
-    "files": "progress.sav (per slot; caption.sav, option.sav, account.sav use the same container)",
+    "files": "Per user folder: account.sav, option.sav and slot_00..slot_05, each slot with progress.sav and caption.sav. All four file kinds use one container.",
     "endianness": "little",
     "header": [
       {
         "offset": "0x00",
         "type": "u32",
         "field": "magic",
-        "value": "0x01020304"
+        "value": "0x01020304",
+        "confidence": "confirmed",
+        "evidence": "All 28 reference files."
       },
       {
         "offset": "0x04",
         "type": "u32",
-        "field": "format version",
+        "field": "format version word",
         "value": [
           "0x002D80EB"
-        ]
+        ],
+        "confidence": "confirmed",
+        "evidence": "Identical in 28 files from two reference sets and in a Rekarina install; meaning unknown (not the data list FormatVersion, which is 1)."
       },
       {
         "offset": "0x08",
         "type": "u32",
-        "field": "start of the data area (end of the record table)"
+        "field": "start of the data area = end of the record table = 0x28 + 8 x (key records + 32)",
+        "confidence": "confirmed",
+        "evidence": "Equals the data list SaveDataOffsetPos of the file kind (95704, 672, 672, 320) in all 28 files."
       },
       {
         "offset": "0x0C",
         "type": "bytes[0x1C]",
-        "field": "zero"
+        "field": "zero (reserved)",
+        "confidence": "confirmed",
+        "evidence": "Zero in all 28 files."
       }
     ],
     "records": "From 0x28 to the data area: 8-byte records {u32 key hash, u32 value}. A record with hash 0 starts a section; its value is the type id of the records that follow. The first section (Bool) has no separator.",
@@ -62,135 +138,531 @@
     "types": [
       {
         "id": 0,
-        "name": "Bool"
+        "name": "Bool",
+        "inline": true,
+        "recordValue": "0 or 1 (non-zero reads as true)",
+        "dataLayout": null,
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 10212,
+          "option": 14,
+          "caption": 27,
+          "account": 2
+        },
+        "confidence": "confirmed",
+        "evidence": "Record value is the flag in all 4 file kinds; counts equal the data list."
       },
       {
         "id": 1,
-        "name": "BoolArray"
+        "name": "BoolArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 bit count, then ceil(count/32) u32 words; bit i = word i>>5, bit i&31",
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 6,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "6 keys in progress; spans chain to the next offset."
       },
       {
         "id": 2,
-        "name": "Int"
+        "name": "Int",
+        "inline": true,
+        "recordValue": "s32",
+        "dataLayout": null,
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 1144,
+          "option": 8,
+          "caption": 12,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Hearts, rupees and counters read back as signed 32-bit."
       },
       {
         "id": 3,
-        "name": "IntArray"
+        "name": "IntArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x s32",
+        "elementBytes": 4,
+        "keysSeen": {
+          "progress": 155,
+          "option": 1,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Spans chain; counts are the same in all 12 progress files."
       },
       {
         "id": 4,
-        "name": "Float"
+        "name": "Float",
+        "inline": true,
+        "recordValue": "f32 bit pattern",
+        "dataLayout": null,
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 76,
+          "option": 0,
+          "caption": 1,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Caption heading reads as a plausible angle."
       },
       {
         "id": 5,
-        "name": "FloatArray"
+        "name": "FloatArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x f32",
+        "elementBytes": 4,
+        "keysSeen": {
+          "progress": 3,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "3 keys, spans chain."
       },
       {
         "id": 6,
-        "name": "Enum"
+        "name": "Enum",
+        "inline": true,
+        "recordValue": "u32 = murmur3 of the value name",
+        "dataLayout": null,
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 101,
+          "option": 8,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Every Enum value resolves to a value name from the data list."
       },
       {
         "id": 7,
-        "name": "EnumArray"
+        "name": "EnumArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x u32 murmur3 of value names",
+        "elementBytes": 4,
+        "keysSeen": {
+          "progress": 14,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Spans chain; element hashes resolve to value names."
       },
       {
         "id": 8,
-        "name": "Vector2"
+        "name": "Vector2",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "2 x f32",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "No key of this type in the data list or any save; size assumed from the name."
       },
       {
         "id": 9,
-        "name": "Vector2Array"
+        "name": "Vector2Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x (2 x f32)",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 10,
-        "name": "Vector3"
+        "name": "Vector3",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "3 x f32",
+        "elementBytes": 12,
+        "keysSeen": {
+          "progress": 16,
+          "option": 0,
+          "caption": 1,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Spans of 12 bytes chain; values read as plausible coordinates."
       },
       {
         "id": 11,
-        "name": "Vector3Array"
+        "name": "Vector3Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x (3 x f32)",
+        "elementBytes": 12,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 12,
-        "name": "String16"
+        "name": "String16",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "16 bytes, NUL padded",
+        "elementBytes": 16,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "One key in the data list (not saved); never seen in a save."
       },
       {
         "id": 13,
-        "name": "String16Array"
+        "name": "String16Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 16 bytes",
+        "elementBytes": 16,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 14,
-        "name": "String32"
+        "name": "String32",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "32 bytes, NUL padded",
+        "elementBytes": 32,
+        "keysSeen": {
+          "progress": 1,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "One key in progress; span 32. Its text starts after a leading NUL byte."
       },
       {
         "id": 15,
-        "name": "String32Array"
+        "name": "String32Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 32 bytes",
+        "elementBytes": 32,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present in any save."
       },
       {
         "id": 16,
-        "name": "String64"
+        "name": "String64",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "64 bytes, NUL padded",
+        "elementBytes": 64,
+        "keysSeen": {
+          "progress": 30,
+          "option": 0,
+          "caption": 2,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "32 keys; span 64 each."
       },
       {
         "id": 17,
-        "name": "String64Array"
+        "name": "String64Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 64 bytes",
+        "elementBytes": 64,
+        "keysSeen": {
+          "progress": 3,
+          "option": 0,
+          "caption": 1,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Span = 4 + 64 x count; counts 10, 10, 4 (progress) and 9 (caption)."
       },
       {
         "id": 18,
-        "name": "Binary"
+        "name": "Binary",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 size, then size bytes; no padding to alignment",
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 3,
+          "option": 6,
+          "caption": 1,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "An odd-sized JPEG blob in caption.sav is followed directly by the next value."
       },
       {
         "id": 19,
-        "name": "BinaryArray"
+        "name": "BinaryArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then per element u32 size + bytes",
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 2,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "likely",
+        "evidence": "Two keys of 10 empty elements each; layout consistent with the chain but never seen with non-empty elements."
       },
       {
         "id": 20,
-        "name": "UInt"
+        "name": "UInt",
+        "inline": true,
+        "recordValue": "u32",
+        "dataLayout": null,
+        "elementBytes": null,
+        "keysSeen": {
+          "progress": 87,
+          "option": 0,
+          "caption": 1,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Counters and ids read as unsigned."
       },
       {
         "id": 21,
-        "name": "UIntArray"
+        "name": "UIntArray",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x u32",
+        "elementBytes": 4,
+        "keysSeen": {
+          "progress": 33,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Spans chain."
       },
       {
         "id": 22,
-        "name": "Int64"
+        "name": "Int64",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "s64 little-endian (8 bytes)",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 28,
+          "option": 5,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Medal counters read back as the game shows them; spans of 8 chain."
       },
       {
         "id": 23,
-        "name": "Int64Array"
+        "name": "Int64Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x s64",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 0,
+          "option": 4,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Only in option.sav (counts 6, 6, 20, 6); spans chain."
       },
       {
         "id": 24,
-        "name": "UInt64"
+        "name": "UInt64",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u64 little-endian (8 bytes)",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 5,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "5 keys in progress; spans of 8 chain."
       },
       {
         "id": 25,
-        "name": "UInt64Array"
+        "name": "UInt64Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x u64",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 4,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Counts 256, 10, 10, 2; spans chain; all elements 0 in every slot seen."
       },
       {
         "id": 26,
-        "name": "WString16"
+        "name": "WString16",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "16 UTF-16LE code units (32 bytes), NUL padded",
+        "elementBytes": 32,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Two keys in the data list (not saved)."
       },
       {
         "id": 27,
-        "name": "WString16Array"
+        "name": "WString16Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 32 bytes",
+        "elementBytes": 32,
+        "keysSeen": {
+          "progress": 2,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "confirmed",
+        "evidence": "Two keys of 10 elements: span 324 = 4 + 10 x 32."
       },
       {
         "id": 28,
-        "name": "WString32"
+        "name": "WString32",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "32 UTF-16LE code units (64 bytes)",
+        "elementBytes": 64,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 29,
-        "name": "WString32Array"
+        "name": "WString32Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 64 bytes",
+        "elementBytes": 64,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 30,
-        "name": "WString64"
+        "name": "WString64",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "64 UTF-16LE code units (128 bytes)",
+        "elementBytes": 128,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 31,
-        "name": "WString64Array"
+        "name": "WString64Array",
+        "inline": false,
+        "recordValue": "offset",
+        "dataLayout": "u32 count, then count x 128 bytes",
+        "elementBytes": 128,
+        "keysSeen": {
+          "progress": 0,
+          "option": 0,
+          "caption": 0,
+          "account": 0
+        },
+        "confidence": "guess",
+        "evidence": "Not present anywhere."
       },
       {
         "id": 32,
-        "name": "Bool64bitKey"
+        "name": "Bool64bitKey",
+        "inline": false,
+        "recordValue": "offset (0 = no keys)",
+        "dataLayout": "sorted ascending list of u64 keys to the end of the file, last entry 0",
+        "elementBytes": 8,
+        "keysSeen": {
+          "progress": 1,
+          "option": 1,
+          "caption": 1,
+          "account": 1
+        },
+        "confidence": "confirmed",
+        "evidence": "One record per file; its hash is murmur3 of the file kind (Game, Option, Caption, Account)."
       }
     ],
     "encodings": {
@@ -203,8 +675,635 @@
       "Bool64bitKey": "one record; its offset points to an ascending list of u64 keys running to the end of the file. Only keys that are set are stored; offset 0 = none; a trailing 0 is padding."
     },
     "bool64Classes": {
-      "0x18": "permanent (Skulltulas, heart pieces)",
-      "0x58": "cleared again later (respawns)"
+      "note": "Live memory only: the class byte of a 64-bit entry (0x18 permanent, 0x58 respawning). Not stored in the file.",
+      "confidence": "likely",
+      "evidence": "live-memory reference."
+    },
+    "recordTableStart": "0x28",
+    "sectionScheme": {
+      "rule": "33 sections in type-id order 0..32. Section 0 (Bool) has no separator; sections 1..32 each start with a record whose hash is 0 and whose value is the type id. Empty sections are a bare separator. All 32 separators are present in every file.",
+      "confidence": "confirmed",
+      "evidence": "28 of 28 files; data start = 0x28 + 8 x (key records incl. the Bool64 record + 32) holds in every file (progress: 11925 + 1 + 32 records)."
+    },
+    "recordOrder": {
+      "rule": "Within a section the key order is fixed: identical in all 12 progress.sav files from both reference sets. It is not sorted by hash and is not the data list order; keep it when rewriting.",
+      "confidence": "confirmed",
+      "evidence": "Order lists compared across 12 files; hash-sorted and data-list-order tests both fail.",
+      "unknown": "The ordering rule itself."
+    },
+    "dataArea": {
+      "rule": "Starts at the header data start. Non-inline values are laid out back to back in record order (section order, then record order); each record holds the absolute file offset of its value. No padding or alignment. Each value ends where the next begins; the Bool64 list ends the file.",
+      "confidence": "confirmed",
+      "evidence": "Layout check passes with zero gaps in 28 files; an odd-sized JPEG in caption.sav is followed by the next value with no pad.",
+      "fixedSizeNote": "In progress.sav every value has the same size in all 12 slots except the Binary 0x70D7C5CB (16-20 KB of 8-byte entries) and the Bool64 list. Array counts are fixed per key.",
+      "progressSlotAreaBytes": {
+        "BoolArray": 48,
+        "IntArray": 12240,
+        "FloatArray": 220,
+        "EnumArray": 3568,
+        "Vector3": 192,
+        "String32": 32,
+        "String64": 1920,
+        "String64Array": 1548,
+        "Binary": "3 values, about 16-20 KB in total (varies)",
+        "BinaryArray": 88,
+        "UIntArray": 1440,
+        "Int64": 224,
+        "UInt64": 40,
+        "UInt64Array": 2240,
+        "WString16Array": 648,
+        "Bool64bitKey": "8 x (stored keys + 1)"
+      }
+    },
+    "int64Area": {
+      "description": "Int64 and UInt64 values are plain 8-byte little-endian numbers in the data area, one after the other in record order. In progress.sav the order is Binary values, BinaryArray, UIntArray, Int64 (28 x 8 = 224 bytes), UInt64 (5 x 8 = 40), UInt64Array, WString16Array, then the Bool64 list. Arrays carry a u32 count.",
+      "progress": {
+        "Int64": {
+          "keys": 28,
+          "bytes": 224,
+          "namedMedalCounters": 13,
+          "unnamedCounters": 15,
+          "confidence": "confirmed",
+          "evidence": "13 are the Zelda Notes medal counters in achievements.md; the other 15 read as small non-negative counts."
+        },
+        "UInt64": {
+          "keys": 5,
+          "hashes": [
+            "0xEE8002A0",
+            "0xB6CFD0D2",
+            "0x5CE8221A",
+            "0xEF10B80F",
+            "0x5E776346"
+          ],
+          "confidence": "guess",
+          "evidence": "One value constant across slots, one drifting slowly, two zero, one with a small high dword; meaning unknown."
+        },
+        "UInt64Array": {
+          "keys": 4,
+          "hashes": [
+            "0x9152EEF8",
+            "0xAABF3198",
+            "0x3EADEC36",
+            "0x349A45DF"
+          ],
+          "counts": [
+            256,
+            10,
+            10,
+            2
+          ],
+          "confidence": "confirmed",
+          "evidence": "All elements zero in every slot seen."
+        }
+      },
+      "option": {
+        "Int64": {
+          "keys": 5,
+          "hashes": [
+            "0xD30C8E29",
+            "0x58F143A7",
+            "0x7E29CDD4",
+            "0xCDA66450",
+            "0x5EFBD522"
+          ]
+        },
+        "Int64Array": {
+          "keys": 4,
+          "hashes": [
+            "0x692FF139",
+            "0x28AEECC2",
+            "0xC8E5018D",
+            "0x8ADA17C7"
+          ],
+          "counts": [
+            6,
+            6,
+            20,
+            6
+          ],
+          "note": "Two of them start with 1 followed by -1 entries."
+        }
+      },
+      "editing": "These values never change size, so writing one never moves another offset."
+    },
+    "bool64": {
+      "recordHash": "murmur3 of the file kind (progress: 0xA3DB7114); one record per file",
+      "list": "The offset points to the list, which runs to the end of the file. Entries are u64, strictly ascending, only set keys are stored, and the final entry is always 0 (padding). Offset 0 = no list (option, caption, account).",
+      "storedKeysSeen": {
+        "setA_slots": [
+          509,
+          474,
+          509,
+          509,
+          509,
+          549
+        ],
+        "setB_slots": [
+          635,
+          635,
+          639,
+          639,
+          639,
+          639
+        ]
+      },
+      "confidence": "confirmed",
+      "evidence": "12 progress files: ascending, unique, trailing 0; counts exclude that pad."
+    },
+    "checksum": {
+      "present": false,
+      "confidence": "confirmed",
+      "evidence": "Every byte of all 28 files is accounted for by header, table, values and the Bool64 list; no CRC32, Adler32, murmur3 or FNV-1a of the file or any region equals any 32-bit word in them (empty-data account.sav excepted, trivially); Rekarina's own progress tool edits values in place; the program ships save-repair routines (strings), which suggests the game validates content on load rather than signing it.",
+      "recompute": "Nothing to recompute for an in-place edit of a fixed-size value. After changing a value size or adding or removing a record, recompute: the data start (header 0x08), every later record offset, and the Bool64 offset. The file size follows."
+    },
+    "accountSav": {
+      "size": 320,
+      "dataStart": "0x140",
+      "keys": [
+        {
+          "hash": "0x605E5DF8",
+          "type": "Bool",
+          "name": "IsLastSelectedMQMode",
+          "confidence": "likely",
+          "evidence": "Name from the key table; false in both reference sets."
+        },
+        {
+          "hash": "0x5526DB84",
+          "type": "Bool",
+          "name": null,
+          "confidence": "guess",
+          "evidence": "Differs between the two reference sets (false, true); meaning unknown."
+        }
+      ],
+      "bool64Record": "0xBE9F04BD, offset 0",
+      "dataArea": "none (the file ends at the table)"
+    },
+    "optionSav": {
+      "size": 42100,
+      "dataStart": "0x2A0",
+      "counts": {
+        "Bool": 14,
+        "Int": 8,
+        "IntArray": 1,
+        "Enum": 8,
+        "Binary": 6,
+        "Int64": 5,
+        "Int64Array": 4,
+        "Bool64bitKey": 1
+      },
+      "binaries": [
+        {
+          "hash": "0x06ED30D8",
+          "bytes": 0
+        },
+        {
+          "hash": "0x5392E233",
+          "bytes": 24576
+        },
+        {
+          "hash": "0x3C99C416",
+          "bytes": 16384
+        },
+        {
+          "hash": "0x5214157C",
+          "bytes": 0
+        },
+        {
+          "hash": "0xD29421E9",
+          "bytes": 0
+        },
+        {
+          "hash": "0x22462AD7",
+          "bytes": 0
+        }
+      ],
+      "note": "Two large fixed-size Binary blocks (24576 and 16384 bytes) hold most of the file; their contents differ between the two reference sets, meaning unknown. Enum option values are in enums.md. Same size in both reference sets.",
+      "confidence": "confirmed",
+      "evidence": "Parsed from both sets; counts equal the data list."
+    },
+    "captionSav": {
+      "dataStart": "0x2A0",
+      "counts": {
+        "Bool": 27,
+        "Int": 12,
+        "Float": 1,
+        "Vector3": 1,
+        "String64": 2,
+        "String64Array": 1,
+        "Binary": 1,
+        "UInt": 1,
+        "Bool64bitKey": 1
+      },
+      "keys": [
+        {
+          "name": "CaptionData.Life",
+          "hash": "0x1E55ECC5",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.MaxLife",
+          "hash": "0x74BD05D0",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.MP",
+          "hash": "0x19F26B6A",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.MPMax",
+          "hash": "0x943F8EC3",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.CurrentRupee",
+          "hash": "0xA9557547",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.GoldToken",
+          "hash": "0xDC941483",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Year",
+          "hash": "0x9811A3F7",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Month",
+          "hash": "0xDFD840D3",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Day",
+          "hash": "0xBD46F485",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Hour",
+          "hash": "0x23F3D75E",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Minute",
+          "hash": "0x27853BF7",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Date.Second",
+          "hash": "0x5EE50BED",
+          "type": "Int"
+        },
+        {
+          "name": "CaptionData.Pos",
+          "hash": "0x8B26618E",
+          "type": "Vector3"
+        },
+        {
+          "name": "CaptionData.Dir",
+          "hash": "0xACCBDA17",
+          "type": "Float"
+        },
+        {
+          "name": "CaptionData.LocationName",
+          "hash": "0xF74E0E8E",
+          "type": "String64"
+        },
+        {
+          "name": "CaptionData.BancScenePath",
+          "hash": "0x0CCCC6CD",
+          "type": "String64"
+        },
+        {
+          "name": "CaptionData.TextureNameMain",
+          "hash": "0x47C0901E",
+          "type": "String64Array"
+        },
+        {
+          "name": "CaptionData.ScreenShot",
+          "hash": "0x63696A32",
+          "type": "Binary"
+        },
+        {
+          "name": "CaptionData.SerialNumber",
+          "hash": "0x51C58419",
+          "type": "UInt"
+        },
+        {
+          "name": "CaptionData.IsAutoSave",
+          "hash": "0x25F03CAA",
+          "type": "Bool"
+        },
+        {
+          "name": "CaptionData.IsClear",
+          "hash": "0xC72044FC",
+          "type": "Bool"
+        },
+        {
+          "name": "CaptionData.IsDefenseUP",
+          "hash": "0xE8BD6759",
+          "type": "Bool"
+        },
+        {
+          "name": "CaptionData.IsEnableUseAmiibo",
+          "hash": "0x7C5B03DC",
+          "type": "Bool"
+        }
+      ],
+      "confidence": "confirmed",
+      "evidence": "The hash of every listed name equals the key in the file; the Date values match the time the slot was written; the Binary is a JPEG (starts FF D8), 34-40 KB, the only variable-size part.",
+      "rest": "The other 23 Bool keys are mirrors of songs, medals and stones for the slot picker (13 songs, 6 medals, 3 stones, 1 unnamed)."
     }
-  }
+  },
+  "ports": {
+    "containerDifferences": {
+      "statement": "None found. Every port produces the same container: same header word, same 11925/46/46/2 key sets, same section scheme.",
+      "confidence": "confirmed",
+      "evidence": "Two reference sets of 6 slots from a Hookshot-family port and one earlier Rekarina install read with zero layout warnings and zero type mismatches."
+    },
+    "gameVersions": {
+      "statement": "Only game 1.1.1 (data list revision 110) was available. Whether 1.0.0 saves differ (header word, key set) is untested.",
+      "confidence": "guess",
+      "evidence": "No 1.0.0 save or data list."
+    },
+    "layouts": [
+      {
+        "port": "Hookshot",
+        "windows": "<game folder>\\save\\<user id>\\slot_NN\\ (account.sav and option.sav in the user folder)",
+        "linux": "~/.local/share/hookshot/save/<user id>/",
+        "confidence": "confirmed"
+      },
+      {
+        "port": "Longshot",
+        "windows": "same layout as Hookshot (a fork; launcher Longshot.exe, game hookshot.exe)",
+        "confidence": "likely"
+      },
+      {
+        "port": "NX2navi (Triforce)",
+        "windows": "game built into Games\\Triforce; saves under user\\save\\<account>\\ with slot_NN",
+        "confidence": "likely"
+      },
+      {
+        "port": "ReLink",
+        "windows": "game bin\\relink-game.exe; saves under user\\save\\",
+        "confidence": "likely"
+      },
+      {
+        "port": "Fritchii (emulator)",
+        "windows": "%APPDATA%\\fritchii\\nand\\user\\save\\0000000000000000\\<32-hex account>\\0400486024DEC000\\slot_NN",
+        "confidence": "likely"
+      },
+      {
+        "port": "Rekarina",
+        "windows": "<install>\\game\\profile\\save\\<32-hex user id>\\slot_NN; the id comes from profile\\account.uid",
+        "confidence": "confirmed"
+      }
+    ],
+    "rekarina": {
+      "journal": "save-tx\\work (running copy), save-tx\\new (commit being written), save-tx\\ready-<n> (finished commit; highest n is newest; swapped into save\\<id> at the next start, the displaced save moves through save-tx\\old), save-backup\\<time> (the game keeps a few copies; slot_NN may sit a few folders down).",
+      "playthroughs": "profile\\playthrough.json {name, created} for the active one; profile\\playthroughs\\<name>\\ with its own playthrough.json and a save\\ folder that holds slot_NN directly (no user id folder).",
+      "rules": [
+        "Read a pending ready-<n> before save\\<id>.",
+        "Never write while any ready-<n> exists.",
+        "Do not hold files open under save\\<id>."
+      ],
+      "confidence": "likely",
+      "evidence": "Folder structure read from a real install; the commit order comes from earlier project notes on the 1.2.1 install, not from an observed write."
+    },
+    "toolSnapshots": "Editors that back up before writing keep one folder per slot snapshot (<slot>-<label>-<time>); these are plain copies of the slot files and need no special handling."
+  },
+  "roundTrip": {
+    "procedure": "Parse into sections, records, raw value bytes and the Bool64 keys. Rebuild: header (magic, version word, data start = 0x28 + 8 x (records + 32), 28 zero bytes), the records section by section with separators 1..32, each non-inline value appended to the data area at the running offset, then the Bool64 list. Compare bytes.",
+    "result": "28 of 28 reference files rebuild byte for byte. Edits of an Int, an Int64, an added Bool64 key and a grown Binary re-parse with zero layout warnings.",
+    "fingerprints": [
+      {
+        "set": "A",
+        "file": "account.sav",
+        "size": 320,
+        "dataStart": "0x140",
+        "keyRecords": 3,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "ae0b2db54c8f0cd4834d1128827a5656d6b37066a0fd2fb3f8a66ed3616ad3ef",
+        "sha256RecordTable": "8e8f4dc190bf49653f7adc1d84e27deba6d03a28025a0babc07be45cd88eabb4",
+        "sha256DataArea": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "A",
+        "file": "option.sav",
+        "size": 42100,
+        "dataStart": "0x2a0",
+        "keyRecords": 47,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "9aefa78ee237a1053957710a199eba8a4162d0f1eae3756b47dc080d03d6b611",
+        "sha256RecordTable": "444136396ae5ed676d5923e060c33c446bab44917caeb3e0a7fc0d4f7957c3b8",
+        "sha256DataArea": "cc9a977695f2c0c74133a6cf1180162a676e9ac50f803f3dbe2013f8bf25c9f3",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "A",
+        "file": "caption.sav",
+        "size": 38855,
+        "dataStart": "0x2a0",
+        "keyRecords": 47,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "9f453eec1d9ad37622514ac6daf7b6509b2ef06fdfcb3b4fab8879f31a86b92f",
+        "sha256RecordTable": "ca37147859810408d5fe39d6b5ea71ada310081c1cc52b3d6a99cc3ac72a6810",
+        "sha256DataArea": "501fce3671ad2f8787f56ae4e7f6c9957bbec03a31979488ac5dc1e0a6f48e3d",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "A",
+        "file": "progress.sav",
+        "size": 141260,
+        "dataStart": "0x175d8",
+        "keyRecords": 11926,
+        "bool64Offset": "0x217dc",
+        "bool64Stored": 509,
+        "sha256": "b5c1cb97a4213ac8e1a69992de18ff43ee5fe3b3a020cdbe88252e515c0a0954",
+        "sha256RecordTable": "482559d3378b77ccdb07188f6e3563edfe4c642ca1c5a1d07f06f77a67d50204",
+        "sha256DataArea": "9278fd3cd7ae1f7f1088389416f7e2a7e5a08542def4f330414250d5fd9e3ee2",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "B",
+        "file": "account.sav",
+        "size": 320,
+        "dataStart": "0x140",
+        "keyRecords": 3,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "5058cf07d3ce637899b060ebd8d802c6a035d6adab84661d57dbf0f016974a89",
+        "sha256RecordTable": "243979e66547832e93a17e6ddc238c44d28680b83e07cefdd92802fa933ca118",
+        "sha256DataArea": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "B",
+        "file": "option.sav",
+        "size": 42100,
+        "dataStart": "0x2a0",
+        "keyRecords": 47,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "8b9a9f9fd4e6c0d8c1378070059c47d1e39ab339d56c64c7d568eccca3514ee5",
+        "sha256RecordTable": "69a9eab771c9a8b1d415d201ce0d3703ebc14e2fdbe2ba98de286a62f189dba1",
+        "sha256DataArea": "b98d08f4e2c125ec7f1a3e00faf7241f56653c4373ae079645593c055ba3af4c",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "B",
+        "file": "caption.sav",
+        "size": 40771,
+        "dataStart": "0x2a0",
+        "keyRecords": 47,
+        "bool64Offset": "0x0",
+        "bool64Stored": 0,
+        "sha256": "bf671def3cd30b9690cd3b78b4ea967f4178cf8a4793abe8f94cdac4d1afa6e8",
+        "sha256RecordTable": "8c7c2de0be0b1b749c24ba0602903334e0148d86989142d6c8d0af51cf460202",
+        "sha256DataArea": "567aaa14dbb73112c589ada2571594d8b68e1e49ddb7dbae5cd3d22573a72946",
+        "rebuiltIdentical": true
+      },
+      {
+        "set": "B",
+        "file": "progress.sav",
+        "size": 145220,
+        "dataStart": "0x175d8",
+        "keyRecords": 11926,
+        "bool64Offset": "0x22364",
+        "bool64Stored": 635,
+        "sha256": "934222dce37c62122c97765678fe65bfd80c1a9b298f558fa87d430cd9aa131c",
+        "sha256RecordTable": "2f90648d29b68d328f64f225954454bb777460e7555a40665d182d580db60c3b",
+        "sha256DataArea": "35a3b6ad8bb27ba00424ff1ab9b644f28a16d0a7d97e95ba4c46ba2e9d25d034",
+        "rebuiltIdentical": true
+      }
+    ]
+  },
+  "testVector": {
+    "description": "Synthetic container built from the recipe below, not a game save. Build it with the procedure above and compare size and hashes.",
+    "size": 607,
+    "dataStart": "0x1A8",
+    "sha256": "533846f8bf450e12778fcb519c605d88ff777e9a7c98be55751e62aa1cc3f5cc",
+    "sha256RecordTable": "d46288a54077d181cb3fc077ad10297492693a2b284490c47b4e6b018e801493",
+    "sha256DataArea": "dc37ef22ab80025a6e317723057606c622cca8d344b5a9328c23cd828f502794",
+    "records": [
+      {
+        "type": "Bool",
+        "hash": "0x00000001",
+        "value": true
+      },
+      {
+        "type": "Bool",
+        "hash": "0x00000002",
+        "value": false
+      },
+      {
+        "type": "BoolArray",
+        "hash": "0x00000010",
+        "value": "35 bits, bits 0, 1 and 34 set",
+        "offset": "0x1A8"
+      },
+      {
+        "type": "Int",
+        "hash": "0x00000020",
+        "value": -5
+      },
+      {
+        "type": "IntArray",
+        "hash": "0x00000030",
+        "value": [
+          1,
+          2,
+          3
+        ],
+        "offset": "0x1B4"
+      },
+      {
+        "type": "Float",
+        "hash": "0x00000040",
+        "value": 1.5
+      },
+      {
+        "type": "Enum",
+        "hash": "0x00000050",
+        "value": "Normal (0x390B012D)"
+      },
+      {
+        "type": "Vector3",
+        "hash": "0x00000060",
+        "value": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "offset": "0x1C4"
+      },
+      {
+        "type": "String64",
+        "hash": "0x00000070",
+        "value": "Market",
+        "offset": "0x1D0"
+      },
+      {
+        "type": "Binary",
+        "hash": "0x00000080",
+        "value": "bytes 00..07",
+        "offset": "0x210"
+      },
+      {
+        "type": "Binary",
+        "hash": "0x00000081",
+        "value": "bytes 41 42 43 (odd size, no padding)",
+        "offset": "0x21C"
+      },
+      {
+        "type": "UInt",
+        "hash": "0x00000090",
+        "value": 4294967294
+      },
+      {
+        "type": "Int64",
+        "hash": "0x000000A0",
+        "value": -2,
+        "offset": "0x223"
+      },
+      {
+        "type": "UInt64",
+        "hash": "0x000000B0",
+        "value": 9223372036854775813,
+        "offset": "0x22B"
+      },
+      {
+        "type": "UInt64Array",
+        "hash": "0x000000C0",
+        "value": [
+          1,
+          18446744073709551615
+        ],
+        "offset": "0x233"
+      },
+      {
+        "type": "Bool64bitKey",
+        "hash": "0xA3DB7114",
+        "value": "keys 0x10, 0x0123456789ABCDEF, then 0 as pad",
+        "offset": "0x247"
+      }
+    ],
+    "otherTypes": "Types not listed hold no records (bare separators).",
+    "confidence": "confirmed",
+    "evidence": "Built by an independent writer and parsed by a second, separately written reader with zero warnings and the values above."
+  },
+  "openQuestions": [
+    "Does the game accept a hand-edited file with a wrong layout, and what do its save-repair routines do with missing or extra keys? Needs the game running.",
+    "What the header word 0x002D80EB encodes, and whether it differs in game 1.0.0 saves.",
+    "The rule behind the fixed record order inside each section.",
+    "Meaning of the five UInt64 values, the 15 unnamed Int64 counters, and the two large Binary blocks in option.sav.",
+    "Whether Binary 0x70D7C5CB (8-byte entries, grows with play) and Binary 0x3339DF55 (8-byte pairs) are persistent object lists.",
+    "Layouts of types never seen (Vector2, String16, WString scalars and their arrays) are assumptions.",
+    "Save paths for Longshot, NX2navi and ReLink come from the tracker's reader and were not re-checked here."
+  ]
 }
