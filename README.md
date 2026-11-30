@@ -6,7 +6,7 @@ mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi po
 Everything here was found by observing saves and the running game, not decompiled.
 Facts taken from other sources are CC-licensed and cited where they appear.
 
-Counts: 966 identified keys, 122 64-bit keys, 6 game processes, 80 stages, 12 dungeons with 274 rooms.
+Counts: 966 identified keys, 122 64-bit keys, 6 ports (5 game processes), 80 stages, 12 dungeons with 274 rooms.
 
 Grant recipes (the exact writes that give each item) and per-location checklist
 recipes are specific to one project and live in
@@ -17,7 +17,7 @@ recipes are specific to one project and live in
 | I want to know… | Read |
 |---|---|
 | How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
-| How to read the tables from the running game | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
+| How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
 | What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 404) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
 | When keys reset (per scene, on load, never) and their defaults | [docs/reset-types.md](docs/reset-types.md) |

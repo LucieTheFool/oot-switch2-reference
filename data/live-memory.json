@@ -1,44 +1,148 @@
 {
+  "gameVersion": "1.1.1",
+  "doc": "docs/live-memory.md",
+  "rederiveGuide": "https://github.com/LucieTheFool/boomerang-tracker/blob/main/docs/rederive-layout.md",
   "readOnlyNote": "The live tables are a copy of the same GameData store (saves are written from it). Trust them only after they agree with the latest save. Records can move: re-check the vtable before every access.",
+  "accessRights": [
+    "PROCESS_VM_READ",
+    "PROCESS_QUERY_LIMITED_INFORMATION"
+  ],
   "games": [
     {
+      "port": "Hookshot",
       "process": "hookshot.exe",
+      "launcher": null,
       "role": "game",
-      "memory": "guest address G is at host 0x100000000000 + G"
+      "memory": "host = 0x100000000000 + guest",
+      "vtableRange": [
+        "0x1",
+        "0x100000000"
+      ],
+      "testedVersion": "v2.1.0",
+      "boolArrayHost": "0x1010_99F4_F418",
+      "confidence": "confirmed",
+      "evidence": "tables found and matched a save"
     },
     {
-      "process": "lichii.exe",
-      "role": "emulator",
-      "memory": "placed somewhere new every run: sweep MEM_MAPPED regions (VirtualQueryEx) for the tables"
-    },
-    {
-      "process": "Longshot.exe",
-      "role": "launcher",
-      "memory": "starts the game; holds no game memory"
-    },
-    {
-      "process": "relink-game.exe",
+      "port": "Longshot",
+      "process": "hookshot.exe",
+      "launcher": "Longshot.exe",
       "role": "game",
-      "memory": "guest address G is at host 0x100000000000 + G"
+      "memory": "host = 0x100000000000 + guest",
+      "vtableRange": [
+        "0x1",
+        "0x100000000"
+      ],
+      "testedVersion": "v1.0.0",
+      "boolArrayHost": "0x1010_7EEA_F418",
+      "confidence": "confirmed",
+      "evidence": "same exe name as Hookshot; same layout at another address"
     },
     {
-      "process": "ReLink.exe",
-      "role": "launcher",
-      "memory": "starts the game; holds no game memory"
-    },
-    {
+      "port": "NX2navi",
       "process": "Triforce.exe",
+      "launcher": null,
       "role": "game",
-      "memory": "guest address G is at host 0x100000000000 + G"
+      "memory": "host = 0x100000000000 + guest",
+      "vtableRange": [
+        "0x1",
+        "0x100000000"
+      ],
+      "testedVersion": "v0.4.0",
+      "boolArrayHost": "0x1010_8BDA_F418",
+      "confidence": "confirmed",
+      "evidence": "tables found and matched a save"
+    },
+    {
+      "port": "ReLink",
+      "process": "relink-game.exe",
+      "launcher": "ReLink.exe",
+      "role": "game",
+      "memory": "host = 0x100000000000 + guest",
+      "vtableRange": [
+        "0x1",
+        "0x100000000"
+      ],
+      "testedVersion": "v0.7.7",
+      "boolArrayHost": "0x1010_8BDA_F418",
+      "confidence": "confirmed",
+      "evidence": "same mapping and layout; tables at the same address as NX2navi v0.4.0"
+    },
+    {
+      "port": "Fritchii",
+      "process": "lichii.exe",
+      "launcher": null,
+      "role": "emulator",
+      "memory": "placed somewhere new every run: sweep MEM_MAPPED regions (VirtualQueryEx), biggest first; no fixed guest offset",
+      "vtableRange": [
+        "0x1",
+        "0x100000000"
+      ],
+      "testedVersion": "v5.8.4",
+      "boolArrayHost": null,
+      "sweepTime": "about 30 s",
+      "confidence": "confirmed",
+      "evidence": "tables found in the ~7 GB physical-memory block"
+    },
+    {
+      "port": "Rekarina",
+      "process": "Rekarina.exe",
+      "launcher": "Rekarina-Launcher.exe",
+      "helper": "rekarina_xlate.exe (not the game)",
+      "role": "game",
+      "memory": "identity: host = guest (guest base 0); game code at 0x7000000000",
+      "vtableRange": [
+        "0x7000000000",
+        "0x8000000000"
+      ],
+      "sweepWindow": [
+        "0x100000000",
+        "0x7000000000"
+      ],
+      "sweepTime": "about 7.5 s (about 5600 blocks, 9.9 GB)",
+      "testedVersion": "1.2.1",
+      "boolTableVtable": "0x7004C20658",
+      "engineVtable": "0x7004B63438",
+      "boolArrayHost": null,
+      "confidence": "confirmed",
+      "evidence": "live process checked: Life/MaxLife pair found once, tables matched a save"
     }
   ],
   "testedBuilds": [
     "Hookshot v2.1.0",
     "Longshot v1.0.0",
-    "Triforce (NX2navi) v0.4.0",
-    "Project ReLink v0.7.7",
-    "Fritchii (lichii.exe)"
+    "NX2navi (Triforce) v0.4.0",
+    "ReLink v0.7.7",
+    "Fritchii v5.8.4 (lichii.exe)",
+    "Rekarina 1.2.1"
   ],
+  "guestToHost": {
+    "recomps": {
+      "formula": "host = 0x100000000000 + guest",
+      "guestHeapStart": "0x1000000000",
+      "guestHeapSize": "about 7 GB",
+      "confidence": "confirmed",
+      "evidence": "engine pair and tables read at host 0x1010xxxxxxxx"
+    },
+    "rekarina": {
+      "formula": "host = guest",
+      "codeBase": "0x7000000000",
+      "confidence": "confirmed",
+      "evidence": "engine vtable 0x7004B63438 found exactly once as a Life/MaxLife pair"
+    },
+    "fritchii": {
+      "formula": "none fixed; two kinds of MEM_MAPPED block: one ~7 GB physical-memory block (mapping changes chunk to chunk) and many smaller linear views at one fixed offset",
+      "pointerRule": "derive the guest base from elements that start with a pointer to their own text, re-check each read",
+      "confidence": "confirmed",
+      "evidence": "tables found by sweeping; self-pointer route untested on recomps"
+    },
+    "engineVtableOffset": {
+      "value": "0x4B63438",
+      "note": "Hookshot 0x84B83438 minus program base 0x80020000 equals Rekarina 0x7004B63438 minus 0x7000000000",
+      "confidence": "confirmed",
+      "evidence": "both found live; Hookshot base from a project note"
+    }
+  },
   "tables": [
     {
       "type": "Bool",
@@ -48,7 +152,10 @@
       "copies": [
         "0x00000016",
         "0x00000017"
-      ]
+      ],
+      "keysInSave": 10212,
+      "confidence": "confirmed",
+      "evidence": "10,205 of 10,212 live values matched a save"
     },
     {
       "type": "Int",
@@ -58,7 +165,10 @@
       "copies": [
         "0x0000001C",
         "0x00000020"
-      ]
+      ],
+      "keysInSave": 1144,
+      "confidence": "confirmed",
+      "evidence": "1,138 of 1,144 matched"
     },
     {
       "type": "Enum",
@@ -69,7 +179,10 @@
         "0x0000001C",
         "0x00000020"
       ],
-      "note": "+0x18 holds the default value (never written)"
+      "keysInSave": 101,
+      "note": "+0x18 holds the default value (never written); value is murmur3 of the value name",
+      "confidence": "confirmed",
+      "evidence": "101 of 101 matched"
     },
     {
       "type": "String64",
@@ -79,7 +192,10 @@
       "copies": [
         "0x00000074"
       ],
-      "note": "three 64-byte text buffers, each after a pointer + capacity; the one at +0x74 is the current value"
+      "keysInSave": 30,
+      "note": "three 64-byte text buffers, each after a pointer + capacity; the one at +0x74 is the current value",
+      "confidence": "confirmed",
+      "evidence": "stage key 0x1D6189DA changes at a loading zone"
     },
     {
       "type": "Int64",
@@ -89,21 +205,139 @@
       "copies": [
         "0x00000020",
         "0x00000028"
-      ]
+      ],
+      "keysInSave": 28,
+      "confidence": "confirmed",
+      "evidence": "stride and value offset read with the Musician counter; the +0x28 copy is likely"
+    },
+    {
+      "type": "String64Array",
+      "stride": "0x00000090",
+      "countOffset": "0x00000080",
+      "pointerOffset": "0x00000088",
+      "elementSize": "0x50",
+      "elementTextOffset": "0x0C",
+      "copies": [
+        "0x00000070/0x00000078 second copy"
+      ],
+      "minRecords": 2,
+      "keysInSave": 3,
+      "key": "0xC458F1EB",
+      "confidence": "confirmed",
+      "evidence": "place name inside the stage read live"
     }
   ],
+  "notLocated": [
+    "Float",
+    "UInt",
+    "Vector3",
+    "IntArray",
+    "EnumArray",
+    "Binary"
+  ],
+  "notLocatedConfidence": "likely",
+  "notLocatedEvidence": "a port's host code lists Float and UInt containers; they were not swept",
   "vtable": "Every record of a table starts with the same 8-byte pointer (the type's vtable). It is read at run time from the table itself, not hard-coded.",
-  "hashMap": "Directly before each record array: a hash map of {u32 key hash, u32 record index}. Resolve a key through it; never guess an address.",
+  "hashMap": {
+    "description": "Directly before each record array: a hash map of {u32 key hash, u32 record index}. Resolve a key through it; never guess an address.",
+    "scan": "walk backward from the array start in 8-byte steps, up to 128 bytes per record; keep pairs with index < count; the nearest entry wins on a repeat",
+    "alternative": "documented as linear probe over hash % size, empty slot = hash 0, in a {count, entries, table, size} header",
+    "confidence": "confirmed",
+    "evidence": "scan reproduces the save values; the probe form is likely (a port's host code)"
+  },
   "bool64Table": {
     "entry": "0x00000010",
     "layout": "u64 key at +0x0, class byte at +0x8 (0x18 permanent, 0x58 respawning), set byte at 0x0000000C (1 = set)",
-    "order": "sorted by key"
+    "order": "sorted by key",
+    "minEntries": 1000,
+    "entriesSeen": 11658,
+    "entriesSeenOn": "Hookshot v2.1.0",
+    "pick": "the ascending run holding most of the save's set keys; on a new file prefer the longest",
+    "confidence": "confirmed",
+    "evidence": "every permanent key in a save agreed"
   },
-  "locating": "Scan readable memory (around the guest base, or every MEM_MAPPED region for emulators) for runs of records that share one 8-byte pointer at the type's stride, at least minRecords long. Read the hash map before the run and compare the values with the latest save; keep the best-scoring run per type. Use the tables only while they still match the save (≥90% of the save's true flags still true).",
+  "locating": {
+    "steps": [
+      "Choose the window: the port's heap (recomps), every readable MEM_MAPPED block biggest first (Fritchii), committed blocks in [0x100000000, 0x7000000000) (Rekarina).",
+      "For each type find runs of at least minRecords records at the stride sharing one vtable in the port's vtable range.",
+      "Read the hash map before each run.",
+      "Score by the share of the save's keys whose live value agrees; keep the best run per type.",
+      "Use the tables only while at least 90% of the save's true flags are still true and at most 3 permanent 64-bit keys are missing."
+    ],
+    "confidence": "confirmed",
+    "evidence": "used by a tracker on all six ports"
+  },
   "engineObjects": {
     "size": "0x00000010",
     "layout": "u64 vtable at +0x0, i32 value at 0x00000008, u32 murmur3(key) at 0x0000000C",
-    "note": "Some values (current hearts) really live here; the store record is a per-frame copy. PlayerStatus.Life is directly followed by PlayerStatus.MaxLife with the same vtable. Address changes every run; find by key hash and re-check vtable + hash before each access."
+    "keys": {
+      "PlayerStatus.Life": "0x31AB5580",
+      "PlayerStatus.MaxLife": "0xFBE01DA1"
+    },
+    "note": "Some values (current hearts) really live here; the store record is a per-frame copy. PlayerStatus.Life is directly followed by PlayerStatus.MaxLife with the same vtable (occurs twice on Hookshot; two other pairs are per-frame copies). Address changes every run; find by key hash and re-check vtable + hash before each access.",
+    "confidence": "confirmed",
+    "evidence": "writing the object healed Link; layout held after a restart on Hookshot; Rekarina pair found 12 of 12"
   },
-  "writing": "To change a value: key hash → hash map → record → check vtable → write every copy → read back. Possession flags do not equip wearables or grant their abilities by themselves."
+  "copies": {
+    "rules": [
+      {
+        "fact": "Both copies hold the same value when the game is idle.",
+        "confidence": "likely",
+        "evidence": "both-copy writes read back equal; no full-table comparison"
+      },
+      {
+        "fact": "For values the game recomputes each frame (hearts) it rewrites the first copy (+0x1C) every frame; the second (+0x20) trails as the previous value.",
+        "confidence": "confirmed",
+        "evidence": "read-back after a write of 20 was [16, 20] six times"
+      },
+      {
+        "fact": "For store-owned values (rupees) writing both copies took effect and play continued from the new value.",
+        "confidence": "confirmed",
+        "evidence": "37 written showed 99; a pickup then showed 100"
+      },
+      {
+        "fact": "Whether the game reads the first or second copy for store-owned values is unknown.",
+        "confidence": "guess",
+        "evidence": "only both-copy writes tried"
+      },
+      {
+        "fact": "Always write every copy and read all back; treat the first copy as the one the game refreshes.",
+        "confidence": "likely",
+        "evidence": "follows from the tests above"
+      },
+      {
+        "fact": "A store write to a value with an engine object (hearts) snaps back; write the engine object.",
+        "confidence": "confirmed",
+        "evidence": "reverted within one 0.5 s tick"
+      }
+    ]
+  },
+  "portChanges": {
+    "summary": "Across Hookshot, Longshot and NX2navi/ReLink only the start address moved; no record layout changed. Rekarina differs in guest base and vtable range only. Fritchii differs in memory placement only.",
+    "layoutChangedByAnyBuild": false,
+    "confidence": "confirmed",
+    "evidence": "three recomp builds measured, plus Rekarina and Fritchii",
+    "otherGameVersions": {
+      "confidence": "guess",
+      "evidence": "only 1.1.1 available"
+    },
+    "versionNumberNote": "A tracker also lists an NX2navi 0.12.0 package alongside the Triforce v0.4.0 game exe checked here; which number belongs to which is not settled."
+  },
+  "writing": "To change a value: key hash -> hash map -> record -> check vtable -> write every copy -> read back. Possession flags do not equip wearables or grant their abilities by themselves.",
+  "rederive": {
+    "summary": [
+      "Run the read-only sweep and see whether runs at 0x18/0x28/0x38 appear.",
+      "Do one isolated in-game action that sets one known Bool, wait for the save, diff two reads of the Bool array: one byte at +0x16 flips. Repeat with a second flag.",
+      "If spacing or offset differs, take the stride from the vtable run spacing and the offset from the diff; repeat for other types.",
+      "Update the vtable range if the guest layout changed; keep memory snapshots out of version control."
+    ],
+    "guide": "https://github.com/LucieTheFool/boomerang-tracker/blob/main/docs/rederive-layout.md"
+  },
+  "openQuestions": [
+    "Which copy the game reads for store-owned Ints and Bools (needs single-copy write tests).",
+    "Whether the engine vtable value is shared by Longshot, NX2navi, ReLink and Fritchii; only Hookshot (across a restart) and Rekarina were checked.",
+    "Where the Float, UInt and Vector3 stores live and whether they use the same copy pattern.",
+    "Whether game versions other than 1.1.1 use the same strides.",
+    "Which version number of the NX2navi package belongs to the Triforce.exe build."
+  ]
 }
