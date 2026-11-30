@@ -9,7 +9,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x1C1244B1",
@@ -21,7 +23,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x349A713A",
@@ -33,7 +37,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x39DC434B",
@@ -45,7 +51,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x41A00B17",
@@ -57,7 +65,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x44906FDE",
@@ -69,7 +79,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x49BAAF7B",
@@ -81,7 +93,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x4ED735F4",
@@ -93,7 +107,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x5065C00D",
@@ -101,7 +117,7 @@
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
@@ -119,7 +135,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x568FEEE3",
@@ -131,7 +149,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x573A8B74",
@@ -143,7 +163,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x5B704FDE",
@@ -155,7 +177,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x5BDBEC4F",
@@ -163,7 +187,7 @@
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
@@ -181,7 +205,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x627D3AE3",
@@ -193,7 +219,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x64D0868A",
@@ -201,7 +229,7 @@
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
     "default": false,
-    "resetType": "type10",
+    "resetType": 10,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
@@ -219,7 +247,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x6A0F20C1",
@@ -231,7 +261,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x7900B17A",
@@ -243,7 +275,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x7D758371",
@@ -255,7 +289,9 @@
     "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x7F9C5BF5",
@@ -267,7 +303,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x82776B45",
@@ -279,7 +317,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x890BE694",
@@ -291,7 +331,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x8A17044B",
@@ -303,7 +345,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x8AE114D6",
@@ -315,7 +359,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x8C32F08A",
@@ -327,7 +373,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x8F031101",
@@ -339,7 +387,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x994295F8",
@@ -351,7 +401,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x9DAC4663",
@@ -363,7 +415,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x9EFB8684",
@@ -375,7 +429,9 @@
     "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xA29BDD92",
@@ -387,7 +443,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xAB37AB4C",
@@ -399,7 +457,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xB0697CA1",
@@ -411,7 +471,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xBA1B284F",
@@ -423,7 +485,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xBC374315",
@@ -435,7 +499,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xBF7DDAEC",
@@ -447,7 +513,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xC05D9FFD",
@@ -459,7 +527,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xC1986A61",
@@ -471,7 +541,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xC9930170",
@@ -483,7 +555,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xCA209563",
@@ -495,7 +569,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xD417FA52",
@@ -507,7 +583,9 @@
     "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xD5BECBBD",
@@ -519,7 +597,9 @@
     "evidence": "Read-only live watcher: changed once, at the night-to-day switch from Sun's Song.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xE30B7F5C",
@@ -531,7 +611,9 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0xE98E03E3",
@@ -543,6 +625,8 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   }
 ]

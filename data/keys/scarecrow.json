@@ -6,7 +6,7 @@
     "type": "Bool",
     "meaning": "owned: Scarecrow's Song",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "guess",
     "evidence": "UNCONFIRMED / ON HOLD (2026-11-18): the flag field below is the WRONG songbook key - do not trust it. Save-diff on a legitimate learn (slot_05, 2026-11-17): AskBonooru_listentothesong (0xFDF0F4B8) flipped false→true; note array 0xCC535536 (UIntArray[8]) populated (button values A=11, Y=13, X=16, L=4, R=7; the real learn used [4,4,7,7,4,4,7,7]); timing blob 0x3339DF55 (Binary, 376 bytes) created. In game (2026-11-17): the songbook flag is IsGet.Item_Melody_ScarecrowSong (0x5E86FB4D) — setting it put the song in the songbook immediately, and every other learned song in the save has IsGet.Item_Melody_<song> = true; AskBonooru_listentothesong is only a Bonooru conversation step (with it on, saved, plus the notes, the song was NOT in the songbook). So the flag field (currently AskBonooru) is the wrong key — left as-is while the Scarecrow fix is on hold. The save-file note write is likely [pending: in-game]: a notes + timing-blob write loads cleanly in game (only 2 of 11,925 keys changed); the blob is a resize write (+376 bytes) the trainer's same-size-only writer doesn't do yet, so the trainer writes the notes only. Full grant unconfirmed: playing the song as a child (IsGet on) froze the game (process exited, nothing saved) — cause unknown (progress values like Step_SubEvent_GetScarecrow not advanced, or the child path is unhandled — in the original only adults use it); adult play untested.",
