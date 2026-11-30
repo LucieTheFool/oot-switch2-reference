@@ -40,7 +40,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:gold_skulltulas"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type24"
   },
   {
     "hash": "0x0882BFEE",

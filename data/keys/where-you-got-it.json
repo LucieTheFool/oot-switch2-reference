@@ -10,7 +10,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x131029C2",
@@ -23,7 +25,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x4641175C",
@@ -36,7 +40,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x52AD260A",
@@ -49,7 +55,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x62B873A9",
@@ -62,7 +70,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x6FD3DD83",
@@ -75,7 +85,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x7B320777",
@@ -88,7 +100,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x826DB2F9",
@@ -100,7 +114,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x99394E23",
@@ -113,7 +129,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xA879791F",
@@ -126,7 +144,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:room_keys"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xBCC6E7EE",
@@ -139,7 +159,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xDE002422",
@@ -152,7 +174,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xE47CE994",
@@ -165,7 +189,9 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xEBD0F400",
@@ -178,6 +204,8 @@
     "saveFile": 0,
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   }
 ]

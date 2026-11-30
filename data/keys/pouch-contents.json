@@ -742,7 +742,9 @@
     "saveFile": -1,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Struct, default=[{\"Hash\":573850753,\"Value\":3375044286}], resetType=never"
   },
   {
     "hash": "0x41DB7AB5",
@@ -1012,7 +1014,9 @@
     "saveFile": -1,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Struct, default=[{\"Hash\":573850753,\"Value\":3577537447}], resetType=never"
   },
   {
     "hash": "0x50DEE82E",
@@ -1030,7 +1034,9 @@
     "saveFile": -1,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Struct, default=[{\"Hash\":573850753,\"Value\":2301761185}], resetType=never"
   },
   {
     "hash": "0x518EC74B",
@@ -1079,7 +1085,9 @@
     "usedBy": [
       "derived",
       "recipe-candidate:heart_pieces"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0x5324F9D3",
@@ -1092,7 +1100,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0x54E2A3D1",
@@ -1154,7 +1164,9 @@
     "saveFile": -1,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Struct, default=[{\"Hash\":573850753,\"Value\":1394932179}], resetType=never"
   },
   {
     "hash": "0x58C9BC78",
@@ -1560,7 +1572,9 @@
     "saveFile": -1,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Struct, default=[{\"Hash\":573850753,\"Value\":4238514692}], resetType=never"
   },
   {
     "hash": "0x6F316C2F",
@@ -1818,7 +1832,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0x897CF7EB",
@@ -2755,7 +2771,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0xC956AABC",
@@ -2861,7 +2879,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0xD60E4B23",
@@ -3303,7 +3323,9 @@
     "saveFile": 0,
     "usedBy": [
       "bottles"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Int, default=0, resetType=type32"
   },
   {
     "hash": "0xFD5EF4C1",

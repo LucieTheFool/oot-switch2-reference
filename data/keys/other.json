@@ -119,7 +119,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x2BB74CC4",
@@ -130,7 +132,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x3339DF55",
@@ -138,7 +142,9 @@
     "meaning": "created on a real learn: Scarecrow's Song",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Binary, default=undefined, resetType=undefined"
   },
   {
     "hash": "0x37C3F735",
@@ -240,7 +246,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x49EE141A",
@@ -323,7 +331,9 @@
     "type": "Enum",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Enum, default=undefined, resetType=undefined"
   },
   {
     "hash": "0x5EBF7C8B",
@@ -461,7 +471,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x7BA3C368",
@@ -506,7 +518,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x8DC37AC6",
@@ -565,7 +579,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xA666BAA8",
@@ -592,7 +608,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xAD7A21CE",
@@ -630,7 +648,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xB0377637",
@@ -685,7 +705,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xBE0BE4F3",
@@ -722,7 +744,9 @@
     "meaning": "notes: Scarecrow's Song",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=UIntArray, default=undefined, resetType=undefined"
   },
   {
     "hash": "0xCDCC9ADD",
@@ -789,7 +813,9 @@
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xE3C6E4A3",

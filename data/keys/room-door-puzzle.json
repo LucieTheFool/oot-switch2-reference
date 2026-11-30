@@ -13,7 +13,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x0EC96F6D",
@@ -48,7 +50,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x1502F669",
@@ -64,7 +68,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x177ADC78",
@@ -137,7 +143,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0x4D62DE75",
@@ -222,7 +230,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x8028323F",
@@ -257,7 +267,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x8B226009",
@@ -273,7 +285,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0x9C89C565",
@@ -336,7 +350,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0xBBEB76D9",
@@ -352,7 +368,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0xC56265F6",
@@ -387,7 +405,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   },
   {
     "hash": "0xD492A7AF",
@@ -474,7 +494,9 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
     "hash": "0xFBFD2CCC",
@@ -509,6 +531,8 @@
     "usedBy": [
       "counter",
       "recipe-candidate:magic_beans_planted"
-    ]
+    ],
+    "confidence": "likely",
+    "evidence": "GameDataList entry: type=Bool, default=false, resetType=type9"
   }
 ]
