@@ -5,7 +5,7 @@
     "category": "Shop",
     "type": "Int",
     "meaning": "counter big_poes",
-    "confidence": "guess",
+    "confidence": "likely",
     "evidence": "GhostShop_CouponNum, the Poe buyer's count. 0 in every slot so far; its unit (Poes or points) needs a diff. HyruleField_Defeat_BigPoe_01–10 track Poes defeated, not sold.",
     "drives": [
       "counter:big_poes"

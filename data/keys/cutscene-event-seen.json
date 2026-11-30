@@ -214,5 +214,18 @@
     "usedBy": [
       "checklist"
     ]
+  },
+  {
+    "hash": "0xFB7C9B2C",
+    "name": "HavePlayedEvent.Get_StoneOfWater_JabuJabuEat",
+    "category": "Cutscene / event seen",
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (talked to the Zora about the Ruto letter). 2026-11-23 saves: the letter already picked up (Get_StoneOfWater_GetRutoLetter true) while this flag was still false, so it was not yet watched flipping. 2026-11-26 review: the talk flag reads false on the real Rekarina saves although Jabu-Jabu is done (all six slots: HavePlayedEvent.Get_StoneOfWater_JabuJabuEat true while Get_StoneOfWater_TalkedZoraAboutRutoLetter, Get_StoneOfWater_ReadRutoLetter and Get_StoneOfWater_TalkedKingZora are all false), so the row also accepts the Jabu-Jabu completion flag.",
+    "drives": [
+      "bottles.rutos_letter_shown"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   }
 ]

@@ -846,5 +846,187 @@
     "usedBy": [
       "grant"
     ]
+  },
+  {
+    "hash": "0x24596E8E",
+    "name": "PouchData.Item_WeirdEgg.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "2026-11-19 in-game diff (the maintainer's session): the egg's StockNum went 1->0 the moment it hatched into the Wake-up Cucco (01:09:44, Hyrule Castle, AlarmCucco StockNum 0->1 in the same step); 2026-11-23 saves keep IsGet true with StockNum 0.",
+    "drives": [
+      "child_trade.weird_egg_hatched"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xB6CA6093",
+    "name": "PouchData.Item_AlarmCucco.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "2026-11-19 in-game diff: StockNum went 1->0 at the moment the cucco woke Talon by the castle (01:11:23, Talon_AfterWakeUp set the same step).",
+    "drives": [
+      "child_trade.wake_up_cucco_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x6BE5C3B0",
+    "name": "PouchData.Item_ZeldaLetter.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "confirmed",
+    "evidence": "2026-11-19 in-game diff: StockNum went 1->0 at the moment the letter was shown to the Kakariko gate guard (01:52:24, gate cutscene flag HavePlayedEvent.Dm_Kakariko_0010 set the same step; Npc_Hylia_Soldier_003_GateOpen true in the later saves).",
+    "drives": [
+      "child_trade.zeldas_letter_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x07F10AAF",
+    "name": "PouchData.Item_PocketEgg.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_PocketEgg from the game files; hatches overnight into the Pocket Cucco, the same owned-and-gone pattern the Weird Egg was confirmed with on 2026-11-19. Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.pocket_egg_hatched"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x0165E7CA",
+    "name": "PouchData.Item_PocketCucco.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_PocketCucco from the game files; returned to the Cucco Lady. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.pocket_cucco_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x51D89EF0",
+    "name": "PouchData.Item_CojiroCucco.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_CojiroCucco from the game files; given to the man in the Lost Woods. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.cojiro_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x07DE3E6F",
+    "name": "PouchData.Item_OddMushroom.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_OddMushroom from the game files; given to the old woman at the Kakariko Potion Shop. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.odd_mushroom_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x58C9BC78",
+    "name": "PouchData.Item_OddPowder.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_OddPowder from the game files (the Odd Potion); given to the girl in the Lost Woods. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.odd_potion_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0xA862D276",
+    "name": "PouchData.Item_PoacherSaw.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_PoacherSaw from the game files; given to the head carpenter in Gerudo Valley. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.poachers_saw_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x2815C82A",
+    "name": "PouchData.Item_BrokenSword.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_BrokenSword from the game files; given to Biggoron. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.broken_gorons_sword_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x897CF7EB",
+    "name": "PouchData.Item_Prescription.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_Prescription from the game files; given to King Zora. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.prescription_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x919EA324",
+    "name": "PouchData.Item_EyeballFrog.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_EyeballFrog from the game files; given to the scientist at the Lakeside Laboratory. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.eyeball_frog_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x5C41A6B1",
+    "name": "PouchData.Item_EyeDrop.StockNum",
+    "category": "Pouch contents",
+    "type": "Int",
+    "confidence": "likely",
+    "evidence": "Actor Item_EyeDrop from the game files (the Eye Drops); brought to Biggoron. Owned-and-gone pattern as in the confirmed child trade (2026-11-19). Hand-in not yet watched in a diff.",
+    "drives": [
+      "adult_trade.worlds_finest_eye_drops_turned_in"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   }
 ]

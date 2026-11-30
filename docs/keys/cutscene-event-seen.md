@@ -19,3 +19,4 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | HavePlayedEvent.Dm_ShadowTemple_BossOut | 0x3DFBF016 | Bool | dungeons.shadow_temple | likely |
 | HavePlayedEvent.Dm_SpiritTemple_BossOut | 0x9C48FB26 | Bool | dungeons.spirit_temple | likely |
 | HavePlayedEvent.Dm_WaterTemple_BossOut | 0x65F3BA2E | Bool | dungeons.water_temple | likely |
+| HavePlayedEvent.Get_StoneOfWater_JabuJabuEat | 0xFB7C9B2C |  | bottles.rutos_letter_shown | likely |

@@ -20,22 +20,22 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Armor_Child_Mask_Bunny | 0x65AEBE17 | Bool | owned: Bunny Hood | likely |
 | IsGet.Armor_Child_Mask_Gerudo | 0xB1FC4C1D | Bool | owned: Gerudo Mask | likely |
 | IsGet.Armor_Child_Mask_Goron | 0xADFCCD91 | Bool | owned: Goron Mask | likely |
-| IsGet.Armor_Child_Mask_Keaton | 0x35C60E1D | Bool | owned: Keaton Mask | likely |
-| IsGet.Armor_Child_Mask_Skull | 0xD097482A | Bool | owned: Skull Mask | likely |
-| IsGet.Armor_Child_Mask_Spooky | 0xC0CF68A7 | Bool | owned: Spooky Mask | likely |
+| IsGet.Armor_Child_Mask_Keaton | 0x35C60E1D | Bool | owned: Keaton Mask | confirmed |
+| IsGet.Armor_Child_Mask_Skull | 0xD097482A | Bool | owned: Skull Mask | confirmed |
+| IsGet.Armor_Child_Mask_Spooky | 0xC0CF68A7 | Bool | owned: Spooky Mask | confirmed |
 | IsGet.Armor_Child_Mask_Truth | 0xF7D5BD9C | Bool | owned: Mask of Truth | likely |
 | IsGet.Armor_Child_Mask_Zora | 0x280EB00E | Bool | owned: Zora Mask | likely |
 | IsGet.Armor_GlassTruth | 0x7FE2A5B2 | Bool | owned: Lens of Truth | confirmed |
 | IsGet.Item_AgonyStone | 0xDD587ED8 | Bool | owned: Echo Gem (Stone of Agony) | confirmed |
-| IsGet.Item_AlarmCucco | 0x14909166 | Bool | owned: Alarm Cucco | likely |
+| IsGet.Item_AlarmCucco | 0x14909166 | Bool | owned: Alarm Cucco | confirmed |
 | IsGet.Item_Arrow_Fire | 0x4DB7EAE0 | Bool | owned: Fire Arrows | confirmed |
 | IsGet.Item_Arrow_Ice | 0x5C8F3099 | Bool | owned: Ice Arrows | confirmed |
 | IsGet.Item_Arrow_Light | 0x8637BAB4 | Bool | owned: Light Arrows | confirmed |
 | IsGet.Item_Arrow_Normal | 0x572701EA | Bool | owned: Normal Arrows | likely |
 | IsGet.Item_Bomb | 0x2BB00768 | Bool | owned: Bombs | likely |
-| IsGet.Item_BombBag_Large | 0x968A5A79 | Bool | owned: Large Bomb Bag | likely |
-| IsGet.Item_BombBag_Medium | 0xB2C478DA | Bool | owned: Medium Bomb Bag | likely |
-| IsGet.Item_BombBag_Small | 0xA63F1E2D | Bool | owned: Small Bomb Bag | likely |
+| IsGet.Item_BombBag_Large | 0x968A5A79 | Bool | owned: Large Bomb Bag | confirmed |
+| IsGet.Item_BombBag_Medium | 0xB2C478DA | Bool | owned: Medium Bomb Bag | confirmed |
+| IsGet.Item_BombBag_Small | 0xA63F1E2D | Bool | owned: Small Bomb Bag | confirmed |
 | IsGet.Item_Bombchu | 0x5AB49C8E | Bool | owned: Bombchus | likely |
 | IsGet.Item_Boomerang | 0x7F4CE38D | Bool | owned: Boomerang | confirmed |
 | IsGet.Item_Bottle | 0x1106B082 | Bool | owned: Empty Bottle | likely |
@@ -52,8 +52,8 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Item_Bottle_Poe | 0xF2001CFD | Bool | owned: Poe Bottle | likely |
 | IsGet.Item_Bottle_RedPotion | 0xD8FFAFD1 | Bool | owned: Red Potion Bottle | likely |
 | IsGet.Item_BrokenSword | 0x645A8175 | Bool | owned: Broken Sword | likely |
-| IsGet.Item_BulletBag_Large | 0xB669F025 | Bool | owned: Large Bullet Bag | likely |
-| IsGet.Item_BulletBag_Medium | 0xE6CD55D2 | Bool | owned: Medium Bullet Bag | likely |
+| IsGet.Item_BulletBag_Large | 0xB669F025 | Bool | owned: Large Bullet Bag | confirmed |
+| IsGet.Item_BulletBag_Medium | 0xE6CD55D2 | Bool | owned: Medium Bullet Bag | confirmed |
 | IsGet.Item_BulletBag_Small | 0x488CA1BE | Bool | owned: Small Bullet Bag | likely |
 | IsGet.Item_ClaimCheck | 0x8B54E680 | Bool | owned: Claim Check | likely |
 | IsGet.Item_CojiroCucco | 0xFB4442DE | Bool | owned: Cojiro | likely |
@@ -98,8 +98,8 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Item_Melody_ZeldaLullaby | 0x01C20002 | Bool | owned: Zelda’s Lullaby | confirmed |
 | IsGet.Item_NayruLove | 0x00B44241 | Bool | owned: Nayru’s Love | confirmed |
 | IsGet.Item_NormalBoot | 0x7215060C | Bool | owned: Kokiri Boots | likely |
-| IsGet.Item_NutBag_Large | 0x9A5DB0B6 | Bool | capacity.deku_nut_capacity_40 | likely |
-| IsGet.Item_NutBag_Medium | 0x960820DB | Bool | capacity.deku_nut_capacity_30 | likely |
+| IsGet.Item_NutBag_Large | 0x9A5DB0B6 | Bool | capacity.deku_nut_capacity_40 | confirmed |
+| IsGet.Item_NutBag_Medium | 0x960820DB | Bool | capacity.deku_nut_capacity_30 | confirmed |
 | IsGet.Item_Ocarina_Fairy | 0x42BD296F | Bool | owned: Fairy Ocarina | likely |
 | IsGet.Item_Ocarina_Time | 0x1DA2C511 | Bool | owned: Ocarina of Time | confirmed |
 | IsGet.Item_OddMushroom | 0xCBD7852A | Bool | owned: Odd Mushroom | likely |
@@ -108,14 +108,14 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Item_PocketCucco | 0xE82E6413 | Bool | owned: Pocket Cucco | likely |
 | IsGet.Item_PocketEgg | 0xEC9C3136 | Bool | owned: Pocket Egg | likely |
 | IsGet.Item_Prescription | 0xD8F1521E | Bool | owned: Prescription | likely |
-| IsGet.Item_Quiver_Large | 0x21985B09 | Bool | owned: Large Quiver | likely |
-| IsGet.Item_Quiver_Medium | 0x9D872202 | Bool | owned: Medium Quiver | likely |
+| IsGet.Item_Quiver_Large | 0x21985B09 | Bool | owned: Large Quiver | confirmed |
+| IsGet.Item_Quiver_Medium | 0x9D872202 | Bool | owned: Medium Quiver | confirmed |
 | IsGet.Item_Quiver_Small | 0x0A550531 | Bool | owned: Small Quiver | likely |
 | IsGet.Item_Scale_Gold | 0xCCC1909A | Bool | owned: Golden Scale | likely |
 | IsGet.Item_Scale_Silver | 0x1208FB3E | Bool | owned: Silver Scale | likely |
 | IsGet.Item_ScrubBusinessSeed | 0xCFBB16F6 | Bool | owned: Scrub Seeds | likely |
-| IsGet.Item_StickBag_Large | 0xA10F2DCF | Bool | capacity.deku_stick_capacity_30 | likely |
-| IsGet.Item_StickBag_Medium | 0xCBF00480 | Bool | capacity.deku_stick_capacity_20 | likely |
+| IsGet.Item_StickBag_Large | 0xA10F2DCF | Bool | capacity.deku_stick_capacity_30 | confirmed |
+| IsGet.Item_StickBag_Medium | 0xCBF00480 | Bool | capacity.deku_stick_capacity_20 | confirmed |
 | IsGet.Item_Stone_Fire | 0x8908D6AD | Bool | owned: Goron’s Ruby | confirmed |
 | IsGet.Item_Stone_Forest | 0x110B83EC | Bool | owned: Kokiri’s Emerald | confirmed |
 | IsGet.Item_Stone_Water | 0xEEC383F5 | Bool | owned: Zora’s Sapphire | confirmed |
@@ -124,8 +124,8 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Item_Wallet_Large | 0xB5031190 | Bool | owned: Large Wallet | likely |
 | IsGet.Item_Wallet_Medium | 0xD1360DE8 | Bool | owned: Medium Wallet | likely |
 | IsGet.Item_Wallet_Small | 0xB6E5A3A5 | Bool | owned: Small Wallet | likely |
-| IsGet.Item_WeirdEgg | 0x44AB1487 | Bool | owned: Weird Egg | likely |
-| IsGet.Item_ZeldaLetter | 0xF19393B5 | Bool | owned: Letter from Zelda | likely |
+| IsGet.Item_WeirdEgg | 0x44AB1487 | Bool | owned: Weird Egg | confirmed |
+| IsGet.Item_ZeldaLetter | 0xF19393B5 | Bool | owned: Letter from Zelda | confirmed |
 | IsGet.Obj_Heart_Container | 0xBB4E20C9 | Bool | owned: Heart Container | likely |
 | IsGet.Obj_Heart_Piece | 0xE6AAAB65 | Bool | owned: Heart Piece | likely |
 | IsGet.Obj_MiniGame_SmallKey | 0x8F7916A0 | Bool | owned: Small Key (Treasure Chest) | likely |

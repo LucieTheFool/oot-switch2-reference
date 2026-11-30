@@ -14,3 +14,6 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | Step_SubEvent_GhostShop | 0x6E9B2539 | Enum | bottles.poe_collector_bottle | likely |
 | Step_SubEvent_MaskSalesman | 0xEA010310 | Enum | side_quests.happy_mask_shopkeeper | likely |
 | SubEvent_FindRichard_GetHeartPiece | 0xF2FAB510 | Bool | heart_pieces.007 | likely |
+| IsAfterSell_Mask_Bunny | 0x7D3ACD77 |  | masks.bunny_hood_sold | likely |
+| Get_StoneOfWater_TalkedZoraAboutRutoLetter | 0x118FF3F1 |  | bottles.rutos_letter_shown | likely |
+| GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped | 0x290A6222 |  | mini_bosses.gerudo_guards_carpenter_cells | confirmed |

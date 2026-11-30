@@ -133,5 +133,44 @@
     "usedBy": [
       "checklist"
     ]
+  },
+  {
+    "hash": "0x7D3ACD77",
+    "name": "IsAfterSell_Mask_Bunny",
+    "category": "Quest / story progress",
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (IsAfterSell_Mask_Bunny = after the Bunny Hood was sold). 2026-11-23 saves: true together with Bunny StockNum 0, Mask of Truth held and Step_SubEvent_MaskSalesman == Complete; the sale moment was not in a diff at hand.",
+    "drives": [
+      "masks.bunny_hood_sold"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x118FF3F1",
+    "name": "Get_StoneOfWater_TalkedZoraAboutRutoLetter",
+    "category": "Quest / story progress",
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (talked to the Zora about the Ruto letter). 2026-11-23 saves: the letter already picked up (Get_StoneOfWater_GetRutoLetter true) while this flag was still false, so it was not yet watched flipping. 2026-11-26 review: the talk flag reads false on the real Rekarina saves although Jabu-Jabu is done (all six slots: HavePlayedEvent.Get_StoneOfWater_JabuJabuEat true while Get_StoneOfWater_TalkedZoraAboutRutoLetter, Get_StoneOfWater_ReadRutoLetter and Get_StoneOfWater_TalkedKingZora are all false), so the row also accepts the Jabu-Jabu completion flag.",
+    "drives": [
+      "bottles.rutos_letter_shown"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
+  },
+  {
+    "hash": "0x290A6222",
+    "name": "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped",
+    "category": "Quest / story progress",
+    "confidence": "confirmed",
+    "evidence": "Rekarina save 2026-11-20 (all four guards beaten, Gerudo Membership Card received): DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief = 4 and GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped = 4, while the per-cell counters _02/_03/_04 stay 0 (the game counts all four guards on the first counter). The old rule needed all four per-cell counters, so it never ticked.",
+    "drives": [
+      "mini_bosses.gerudo_guards_carpenter_cells"
+    ],
+    "usedBy": [
+      "tracker"
+    ]
   }
 ]

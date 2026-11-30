@@ -77,3 +77,16 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | PouchData.Weapon_Sword_Giant.StockNum | 0x396A5C02 | Int | held count: Giant's Knife | likely |
 | PouchData.Weapon_Sword_Kokiri.StockNum | 0xEEB495B9 | Int | held count: Kokiri Sword | likely |
 | PouchData.Weapon_Sword_Master.StockNum | 0xF1C45294 | Int | held count: Master Sword | confirmed |
+| PouchData.Item_WeirdEgg.StockNum | 0x24596E8E | Int | child_trade.weird_egg_hatched | confirmed |
+| PouchData.Item_AlarmCucco.StockNum | 0xB6CA6093 | Int | child_trade.wake_up_cucco_turned_in | confirmed |
+| PouchData.Item_ZeldaLetter.StockNum | 0x6BE5C3B0 | Int | child_trade.zeldas_letter_turned_in | confirmed |
+| PouchData.Item_PocketEgg.StockNum | 0x07F10AAF | Int | adult_trade.pocket_egg_hatched | likely |
+| PouchData.Item_PocketCucco.StockNum | 0x0165E7CA | Int | adult_trade.pocket_cucco_turned_in | likely |
+| PouchData.Item_CojiroCucco.StockNum | 0x51D89EF0 | Int | adult_trade.cojiro_turned_in | likely |
+| PouchData.Item_OddMushroom.StockNum | 0x07DE3E6F | Int | adult_trade.odd_mushroom_turned_in | likely |
+| PouchData.Item_OddPowder.StockNum | 0x58C9BC78 | Int | adult_trade.odd_potion_turned_in | likely |
+| PouchData.Item_PoacherSaw.StockNum | 0xA862D276 | Int | adult_trade.poachers_saw_turned_in | likely |
+| PouchData.Item_BrokenSword.StockNum | 0x2815C82A | Int | adult_trade.broken_gorons_sword_turned_in | likely |
+| PouchData.Item_Prescription.StockNum | 0x897CF7EB | Int | adult_trade.prescription_turned_in | likely |
+| PouchData.Item_EyeballFrog.StockNum | 0x919EA324 | Int | adult_trade.eyeball_frog_turned_in | likely |
+| PouchData.Item_EyeDrop.StockNum | 0x5C41A6B1 | Int | adult_trade.worlds_finest_eye_drops_turned_in | likely |
