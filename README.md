@@ -25,6 +25,7 @@ recipes are specific to one project and live in
 | Items, pouch contents and equipment: row names, key names, capacity steps, slots, amiibo masks | [docs/items.md](docs/items.md) · [data/items.json](data/items.json) |
 | Stage ids, area groups, sub-locations | [docs/areas.md](docs/areas.md) · [data/areas.json](data/areas.json) · flag groups in [data/flag-groups.json](data/flag-groups.json) |
 | Every stage id with its area number, rooms per dungeon (with their chests, Skulltulas and named room keys), and how the minimap is picked | [docs/rooms.md](docs/rooms.md) · [data/areas.json](data/areas.json) |
+| Which keys are safe to write, which need companions (amiibo mask swap, bags, heart pieces, Skulltulas, save warp), which the game recomputes, and live-write versus save-file rules | [docs/editing.md](docs/editing.md) · [data/write-recipes.json](data/write-recipes.json) |
 | The adult/child stage-name vocabulary and alias table | [docs/area-names.md](docs/area-names.md) |
 | Zelda Notes medal counters and Hall of the Fallen Foes keys | [docs/achievements.md](docs/achievements.md) · [data/achievements.json](data/achievements.json) |
 
