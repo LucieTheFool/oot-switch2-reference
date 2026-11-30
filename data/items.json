@@ -1,0 +1,6650 @@
+{
+ "gameVersion": "1.1.1",
+ "about": "Item and equipment entries from the game's pouch table, mapped to save keys, with capacity steps and where each lives. The game has no numeric item id in its data: an item is its row name (text), and every save key is the murmur3 hash of a name built from it.",
+ "idModel": {
+  "identity": "Item-table row name, e.g. Item_Bomb. Weapons/armor equipped are stored as that same text in PlayerStatus.Equip* keys.",
+  "keyNames": {
+   "owned": "IsGet.<name>",
+   "count": "PouchData.<name>.StockNum",
+   "pouchEntryStruct": "PouchData.<name>",
+   "firstGet": "HavePlayedGetEvent.<name>"
+  },
+  "structValue": {
+   "fieldHash": "0x22344481 (murmur3 \"StockNum\")",
+   "value": "the hash of the matching .StockNum key",
+   "confidence": "confirmed",
+   "evidence": "PouchData.Item_Arrow_Normal default {Hash 573850753, Value 1368311627}; 573850753 = murmur3(\"StockNum\") and 1368311627 = key hash 0x518EC74B of ...StockNum."
+  },
+  "tableIndex": "tableIndex is the row's position in the 1.1.1 table (395 rows, sorted by name). It is NOT an id the game uses; shown only to line up with this file."
+ },
+ "counts": {
+  "itemTableRows": 395,
+  "entriesWithSaveKeys": 167,
+  "capacityGroups": 6
+ },
+ "capacityGroups": [
+  {
+   "group": "Arrow",
+   "capacityKey": "Capacity.Arrow",
+   "capacityHash": "0x418DB791",
+   "steps": [
+    {
+     "item": "Item_Quiver_Small",
+     "capacity": 30,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_Quiver_Medium",
+     "capacity": 40,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_Quiver_Large",
+     "capacity": 50,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [
+    "Item_Arrow_Normal"
+   ],
+   "savedValuesSeen": [
+    50
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  },
+  {
+   "group": "Bomb",
+   "capacityKey": "Capacity.Bomb",
+   "capacityHash": "0xE753508B",
+   "steps": [
+    {
+     "item": "Item_BombBag_Small",
+     "capacity": 20,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_BombBag_Medium",
+     "capacity": 30,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_BombBag_Large",
+     "capacity": 40,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [
+    "Item_Bomb",
+    "Item_Bombchu"
+   ],
+   "savedValuesSeen": [
+    40
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  },
+  {
+   "group": "DekuSeed",
+   "capacityKey": "Capacity.DekuSeed",
+   "capacityHash": "0xAE8CC742",
+   "steps": [
+    {
+     "item": "Item_BulletBag_Small",
+     "capacity": 30,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_BulletBag_Medium",
+     "capacity": 40,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_BulletBag_Large",
+     "capacity": 50,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [
+    "Item_DekuSeed"
+   ],
+   "savedValuesSeen": [
+    50
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  },
+  {
+   "group": "DekuNut",
+   "capacityKey": "Capacity.DekuNut",
+   "capacityHash": "0x735B00F7",
+   "steps": [
+    {
+     "item": "Item_NutBag_Small",
+     "capacity": 20,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_NutBag_Medium",
+     "capacity": 30,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_NutBag_Large",
+     "capacity": 40,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [
+    "Item_DekuNut"
+   ],
+   "savedValuesSeen": [
+    40
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  },
+  {
+   "group": "DekuStick",
+   "capacityKey": "Capacity.DekuStick",
+   "capacityHash": "0x457616B0",
+   "steps": [
+    {
+     "item": "Item_StickBag_Small",
+     "capacity": 10,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_StickBag_Medium",
+     "capacity": 20,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_StickBag_Large",
+     "capacity": 30,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [
+    "Item_DekuStick"
+   ],
+   "savedValuesSeen": [
+    30
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  },
+  {
+   "group": "Rupee",
+   "capacityKey": "Capacity.Wallet",
+   "capacityHash": "0xE0010A50",
+   "steps": [
+    {
+     "item": "Item_Wallet_Small",
+     "capacity": 200,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_Wallet_Medium",
+     "capacity": 500,
+     "confidence": "likely",
+     "evidence": "Value from the game's item table (AfterExpansionMaxNum); no save with this step seen."
+    },
+    {
+     "item": "Item_Wallet_Large",
+     "capacity": 1000,
+     "confidence": "confirmed",
+     "evidence": "Save capacity value equals the top step in every slot checked (all slots are fully upgraded)."
+    }
+   ],
+   "itemsUsingThisCapacity": [],
+   "savedValuesSeen": [
+    1000
+   ],
+   "baseCapacityWithoutBag": null,
+   "baseConfidence": "unknown",
+   "baseNote": "The no-bag starting capacity is not in the item table; needs a fresh save or a live read."
+  }
+ ],
+ "fixedMaximums": [
+  {
+   "item": "Item_MagicBean",
+   "fixedMax": 10,
+   "confidence": "likely",
+   "evidence": "FixedMaxNum in the item table; not tested in game."
+  },
+  {
+   "item": "Item_ScrubBusinessSeed",
+   "fixedMax": 30,
+   "confidence": "likely",
+   "evidence": "FixedMaxNum in the item table; not tested in game."
+  },
+  {
+   "item": "Item_Token_Gold",
+   "fixedMax": 100,
+   "confidence": "likely",
+   "evidence": "FixedMaxNum in the item table; not tested in game."
+  }
+ ],
+ "amiibo": {
+  "about": "Two amiibo masks exist as items; a third has leftover traces only.",
+  "masks": [
+   {
+    "internalName": "Armor_Child_Mask_Amiibo0",
+    "dropActor": "Obj_Mask_Amiibo0",
+    "amiiboNumberingId": "NumberingID_1277",
+    "amiiboNumberingValue": 2047614965,
+    "ownedKey": "IsGet.Armor_Child_Mask_Amiibo0",
+    "countKey": "PouchData.Armor_Child_Mask_Amiibo0.StockNum",
+    "slot": "head (HeadShortcut)",
+    "confidence": "likely",
+    "evidence": "AmiiboSetting table lists the drop actor with this numbering value; murmur3(\"NumberingID_1277\") equals it. Pairing mask 0 to numbering 1277 comes from list order."
+   },
+   {
+    "internalName": "Armor_Child_Mask_Amiibo1",
+    "dropActor": "Obj_Mask_Amiibo1",
+    "amiiboNumberingId": "NumberingID_1279",
+    "amiiboNumberingValue": 1268142541,
+    "ownedKey": "IsGet.Armor_Child_Mask_Amiibo1",
+    "countKey": "PouchData.Armor_Child_Mask_Amiibo1.StockNum",
+    "slot": "head (HeadShortcut)",
+    "confidence": "likely",
+    "evidence": "Same table; murmur3(\"NumberingID_1279\") equals it."
+   }
+  ],
+  "thirdMask": {
+   "internalName": "Armor_Child_Mask_Amiibo2",
+   "confidence": "confirmed",
+   "evidence": "Program strings name Armor_Child_Mask_Amiibo2 and Mask_Amiibo2, event flows branch on Mask_Amiibo00_Talk, Mask_Amiibo01_Talk and Mask_Amiibo02_Talk, but 1.1.1 has no item-table row, no actor, no GameDataList key, no drop-table entry and no localized mask name for it: no obtainable third mask."
+  },
+  "dropTable": {
+   "rows": [
+    {
+     "match": "one amiibo by numbering id",
+     "numbering": "NumberingID_1277",
+     "drops": [
+      "Obj_Mask_Amiibo0"
+     ],
+     "dailyLimit": false
+    },
+    {
+     "match": "one amiibo by numbering id",
+     "numbering": "NumberingID_1279",
+     "drops": [
+      "Obj_Mask_Amiibo1"
+     ],
+     "dailyLimit": false
+    },
+    {
+     "match": "series",
+     "series": "AmiiboSeriesID09",
+     "drops": "generic pickups",
+     "rolls": "3-5"
+    },
+    {
+     "match": "character",
+     "characters": [
+      "Link",
+      "Zelda",
+      "Ganon"
+     ],
+     "drops": "generic pickups",
+     "rolls": "3-5"
+    }
+   ],
+   "genericPickups": [
+    "Obj_Heart (weight x8)",
+    "Obj_MagicJar_Small (x4)",
+    "Obj_Bomb (x2)",
+    "Obj_DekuSeed (x2)",
+    "Obj_ArrowBundle_Small (x2)",
+    "Obj_DekuStick (x2)",
+    "Obj_DekuNut (x2)",
+    "Obj_Bombchu (x2)",
+    "Obj_ScrubBusinessSeed (x1)"
+   ],
+   "confidence": "likely",
+   "evidence": "AmiiboSetting data table; names recovered by hashing program strings (Link, Zelda, Ganon, AmiiboSeriesID09, NumberingID_nnnn). The generic rows' fallback numbering hashes to \"Unknown\"."
+  },
+  "numericIds": {
+   "reported": [
+    101,
+    102,
+    103
+   ],
+   "status": "unresolved",
+   "note": "Nothing in the item, actor, amiibo or game-data tables uses 101-103 for these masks. The game names items by text (item table row name) and keys by murmur3 of the name. Possible sources of 101..103 are an external tool's own index or a table not in the RomFS; not found."
+  }
+ },
+ "entries": [
+  {
+   "internalName": "Animal_Fish_Blue",
+   "tableIndex": 0,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "bottleContent": "Fish",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Animal_Fish_Blue",
+     "hash": "0x40B68073",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Animal_Insect",
+   "tableIndex": 1,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "bottleContent": "Bug",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Animal_Insect",
+     "hash": "0x4506012D",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Default_Head",
+   "tableIndex": 3,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Default_Head",
+     "hash": "0xB24C3BCF",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Gauntlet_Gold",
+   "tableIndex": 4,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "Gauntlet",
+   "equipmentActors": {
+    "adult": "Armor_Adult_Gauntlet_Gold"
+   },
+   "upgradeKind": "LiftGradeUP",
+   "liftGrade": "High",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Gauntlet_Gold",
+     "hash": "0x3EF15EC4",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_Gauntlet_Gold.StockNum",
+     "hash": "0x40AE1183",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_Gauntlet_Gold",
+     "hash": "0xDB382C40",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Gauntlet_Silver",
+   "tableIndex": 5,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "Gauntlet",
+   "equipmentActors": {
+    "adult": "Armor_Adult_Gauntlet_Silver"
+   },
+   "upgradeKind": "LiftGradeUP",
+   "liftGrade": "Middle",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Gauntlet_Silver",
+     "hash": "0x87E58DE3",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_Gauntlet_Silver.StockNum",
+     "hash": "0x0012B8C0",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_Gauntlet_Silver",
+     "hash": "0x46E42087",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Goron",
+   "tableIndex": 7,
+   "category": "Armor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "armorEffect": "HeatResistant",
+   "buyPrice": 300,
+   "sellPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Goron",
+     "hash": "0xAE5611AF",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_Goron.StockNum",
+     "hash": "0x21ECBD19",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_Goron",
+     "hash": "0x8FFEB4F0",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_HeavyBoot",
+   "tableIndex": 8,
+   "category": "Boot",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "BootShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_HeavyBoot",
+     "hash": "0x5FA190E6",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_HeavyBoot.StockNum",
+     "hash": "0x2BAD189A",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_HeavyBoot",
+     "hash": "0xB9A8FF6F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_HoverBoot",
+   "tableIndex": 9,
+   "category": "Boot",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "BootShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_HoverBoot",
+     "hash": "0x1109C920",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_HoverBoot.StockNum",
+     "hash": "0xC9220366",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_HoverBoot",
+     "hash": "0x972C6C0A",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Normal",
+   "tableIndex": 10,
+   "category": "Armor",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "DefaultArmor",
+   "buyPrice": 300,
+   "sellPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Normal",
+     "hash": "0xDE513ABD",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_Normal.StockNum",
+     "hash": "0x6F631388",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_Normal",
+     "hash": "0x03C67FB3",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Adult_Zora",
+   "tableIndex": 11,
+   "category": "Armor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "armorEffect": "UnderwaterBreathing",
+   "buyPrice": 300,
+   "sellPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Adult_Zora",
+     "hash": "0x4F5A929C",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Adult_Zora.StockNum",
+     "hash": "0xB816AF94",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Adult_Zora",
+     "hash": "0x6854DB8F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Default_Head",
+   "tableIndex": 13,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Default_Head",
+     "hash": "0x809787E7",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Gauntlet_Goron",
+   "tableIndex": 14,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "GoronGauntlet",
+   "actionGuide": "GoronGauntlet",
+   "upgradeKind": "LiftGradeUP",
+   "liftGrade": "Low",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Gauntlet_Goron",
+     "hash": "0x9880707E",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Gauntlet_Goron.StockNum",
+     "hash": "0xD1317941",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Gauntlet_Goron",
+     "hash": "0x3B23E8C1",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Gauntlet_Goron",
+     "hash": "0x6FD3DD83",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Amiibo0",
+   "tableIndex": 16,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Amiibo0",
+     "hash": "0x06F13BB2",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Amiibo0.StockNum",
+     "hash": "0xF5E647DA",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Amiibo0",
+     "hash": "0x91AA53C6",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo0",
+     "hash": "0x826DB2F9",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Amiibo1",
+   "tableIndex": 17,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Amiibo1",
+     "hash": "0x09DF9D25",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Amiibo1.StockNum",
+     "hash": "0x486C59A4",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Amiibo1",
+     "hash": "0x68AB3488",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo1",
+     "hash": "0x62B873A9",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Bunny",
+   "tableIndex": 18,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Bunny",
+     "hash": "0x65AEBE17",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Bunny.StockNum",
+     "hash": "0x7E607033",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Bunny",
+     "hash": "0x9E3FE7B0",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Bunny",
+     "hash": "0x4641175C",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Gerudo",
+   "tableIndex": 19,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Gerudo",
+     "hash": "0xB1FC4C1D",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Gerudo.StockNum",
+     "hash": "0x0E94A8DF",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Gerudo",
+     "hash": "0xAAB9E381",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Gerudo",
+     "hash": "0xDE002422",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Goron",
+   "tableIndex": 20,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Goron",
+     "hash": "0xADFCCD91",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Goron.StockNum",
+     "hash": "0xFC508DA7",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Goron",
+     "hash": "0xF5333B4F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Goron",
+     "hash": "0x006614D5",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Keaton",
+   "tableIndex": 21,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Keaton",
+     "hash": "0x35C60E1D",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Keaton.StockNum",
+     "hash": "0xB5C10899",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Keaton",
+     "hash": "0xC4802189",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Keaton",
+     "hash": "0xBCC6E7EE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Skull",
+   "tableIndex": 22,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Skull",
+     "hash": "0xD097482A",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Skull.StockNum",
+     "hash": "0x47B2D775",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Skull",
+     "hash": "0xA878C9AD",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Skull",
+     "hash": "0x52AD260A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Spooky",
+   "tableIndex": 23,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Spooky",
+     "hash": "0xC0CF68A7",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Spooky.StockNum",
+     "hash": "0xF046629E",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Spooky",
+     "hash": "0x437B0FAE",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Spooky",
+     "hash": "0xEBD0F400",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Truth",
+   "tableIndex": 24,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Truth",
+     "hash": "0xF7D5BD9C",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Truth.StockNum",
+     "hash": "0x96459CD3",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Truth",
+     "hash": "0xCEBEBD7E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Truth",
+     "hash": "0x7B320777",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Child_Mask_Zora",
+   "tableIndex": 25,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Child_Mask_Zora",
+     "hash": "0x280EB00E",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_Child_Mask_Zora.StockNum",
+     "hash": "0x924E9A46",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_Child_Mask_Zora",
+     "hash": "0x393565E3",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Zora",
+     "hash": "0xE47CE994",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_GlassTruth",
+   "tableIndex": 26,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "GlassTruth",
+   "actionGuide": "HeadShortcut",
+   "equipmentActors": {
+    "adult": "Armor_Adult_GlassTruth",
+    "child": "Armor_Child_GlassTruth"
+   },
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_GlassTruth",
+     "hash": "0x7FE2A5B2",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Armor_GlassTruth.StockNum",
+     "hash": "0x49D1C374",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Armor_GlassTruth",
+     "hash": "0x2F7DE3C8",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_GlassTruth"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Armor_Mask_Base",
+   "tableIndex": 27,
+   "category": "HeadArmor",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "HeadShortcut",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Armor_Mask_Base",
+     "hash": "0xB6E096AE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_AgonyStone",
+   "tableIndex": 28,
+   "category": "KeyItem",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "AgonyStone",
+   "actionGuide": "HeadShortcut",
+   "equipmentActors": {
+    "adult": "Armor_Adult_AgonyStone",
+    "child": "Armor_Child_AgonyStone"
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_AgonyStone",
+     "hash": "0xDD587ED8",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_AgonyStone.StockNum",
+     "hash": "0xF3B14CE2",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_AgonyStone",
+     "hash": "0xF0CA7C52",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_AlarmCucco",
+   "tableIndex": 29,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "AlarmCucco",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_AlarmCucco",
+     "hash": "0x14909166",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_AlarmCucco.StockNum",
+     "hash": "0xB6CA6093",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_AlarmCucco",
+     "hash": "0x28135018",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Arrow_Fire",
+   "tableIndex": 30,
+   "category": "Bow",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "FireArrow",
+   "actionGuide": "FireArrow",
+   "weaponType": "Bow",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "buyPrice": 5,
+   "sellPrice": 1,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Arrow_Fire",
+     "hash": "0x4DB7EAE0",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Arrow_Fire.StockNum",
+     "hash": "0x5E529AB9",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Arrow_Fire",
+     "hash": "0x9971778E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Arrow_Fire",
+    "Pouch_Arrow_Fire"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Arrow_Ice",
+   "tableIndex": 31,
+   "category": "Bow",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "IceArrow",
+   "actionGuide": "IceArrow",
+   "weaponType": "Bow",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "buyPrice": 5,
+   "sellPrice": 1,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Arrow_Ice",
+     "hash": "0x5C8F3099",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Arrow_Ice.StockNum",
+     "hash": "0x40735A8D",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Arrow_Ice",
+     "hash": "0xACDEDC09",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Arrow_Ice"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Arrow_Light",
+   "tableIndex": 32,
+   "category": "Bow",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "LightArrow",
+   "actionGuide": "LightArrow",
+   "weaponType": "Bow",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "buyPrice": 5,
+   "sellPrice": 1,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Arrow_Light",
+     "hash": "0x8637BAB4",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Arrow_Light.StockNum",
+     "hash": "0xBFB285C8",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Arrow_Light",
+     "hash": "0xA391865F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Arrow_Light"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Arrow_Normal",
+   "tableIndex": 33,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "Bow",
+   "buyPrice": 5,
+   "sellPrice": 1,
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Arrow",
+    "capacityGroup": "Arrow"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Arrow_Normal",
+     "hash": "0x572701EA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Arrow_Normal.StockNum",
+     "hash": "0x518EC74B",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "19",
+      "48",
+      "9"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Arrow_Normal",
+     "hash": "0x551403F2",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Arrow_Normal"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bomb",
+   "tableIndex": 34,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "Bomb",
+   "actionGuide": "Bomb",
+   "buyPrice": 40,
+   "sellPrice": 10,
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Bomb",
+    "capacityGroup": "Bomb"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bomb",
+     "hash": "0x2BB00768",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Bomb.StockNum",
+     "hash": "0xDB1BCD4F",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "26",
+      "27",
+      "7"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Bomb",
+     "hash": "0x49AA69DF",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Bomb",
+    "Pouch_Bomb"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombBag_Large",
+   "tableIndex": 35,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bomb",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Bomb",
+    "capacityGroup": "Bomb",
+    "capacityAfterThis": 40
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombBag_Large",
+     "hash": "0x968A5A79",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BombBag_Large.StockNum",
+     "hash": "0xBD3CA2C6",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BombBag_Large",
+     "hash": "0x20BF64FB",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BombBag_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombBag_Medium",
+   "tableIndex": 36,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bomb",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Bomb",
+    "capacityGroup": "Bomb",
+    "capacityAfterThis": 30
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombBag_Medium",
+     "hash": "0xB2C478DA",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BombBag_Medium.StockNum",
+     "hash": "0xE5FF45AA",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BombBag_Medium",
+     "hash": "0x27520D32",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BombBag_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombBag_Small",
+   "tableIndex": 37,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bomb",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Bomb",
+    "capacityGroup": "Bomb",
+    "capacityAfterThis": 20
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombBag_Small",
+     "hash": "0xA63F1E2D",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BombBag_Small.StockNum",
+     "hash": "0xB0A1BF51",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BombBag_Small",
+     "hash": "0xAB2C27AF",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BombBag_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombBundle_Small",
+   "tableIndex": 38,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "actionGuide": "Bomb",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombBundle_Small",
+     "hash": "0x8286C23F",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bombchu",
+   "tableIndex": 39,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Bombchu",
+   "actionGuide": "Bombchu",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Bomb",
+    "capacityGroup": "Bomb"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bombchu",
+     "hash": "0x5AB49C8E",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Bombchu.StockNum",
+     "hash": "0xDF7C517A",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "16",
+      "24",
+      "30"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Bombchu",
+     "hash": "0xA755C623",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Bombchu",
+    "Pouch_Bombchu"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombchuBundle_Large",
+   "tableIndex": 40,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bombchu",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombchuBundle_Large",
+     "hash": "0x3D6CAA5C",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombchuBundle_Medium",
+   "tableIndex": 41,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bombchu",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombchuBundle_Medium",
+     "hash": "0xE43215DB",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BombchuBundle_Small",
+   "tableIndex": 42,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "Bombchu",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BombchuBundle_Small",
+     "hash": "0xE01518E8",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Boomerang",
+   "tableIndex": 43,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Boomerang",
+   "actionGuide": "Boomerang",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Boomerang",
+     "hash": "0x7F4CE38D",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Boomerang.StockNum",
+     "hash": "0xA1D76D31",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Boomerang",
+     "hash": "0x8C8578E0",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Boomerang",
+    "Weapon_Boomerang"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle",
+   "tableIndex": 44,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "actionGuide": "Bottle",
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle",
+     "hash": "0x1106B082",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle",
+    "Weapon_Bottle"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_BigPoe",
+   "tableIndex": 45,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "BigPoe",
+   "actionGuide": "Bottle",
+   "sellPrice": 30,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_BigPoe",
+     "hash": "0x03463AB6",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_BigPoe",
+    "Weapon_Bottle_BigPoe"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_BlueFire",
+   "tableIndex": 46,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "BlueFire",
+   "actionGuide": "Bottle",
+   "buyPrice": 200,
+   "sellPrice": 40,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_BlueFire",
+     "hash": "0x53DB16A6",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_BlueFire",
+    "Shop_Bottle_BlueFire",
+    "Weapon_Bottle_BlueFire"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_BluePotion",
+   "tableIndex": 47,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "BluePotion",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_BluePotion",
+     "hash": "0xEA0729FE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_BluePotion",
+    "Weapon_Bottle_BluePotion"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Bug",
+   "tableIndex": 48,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "Bug",
+   "actionGuide": "Bottle",
+   "buyPrice": 30,
+   "sellPrice": 20,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Bug",
+     "hash": "0xCF2D3DB4",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_Bug",
+    "Shop_Bottle_Bug",
+    "Weapon_Bottle_Bug"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Fairy",
+   "tableIndex": 49,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "Fairy",
+   "actionGuide": "Bottle",
+   "buyPrice": 50,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Fairy",
+     "hash": "0x124C4D3A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_Fairy",
+    "Shop_Bottle_Fairy",
+    "Weapon_Bottle_Fairy"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Fish",
+   "tableIndex": 50,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "Fish",
+   "actionGuide": "Bottle",
+   "buyPrice": 50,
+   "sellPrice": 30,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Fish",
+     "hash": "0xB46A0394",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_Fish",
+    "Shop_Bottle_Fish",
+    "Weapon_Bottle_Fish"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_GreenPotion",
+   "tableIndex": 51,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "GreenPotion",
+   "actionGuide": "Bottle",
+   "buyPrice": 30,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_GreenPotion",
+     "hash": "0x75ABC14B",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_GreenPotion",
+    "Shop_Bottle_GreenPotion",
+    "Weapon_Bottle_GreenPotion"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_HalfMilk",
+   "tableIndex": 52,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "HalfMilk",
+   "actionGuide": "Bottle",
+   "buyPrice": 20,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_HalfMilk",
+     "hash": "0x21FE9FFA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_HalfMilk",
+    "Shop_Bottle_HalfMilk",
+    "Weapon_Bottle_HalfMilk"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Letter",
+   "tableIndex": 53,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "Letter",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Letter",
+     "hash": "0x170B5DF2",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Obj_Bottle_Letter",
+    "Pouch_Bottle_Letter",
+    "Weapon_Bottle_Letter"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Milk",
+   "tableIndex": 54,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "MaxMilk",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Milk",
+     "hash": "0xF1232980",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_Milk",
+    "Weapon_Bottle_Milk"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_Poe",
+   "tableIndex": 55,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "Poe",
+   "actionGuide": "Bottle",
+   "buyPrice": 200,
+   "sellPrice": 15,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_Poe",
+     "hash": "0xF2001CFD",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_Poe",
+    "Shop_Bottle_Poe",
+    "Weapon_Bottle_Poe"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Bottle_RedPotion",
+   "tableIndex": 56,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "Bottle",
+   "slot": "BottleA",
+   "bottleContent": "RedPotion",
+   "actionGuide": "Bottle",
+   "buyPrice": 30,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Bottle_RedPotion",
+     "hash": "0xD8FFAFD1",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Bottle_RedPotion",
+    "Shop_Bottle_RedPotion",
+    "Weapon_Bottle_RedPotion"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BrokenSword",
+   "tableIndex": 57,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "BrokenSword",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BrokenSword",
+     "hash": "0x645A8175",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BrokenSword.StockNum",
+     "hash": "0x2815C82A",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BrokenSword",
+     "hash": "0xD04E595E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BrokenSword"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BulletBag_Large",
+   "tableIndex": 58,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuSeed",
+    "capacityGroup": "DekuSeed",
+    "capacityAfterThis": 50
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BulletBag_Large",
+     "hash": "0xB669F025",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BulletBag_Large.StockNum",
+     "hash": "0x7B9673F5",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BulletBag_Large",
+     "hash": "0x667173DA",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BulletBag_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BulletBag_Medium",
+   "tableIndex": 59,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuSeed",
+    "capacityGroup": "DekuSeed",
+    "capacityAfterThis": 40
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BulletBag_Medium",
+     "hash": "0xE6CD55D2",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BulletBag_Medium.StockNum",
+     "hash": "0x9A30A9E5",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BulletBag_Medium",
+     "hash": "0xC956AABC",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BulletBag_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_BulletBag_Small",
+   "tableIndex": 60,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuSeed",
+    "capacityGroup": "DekuSeed",
+    "capacityAfterThis": 30
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_BulletBag_Small",
+     "hash": "0x488CA1BE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_BulletBag_Small.StockNum",
+     "hash": "0xDC52ACAF",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_BulletBag_Small",
+     "hash": "0xA99BEB8D",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_BulletBag_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_ClaimCheck",
+   "tableIndex": 61,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "ClaimCheck",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_ClaimCheck",
+     "hash": "0x8B54E680",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_ClaimCheck.StockNum",
+     "hash": "0xDED8E8D3",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_ClaimCheck",
+     "hash": "0x5DA88925",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_ClaimCheck"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_CojiroCucco",
+   "tableIndex": 62,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "CojiroCucco",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_CojiroCucco",
+     "hash": "0xFB4442DE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_CojiroCucco.StockNum",
+     "hash": "0x51D89EF0",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_CojiroCucco",
+     "hash": "0xA17CC7A0",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_CojiroCucco"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_DekuNut",
+   "tableIndex": 63,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "DekuNut",
+   "actionGuide": "DekuNut",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuNut",
+    "capacityGroup": "DekuNut"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_DekuNut",
+     "hash": "0x00C2EE37",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_DekuNut.StockNum",
+     "hash": "0xF30D9F54",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "24",
+      "25",
+      "32",
+      "35"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_DekuNut",
+     "hash": "0x04C93087",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_DekuNut",
+    "Pouch_DekuNut"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_DekuSeed",
+   "tableIndex": 64,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "buyPrice": 5,
+   "sellPrice": 1,
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuSeed",
+    "capacityGroup": "DekuSeed"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_DekuSeed",
+     "hash": "0x29888E1E",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_DekuSeed.StockNum",
+     "hash": "0x5FADF7FC",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "13",
+      "45"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_DekuSeed",
+     "hash": "0x5D89AA9D",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_DekuSeed",
+    "Shootable_DekuSeed"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_DekuStick",
+   "tableIndex": 65,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "DekuStick",
+   "actionGuide": "DekuStick",
+   "buyPrice": 10,
+   "sellPrice": 1,
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuStick",
+    "capacityGroup": "DekuStick"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_DekuStick",
+     "hash": "0xC4E21AC2",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_DekuStick.StockNum",
+     "hash": "0xB9494411",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "23"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_DekuStick",
+     "hash": "0xDBF537FE",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_DekuStick",
+    "Pouch_DekuStick",
+    "Shop_DekuStick",
+    "Weapon_DekuStick"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_DekuStickBundle_Small",
+   "tableIndex": 66,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "actionGuide": "DekuStick",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_DekuStickBundle_Small",
+     "hash": "0xFB777163",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_DinFire",
+   "tableIndex": 67,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Heart",
+   "specialDeal": "None",
+   "slot": "DinFire",
+   "actionGuide": "DinFire",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_DinFire",
+     "hash": "0xFA04E611",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_DinFire.StockNum",
+     "hash": "0xB796C16D",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_DinFire",
+     "hash": "0x82435BB4",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_DinFire"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Dungeon_BossKey",
+   "tableIndex": 68,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "NotPushToPouch",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Dungeon_BossKey",
+     "hash": "0x6AC27606",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Dungeon_Compass",
+   "tableIndex": 69,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "NotPushToPouch",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Dungeon_Compass",
+     "hash": "0x14FCC563",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Dungeon_Map",
+   "tableIndex": 70,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "NotPushToPouch",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Dungeon_Map",
+     "hash": "0xFFE25805",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Dungeon_SmallKey",
+   "tableIndex": 71,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "SmallKey",
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Dungeon_SmallKey",
+     "hash": "0x154EF588",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Item_Dungeon_SmallKey",
+     "hash": "0xA879791F",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Obj_Dungeon_SmallKey"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_EyeDrop",
+   "tableIndex": 73,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "EyeDrop",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_EyeDrop",
+     "hash": "0xB7BDD577",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_EyeDrop.StockNum",
+     "hash": "0x5C41A6B1",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_EyeDrop",
+     "hash": "0xA80C0D22",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_EyeDrop"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_EyeballFrog",
+   "tableIndex": 74,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "EyeballFrog",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_EyeballFrog",
+     "hash": "0x8E02D1CA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_EyeballFrog.StockNum",
+     "hash": "0x919EA324",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_EyeballFrog",
+     "hash": "0xFE45100E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_EyeballFrog"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_FairyBless_DefenseDouble",
+   "tableIndex": 75,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Heart",
+   "specialDeal": "FairyBlessDefenseDouble",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_FairyBless_DefenseDouble",
+     "hash": "0x944B78BE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_FairyBless_DefenseDouble.StockNum",
+     "hash": "0x9A826FAB",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_FairyBless_DefenseDouble",
+     "hash": "0xA5446823",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_FairyBless_DefenseDouble"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_FairyBless_MP",
+   "tableIndex": 76,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Heart",
+   "specialDeal": "FairyBlessMP",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_FairyBless_MP",
+     "hash": "0xB1309073",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_FairyBless_MP.StockNum",
+     "hash": "0x5E671D92",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_FairyBless_MP",
+     "hash": "0x11062A28",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_FairyBless_MP"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_FairyBless_MPDouble",
+   "tableIndex": 77,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Heart",
+   "specialDeal": "FairyBlessMPDouble",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 48,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_FairyBless_MPDouble",
+     "hash": "0x87CA4826",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_FairyBless_MPDouble.StockNum",
+     "hash": "0x5F043856",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_FairyBless_MPDouble",
+     "hash": "0xC326805C",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_FairyBless_MPDouble"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_FaroreWind",
+   "tableIndex": 78,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Heart",
+   "specialDeal": "None",
+   "slot": "FaroreWind",
+   "actionGuide": "FaroreWind",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_FaroreWind",
+     "hash": "0xFFABF058",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_FaroreWind.StockNum",
+     "hash": "0x47F2CA87",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_FaroreWind",
+     "hash": "0x66C45168",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_FaroreWind"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_FishingRod",
+   "tableIndex": 79,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "FishingRod",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_FishingRod",
+     "hash": "0x10C5B9BF",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Weapon_FishingRod"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Hammer",
+   "tableIndex": 84,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Hammer",
+   "actionGuide": "Hammer",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Hammer",
+     "hash": "0x7227EFD8",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Hammer.StockNum",
+     "hash": "0x1AAFDB66",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Hammer",
+     "hash": "0x69725E59",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Hammer",
+    "Weapon_Hammer"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Hookshot",
+   "tableIndex": 86,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Hookshot",
+   "actionGuide": "Hookshot",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Hookshot",
+     "hash": "0xFF98ED58",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Hookshot.StockNum",
+     "hash": "0x8573D2CD",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Hookshot",
+     "hash": "0xDFEF9386",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Hookshot"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Longshot",
+   "tableIndex": 88,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Longshot",
+   "actionGuide": "Longshot",
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Longshot",
+     "hash": "0x38AEA3BB",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Longshot.StockNum",
+     "hash": "0x8499EA34",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Longshot",
+     "hash": "0x763C39D6",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Longshot"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_MagicBean",
+   "tableIndex": 89,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "MagicBean",
+   "actionGuide": "MagicBean",
+   "capacity": {
+    "fixedMax": 10
+   },
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_MagicBean",
+     "hash": "0x6D39C600",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_MagicBean.StockNum",
+     "hash": "0xB003124D",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_MagicBean",
+     "hash": "0xBF960189",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_MagicBean"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Fire",
+   "tableIndex": 98,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Fire",
+     "hash": "0x103A0DC7",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Fire.StockNum",
+     "hash": "0x5CE254A6",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Fire",
+     "hash": "0x0A0A58FA",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Forest",
+   "tableIndex": 99,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Forest",
+     "hash": "0xFCD8D653",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Forest.StockNum",
+     "hash": "0x692D57CB",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Forest",
+     "hash": "0x1794DA64",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Light",
+   "tableIndex": 100,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Light",
+     "hash": "0x9026C187",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Light.StockNum",
+     "hash": "0x235C7D9A",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Light",
+     "hash": "0xFA14A572",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Shadow",
+   "tableIndex": 101,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Shadow",
+     "hash": "0x12D63AC6",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Shadow.StockNum",
+     "hash": "0x204D2063",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Shadow",
+     "hash": "0x9C023F40",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Spirit",
+   "tableIndex": 102,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Spirit",
+     "hash": "0xE269DF38",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Spirit.StockNum",
+     "hash": "0x0C7A5FD0",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Spirit",
+     "hash": "0x437D1CAB",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Medal_Water",
+   "tableIndex": 103,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Medal_Water",
+     "hash": "0xCF64E780",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Medal_Water.StockNum",
+     "hash": "0x0151A68F",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Medal_Water",
+     "hash": "0xFEE6FE72",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Melody_EponaSong",
+   "tableIndex": 104,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_EponaSong",
+     "hash": "0xB492AC33",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_FireBolero",
+   "tableIndex": 105,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_FireBolero",
+     "hash": "0x49041AB9",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_ForestMinuet",
+   "tableIndex": 106,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_ForestMinuet",
+     "hash": "0xDC0A0B54",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_LightPrelude",
+   "tableIndex": 107,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_LightPrelude",
+     "hash": "0xD6320BA4",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_SariaSong",
+   "tableIndex": 108,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_SariaSong",
+     "hash": "0xD3F8BFCC",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_ScarecrowSong",
+   "tableIndex": 109,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_ScarecrowSong",
+     "hash": "0x5E86FB4D",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Melody_ShadowNocturne",
+   "tableIndex": 110,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_ShadowNocturne",
+     "hash": "0xC2FB95F4",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_SpiritRequiem",
+   "tableIndex": 111,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_SpiritRequiem",
+     "hash": "0x802A36A8",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_StormSong",
+   "tableIndex": 112,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_StormSong",
+     "hash": "0x2B39DD4F",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_SunSong",
+   "tableIndex": 113,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_SunSong",
+     "hash": "0x165DD1AD",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_TimeSong",
+   "tableIndex": 114,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_TimeSong",
+     "hash": "0x03B3450E",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_WaterSerenade",
+   "tableIndex": 115,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_WaterSerenade",
+     "hash": "0x3FA63986",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_Melody_ZeldaLullaby",
+   "tableIndex": 116,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Melody",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Melody_ZeldaLullaby",
+     "hash": "0x01C20002",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "internalName": "Item_NayruLove",
+   "tableIndex": 117,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Heart",
+   "specialDeal": "None",
+   "slot": "NayruLove",
+   "actionGuide": "NayruLove",
+   "upgradeKind": "MPMaxUP",
+   "liftGrade": "None",
+   "magicMax": 24,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_NayruLove",
+     "hash": "0x00B44241",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_NayruLove.StockNum",
+     "hash": "0xF0828CD0",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_NayruLove",
+     "hash": "0x8F5E6154",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_NayruLove"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_NutBag_Large",
+   "tableIndex": 118,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuNut",
+    "capacityGroup": "DekuNut",
+    "capacityAfterThis": 40
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_NutBag_Large",
+     "hash": "0x9A5DB0B6",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_NutBag_Large.StockNum",
+     "hash": "0xD60E4B23",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_NutBag_Large",
+     "hash": "0xAB8969D1",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_NutBag_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_NutBag_Medium",
+   "tableIndex": 119,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuNut",
+    "capacityGroup": "DekuNut",
+    "capacityAfterThis": 30
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_NutBag_Medium",
+     "hash": "0x960820DB",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_NutBag_Medium.StockNum",
+     "hash": "0xEAA1785E",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_NutBag_Medium",
+     "hash": "0x0EE140B3",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_NutBag_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_NutBag_Small",
+   "tableIndex": 120,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuNut",
+    "capacityGroup": "DekuNut",
+    "capacityAfterThis": 20
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_NutBag_Small",
+     "hash": "0x2BEDD82E",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_NutBag_Small.StockNum",
+     "hash": "0x19B80DBC",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_NutBag_Small",
+     "hash": "0x1588B075",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_NutBag_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Ocarina_Fairy",
+   "tableIndex": 121,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "Ocarina",
+   "ocarinaType": 1,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Ocarina_Fairy",
+     "hash": "0x42BD296F",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Ocarina_Fairy.StockNum",
+     "hash": "0xB7DF60F1",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Ocarina_Fairy",
+     "hash": "0x5B0CBE05",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Ocarina_Fairy"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Ocarina_Time",
+   "tableIndex": 122,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "Ocarina",
+   "ocarinaType": 2,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Ocarina_Time",
+     "hash": "0x1DA2C511",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Ocarina_Time.StockNum",
+     "hash": "0x54E2A3D1",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Ocarina_Time",
+     "hash": "0x64DBC03F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Ocarina_Time",
+    "Pouch_Ocarina_Time"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_OddMushroom",
+   "tableIndex": 123,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "OddMushroom",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_OddMushroom",
+     "hash": "0xCBD7852A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_OddMushroom.StockNum",
+     "hash": "0x07DE3E6F",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_OddMushroom",
+     "hash": "0x60D6AEAC",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_OddMushroom"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_OddPowder",
+   "tableIndex": 124,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "OddPowder",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_OddPowder",
+     "hash": "0xB75ACAAD",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_OddPowder.StockNum",
+     "hash": "0x58C9BC78",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_OddPowder",
+     "hash": "0x73298355",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_OddPowder"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_PoacherSaw",
+   "tableIndex": 125,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "PoacherSaw",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_PoacherSaw",
+     "hash": "0x888D5059",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_PoacherSaw.StockNum",
+     "hash": "0xA862D276",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_PoacherSaw",
+     "hash": "0x4A3EF8A3",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_PoacherSaw"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_PocketCucco",
+   "tableIndex": 126,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "PocketCucco",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_PocketCucco",
+     "hash": "0xE82E6413",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_PocketCucco.StockNum",
+     "hash": "0x0165E7CA",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_PocketCucco",
+     "hash": "0x702B4E89",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_PocketCucco"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_PocketEgg",
+   "tableIndex": 127,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "PocketEgg",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_PocketEgg",
+     "hash": "0xEC9C3136",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_PocketEgg.StockNum",
+     "hash": "0x07F10AAF",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_PocketEgg",
+     "hash": "0x6722335A",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_PocketEgg"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Prescription",
+   "tableIndex": 128,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Prescription",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Prescription",
+     "hash": "0xD8F1521E",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Prescription.StockNum",
+     "hash": "0x897CF7EB",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Prescription",
+     "hash": "0x0578874E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Prescription"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Quiver_Large",
+   "tableIndex": 129,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Arrow",
+    "capacityGroup": "Arrow",
+    "capacityAfterThis": 50
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Quiver_Large",
+     "hash": "0x21985B09",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Quiver_Large.StockNum",
+     "hash": "0xD331C7DA",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Quiver_Large",
+     "hash": "0xD9BF3C61",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Quiver_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Quiver_Medium",
+   "tableIndex": 130,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Arrow",
+    "capacityGroup": "Arrow",
+    "capacityAfterThis": 40
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Quiver_Medium",
+     "hash": "0x9D872202",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Quiver_Medium.StockNum",
+     "hash": "0x3BB370E1",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Quiver_Medium",
+     "hash": "0xFD5EF4C1",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Quiver_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Quiver_Small",
+   "tableIndex": 131,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Arrow",
+    "capacityGroup": "Arrow",
+    "capacityAfterThis": 30
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Quiver_Small",
+     "hash": "0x0A550531",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Quiver_Small.StockNum",
+     "hash": "0xA8C3E1FB",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Quiver_Small",
+     "hash": "0xC48D9A15",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Quiver_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Scale_Gold",
+   "tableIndex": 134,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "upgradeKind": "DiveDepthUP",
+   "liftGrade": "None",
+   "diveDepth": 9,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Scale_Gold",
+     "hash": "0xCCC1909A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Scale_Gold.StockNum",
+     "hash": "0x4AEB140A",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Scale_Gold",
+     "hash": "0xDF876D44",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Item_Scale_Gold",
+     "hash": "0x99394E23",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Scale_Gold"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Scale_Silver",
+   "tableIndex": 135,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "upgradeKind": "DiveDepthUP",
+   "liftGrade": "None",
+   "diveDepth": 6,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Scale_Silver",
+     "hash": "0x1208FB3E",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Scale_Silver.StockNum",
+     "hash": "0x1240044B",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Scale_Silver",
+     "hash": "0x4D33E02D",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    },
+    "firstGetEvent": {
+     "name": "HavePlayedGetEvent.Item_Scale_Silver",
+     "hash": "0x131029C2",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Pouch_Scale_Silver"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_ScrubBusinessSeed",
+   "tableIndex": 136,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "slot": "ScrubBusinessSeed",
+   "capacity": {
+    "fixedMax": 30
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_ScrubBusinessSeed",
+     "hash": "0xCFBB16F6",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_ScrubBusinessSeed.StockNum",
+     "hash": "0x600E29EB",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "16",
+      "7"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_ScrubBusinessSeed",
+     "hash": "0xBBA905E4",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_ScrubBusinessSeed",
+    "Pouch_ScrubBusinessSeed"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_StickBag_Large",
+   "tableIndex": 138,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuStick",
+    "capacityGroup": "DekuStick",
+    "capacityAfterThis": 30
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_StickBag_Large",
+     "hash": "0xA10F2DCF",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_StickBag_Large.StockNum",
+     "hash": "0x48E53698",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_StickBag_Large",
+     "hash": "0xF3701791",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_StickBag_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_StickBag_Medium",
+   "tableIndex": 139,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuStick",
+    "capacityGroup": "DekuStick",
+    "capacityAfterThis": 20
+   },
+   "flags": [
+    "IsItemStockMaxIfGet",
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_StickBag_Medium",
+     "hash": "0xCBF00480",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_StickBag_Medium.StockNum",
+     "hash": "0x41DB7AB5",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_StickBag_Medium",
+     "hash": "0x749E3411",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_StickBag_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_StickBag_Small",
+   "tableIndex": 140,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.DekuStick",
+    "capacityGroup": "DekuStick",
+    "capacityAfterThis": 10
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_StickBag_Small",
+     "hash": "0xDE2389D4",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_StickBag_Small.StockNum",
+     "hash": "0x2FE6AB1A",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_StickBag_Small",
+     "hash": "0x26D2FBC3",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_StickBag_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Stone_Fire",
+   "tableIndex": 141,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Stone_Fire",
+     "hash": "0x8908D6AD",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Stone_Fire.StockNum",
+     "hash": "0x7D69AD47",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Stone_Fire",
+     "hash": "0xB4B027D1",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Stone_Forest",
+   "tableIndex": 142,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Stone_Forest",
+     "hash": "0x110B83EC",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Stone_Forest.StockNum",
+     "hash": "0xCBD1E58C",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Stone_Forest",
+     "hash": "0x40500BFD",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Stone_Water",
+   "tableIndex": 143,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Stone_Water",
+     "hash": "0xEEC383F5",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Stone_Water.StockNum",
+     "hash": "0xB8E3BF45",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Stone_Water",
+     "hash": "0xC1FDD659",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Token_Gerudo",
+   "tableIndex": 148,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Token_Gerudo",
+     "hash": "0x0E6264C7",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Token_Gerudo.StockNum",
+     "hash": "0xFEB4D56B",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Token_Gerudo",
+     "hash": "0xBAE813EF",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Token_Gerudo"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Token_Gold",
+   "tableIndex": 149,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Medium",
+   "specialDeal": "TokenGold",
+   "capacity": {
+    "fixedMax": 100
+   },
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Token_Gold",
+     "hash": "0x6BA394FE",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Token_Gold.StockNum",
+     "hash": "0x04735978",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "100",
+      "83",
+      "88"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Token_Gold",
+     "hash": "0x9C860D2B",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Token_Gold",
+    "Pouch_Token_Gold"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Wallet_Large",
+   "tableIndex": 150,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Wallet",
+    "capacityGroup": "Rupee",
+    "capacityAfterThis": 1000
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Wallet_Large",
+     "hash": "0xB5031190",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Wallet_Large.StockNum",
+     "hash": "0xAFA4BB52",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Wallet_Large",
+     "hash": "0x458AE14F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Wallet_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Wallet_Medium",
+   "tableIndex": 151,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Wallet",
+    "capacityGroup": "Rupee",
+    "capacityAfterThis": 500
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Wallet_Medium",
+     "hash": "0xD1360DE8",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Wallet_Medium.StockNum",
+     "hash": "0x2D2C874B",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Wallet_Medium",
+     "hash": "0x090C942E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Wallet_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_Wallet_Small",
+   "tableIndex": 152,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Wallet",
+    "capacityGroup": "Rupee",
+    "capacityAfterThis": 200
+   },
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_Wallet_Small",
+     "hash": "0xB6E5A3A5",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_Wallet_Small.StockNum",
+     "hash": "0x1D74617E",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_Wallet_Small",
+     "hash": "0xF2453869",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Wallet_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_WeirdEgg",
+   "tableIndex": 153,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "WeirdEgg",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_WeirdEgg",
+     "hash": "0x44AB1487",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_WeirdEgg.StockNum",
+     "hash": "0x24596E8E",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_WeirdEgg",
+     "hash": "0x3A154C53",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_WeirdEgg"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Item_ZeldaLetter",
+   "tableIndex": 154,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "ZeldaLetter",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Item_ZeldaLetter",
+     "hash": "0xF19393B5",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Item_ZeldaLetter.StockNum",
+     "hash": "0x6BE5C3B0",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Item_ZeldaLetter",
+     "hash": "0xF3FA2181",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_ZeldaLetter"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Armor_Child_Normal",
+   "tableIndex": 158,
+   "category": "Armor",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "PouchExclusiveItem",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Armor_Child_Normal",
+     "hash": "0xF9594156",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Obj_Armor_Child_Normal.StockNum",
+     "hash": "0x84BA0D24",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Obj_Armor_Child_Normal",
+     "hash": "0x48750BC8",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_ArrowBundle_Large",
+   "tableIndex": 161,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "buyPrice": 20,
+   "sellPrice": -1,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_ArrowBundle_Large",
+     "hash": "0xD6168EA8",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_ArrowBundle_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_ArrowBundle_Medium",
+   "tableIndex": 162,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "buyPrice": 20,
+   "sellPrice": -1,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_ArrowBundle_Medium",
+     "hash": "0x8D073DCA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_ArrowBundle_Medium"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_ArrowBundle_Small",
+   "tableIndex": 163,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "buyPrice": 20,
+   "sellPrice": -1,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_ArrowBundle_Small",
+     "hash": "0xE15586A1",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_ArrowBundle_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_BlueFire_A_01",
+   "tableIndex": 165,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "actionGuide": "Bottle",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_BlueFire_A_01",
+     "hash": "0xC635DD5B",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_DekuSeed",
+   "tableIndex": 177,
+   "category": "Arrow",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "buyPrice": 20,
+   "sellPrice": -1,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_DekuSeed",
+     "hash": "0x4D779571",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Item_DekuSeed",
+    "Shootable_DekuSeed"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Fairy",
+   "tableIndex": 184,
+   "category": "CureItem",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "bottleContent": "Fairy",
+   "actionGuide": "Bottle",
+   "buyPrice": 10,
+   "sellPrice": 2,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Fairy",
+     "hash": "0x597FCA19",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_FairySpirit",
+   "tableIndex": 185,
+   "category": "CureItem",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "buyPrice": 10,
+   "sellPrice": 2,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_FairySpirit",
+     "hash": "0x551D74FA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Heart",
+   "tableIndex": 189,
+   "category": "CureItem",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "buyPrice": 5,
+   "flags": [
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Heart",
+     "hash": "0x31B8CFE3",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Shop_Heart"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Heart_Container",
+   "tableIndex": 190,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Heart",
+   "specialDeal": "HeartContainer",
+   "buyPrice": -1,
+   "sellPrice": -1,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "PouchStockable",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Heart_Container",
+     "hash": "0xBB4E20C9",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Heart_Piece",
+   "tableIndex": 192,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Medium",
+   "specialDeal": "HeartPiece",
+   "buyPrice": -1,
+   "sellPrice": -1,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "PouchStockable",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Heart_Piece",
+     "hash": "0xE6AAAB65",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Obj_Heart_Piece.StockNum",
+     "hash": "0x51EC97B3",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "3"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Obj_Heart_Piece",
+     "hash": "0x68D25C2E",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Pouch_Heart_Piece"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Item_Base",
+   "tableIndex": 196,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Item_Base",
+     "hash": "0xF400DAFB",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Shop_Item_Base"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_MagicJar_Large",
+   "tableIndex": 197,
+   "category": "CureItem",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_MagicJar_Large",
+     "hash": "0x778416BD",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Tbox_MagicJar_Large"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_MagicJar_Small",
+   "tableIndex": 198,
+   "category": "CureItem",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "buyPrice": 10,
+   "flags": [
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_MagicJar_Small",
+     "hash": "0xEA1484D6",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Shop_MagicJar_Small"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_MiniGame_SmallKey",
+   "tableIndex": 202,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Medium",
+   "specialDeal": "NotPushToPouch",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_MiniGame_SmallKey",
+     "hash": "0x8F7916A0",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Rupee_Blue",
+   "tableIndex": 204,
+   "category": "Rupee",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "None",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Rupee_Blue",
+     "hash": "0x818E5801",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_Rupee_Blue"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Rupee_Gold",
+   "tableIndex": 205,
+   "category": "Rupee",
+   "tab": "KeyItem",
+   "getType": "Medium",
+   "specialDeal": "None",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Rupee_Gold",
+     "hash": "0x7017EE2F",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_Rupee_Gold"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Rupee_Green",
+   "tableIndex": 206,
+   "category": "Rupee",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "None",
+   "capacity": {
+    "sharedCapacityKey": "Capacity.Wallet",
+    "capacityGroup": "Rupee"
+   },
+   "flags": [
+    "PouchStockable"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Rupee_Green",
+     "hash": "0xAE1A944A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_Rupee_Green"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Rupee_Purple",
+   "tableIndex": 207,
+   "category": "Rupee",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "None",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Rupee_Purple",
+     "hash": "0x50C65358",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_Rupee_Purple"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Rupee_Red",
+   "tableIndex": 208,
+   "category": "Rupee",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "None",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Rupee_Red",
+     "hash": "0x7637800A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    }
+   },
+   "actorVariants": [
+    "TBox_Rupee_Red"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Spirit_Poe",
+   "tableIndex": 213,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "bottleContent": "Poe",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Spirit_Poe",
+     "hash": "0x7F967A10",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Spirit_PoeFlat",
+   "tableIndex": 214,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Spirit_PoeFlat",
+     "hash": "0x198E75F0",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Spirit_PoeSharp",
+   "tableIndex": 217,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Spirit_PoeSharp",
+     "hash": "0x3644577A",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Obj_Spirit_Poe_Big",
+   "tableIndex": 219,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "None",
+   "bottleContent": "BigPoe",
+   "actionGuide": "Bottle",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Obj_Spirit_Poe_Big",
+     "hash": "0x34078E23",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Pouch_Amiibo",
+   "tableIndex": 222,
+   "category": "Material",
+   "tab": "Item",
+   "getType": "Small",
+   "specialDeal": "Amiibo",
+   "slot": "Amiibo",
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Pouch_Amiibo",
+     "hash": "0x3506A557",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Pouch_Amiibo.StockNum",
+     "hash": "0x20820479",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Pouch_Amiibo",
+     "hash": "0x7F2B5978",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Lure",
+   "tableIndex": 380,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Small",
+   "specialDeal": "NotPushToPouch",
+   "slot": "NormalLure",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Lure",
+     "hash": "0xE044B44F",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Range_Bow",
+   "tableIndex": 381,
+   "category": "Bow",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "Bow",
+   "actionGuide": "Bow",
+   "weaponType": "Bow",
+   "performance": 2,
+   "buyPrice": 20,
+   "sellPrice": 5,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Range_Bow",
+     "hash": "0x69EC28BE",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Range_Bow.StockNum",
+     "hash": "0x938D56BF",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Range_Bow",
+     "hash": "0x9FF3C222",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Range_Bow"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Range_SlingShot",
+   "tableIndex": 383,
+   "category": "Bow",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "slot": "SlingShot",
+   "actionGuide": "SlingShot",
+   "weaponType": "Bow",
+   "performance": 1,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Range_SlingShot",
+     "hash": "0x0EC22EE1",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Range_SlingShot.StockNum",
+     "hash": "0x80D34CE9",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Range_SlingShot",
+     "hash": "0x45599F70",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Range_SlingShot",
+    "Pouch_Range_SlingShot"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Shield_DarkLinkShield",
+   "tableIndex": 385,
+   "category": null,
+   "tab": null,
+   "getType": null,
+   "specialDeal": null,
+   "buyPrice": 80,
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Shield_DarkLinkShield",
+     "hash": "0x24570B07",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Shield_Deku",
+   "tableIndex": 386,
+   "category": "Shield",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "equipmentActors": {
+    "adult": "Weapon_Shield_Deku",
+    "child": "Weapon_Shield_Deku"
+   },
+   "weaponSubType": "Blunt,DekuShield,CanEat",
+   "buyPrice": 40,
+   "sellPrice": 1,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Shield_Deku",
+     "hash": "0x5217DA1E",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Shield_Deku.StockNum",
+     "hash": "0x7CA64F23",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Shield_Deku",
+     "hash": "0xFA102C30",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Shield_Deku",
+    "TBox_Shield_Deku"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Shield_Hylian",
+   "tableIndex": 387,
+   "category": "Shield",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "weaponSubType": "Blunt,ForAdult,HyliaShield,CanEat",
+   "buyPrice": 80,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Shield_Hylian",
+     "hash": "0x2F817D54",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Shield_Hylian.StockNum",
+     "hash": "0x08BEFD3A",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Shield_Hylian",
+     "hash": "0x9CFCAD0A",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Obj_Shield_Hylian",
+    "TBox_Shield_Hylian"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Shield_Mirror",
+   "tableIndex": 388,
+   "category": "Shield",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "weaponSubType": "Blunt,ForAdult,MirrorShield",
+   "buyPrice": 80,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Shield_Mirror",
+     "hash": "0x75E94E42",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Shield_Mirror.StockNum",
+     "hash": "0xF58E0E2F",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Shield_Mirror",
+     "hash": "0x238E5100",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Shield_Mirror"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_SinkingLure",
+   "tableIndex": 389,
+   "category": "KeyItem",
+   "tab": "KeyItem",
+   "getType": "Large",
+   "specialDeal": "NotPushToPouch",
+   "slot": "SinkLure",
+   "actionGuide": "SinkingLure",
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_SinkingLure",
+     "hash": "0x474F9EB9",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "False"
+     ]
+    }
+   },
+   "actorVariants": [
+    "Obj_SinkingLure"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Sword_Biggoron",
+   "tableIndex": 390,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "weaponType": "LargeSword",
+   "weaponSubType": "ForAdult",
+   "performance": 4,
+   "buyPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Sword_Biggoron",
+     "hash": "0x33466812",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "False",
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Sword_Biggoron.StockNum",
+     "hash": "0xB0B3E399",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Sword_Biggoron",
+     "hash": "0xB878720A",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Sword_Biggoron"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Sword_BrokenGiant",
+   "tableIndex": 391,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "weaponType": "LargeSword",
+   "weaponSubType": "ForAdult,Broken",
+   "performance": 1,
+   "buyPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Sword_BrokenGiant",
+     "hash": "0x720DF203",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Sword_BrokenGiant.StockNum",
+     "hash": "0x8D02F5EA",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Sword_BrokenGiant",
+     "hash": "0x6F316C2F",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Sword_BrokenGiant"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Sword_Giant",
+   "tableIndex": 392,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "EquipmentMenu",
+   "weaponType": "LargeSword",
+   "weaponSubType": "ForAdult,SwordGiant",
+   "performance": 4,
+   "buyPrice": 150,
+   "flags": [
+    "IsAutoSaveAfterGet",
+    "IsNotOpenStockNumDisplay"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Sword_Giant",
+     "hash": "0x1E824EFA",
+     "type": "Bool",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Sword_Giant.StockNum",
+     "hash": "0x396A5C02",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "0",
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Sword_Giant",
+     "hash": "0x0F1D32DD",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Sword_Giant",
+    "Shop_Sword_Giant"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Sword_Kokiri",
+   "tableIndex": 393,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Large",
+   "specialDeal": "None",
+   "actionGuide": "AttackByWeapon",
+   "weaponType": "SmallSword",
+   "performance": 1,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Sword_Kokiri",
+     "hash": "0x405D8A0F",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Sword_Kokiri.StockNum",
+     "hash": "0xEEB495B9",
+     "type": "Int",
+     "confidence": "likely",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Sword_Kokiri",
+     "hash": "0x8A639B83",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "actorVariants": [
+    "Item_Sword_Kokiri"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "internalName": "Weapon_Sword_Master",
+   "tableIndex": 394,
+   "category": "Weapon",
+   "tab": "Equipment",
+   "getType": "Small",
+   "specialDeal": "None",
+   "weaponType": "SmallSword",
+   "weaponSubType": "MasterSword",
+   "performance": 2,
+   "flags": [
+    "IsAutoSaveAfterGet"
+   ],
+   "keys": {
+    "owned": {
+     "name": "IsGet.Weapon_Sword_Master",
+     "hash": "0x7AE38E5B",
+     "type": "Bool",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "True"
+     ]
+    },
+    "count": {
+     "name": "PouchData.Weapon_Sword_Master.StockNum",
+     "hash": "0xF1C45294",
+     "type": "Int",
+     "confidence": "confirmed",
+     "savedValuesSeen": [
+      "1"
+     ]
+    },
+    "entry": {
+     "name": "PouchData.Weapon_Sword_Master",
+     "hash": "0x61A1E87B",
+     "type": "Struct",
+     "confidence": "likely",
+     "savedValuesSeen": []
+    }
+   },
+   "confidence": "likely"
+  }
+ ]
+}
