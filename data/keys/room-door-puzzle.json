@@ -5,7 +5,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -24,7 +24,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 6 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -42,7 +42,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -60,7 +60,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -79,7 +79,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 7 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -98,7 +98,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 4 (Forest Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
@@ -117,7 +117,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 4 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -135,7 +135,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -153,7 +153,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: the Market bottle \"tutorial\" event (catch the escaped bug) cleared",
@@ -171,7 +171,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 5 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -190,7 +190,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 3 (Forest Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
@@ -214,7 +214,9 @@
     ],
     "usedBy": [
       "checklist"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x74F0A711",
@@ -222,7 +224,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -241,7 +243,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 1 (Bottom of the Well)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -259,7 +261,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -277,7 +279,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -301,7 +303,9 @@
     ],
     "usedBy": [
       "checklist"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xA1678ED9",
@@ -315,7 +319,9 @@
     ],
     "usedBy": [
       "checklist"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xA31DB95B",
@@ -324,7 +330,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 2 (Forest Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
@@ -342,7 +348,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -360,7 +366,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -379,7 +385,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 1 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -397,7 +403,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -416,7 +422,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 2 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -440,7 +446,9 @@
     ],
     "usedBy": [
       "checklist"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xDAF141E8",
@@ -449,7 +457,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 1 (Forest Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
@@ -468,7 +476,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 3 (Water Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -486,7 +494,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"
@@ -505,7 +513,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 5 (Forest Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves (off in all); on together with the other four Forest Temple flags in 7 of the 21 oot-tracker fixture saves, so it does flip. Which pickup each room flag is has not been diffed.",
@@ -523,7 +531,7 @@
     "category": "Room, door & puzzle",
     "type": "Bool",
     "default": false,
-    "resetType": "type9",
+    "resetType": 9,
     "saveFile": 0,
     "drives": [
       "counter:magic_beans_planted"

@@ -12,7 +12,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": 0
   },
   {
     "hash": "0xF7CB0EE2",
@@ -27,7 +29,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x0B7F5726",
@@ -42,7 +46,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x3EEAFADD",
@@ -57,7 +63,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x1957B8C5",
@@ -72,7 +80,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x55EEF6BB",
@@ -87,7 +97,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0xF5F1954D",
@@ -102,7 +114,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x4766A777",
@@ -117,7 +131,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x64B98A4E",
@@ -132,7 +148,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x3F31AD53",
@@ -147,7 +165,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0xCAA00E60",
@@ -162,7 +182,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x2A24450A",
@@ -177,7 +199,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0xCB183657",
@@ -192,6 +216,8 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   }
 ]

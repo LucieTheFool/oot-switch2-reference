@@ -6,7 +6,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -21,7 +21,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -36,7 +36,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -51,7 +51,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -66,7 +66,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -81,7 +81,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -96,7 +96,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -110,7 +110,7 @@
     "category": "Where you got it",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -125,7 +125,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -140,7 +140,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:room_keys"
@@ -155,7 +155,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -170,7 +170,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -185,7 +185,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"
@@ -200,7 +200,7 @@
     "group": "Item-get events (HavePlayedGetEvent*)",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "grant"

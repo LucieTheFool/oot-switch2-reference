@@ -6,7 +6,7 @@
     "type": "Int",
     "meaning": "counter big_poes",
     "default": 0,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "GhostShop_CouponNum, the Poe buyer's count. 0 in every slot so far; its unit (Poes or points) needs a diff. HyruleField_Defeat_BigPoe_01–10 track Poes defeated, not sold.",

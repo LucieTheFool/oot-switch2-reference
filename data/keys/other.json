@@ -4,7 +4,7 @@
     "name": "GoronLargePot_IsGetHeartPiece",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in GoronCity) names this flag: GoronLargePot_IsGetHeartPiece",
@@ -20,7 +20,7 @@
     "type": "String64",
     "meaning": "current stage name, e.g. \"LostWood_Child\" (also in the save)",
     "default": "",
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "confirmed",
     "evidence": "Read live and from saves.",
@@ -34,7 +34,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 2 (Gerudo Fortress)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -52,7 +52,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 4 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -76,7 +76,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x2815A352",
@@ -84,7 +86,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 3 (Gerudo Fortress)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -108,14 +110,16 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x2B12BF2F",
     "name": "HyruleField_Defeat_BigPoe_06",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -128,7 +132,7 @@
     "name": "HyruleField_Defeat_BigPoe_07",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -144,7 +148,9 @@
       "grant"
     ],
     "confidence": "likely",
-    "evidence": "GameDataList entry: type=Binary, default=undefined, resetType=undefined"
+    "evidence": "GameDataList entry: type=Binary, default=undefined, resetType=undefined",
+    "resetType": 8,
+    "default": 376
   },
   {
     "hash": "0x37C3F735",
@@ -156,7 +162,9 @@
     "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load).",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": -1
   },
   {
     "hash": "0x397957CA",
@@ -164,7 +172,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 4 (Gerudo Fortress)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -181,7 +189,7 @@
     "name": "KakarikoVillage_GatheringTokenGold_GetReward20",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward20 (reward claimed)",
@@ -213,7 +221,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 8,
+    "default": false
   },
   {
     "hash": "0x418DB791",
@@ -224,7 +234,9 @@
     "evidence": "Separate unnamed Int key (0x418db791, from the GameDataList Struct section) set by the game when the quiver is obtained. Arrow capacity = 30 in a real save with the small quiver (Hookshot, 2026-11-18). Write effect in game unchecked — likely.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0x457616B0",
@@ -235,14 +247,16 @@
     "evidence": "Separate unnamed Int key (0x457616b0), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 10). The in-game effect of the key write is unchecked — likely. The stick bag’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0x491243A3",
     "name": "HyruleField_Defeat_BigPoe_04",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -256,7 +270,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 7 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -280,7 +294,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x562FAB76",
@@ -294,7 +310,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x57771BBD",
@@ -302,7 +320,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 1 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -324,7 +342,9 @@
     "evidence": "Read-only live watcher during play: every conversation, +1 per talk (People Spoken To counts only new NPCs).",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0x59979321",
@@ -333,7 +353,9 @@
       "grant"
     ],
     "confidence": "likely",
-    "evidence": "GameDataList entry: type=Enum, default=undefined, resetType=undefined"
+    "evidence": "GameDataList entry: type=Enum, default=undefined, resetType=undefined",
+    "resetType": 8,
+    "default": 3069107721
   },
   {
     "hash": "0x5EBF7C8B",
@@ -347,7 +369,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x5EEA40A6",
@@ -361,14 +385,16 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x5FF7AA30",
     "name": "Npc_SkullKid_Child_IsGetHeartPiece",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in LostWood) names this flag: Npc_SkullKid_Child_IsGetHeartPiece",
@@ -391,7 +417,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x6669C4EB",
@@ -399,7 +427,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 3 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -416,7 +444,7 @@
     "name": "DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in DeathMountainCrater) names this flag: DeathMountain_Enemy_Scrub_Business_HeartPiece_01",
@@ -437,7 +465,9 @@
     ],
     "usedBy": [
       "checklist"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0x735B00F7",
@@ -448,7 +478,9 @@
     "evidence": "Separate unnamed Int key (0x735b00f7), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 20). The “clamped back to 20” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The nut bag’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0x73736CDE",
@@ -460,14 +492,16 @@
     "evidence": "Read-only live watcher during play: number of the area Link is in; changes on area transitions (looked like Places Visited at first).",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": -1
   },
   {
     "hash": "0x7627AABB",
     "name": "HyruleField_Defeat_BigPoe_10",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -481,7 +515,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 8 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -498,7 +532,7 @@
     "name": "KakarikoVillage_IsAfterSave_Npc_Hylia_025",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
@@ -514,7 +548,7 @@
     "name": "HyruleField_Defeat_BigPoe_03",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -527,7 +561,7 @@
     "name": "KakarikoVillage_GatheringTokenGold_GetReward40",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward40 (reward claimed)",
@@ -543,7 +577,7 @@
     "name": "KakarikoVillage_GatheringTokenGold_GetReward10",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward10 (reward claimed)",
@@ -559,7 +593,7 @@
     "name": "InsideTheDekuTree_Heart_Container_Obtained",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot) data/locations.toml: \"Deku Tree Queen Gohma Heart\" has object id 17948245526767051747; boss hearts are saved under their object id (Clawshot saw Gohma's in real saves). The earlier rule is kept as a fallback.",
@@ -575,7 +609,7 @@
     "name": "HyruleField_Defeat_BigPoe_09",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -588,7 +622,7 @@
     "name": "Npc_Hylia_001_IsGetHeartPiece",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: Npc_Hylia_001_IsGetHeartPiece",
@@ -604,7 +638,7 @@
     "name": "HyruleField_Defeat_BigPoe_01",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -617,7 +651,7 @@
     "name": "Npc_Hylia_045_HasDived",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: Npc_Hylia_045_HasDived",
@@ -637,14 +671,16 @@
     "evidence": "Separate unnamed Int key (0xae8cc742), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 30 on getting the slingshot; 40 with the second bullet bag). The “clamped back to 40” observation happened before this key was written; the in-game effect of the key write itself is unchecked — likely. The seed pouch’s IsGet/Pouch entries do nothing, even after save+reload. In game 2026-11-17 (user): the capacity toggle works - confirmed.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0xB00DEF69",
     "name": "HyruleField_Defeat_BigPoe_02",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -664,14 +700,16 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xB5127E75",
     "name": "GraveYard_DiggingHoleTour_Drop_HeartPiece",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in Graveyard) names this flag: GraveYard_DiggingHoleTour_Drop_HeartPiece",
@@ -694,14 +732,16 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xB65C3302",
     "name": "HyruleField_Defeat_BigPoe_05",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -715,7 +755,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 5 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -736,7 +776,9 @@
     "evidence": "Read live and from saves.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": ""
   },
   {
     "hash": "0xCC535536",
@@ -746,14 +788,16 @@
       "grant"
     ],
     "confidence": "likely",
-    "evidence": "GameDataList entry: type=UIntArray, default=undefined, resetType=undefined"
+    "evidence": "GameDataList entry: type=UIntArray, default=undefined, resetType=undefined",
+    "resetType": 8,
+    "default": 0
   },
   {
     "hash": "0xCDCC9ADD",
     "name": "KakarikoVillage_GatheringTokenGold_GetReward30",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "Flag name from game files: KakarikoVillage_GatheringTokenGold_GetReward30 (reward claimed)",
@@ -773,7 +817,9 @@
     "evidence": "Watched over a whole game day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "resetType": 8,
+    "default": "0"
   },
   {
     "hash": "0xDC0010F6",
@@ -781,7 +827,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 1 (Gerudo Fortress)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -802,14 +848,16 @@
     "evidence": "Confirmed in game: writing this key live to 999, the user saw 99/999 in game. Separate unnamed Int key (0xe0010a50), set by the game on a legit first pickup; identified by diffing fixture/snapshot pairs (0 → 500 for the adult wallet). The earlier “stayed /500” observation happened before this key was known — the large wallet’s IsGet/Pouch flags do nothing, even after save+reload.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0xE0666ED7",
     "name": "HyruleField_Defeat_BigPoe_08",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "usedBy": [
       "recipe-candidate:big_poes"
@@ -822,7 +870,7 @@
     "name": "KakarikoVillage_GatheringTokenGold_GetReward50",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in KakarikoVillage) names this flag: KakarikoVillage_IsAfterSave_Npc_Hylia_025; also accepts the 50-token reward flag",
@@ -839,7 +887,7 @@
     "name": "HyruleField_Enemy_Scrub_Business_HeartPiece_01",
     "type": "Bool",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "The game's own heart-piece map marker (HeartPieceAnchor in HyruleField) names this flag: HyruleField_Enemy_Scrub_Business_HeartPiece_01",
@@ -859,7 +907,9 @@
     "evidence": "Separate unnamed Int key (0xe753508b, from the GameDataList Struct section) set by the game when the bomb bag is obtained (Hookshot, 2026-11-18 confirmed). Bomb capacity = 20 in a real save with the small bomb bag. Written 30 live: bombchus then worked. Bombchus are capped by the BOMB capacity: count 50 dropped to 30 after one throw.",
     "usedBy": [
       "grant"
-    ]
+    ],
+    "resetType": 32,
+    "default": 0
   },
   {
     "hash": "0xF2CEBA92",
@@ -873,7 +923,9 @@
     ],
     "usedBy": [
       "tracker"
-    ]
+    ],
+    "resetType": 24,
+    "default": false
   },
   {
     "hash": "0xF37FA0B2",
@@ -881,7 +933,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 6 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
@@ -899,7 +951,7 @@
     "type": "Bool",
     "meaning": "owned: Small Key 2 (Fire Temple)",
     "default": false,
-    "resetType": "on_new_game",
+    "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
     "evidence": "name from the key catalog; pending in-game diff (G8.a). Bool in 24/24 local/backup saves; off there and in the 21 oot-tracker fixture saves, so it has not been seen set yet.",
