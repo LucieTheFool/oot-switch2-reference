@@ -1,0 +1,738 @@
+{
+ "gameVersion": "1.1.1",
+ "about": "Which keys can be written alone, which need companion writes, which the game recomputes or overwrites, and the rules for writing live (running game) versus the save file. Recipes list the writes of one grant. Facts restated from saves, live observation and the item/key tables.",
+ "confidenceLevels": {
+  "confirmed": "seen in game, or the same pattern in several real saves",
+  "likely": "names, tables and saves agree; not tried in game",
+  "guess": "indirect inference; test before relying on it",
+  "verifiedInGame": "true when the write itself was tried in the running game and held"
+ },
+ "copies": {
+  "note": "A live record keeps more than one copy of its value; write all of them. Table layout: data/live-memory.json.",
+  "Bool": [
+   "0x16",
+   "0x17"
+  ],
+  "Int": [
+   "0x1C",
+   "0x20"
+  ],
+  "Enum": [
+   "0x1C",
+   "0x20"
+  ],
+  "String64": [
+   "0x74 (current buffer)"
+  ],
+  "Int64": [
+   "0x20",
+   "0x28"
+  ],
+  "confidence": "confirmed (Bool, Int, Enum, String64); likely (Int64)",
+  "evidence": "writes to every listed copy were read back and held in game; Int64 offsets read from the table, no write tried in game"
+ },
+ "keyClasses": [
+  {
+   "id": "safe-alone",
+   "title": "Safe to write on their own",
+   "rule": "A plain flag, counter or value whose consumers only read it. No second key has to change with it.",
+   "examples": [
+    "IsGet.Item_Melody_* (song owned; songs have no count key)",
+    "IsGet.Item_Medal_* and stones (shown in the Collection screen; does not advance the story)",
+    "HavePlayedGetEvent.* (records that the pickup scene was seen)",
+    "PlayerStatus.CurrentRupee (keep at or under the wallet capacity)",
+    "DefeatedEnemyNum.* (statue unlock at a count of 1 or more)",
+    "Zelda Notes medal counters (they only ever rise)"
+   ],
+   "confidence": "confirmed (songs, stones, medals, rupees); likely (enemy and medal counters)",
+   "evidence": "give-all test written live and shown in menus; enemy and medal counter writes not tried"
+  },
+  {
+   "id": "needs-companions",
+   "title": "Needs companion writes",
+   "rule": "The menus show the result only when other keys change with it: possession triples, capacities, mirrored counters, per-object flags.",
+   "examples": [
+    "pouch items: IsGet + StockNum + HavePlayedGetEvent",
+    "bag tiers: tier keys + Capacity.* + contents count",
+    "heart pieces: StockNum + lifetime counter + MaxLife on completion",
+    "Gold Skulltula: per-object 64-bit flag + token count + defeated count",
+    "trade items: new item set, previous item count cleared",
+    "amiibo masks: new mask triple + other mask count 0",
+    "save warp: seven stage/position values together"
+   ],
+   "confidence": "confirmed",
+   "evidence": "each recipe lists its own evidence"
+  },
+  {
+   "id": "game-recomputes",
+   "title": "The game recomputes or overwrites it",
+   "rule": "A write may land and then be replaced. Write the source instead, or edit the save file.",
+   "examples": [
+    "PlayerStatus.Life store record (copy of an engine value object, refreshed every frame)",
+    "unnamed String64 0xB72CD3FC (D-pad icon), rewritten on the next in-game save",
+    "unnamed String64 0x72C4152B (last acquired item) and 0x6BEE602D (quick-selected item)",
+    "UI_GetAssignableItemNum and UI_GetWeaponShieldArmorNum (UI counters; real pickups raise them)",
+    "CaptionData.* in caption.sav (slot-picker summary, rewritten when the game saves)",
+    "per-scene keys (reset type 24) and respawning 64-bit entries (class 0x58)"
+   ],
+   "confidence": "confirmed (Life, D-pad icon, 0x58 entries); likely (the rest)",
+   "evidence": "Life writes snapped back in game; the D-pad icon string came back after a save; 54 respawning 64-bit flags cleared in one step at a load zone"
+  },
+  {
+   "id": "not-live",
+   "title": "Writable but not acted on while the game runs",
+   "rule": "The record changes, the game does not react. Use the save file with the game closed, or find the real trigger.",
+   "examples": [
+    "PlayerStatus.EquipWeapon / EquipShield (an empty string did not unequip, even after a loading zone)",
+    "Sequence_CurrentBanc (stage name; the game does not load it)",
+    "possession flags of wearables and ability items (masks, scales, Goron's Bracelet fill the menu but are not worn and give no ability)",
+    "bag flags without the matching Capacity.* key (no capacity change, even after save and reload)"
+   ],
+   "confidence": "confirmed",
+   "evidence": "tried live in game; none took effect"
+  },
+  {
+   "id": "avoid",
+   "title": "Do not hand-write",
+   "rule": "Gating or structural values where a partial write can leave a state the game never produces.",
+   "examples": [
+    "Step_* story enums and quest-chain flags (several keys gate each other)",
+    "adding or removing records in a save (the game does not fix offsets)",
+    "64-bit keys outside the documented checklist entries",
+    "Binary lists (object lists, 8-byte entries)"
+   ],
+   "confidence": "likely",
+   "evidence": "observed multi-key chains; the file has no checksum, so nothing stops a bad write from loading"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "amiibo-mask-swap",
+   "title": "Give an amiibo mask (swap)",
+   "scope": "live",
+   "verifiedInGame": true,
+   "stepsMask0": [
+    {
+     "key": "IsGet.Armor_Child_Mask_Amiibo0",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x06F13BB2",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "PouchData.Armor_Child_Mask_Amiibo0.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0xF5E647DA",
+     "value": 1,
+     "resetType": 32
+    },
+    {
+     "key": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo0",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x826DB2F9",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "PouchData.Armor_Child_Mask_Amiibo1.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x486C59A4",
+     "value": 0,
+     "note": "the other mask is no longer held",
+     "resetType": 32
+    }
+   ],
+   "stepsMask1": [
+    {
+     "key": "IsGet.Armor_Child_Mask_Amiibo1",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x09DF9D25",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "PouchData.Armor_Child_Mask_Amiibo1.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x486C59A4",
+     "value": 1,
+     "resetType": 32
+    },
+    {
+     "key": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo1",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x62B873A9",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "PouchData.Armor_Child_Mask_Amiibo0.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0xF5E647DA",
+     "value": 0,
+     "note": "the other mask is no longer held",
+     "resetType": 32
+    }
+   ],
+   "order": "any; write all four, read each back",
+   "optional": [
+    {
+     "key": "IsGet.Armor_Child_Mask_Amiibo<other>",
+     "type": "Bool",
+     "action": "clear",
+     "value": false,
+     "note": "not needed: real saves keep it true; clearing is untested"
+    }
+   ],
+   "pickup": "The mask shows in the equipment menu. If the other amiibo mask was just granted in the same session, the new one may not show until a save is reloaded (reload, or grant on a file without the other mask).",
+   "confidence": "confirmed (triple); likely (clearing the other mask's count)",
+   "evidence": "Triple: both masks appeared in game (mask 0 = Fairy Kid Mask, mask 1 = Young Zelda Mask). Swap: in 5 of 6 slots of one save set the held mask has count 1, the other has IsGet true, count 0 and its get-event true; one slot holds both at 1, so the game tolerates and saves that state."
+  },
+  {
+   "id": "pouch-item",
+   "title": "Give a plain pouch item",
+   "scope": "live",
+   "verifiedInGame": true,
+   "steps": [
+    {
+     "key": "IsGet.<Row>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    },
+    {
+     "key": "PouchData.<Row>.StockNum",
+     "type": "Int",
+     "action": "set",
+     "value": 1
+    },
+    {
+     "key": "HavePlayedGetEvent.<Row>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    }
+   ],
+   "also": "No UI_Get* counter needs writing for the menu to show it.",
+   "confidence": "confirmed",
+   "evidence": "give-all test on 165 rows: written live through the store (both copies) and shown in the menus. Across 12 real saves no key has count above 0 with IsGet false; IsGet true with a false get-event occurs in 101 of 1,300 pairs."
+  },
+  {
+   "id": "capacity-upgrade",
+   "title": "Raise a bag, quiver or wallet",
+   "scope": "live",
+   "verifiedInGame": true,
+   "steps": [
+    {
+     "key": "Capacity.<group>",
+     "type": "Int",
+     "action": "set",
+     "value": "<tier capacity, see items.md>",
+     "note": "unnamed keys, hash only: Arrow 0x418DB791, Bomb 0xE753508B, DekuSeed 0xAE8CC742, DekuNut 0x735B00F7, DekuStick 0x457616B0, Wallet 0xE0010A50"
+    },
+    {
+     "key": "IsGet, StockNum, HavePlayedGetEvent of the tier row (and the lower tiers)",
+     "action": "set"
+    },
+    {
+     "key": "PouchData.<contents>.StockNum",
+     "action": "set",
+     "note": "up to the new capacity; a real pickup refills it"
+    }
+   ],
+   "order": "bag keys and Capacity first, count after",
+   "confidence": "confirmed (wallet, nut, stick, seed capacity keys); likely (bomb and arrow keys, refill, lower tiers)",
+   "evidence": "Wallet key 999 shown as 99/999 and nut/stick/seed writes held in game; tier flags alone did nothing, even after save and reload. A fully upgraded save has IsGet and count 1 on all three tiers of every bag; the Small tiers have get-event false."
+  },
+  {
+   "id": "ammo-count",
+   "title": "Set arrows, bombs, bombchus, seeds",
+   "scope": "live",
+   "verifiedInGame": true,
+   "steps": [
+    {
+     "key": "PouchData.Item_Bomb.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0xDB1BCD4F",
+     "value": "<= Capacity.Bomb",
+     "resetType": 32
+    }
+   ],
+   "caveat": "Hold the matching bag first. Bombchus draw on the bomb bag (a Large bomb bag raised the bombchu count in a real pickup). Fire, ice and light arrows are separate supplies.",
+   "confidence": "confirmed (bombs, bombchus); likely (arrows)",
+   "evidence": "written and read back in game (bombs, bombchus); a real save holds 7 bombs, 30 bombchus, 48 arrows under capacities 40, 40, 50"
+  },
+  {
+   "id": "hearts",
+   "title": "Change hearts and heart containers",
+   "scope": "live (engine object) or save",
+   "verifiedInGame": true,
+   "steps": [
+    {
+     "key": "PlayerStatus.Life",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x31AB5580",
+     "value": "<= MaxLife",
+     "note": "write the engine value object, not the store record",
+     "resetType": 8
+    },
+    {
+     "key": "PlayerStatus.MaxLife",
+     "type": "Int",
+     "action": "set",
+     "hash": "0xFBE01DA1",
+     "value": "quarter-hearts, 4 per heart",
+     "note": "engine value object right after Life",
+     "resetType": 8
+    }
+   ],
+   "saveFile": "In progress.sav both are plain Ints and can be edited with the game closed (untested in game).",
+   "rules": [
+    "The store record for Life snaps back within a frame; the game keeps the real value in a 16-byte object {vtable, i32 value, murmur3(key)}, MaxLife directly after Life with the same vtable.",
+    "Find the object by the key hash at +0xC and check the vtable before every access.",
+    "Infinite health is a lock: re-write Life = MaxLife about four times a second."
+   ],
+   "confidence": "confirmed (Life engine write); likely (MaxLife live write)",
+   "evidence": "Life engine write healed Link, the HUD followed and damage was normal; a lock held through 30 refills. MaxLife live write not tried. Saves keep Life <= MaxLife (80 of 80, 72 of 80)."
+  },
+  {
+   "id": "heart-piece",
+   "title": "Give a heart piece or container",
+   "scope": "live or save",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "PouchData.Obj_Heart_Piece.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x51EC97B3",
+     "value": "+1, wraps 3 to 0",
+     "resetType": 32
+    },
+    {
+     "key": null,
+     "hash": "0x0E34C167",
+     "type": "Int",
+     "action": "set",
+     "value": "+1",
+     "note": "unnamed lifetime total, never resets"
+    },
+    {
+     "key": "PlayerStatus.MaxLife",
+     "type": "Int",
+     "action": "set",
+     "hash": "0xFBE01DA1",
+     "value": "+4 on the piece that completes a set",
+     "resetType": 8
+    },
+    {
+     "key": "PlayerStatus.Life",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x31AB5580",
+     "value": "= MaxLife",
+     "note": "every real pickup full-heals",
+     "resetType": 8
+    },
+    {
+     "key": "per-object flag (64-bit key or named flag, see keys64.md)",
+     "action": "set"
+    }
+   ],
+   "relation": "MaxLife = 12 + 4 x (boss containers taken + floor(lifetime pieces / 4)). One save: 12 + 4 x (8 + 9) = 80 with lifetime total 36.",
+   "confidence": "likely",
+   "evidence": "logged over 12+ real pickups and 4 conversions (count 0..3, MaxLife 16 to 32); one save agrees with the relation; no grant tried in game"
+  },
+  {
+   "id": "gold-skulltula",
+   "title": "Give a Gold Skulltula token",
+   "scope": "live or save",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "the Skulltula's 64-bit key (keys64.md)",
+     "action": "set"
+    },
+    {
+     "key": "PouchData.Item_Token_Gold.StockNum",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x04735978",
+     "value": "+1, max 100",
+     "resetType": 32
+    },
+    {
+     "key": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x080C4764",
+     "value": "+1",
+     "resetType": 24
+    },
+    {
+     "key": "IsGet.Item_Token_Gold",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x6BA394FE",
+     "value": true,
+     "note": "first token only",
+     "resetType": 8
+    },
+    {
+     "key": "HavePlayedGetEvent.Item_Token_Gold",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0xD947F4DF",
+     "value": true,
+     "note": "first token only"
+    }
+   ],
+   "invariant": "Token count equals the defeated count in all 12 saves (100 and 100).",
+   "confidence": "likely",
+   "evidence": "26 pickups logged in one session with the same pattern; a companion key two above the 64-bit id also flipped (meaning unknown)"
+  },
+  {
+   "id": "trade-step",
+   "title": "Advance a trade-sequence item",
+   "scope": "live or save",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "IsGet.<NewItem>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    },
+    {
+     "key": "PouchData.<NewItem>.StockNum",
+     "type": "Int",
+     "action": "set",
+     "value": 1
+    },
+    {
+     "key": "HavePlayedGetEvent.<NewItem>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    },
+    {
+     "key": "PouchData.<PreviousItem>.StockNum",
+     "type": "Int",
+     "action": "set",
+     "value": 0,
+     "note": "IsGet of the previous item stays true"
+    }
+   ],
+   "confidence": "confirmed (state); likely (write)",
+   "evidence": "Weird Egg to Wake-up Cucco cleared the egg count in one real pickup; in a late save every trade-chain row has IsGet and get-event true and count 0 except the held one"
+  },
+  {
+   "id": "mask-wear",
+   "title": "Masks: owned versus worn",
+   "scope": "save",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "IsGet.Armor_Child_Mask_<Name>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    },
+    {
+     "key": "PouchData.Armor_Child_Mask_<Name>.StockNum",
+     "type": "Int",
+     "action": "set",
+     "value": 1
+    },
+    {
+     "key": "HavePlayedGetEvent.Armor_Child_Mask_<Name>",
+     "type": "Bool",
+     "action": "set",
+     "value": true
+    }
+   ],
+   "wornState": "While a mask is worn the game logs count 1 to 0, PlayerStatus.IsActiveHeadArmor true and an unnamed String64 0x59D9C7B3 holding the mask row name. The possession triple alone does not equip it.",
+   "confidence": "confirmed (possession does not equip); likely (worn-state keys)",
+   "evidence": "granted masks filled the menu but stayed off the D-pad in game; worn-state keys logged during real equip and unequip"
+  },
+  {
+   "id": "magic",
+   "title": "Magic meter",
+   "scope": "save (live untested)",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "IsGet.Item_FairyBless_MP",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0xB1309073",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "PlayerStatus.MPMax",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x12D63A97",
+     "value": "240 single, 480 double",
+     "resetType": 8
+    },
+    {
+     "key": "PlayerStatus.MP",
+     "type": "Int",
+     "action": "set",
+     "hash": "0x76B18200",
+     "value": "<= MPMax",
+     "resetType": 8
+    },
+    {
+     "key": "IsGet.Item_FairyBless_MPDouble",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x87CA4826",
+     "value": true,
+     "note": "double magic",
+     "resetType": 8
+    }
+   ],
+   "confidence": "likely",
+   "evidence": "a Great Fairy reward set MPMax 0 to 240 and MP to full in one real pickup; saves read MPMax 480; MP below the maximum (246 of 480) is a normal state; magic did not show up as live in the give-all test"
+  },
+  {
+   "id": "save-warp",
+   "title": "Warp by editing a save",
+   "scope": "save",
+   "verifiedInGame": true,
+   "steps": [
+    {
+     "key": "Sequence_CurrentBanc",
+     "type": "String64",
+     "action": "copy",
+     "hash": "0x1D6189DA",
+     "value": "<stage name>",
+     "resetType": 8
+    },
+    {
+     "key": "Player_Pos_For_Map",
+     "type": "Vector3",
+     "action": "copy",
+     "hash": "0x960AD56A"
+    },
+    {
+     "key": "Player_Rot_For_Map",
+     "type": "Float",
+     "action": "copy",
+     "hash": "0xA4AEE8CD"
+    },
+    {
+     "key": null,
+     "hash": "0xC884818D",
+     "type": "Vector3",
+     "action": "copy",
+     "note": "real position"
+    },
+    {
+     "key": null,
+     "hash": "0x8773F02D",
+     "type": "Vector3",
+     "action": "copy",
+     "note": "position copy, likely the void-out respawn point"
+    },
+    {
+     "key": null,
+     "hash": "0x1EA93BD8",
+     "type": "Float",
+     "action": "copy",
+     "note": "likely facing"
+    },
+    {
+     "key": null,
+     "hash": "0x46920F1B",
+     "type": "Float",
+     "action": "copy",
+     "note": "unknown; maybe a room or zone id"
+    }
+   ],
+   "rule": "Copy all seven from a save made at the destination. Copying only the stage and map position loaded the right stage but Link fell endlessly (the two unnamed Vector3 values still held the old area).",
+   "confidence": "confirmed",
+   "evidence": "warps between a castle and a market save loaded with Link standing; live writes to the stage key did not load anything"
+  },
+  {
+   "id": "scarecrow",
+   "title": "Scarecrow's Song",
+   "scope": "save",
+   "verifiedInGame": false,
+   "steps": [
+    {
+     "key": "IsGet.Item_Melody_ScarecrowSong",
+     "type": "Bool",
+     "action": "set",
+     "hash": "0x5E86FB4D",
+     "value": true,
+     "resetType": 8
+    },
+    {
+     "key": "note array (UIntArray in the save, not in the live tables)",
+     "action": "set",
+     "note": "the timing Binary 0x3339DF55 is 376 bytes; same-size writes only"
+    }
+   ],
+   "caveat": "The IsGet flag made the song appear in the songbook; the AskBonooru conversation flag alone did not. Playing a granted song as a child froze the game once (cause unknown).",
+   "confidence": "confirmed (flag); guess (note array content)",
+   "evidence": "the edited save parsed and loaded in one in-game session"
+  }
+ ],
+ "liveRules": [
+  {
+   "id": "resolve",
+   "rule": "Resolve the key through the table's hash map, check the record still starts with the table's vtable, write every copy, read back.",
+   "confidence": "confirmed",
+   "evidence": "records move between runs; the vtable check catches stale addresses"
+  },
+  {
+   "id": "both-copies",
+   "rule": "Write every copy (Bool +0x16/+0x17, Int and Enum +0x1C/+0x20).",
+   "confidence": "likely",
+   "evidence": "the game keeps both; a single-copy write was not isolated"
+  },
+  {
+   "id": "engine-first",
+   "rule": "Hearts live in engine value objects; the store record is only a per-frame copy. Magic is store-listed but its live write path is unchecked.",
+   "confidence": "confirmed (hearts)",
+   "evidence": "store writes to Life snapped back; the engine write held"
+  },
+  {
+   "id": "pickup-timing",
+   "rule": "Menus show possession written through the store at once. The pickup cutscene, get-event keys and UI counters are not needed for the item to appear. Mask visibility can lag until a save is reloaded.",
+   "confidence": "likely",
+   "evidence": "give-all showed items without events; one amiibo mask did not show until reload"
+  },
+  {
+   "id": "get-event-lag",
+   "rule": "HavePlayedGetEvent can be set seconds to minutes after the real pickup (a bomb event came six minutes late); do not wait on its timing.",
+   "confidence": "confirmed",
+   "evidence": "logged in real pickups"
+  },
+  {
+   "id": "order",
+   "rule": "Write bags and capacity before their contents; clear a trade item's predecessor with the new item.",
+   "confidence": "likely",
+   "evidence": "a count above capacity is a state real saves never show; trade items stay in step in real saves"
+  },
+  {
+   "id": "locks",
+   "rule": "A lock is a re-write on a timer (about 250 ms for counts and hearts). Two writers on one key flicker.",
+   "confidence": "confirmed",
+   "evidence": "the infinite-health lock held through 30 refills"
+  },
+  {
+   "id": "scene-keys",
+   "rule": "Per-scene keys (reset type 24) and respawning 64-bit entries are cleared at a load zone; a live write to them does not last.",
+   "confidence": "likely",
+   "evidence": "a bulk clear of 54 respawning 64-bit entries was logged in one step"
+  },
+  {
+   "id": "float",
+   "rule": "Float and Vector3 live records are read-only until their layout is proven by a write in game.",
+   "confidence": "guess",
+   "evidence": "layout found by diffing only"
+  },
+  {
+   "id": "int64",
+   "rule": "Int64 live writes (medal counters) are untried.",
+   "confidence": "guess",
+   "evidence": "layout from the table; no write observed"
+  },
+  {
+   "id": "persist",
+   "rule": "A live write reaches disk only when the game itself saves. Quitting to the title does not save; use the in-game Save, then close.",
+   "confidence": "confirmed",
+   "evidence": "a granted flag was missing from the file after quitting to the title"
+  }
+ ],
+ "saveRules": [
+  {
+   "id": "closed",
+   "rule": "Edit only with the game closed; the game reads the file once on load and overwrites it at its next save.",
+   "confidence": "likely",
+   "evidence": "edited saves loaded; a running game overwrites on save"
+  },
+  {
+   "id": "backup",
+   "rule": "Back up the slot first; same-size in-place edits only (see save-format.md for what moves if a size changes).",
+   "confidence": "confirmed",
+   "evidence": "offsets chain through the file"
+  },
+  {
+   "id": "no-checksum",
+   "rule": "Nothing signs the file, so keeping values consistent is the editor's job.",
+   "confidence": "confirmed",
+   "evidence": "save-format.md, Checksum"
+  },
+  {
+   "id": "caption",
+   "rule": "caption.sav is a separate summary (hearts, magic, rupees, date) and a progress.sav edit does not update it; the picker may show old numbers until the game saves.",
+   "confidence": "likely",
+   "evidence": "it mirrors slot values (save-format.md)"
+  },
+  {
+   "id": "rekarina-journal",
+   "rule": "On Rekarina, read any pending ready-<n> commit before the save folder and never write while one exists.",
+   "confidence": "likely",
+   "evidence": "journal layout seen in a Rekarina profile; no write observed"
+  },
+  {
+   "id": "edits-loaded",
+   "rule": "Value edits (warp set, Scarecrow notes) loaded cleanly; adding or removing records was not tried.",
+   "confidence": "confirmed (value edits)",
+   "evidence": "two edited saves parsed with only the intended keys changed and loaded in game"
+  }
+ ],
+ "invariants": [
+  {
+   "rule": "StockNum above 0 implies IsGet true.",
+   "confidence": "confirmed",
+   "evidence": "0 violations across 173 IsGet/StockNum pairs in 12 saves"
+  },
+  {
+   "rule": "IsGet means ever obtained; StockNum means held now (consumed or traded items keep IsGet true with count 0).",
+   "confidence": "confirmed",
+   "evidence": "trade-chain rows and masks sold back, in saves"
+  },
+  {
+   "rule": "Life <= MaxLife and MP <= MPMax.",
+   "confidence": "confirmed",
+   "evidence": "12 saves"
+  },
+  {
+   "rule": "Gold Skulltula token count equals the defeated-Skulltula counter.",
+   "confidence": "confirmed",
+   "evidence": "100 and 100 in all 12 saves"
+  },
+  {
+   "rule": "Pieces total / 4 + boss containers + 3 starting hearts = maximum hearts.",
+   "confidence": "likely",
+   "evidence": "one save: 36 pieces, 8 containers, 20 hearts"
+  }
+ ],
+ "openQuestions": [
+  "Does a save edit need the equipped-state keys (IsActiveHeadArmor, 0x59D9C7B3) for a worn mask? Needs a run with a worn mask.",
+  "Does clearing IsGet of the other amiibo mask change what the menu shows? Untested.",
+  "Why can a second amiibo mask fail to appear until reload, and is there a refresh trigger?",
+  "Is the live MaxLife engine write accepted by the HUD? Not tried.",
+  "Does a live MP / MPMax write hold or snap back like Life? Not tried.",
+  "Are Int64 medal counters writable live and in the file? Not tried.",
+  "Does the companion key two above a Skulltula key matter for registration?",
+  "Does a hand-edited file with an added or removed record load? Only value edits were tried.",
+  "On Rekarina, do external writes into long-untouched memory regions stick?"
+ ]
+}
