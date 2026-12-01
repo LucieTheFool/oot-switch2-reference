@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "threads-of-time",
+  "description": "Threads of Time entries with step keys, values and completion events.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "gameVersion": {
+          "type": "string"
+        },
+        "entryCount": {
+          "type": "integer"
+        },
+        "about": {
+          "type": "string"
+        },
+        "evidenceKey": {
+          "type": "object",
+          "properties": {
+            "late6": {
+              "type": "string"
+            },
+            "early6": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "late6",
+            "early6"
+          ]
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gameVersion",
+        "entryCount",
+        "about",
+        "evidenceKey",
+        "confidence"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "malsFile": {
+            "type": "string"
+          },
+          "stepKey": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              },
+              "valueCount": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "hash",
+              "type",
+              "default",
+              "valueCount"
+            ]
+          },
+          "completeValue": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "guess",
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "hash",
+              "confidence",
+              "evidence"
+            ]
+          },
+          "expressions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "hash"
+              ]
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "meaning"
+              ]
+            }
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "hasText": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "hasText"
+              ]
+            }
+          },
+          "textLabelsNotInEnum": {
+            "type": "array"
+          },
+          "savesSeen": {
+            "type": "object",
+            "properties": {
+              "late": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "early": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "late",
+              "early"
+            ]
+          },
+          "completionEvents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "guess",
+                    "likely"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "savesTrue": {
+                  "type": "object",
+                  "properties": {
+                    "late6": {
+                      "type": "integer"
+                    },
+                    "early6": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "late6",
+                    "early6"
+                  ]
+                }
+              },
+              "required": [
+                "key",
+                "hash",
+                "role",
+                "confidence",
+                "evidence",
+                "savesTrue"
+              ]
+            }
+          },
+          "eventsInFlow": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "savesTrue": {
+                  "type": "object",
+                  "properties": {
+                    "late6": {
+                      "type": "integer"
+                    },
+                    "early6": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "late6",
+                    "early6"
+                  ]
+                }
+              },
+              "required": [
+                "key",
+                "hash",
+                "savesTrue"
+              ]
+            }
+          },
+          "relatedKeys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "hash"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "openQuestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "malsFile",
+          "stepKey",
+          "completeValue",
+          "expressions",
+          "summary",
+          "stages",
+          "values",
+          "textLabelsNotInEnum",
+          "savesSeen",
+          "completionEvents",
+          "eventsInFlow",
+          "relatedKeys",
+          "notes",
+          "openQuestions"
+        ]
+      }
+    },
+    "stepKeysWithoutEntry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "valueCount": {
+            "type": "integer"
+          },
+          "seen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "hash",
+          "valueCount",
+          "seen"
+        ]
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "entries",
+    "stepKeysWithoutEntry",
+    "openQuestions"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "enums",
+  "description": "Value tables for every Enum/EnumArray key and equipment text vocabularies.",
+  "type": "object",
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "saveFile": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "enumKeys": {
+          "type": "integer"
+        },
+        "enumArrayKeys": {
+          "type": "integer"
+        },
+        "namedKeys": {
+          "type": "integer"
+        },
+        "unnamedKeys": {
+          "type": "integer"
+        },
+        "distinctValueSets": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enumKeys",
+        "enumArrayKeys",
+        "namedKeys",
+        "unnamedKeys",
+        "distinctValueSets"
+      ]
+    },
+    "enums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "resetType": {
+            "type": "integer"
+          },
+          "saveFile": {
+            "type": "integer"
+          },
+          "valueCount": {
+            "type": "integer"
+          },
+          "seenInSaves": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "guess",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "arraySize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hash",
+          "name",
+          "type",
+          "topic",
+          "meaning",
+          "default",
+          "resetType",
+          "saveFile",
+          "valueCount",
+          "confidence",
+          "evidence",
+          "values"
+        ]
+      }
+    },
+    "textVocabularies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "usedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "guess",
+                    "likely"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "confidence",
+                "evidence"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "usedBy",
+          "type",
+          "note",
+          "values"
+        ]
+      }
+    },
+    "correction": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "gameVersion",
+    "about",
+    "saveFile",
+    "counts",
+    "enums",
+    "textVocabularies",
+    "correction"
+  ]
+}

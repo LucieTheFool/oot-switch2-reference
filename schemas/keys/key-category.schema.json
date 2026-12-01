@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "key-category",
+  "description": "One category file of named save keys (array of key records).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "hash": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "group": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "default": {
+        "type": [
+          "array",
+          "boolean",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "Hash": {
+              "type": "integer"
+            },
+            "Value": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Hash",
+            "Value"
+          ]
+        }
+      },
+      "resetType": {
+        "type": "integer"
+      },
+      "saveFile": {
+        "type": "integer"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "guess",
+          "likely"
+        ]
+      },
+      "evidence": {
+        "type": "string"
+      },
+      "meaning": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "drives": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "usedBy": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "hash",
+      "default",
+      "resetType",
+      "confidence",
+      "evidence"
+    ]
+  }
+}

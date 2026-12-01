@@ -1,0 +1,828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "logic",
+  "description": "Per-check requirements, region graph, beans, quest chains and maps.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "gameVersion": {
+          "type": "string"
+        },
+        "about": {
+          "type": "string"
+        },
+        "tricks": {
+          "type": "string"
+        },
+        "locationCount": {
+          "type": "integer"
+        },
+        "regionCount": {
+          "type": "integer"
+        },
+        "atomCount": {
+          "type": "integer"
+        },
+        "macroCount": {
+          "type": "integer"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "beanPatchCount": {
+          "type": "integer"
+        },
+        "questChainCount": {
+          "type": "integer"
+        },
+        "locationConfidence": {
+          "type": "object",
+          "properties": {
+            "likely": {
+              "type": "integer"
+            },
+            "confirmed": {
+              "type": "integer"
+            },
+            "guess": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "likely",
+            "confirmed",
+            "guess"
+          ]
+        }
+      },
+      "required": [
+        "gameVersion",
+        "about",
+        "tricks",
+        "locationCount",
+        "regionCount",
+        "atomCount",
+        "macroCount",
+        "confidence",
+        "beanPatchCount",
+        "questChainCount",
+        "locationConfidence"
+      ]
+    },
+    "grammar": {
+      "type": "object",
+      "properties": {
+        "operators": {
+          "type": "string"
+        },
+        "ageWords": {
+          "type": "string"
+        },
+        "comparisons": {
+          "type": "string"
+        },
+        "identifiers": {
+          "type": "string"
+        },
+        "locationFields": {
+          "type": "string"
+        },
+        "atomTests": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "operators",
+        "ageWords",
+        "comparisons",
+        "identifiers",
+        "locationFields",
+        "atomTests"
+      ]
+    },
+    "start": {
+      "type": "object",
+      "properties": {
+        "child": {
+          "type": "string"
+        },
+        "adult": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "child",
+        "adult"
+      ]
+    },
+    "canBeAdult": {
+      "type": "string"
+    },
+    "regionAliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "atoms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "test": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "any": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "index": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "index"
+                        ]
+                      }
+                    },
+                    "gte": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "eq": {
+                "type": "boolean"
+              },
+              "all": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "eq": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              },
+              "in": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gte": {
+                "type": "integer"
+              },
+              "sum": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "test"
+        ]
+      }
+    },
+    "macros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "expr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "expr"
+        ]
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string"
+                },
+                "needs": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "to",
+                "needs"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "exits"
+        ]
+      }
+    },
+    "warps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "needs",
+          "note"
+        ]
+      }
+    },
+    "categoryNeeds": {
+      "type": "object",
+      "properties": {
+        "gold_skulltulas": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gold_skulltulas"
+      ]
+    },
+    "progressiveFamilies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "haveAtoms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "age": {
+                  "type": "string"
+                },
+                "needs": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "region",
+                "age",
+                "needs",
+                "done"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "rows",
+          "haveAtoms",
+          "sources"
+        ]
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "regionSource": {
+            "type": "string"
+          },
+          "age": {
+            "type": "string"
+          },
+          "night": {
+            "type": "boolean"
+          },
+          "needs": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "guess",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "progressiveFamily": {
+            "type": "string"
+          },
+          "effectiveNeeds": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "number",
+          "name",
+          "region",
+          "regionSource",
+          "age",
+          "night",
+          "needs",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "beans": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "ownedAtom": {
+          "type": "string"
+        },
+        "plantedLocationNeeds": {
+          "type": "string"
+        },
+        "usedAsRoute": {
+          "type": "string"
+        },
+        "patches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "age": {
+                "type": "string"
+              },
+              "needs": {
+                "type": "string"
+              },
+              "plantedAtom": {
+                "type": "string"
+              },
+              "plantedKey": {
+                "type": "object",
+                "properties": {
+                  "hash": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hash",
+                  "type"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "number",
+              "name",
+              "region",
+              "age",
+              "needs",
+              "plantedAtom",
+              "plantedKey",
+              "confidence",
+              "evidence"
+            ]
+          }
+        }
+      },
+      "required": [
+        "about",
+        "ownedAtom",
+        "plantedLocationNeeds",
+        "usedAsRoute",
+        "patches"
+      ]
+    },
+    "questChains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "age": {
+            "type": "string"
+          },
+          "endsWith": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string"
+                },
+                "pickupFlag": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "turnIn": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "turnInTest": {
+                  "type": "object",
+                  "properties": {
+                    "all": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "eq": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    },
+                    "any": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "string"
+                          },
+                          "gte": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "eq": {
+                      "type": "string"
+                    },
+                    "in": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "gte": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "likely"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "unlockedBy": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item",
+                "confidence",
+                "evidence"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "questStep": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "completeWhen": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "completeWhen"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "steps"
+        ]
+      }
+    },
+    "mapsCompasses": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "flagPattern": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dungeon": {
+                "type": "string"
+              },
+              "item": {
+                "type": "string"
+              },
+              "flag": {
+                "type": "string"
+              },
+              "age": {
+                "type": "string"
+              },
+              "needsBeyondEntry": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "guess",
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "dungeon",
+              "item",
+              "flag",
+              "age",
+              "needsBeyondEntry",
+              "confidence",
+              "evidence"
+            ]
+          }
+        },
+        "extraFlagsInNameTable": {
+          "type": "object",
+          "properties": {
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "guess"
+              ]
+            }
+          },
+          "required": [
+            "flags",
+            "status",
+            "confidence"
+          ]
+        }
+      },
+      "required": [
+        "about",
+        "flagPattern",
+        "entries",
+        "extraFlagsInNameTable"
+      ]
+    },
+    "remakeDifferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "guess",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "change",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "notCovered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "grammar",
+    "start",
+    "canBeAdult",
+    "regionAliases",
+    "atoms",
+    "macros",
+    "regions",
+    "warps",
+    "categoryNeeds",
+    "progressiveFamilies",
+    "locations",
+    "beans",
+    "questChains",
+    "mapsCompasses",
+    "remakeDifferences",
+    "notCovered",
+    "openQuestions"
+  ]
+}

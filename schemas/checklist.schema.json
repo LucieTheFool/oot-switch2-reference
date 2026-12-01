@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "checklist",
+  "description": "100% checklist entries with the save keys that mark each done.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "gameVersion": {
+          "type": "string"
+        },
+        "entryCount": {
+          "type": "integer"
+        },
+        "countsToward100": {
+          "type": "integer"
+        },
+        "notCounted": {
+          "type": "integer"
+        },
+        "byConfidence": {
+          "type": "object",
+          "properties": {
+            "likely": {
+              "type": "integer"
+            },
+            "confirmed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "likely",
+            "confirmed"
+          ]
+        },
+        "about": {
+          "type": "string"
+        },
+        "savesChecked": {
+          "type": "string"
+        },
+        "ruleGrammar": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "categoriesNotCovered": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gameVersion",
+        "entryCount",
+        "countsToward100",
+        "notCounted",
+        "byConfidence",
+        "about",
+        "savesChecked",
+        "ruleGrammar",
+        "confidence",
+        "categoriesNotCovered"
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "countsToward100": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "integer"
+          },
+          "likely": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "count",
+          "countsToward100",
+          "confirmed",
+          "likely"
+        ]
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "countsToward100": {
+            "type": "boolean"
+          },
+          "doneWhen": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "always": {
+                "type": "boolean"
+              },
+              "key": {
+                "type": "string"
+              },
+              "any": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "eq": {
+                      "type": "string"
+                    },
+                    "b64": {
+                      "type": "string"
+                    },
+                    "gte": {
+                      "type": "integer"
+                    },
+                    "count": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "index": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "index"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "eq": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "all": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "eq": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              },
+              "b64": {
+                "type": "string"
+              },
+              "gte": {
+                "type": "integer"
+              },
+              "index": {
+                "type": "integer"
+              }
+            }
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hash": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "catalogue": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "inCatalogue": {
+                  "type": "boolean"
+                },
+                "index": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "savesDone": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "newInRemake": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "number",
+          "name",
+          "countsToward100",
+          "doneWhen",
+          "rule",
+          "keys",
+          "confidence",
+          "evidence",
+          "savesDone"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "categories",
+    "entries"
+  ]
+}

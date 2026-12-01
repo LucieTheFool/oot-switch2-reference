@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "time-of-day",
+  "description": "Day/night flags, sun and moon hours per world, clock keys.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "gameVersion": {
+          "type": "string"
+        },
+        "about": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "savesChecked": {
+          "type": "integer"
+        },
+        "games": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gameVersion",
+        "about",
+        "confidence",
+        "savesChecked",
+        "games"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "guess",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "flagStates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string"
+          },
+          "slot": {
+            "type": "string"
+          },
+          "playSeconds": {
+            "type": "integer"
+          },
+          "dayFlagsTrueOf15": {
+            "type": "integer"
+          },
+          "nightFlagsTrueOf23": {
+            "type": "integer"
+          },
+          "nightActorsTrueOf4": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          },
+          "counter0x3F8D9D86": {
+            "type": "integer"
+          },
+          "counter0xCE97845E": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game",
+          "slot",
+          "playSeconds",
+          "dayFlagsTrueOf15",
+          "nightFlagsTrueOf23",
+          "nightActorsTrueOf4",
+          "state",
+          "counter0x3F8D9D86",
+          "counter0xCE97845E"
+        ]
+      }
+    },
+    "sunMoonByWorld": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "world": {
+            "type": "string"
+          },
+          "parent": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sunMoonPresent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "solarMotion": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "sunrise": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sunset": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "world",
+          "parent",
+          "sunMoonPresent",
+          "solarMotion",
+          "sunrise",
+          "sunset"
+        ]
+      }
+    },
+    "worldGroups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "paletteTimeTables": {
+      "type": "object",
+      "properties": {
+        "MainField_Bluesky": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "minute": {
+                "type": "integer"
+              },
+              "blendMinutes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "hour",
+              "minute",
+              "blendMinutes"
+            ]
+          }
+        },
+        "MainField_Cloudy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "minute": {
+                "type": "integer"
+              },
+              "blendMinutes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "hour",
+              "minute",
+              "blendMinutes"
+            ]
+          }
+        },
+        "FixedField_Bluesky": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "minute": {
+                "type": "integer"
+              },
+              "blendMinutes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "hour",
+              "minute",
+              "blendMinutes"
+            ]
+          }
+        },
+        "MainField_GanonCloudy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "minute": {
+                "type": "integer"
+              },
+              "blendMinutes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "hour",
+              "minute",
+              "blendMinutes"
+            ]
+          }
+        }
+      },
+      "required": [
+        "MainField_Bluesky",
+        "MainField_Cloudy",
+        "FixedField_Bluesky",
+        "MainField_GanonCloudy"
+      ]
+    },
+    "globalParams": {
+      "type": "object",
+      "properties": {
+        "morningPrimeFishing": {
+          "type": "string"
+        },
+        "eveningPrimeFishing": {
+          "type": "string"
+        },
+        "switchSunAndMoonLerpMin": {
+          "type": "integer"
+        },
+        "softSwitchSunAndMoonLerpMin": {
+          "type": "integer"
+        },
+        "moonRiseOffsetMin": {
+          "type": "integer"
+        },
+        "moonSetOffsetMin": {
+          "type": "integer"
+        },
+        "lensFlareStartOffsetMin": {
+          "type": "integer"
+        },
+        "lensFlareEndOffsetMin": {
+          "type": "integer"
+        },
+        "sunMotionModify": {
+          "type": "number"
+        },
+        "moonMotionModify": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "morningPrimeFishing",
+        "eveningPrimeFishing",
+        "switchSunAndMoonLerpMin",
+        "softSwitchSunAndMoonLerpMin",
+        "moonRiseOffsetMin",
+        "moonSetOffsetMin",
+        "lensFlareStartOffsetMin",
+        "lensFlareEndOffsetMin",
+        "sunMotionModify",
+        "moonMotionModify"
+      ]
+    },
+    "unsavedClockKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "hash",
+          "type",
+          "saved"
+        ]
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "facts",
+    "flagStates",
+    "sunMoonByWorld",
+    "worldGroups",
+    "paletteTimeTables",
+    "globalParams",
+    "unsavedClockKeys",
+    "openQuestions"
+  ]
+}

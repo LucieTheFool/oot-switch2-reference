@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "achievements",
+  "description": "Zelda Notes medal counters and Hall of the Fallen Foes keys.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "saveFormatVersion": {
+          "type": "string"
+        },
+        "hashing": {
+          "type": "string"
+        },
+        "saveContainer": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "string"
+        },
+        "gameVersion": {
+          "type": "string"
+        },
+        "notFound": {
+          "type": "string"
+        },
+        "hallOfTheFallenFoes": {
+          "type": "string"
+        },
+        "exampleValues": {
+          "type": "string"
+        },
+        "checkedHow": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "saveFormatVersion",
+        "hashing",
+        "saveContainer",
+        "memory",
+        "gameVersion",
+        "notFound",
+        "hallOfTheFallenFoes",
+        "exampleValues",
+        "checkedHow"
+      ]
+    },
+    "medals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "medal": {
+            "type": "string"
+          },
+          "unitShown": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "key": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keyName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "storedUnit": {
+            "type": "string"
+          },
+          "howItCounts": {
+            "type": "string"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "threshold": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "threshold"
+              ]
+            }
+          },
+          "inSave": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeId": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "string"
+          },
+          "exampleValue": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "memory": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "properties": {
+              "stride": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "stride",
+              "value"
+            ]
+          }
+        },
+        "required": [
+          "medal",
+          "unitShown",
+          "status",
+          "key",
+          "keyName",
+          "storedUnit",
+          "howItCounts",
+          "tiers"
+        ]
+      }
+    },
+    "hallOfTheFallenFoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statue": {
+            "type": "string"
+          },
+          "keyName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "key": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "unlockedWhen": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "inSave": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeId": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "string"
+          },
+          "exampleValue": {
+            "type": "integer"
+          },
+          "memory": {
+            "type": "object",
+            "properties": {
+              "stride": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "stride",
+              "value"
+            ]
+          }
+        },
+        "required": [
+          "statue",
+          "keyName",
+          "key",
+          "unlockedWhen",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "medals",
+    "hallOfTheFallenFoes"
+  ]
+}
