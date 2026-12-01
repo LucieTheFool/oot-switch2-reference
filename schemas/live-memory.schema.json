@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "live-memory",
+  "description": "Ports, guest-to-host mapping and table layouts in running game memory.",
+  "type": "object",
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "doc": {
+      "type": "string"
+    },
+    "rederiveGuide": {
+      "type": "string"
+    },
+    "readOnlyNote": {
+      "type": "string"
+    },
+    "accessRights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "process": {
+            "type": "string"
+          },
+          "launcher": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "vtableRange": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "testedVersion": {
+            "type": "string"
+          },
+          "boolArrayHost": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "sweepWindow": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sweepTime": {
+            "type": "string"
+          },
+          "engineVtable": {
+            "type": "string"
+          },
+          "helper": {
+            "type": "string"
+          },
+          "boolTableVtable": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "port",
+          "process",
+          "launcher",
+          "role",
+          "memory",
+          "vtableRange",
+          "testedVersion",
+          "boolArrayHost",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "testedBuilds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guestToHost": {
+      "type": "object",
+      "properties": {
+        "recomps": {
+          "type": "object",
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "guestHeapStart": {
+              "type": "string"
+            },
+            "guestHeapSize": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "formula",
+            "guestHeapStart",
+            "guestHeapSize",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "rekarina": {
+          "type": "object",
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "codeBase": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "formula",
+            "codeBase",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "fritchii": {
+          "type": "object",
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "pointerRule": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "formula",
+            "pointerRule",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "engineVtableOffset": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "note",
+            "confidence",
+            "evidence"
+          ]
+        }
+      },
+      "required": [
+        "recomps",
+        "rekarina",
+        "fritchii",
+        "engineVtableOffset"
+      ]
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "stride": {
+            "type": "string"
+          },
+          "valueOffset": {
+            "type": "string"
+          },
+          "minRecords": {
+            "type": "integer"
+          },
+          "copies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keysInSave": {
+            "type": "integer"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "pointerOffset": {
+            "type": "string"
+          },
+          "elementTextOffset": {
+            "type": "string"
+          },
+          "countOffset": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "elementSize": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "stride",
+          "minRecords",
+          "copies",
+          "keysInSave",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "notLocated": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notLocatedConfidence": {
+      "type": "string"
+    },
+    "notLocatedEvidence": {
+      "type": "string"
+    },
+    "vtable": {
+      "type": "string"
+    },
+    "hashMap": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "scan": {
+          "type": "string"
+        },
+        "alternative": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "scan",
+        "alternative",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "bool64Table": {
+      "type": "object",
+      "properties": {
+        "entry": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "string"
+        },
+        "order": {
+          "type": "string"
+        },
+        "minEntries": {
+          "type": "integer"
+        },
+        "entriesSeen": {
+          "type": "integer"
+        },
+        "entriesSeenOn": {
+          "type": "string"
+        },
+        "pick": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry",
+        "layout",
+        "order",
+        "minEntries",
+        "entriesSeen",
+        "entriesSeenOn",
+        "pick",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "locating": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "engineObjects": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "size",
+        "layout",
+        "keys",
+        "note",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "copies": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "guess",
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fact",
+              "confidence",
+              "evidence"
+            ]
+          }
+        }
+      },
+      "required": [
+        "rules"
+      ]
+    },
+    "portChanges": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "layoutChangedByAnyBuild": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "otherGameVersions": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "guess"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "confidence",
+            "evidence"
+          ]
+        },
+        "versionNumberNote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "layoutChangedByAnyBuild",
+        "confidence",
+        "evidence",
+        "otherGameVersions",
+        "versionNumberNote"
+      ]
+    },
+    "writing": {
+      "type": "string"
+    },
+    "rederive": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guide": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "guide"
+      ]
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "gameVersion",
+    "doc",
+    "rederiveGuide",
+    "readOnlyNote",
+    "accessRights",
+    "games",
+    "testedBuilds",
+    "guestToHost",
+    "tables",
+    "notLocated",
+    "notLocatedConfidence",
+    "notLocatedEvidence",
+    "vtable",
+    "hashMap",
+    "bool64Table",
+    "locating",
+    "engineObjects",
+    "copies",
+    "portChanges",
+    "writing",
+    "rederive",
+    "openQuestions"
+  ]
+}

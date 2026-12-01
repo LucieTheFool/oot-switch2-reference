@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "areas",
+  "description": "Stages, area groups, area indexes, 80-stage scene table and dungeon rooms.",
+  "type": "object",
+  "properties": {
+    "stageKey": {
+      "type": "string"
+    },
+    "locationKey": {
+      "type": "string"
+    },
+    "eraRule": {
+      "type": "string"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status"
+        ]
+      }
+    },
+    "areaGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "subLocations": {
+      "type": "object",
+      "properties": {
+        "GoronCity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "HyruleField": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Market": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "GoronCity",
+        "HyruleField",
+        "Market"
+      ]
+    },
+    "areaIndexKey": {
+      "type": "string"
+    },
+    "previousAreaIndexKey": {
+      "type": "string"
+    },
+    "areaIndex": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "name"
+        ]
+      }
+    },
+    "bancStages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "areaIndex": {
+            "type": "integer"
+          },
+          "locationFile": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "worldMapLocationType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "hasMapParam": {
+            "type": "boolean"
+          },
+          "mapMode": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "hostArea": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "era",
+          "areaIndex",
+          "locationFile",
+          "worldMapLocationType",
+          "hasMapParam",
+          "mapMode",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "dungeons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "areaIndex": {
+            "type": "integer"
+          },
+          "mapMode": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "floorCount": {
+            "type": "integer"
+          },
+          "lowestFloor": {
+            "type": "integer"
+          },
+          "bossRoomId": {
+            "type": "integer"
+          },
+          "roomCount": {
+            "type": "integer"
+          },
+          "roomsWithActors": {
+            "type": "integer"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "room": {
+                  "type": "integer"
+                },
+                "floors": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "zoom": {
+                  "type": "number"
+                },
+                "onMinimap": {
+                  "type": "boolean"
+                },
+                "entrances": {
+                  "type": "integer"
+                },
+                "isBossRoom": {
+                  "type": "boolean"
+                },
+                "actorsTagged": {
+                  "type": "integer"
+                },
+                "enemyActors": {
+                  "type": "integer"
+                },
+                "chests": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "model": {
+                        "type": "string"
+                      },
+                      "contents": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      },
+                      "eventName": {
+                        "type": "string"
+                      },
+                      "flagInFullSave": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "model",
+                      "contents",
+                      "flagInFullSave"
+                    ]
+                  }
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "hash": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "default": {
+                        "type": [
+                          "boolean",
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "resetType": {
+                        "type": "integer"
+                      },
+                      "inKeyCatalog": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "hash",
+                      "type",
+                      "default",
+                      "resetType",
+                      "inKeyCatalog"
+                    ]
+                  }
+                },
+                "goldSkulltulas": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "checklist": {
+                        "type": "string"
+                      },
+                      "flagInFullSave": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "checklist",
+                      "flagInFullSave"
+                    ]
+                  }
+                },
+                "heartContainer": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "flagInFullSave": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "flagInFullSave"
+                    ]
+                  }
+                },
+                "smallKeyPickups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "flagInFullSave": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "flagInFullSave"
+                    ]
+                  }
+                },
+                "silverRupeeTokens": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "flagsInFullSave": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "flagsInFullSave"
+                  ]
+                }
+              },
+              "required": [
+                "room",
+                "floors",
+                "zoom",
+                "onMinimap",
+                "entrances",
+                "isBossRoom",
+                "actorsTagged"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "areaIndex",
+          "mapMode",
+          "floorCount",
+          "lowestFloor",
+          "bossRoomId",
+          "roomCount",
+          "roomsWithActors",
+          "confidence",
+          "evidence",
+          "rooms"
+        ]
+      }
+    },
+    "roomFlagsUnassigned": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "hash"
+        ]
+      }
+    }
+  },
+  "required": [
+    "stageKey",
+    "locationKey",
+    "eraRule",
+    "stages",
+    "areaGroups",
+    "subLocations",
+    "areaIndexKey",
+    "previousAreaIndexKey",
+    "areaIndex",
+    "bancStages",
+    "dungeons",
+    "roomFlagsUnassigned"
+  ]
+}

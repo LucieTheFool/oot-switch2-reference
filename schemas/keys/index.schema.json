@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "keys-index",
+  "description": "Index of the key category files with counts.",
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "integer"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "count"
+        ]
+      }
+    }
+  },
+  "required": [
+    "count",
+    "files"
+  ]
+}

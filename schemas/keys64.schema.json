@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "keys64",
+  "description": "64-bit placed-object flag keys.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string"
+      },
+      "drives": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "likely"
+        ]
+      },
+      "evidence": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "key",
+      "drives",
+      "confidence",
+      "evidence",
+      "label"
+    ]
+  }
+}

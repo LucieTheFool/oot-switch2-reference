@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "items",
+  "description": "Item table, pouch contents, capacity steps, slots and amiibo masks.",
+  "type": "object",
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "idModel": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "string"
+        },
+        "keyNames": {
+          "type": "object",
+          "properties": {
+            "owned": {
+              "type": "string"
+            },
+            "count": {
+              "type": "string"
+            },
+            "pouchEntryStruct": {
+              "type": "string"
+            },
+            "firstGet": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "owned",
+            "count",
+            "pouchEntryStruct",
+            "firstGet"
+          ]
+        },
+        "structValue": {
+          "type": "object",
+          "properties": {
+            "fieldHash": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fieldHash",
+            "value",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "tableIndex": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity",
+        "keyNames",
+        "structValue",
+        "tableIndex"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "itemTableRows": {
+          "type": "integer"
+        },
+        "entriesWithSaveKeys": {
+          "type": "integer"
+        },
+        "capacityGroups": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "itemTableRows",
+        "entriesWithSaveKeys",
+        "capacityGroups"
+      ]
+    },
+    "capacityGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "capacityKey": {
+            "type": "string"
+          },
+          "capacityHash": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string"
+                },
+                "capacity": {
+                  "type": "integer"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "likely"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item",
+                "capacity",
+                "confidence",
+                "evidence"
+              ]
+            }
+          },
+          "itemsUsingThisCapacity": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "savedValuesSeen": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "baseCapacityWithoutBag": {
+            "type": "null"
+          },
+          "baseConfidence": {
+            "type": "string"
+          },
+          "baseNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "capacityKey",
+          "capacityHash",
+          "steps",
+          "itemsUsingThisCapacity",
+          "savedValuesSeen",
+          "baseCapacityWithoutBag",
+          "baseConfidence",
+          "baseNote"
+        ]
+      }
+    },
+    "fixedMaximums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "fixedMax": {
+            "type": "integer"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item",
+          "fixedMax",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "amiibo": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "masks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "internalName": {
+                "type": "string"
+              },
+              "dropActor": {
+                "type": "string"
+              },
+              "amiiboNumberingId": {
+                "type": "string"
+              },
+              "amiiboNumberingValue": {
+                "type": "integer"
+              },
+              "ownedKey": {
+                "type": "string"
+              },
+              "countKey": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "internalName",
+              "dropActor",
+              "amiiboNumberingId",
+              "amiiboNumberingValue",
+              "ownedKey",
+              "countKey",
+              "slot",
+              "confidence",
+              "evidence"
+            ]
+          }
+        },
+        "thirdMask": {
+          "type": "object",
+          "properties": {
+            "internalName": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "internalName",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "dropTable": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "match": {
+                    "type": "string"
+                  },
+                  "numbering": {
+                    "type": "string"
+                  },
+                  "drops": {
+                    "type": [
+                      "array",
+                      "string"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dailyLimit": {
+                    "type": "boolean"
+                  },
+                  "characters": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "series": {
+                    "type": "string"
+                  },
+                  "rolls": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "match",
+                  "drops"
+                ]
+              }
+            },
+            "genericPickups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "likely"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rows",
+            "genericPickups",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "numericIds": {
+          "type": "object",
+          "properties": {
+            "reported": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "status": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reported",
+            "status",
+            "note"
+          ]
+        }
+      },
+      "required": [
+        "about",
+        "masks",
+        "thirdMask",
+        "dropTable",
+        "numericIds"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": [
+            "array",
+            "integer",
+            "null",
+            "object",
+            "string"
+          ],
+          "properties": {
+            "owned": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "likely"
+                  ]
+                },
+                "savedValuesSeen": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "type",
+                "confidence",
+                "savedValuesSeen"
+              ]
+            },
+            "entry": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "likely"
+                  ]
+                },
+                "savedValuesSeen": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "type",
+                "confidence",
+                "savedValuesSeen"
+              ]
+            },
+            "fixedMax": {
+              "type": "integer"
+            },
+            "capacityAfterThis": {
+              "type": "integer"
+            },
+            "firstGetEvent": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "likely"
+                  ]
+                },
+                "savedValuesSeen": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "type",
+                "confidence",
+                "savedValuesSeen"
+              ]
+            },
+            "count": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "likely"
+                  ]
+                },
+                "savedValuesSeen": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "type",
+                "confidence",
+                "savedValuesSeen"
+              ]
+            },
+            "adult": {
+              "type": "string"
+            },
+            "child": {
+              "type": "string"
+            },
+            "sharedCapacityKey": {
+              "type": "string"
+            },
+            "capacityGroup": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "gameVersion",
+    "about",
+    "idModel",
+    "counts",
+    "capacityGroups",
+    "fixedMaximums",
+    "amiibo",
+    "entries"
+  ]
+}

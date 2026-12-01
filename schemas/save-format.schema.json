@@ -1,0 +1,1340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "save-format",
+  "description": "Save file layout, type layouts, hashing and round-trip vector.",
+  "type": "object",
+  "properties": {
+    "hashing": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "encoding": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "alsoUsedFor": {
+          "type": "string"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "hash"
+            ]
+          }
+        },
+        "bool64bitKey": {
+          "type": "string"
+        },
+        "fileKindHashes": {
+          "type": "object",
+          "properties": {
+            "Game": {
+              "type": "string"
+            },
+            "Option": {
+              "type": "string"
+            },
+            "Caption": {
+              "type": "string"
+            },
+            "Account": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Game",
+            "Option",
+            "Caption",
+            "Account"
+          ]
+        },
+        "fileKindNote": {
+          "type": "string"
+        },
+        "extraExamples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "hash"
+            ]
+          }
+        }
+      },
+      "required": [
+        "algorithm",
+        "seed",
+        "encoding",
+        "output",
+        "alsoUsedFor",
+        "examples",
+        "bool64bitKey",
+        "fileKindHashes",
+        "fileKindNote",
+        "extraExamples"
+      ]
+    },
+    "gameDataList": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer"
+        },
+        "formatVersion": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "typeHash": {
+                "type": "string"
+              },
+              "dataStart": {
+                "type": "integer"
+              },
+              "maxSize": {
+                "type": "integer"
+              },
+              "keysSaved": {
+                "type": "integer"
+              },
+              "bool64KeySpace": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "index",
+              "path",
+              "kind",
+              "typeHash",
+              "dataStart",
+              "maxSize",
+              "keysSaved",
+              "bool64KeySpace"
+            ]
+          }
+        },
+        "allDataSaveOffset": {
+          "type": "integer"
+        },
+        "allDataSaveSize": {
+          "type": "integer"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "revision",
+        "formatVersion",
+        "files",
+        "allDataSaveOffset",
+        "allDataSaveSize",
+        "confidence",
+        "evidence",
+        "note"
+      ]
+    },
+    "saveFormat": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "string"
+        },
+        "endianness": {
+          "type": "string"
+        },
+        "header": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "offset",
+              "type",
+              "field",
+              "confidence",
+              "evidence"
+            ]
+          }
+        },
+        "records": {
+          "type": "string"
+        },
+        "inlineTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inlineNote": {
+          "type": "string"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "inline": {
+                "type": "boolean"
+              },
+              "recordValue": {
+                "type": "string"
+              },
+              "dataLayout": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "elementBytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "keysSeen": {
+                "type": "object",
+                "properties": {
+                  "progress": {
+                    "type": "integer"
+                  },
+                  "option": {
+                    "type": "integer"
+                  },
+                  "caption": {
+                    "type": "integer"
+                  },
+                  "account": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "progress",
+                  "option",
+                  "caption",
+                  "account"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "guess",
+                  "likely"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "inline",
+              "recordValue",
+              "dataLayout",
+              "elementBytes",
+              "keysSeen",
+              "confidence",
+              "evidence"
+            ]
+          }
+        },
+        "encodings": {
+          "type": "object",
+          "properties": {
+            "String16_32_64": {
+              "type": "string"
+            },
+            "WString": {
+              "type": "string"
+            },
+            "Vector2_3": {
+              "type": "string"
+            },
+            "Arrays": {
+              "type": "string"
+            },
+            "BoolArray": {
+              "type": "string"
+            },
+            "Binary": {
+              "type": "string"
+            },
+            "Bool64bitKey": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "String16_32_64",
+            "WString",
+            "Vector2_3",
+            "Arrays",
+            "BoolArray",
+            "Binary",
+            "Bool64bitKey"
+          ]
+        },
+        "bool64Classes": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "likely"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "note",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "recordTableStart": {
+          "type": "string"
+        },
+        "sectionScheme": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "recordOrder": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "unknown": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule",
+            "confidence",
+            "evidence",
+            "unknown"
+          ]
+        },
+        "dataArea": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "fixedSizeNote": {
+              "type": "string"
+            },
+            "progressSlotAreaBytes": {
+              "type": "object",
+              "properties": {
+                "BoolArray": {
+                  "type": "integer"
+                },
+                "IntArray": {
+                  "type": "integer"
+                },
+                "FloatArray": {
+                  "type": "integer"
+                },
+                "EnumArray": {
+                  "type": "integer"
+                },
+                "Vector3": {
+                  "type": "integer"
+                },
+                "String32": {
+                  "type": "integer"
+                },
+                "String64": {
+                  "type": "integer"
+                },
+                "String64Array": {
+                  "type": "integer"
+                },
+                "Binary": {
+                  "type": "string"
+                },
+                "BinaryArray": {
+                  "type": "integer"
+                },
+                "UIntArray": {
+                  "type": "integer"
+                },
+                "Int64": {
+                  "type": "integer"
+                },
+                "UInt64": {
+                  "type": "integer"
+                },
+                "UInt64Array": {
+                  "type": "integer"
+                },
+                "WString16Array": {
+                  "type": "integer"
+                },
+                "Bool64bitKey": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "BoolArray",
+                "IntArray",
+                "FloatArray",
+                "EnumArray",
+                "Vector3",
+                "String32",
+                "String64",
+                "String64Array",
+                "Binary",
+                "BinaryArray",
+                "UIntArray",
+                "Int64",
+                "UInt64",
+                "UInt64Array",
+                "WString16Array",
+                "Bool64bitKey"
+              ]
+            }
+          },
+          "required": [
+            "rule",
+            "confidence",
+            "evidence",
+            "fixedSizeNote",
+            "progressSlotAreaBytes"
+          ]
+        },
+        "int64Area": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "progress": {
+              "type": "object",
+              "properties": {
+                "Int64": {
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "integer"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "namedMedalCounters": {
+                      "type": "integer"
+                    },
+                    "unnamedCounters": {
+                      "type": "integer"
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "confirmed"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "bytes",
+                    "namedMedalCounters",
+                    "unnamedCounters",
+                    "confidence",
+                    "evidence"
+                  ]
+                },
+                "UInt64": {
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "integer"
+                    },
+                    "hashes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "guess"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "hashes",
+                    "confidence",
+                    "evidence"
+                  ]
+                },
+                "UInt64Array": {
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "integer"
+                    },
+                    "hashes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "counts": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "confirmed"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "hashes",
+                    "counts",
+                    "confidence",
+                    "evidence"
+                  ]
+                }
+              },
+              "required": [
+                "Int64",
+                "UInt64",
+                "UInt64Array"
+              ]
+            },
+            "option": {
+              "type": "object",
+              "properties": {
+                "Int64": {
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "integer"
+                    },
+                    "hashes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "hashes"
+                  ]
+                },
+                "Int64Array": {
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "integer"
+                    },
+                    "hashes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "counts": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "keys",
+                    "hashes",
+                    "counts",
+                    "note"
+                  ]
+                }
+              },
+              "required": [
+                "Int64",
+                "Int64Array"
+              ]
+            },
+            "editing": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "description",
+            "progress",
+            "option",
+            "editing"
+          ]
+        },
+        "bool64": {
+          "type": "object",
+          "properties": {
+            "recordHash": {
+              "type": "string"
+            },
+            "list": {
+              "type": "string"
+            },
+            "storedKeysSeen": {
+              "type": "object",
+              "properties": {
+                "setA_slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "setB_slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "setA_slots",
+                "setB_slots"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "recordHash",
+            "list",
+            "storedKeysSeen",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "checksum": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "recompute": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "present",
+            "confidence",
+            "evidence",
+            "recompute"
+          ]
+        },
+        "accountSav": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "integer"
+            },
+            "dataStart": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "hash": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "guess",
+                      "likely"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hash",
+                  "type",
+                  "name",
+                  "confidence",
+                  "evidence"
+                ]
+              }
+            },
+            "bool64Record": {
+              "type": "string"
+            },
+            "dataArea": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "size",
+            "dataStart",
+            "keys",
+            "bool64Record",
+            "dataArea"
+          ]
+        },
+        "optionSav": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "integer"
+            },
+            "dataStart": {
+              "type": "string"
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "Bool": {
+                  "type": "integer"
+                },
+                "Int": {
+                  "type": "integer"
+                },
+                "IntArray": {
+                  "type": "integer"
+                },
+                "Enum": {
+                  "type": "integer"
+                },
+                "Binary": {
+                  "type": "integer"
+                },
+                "Int64": {
+                  "type": "integer"
+                },
+                "Int64Array": {
+                  "type": "integer"
+                },
+                "Bool64bitKey": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Bool",
+                "Int",
+                "IntArray",
+                "Enum",
+                "Binary",
+                "Int64",
+                "Int64Array",
+                "Bool64bitKey"
+              ]
+            },
+            "binaries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "hash": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "hash",
+                  "bytes"
+                ]
+              }
+            },
+            "note": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "size",
+            "dataStart",
+            "counts",
+            "binaries",
+            "note",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "captionSav": {
+          "type": "object",
+          "properties": {
+            "dataStart": {
+              "type": "string"
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "Bool": {
+                  "type": "integer"
+                },
+                "Int": {
+                  "type": "integer"
+                },
+                "Float": {
+                  "type": "integer"
+                },
+                "Vector3": {
+                  "type": "integer"
+                },
+                "String64": {
+                  "type": "integer"
+                },
+                "String64Array": {
+                  "type": "integer"
+                },
+                "Binary": {
+                  "type": "integer"
+                },
+                "UInt": {
+                  "type": "integer"
+                },
+                "Bool64bitKey": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Bool",
+                "Int",
+                "Float",
+                "Vector3",
+                "String64",
+                "String64Array",
+                "Binary",
+                "UInt",
+                "Bool64bitKey"
+              ]
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "hash",
+                  "type"
+                ]
+              }
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "rest": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dataStart",
+            "counts",
+            "keys",
+            "confidence",
+            "evidence",
+            "rest"
+          ]
+        }
+      },
+      "required": [
+        "files",
+        "endianness",
+        "header",
+        "records",
+        "inlineTypes",
+        "inlineNote",
+        "types",
+        "encodings",
+        "bool64Classes",
+        "recordTableStart",
+        "sectionScheme",
+        "recordOrder",
+        "dataArea",
+        "int64Area",
+        "bool64",
+        "checksum",
+        "accountSav",
+        "optionSav",
+        "captionSav"
+      ]
+    },
+    "ports": {
+      "type": "object",
+      "properties": {
+        "containerDifferences": {
+          "type": "object",
+          "properties": {
+            "statement": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "statement",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "gameVersions": {
+          "type": "object",
+          "properties": {
+            "statement": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "guess"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "statement",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "port": {
+                "type": "string"
+              },
+              "windows": {
+                "type": "string"
+              },
+              "linux": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely"
+                ]
+              }
+            },
+            "required": [
+              "port",
+              "windows",
+              "confidence"
+            ]
+          }
+        },
+        "rekarina": {
+          "type": "object",
+          "properties": {
+            "journal": {
+              "type": "string"
+            },
+            "playthroughs": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "likely"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "journal",
+            "playthroughs",
+            "rules",
+            "confidence",
+            "evidence"
+          ]
+        },
+        "toolSnapshots": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "containerDifferences",
+        "gameVersions",
+        "layouts",
+        "rekarina",
+        "toolSnapshots"
+      ]
+    },
+    "roundTrip": {
+      "type": "object",
+      "properties": {
+        "procedure": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "fingerprints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "set": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "dataStart": {
+                "type": "string"
+              },
+              "keyRecords": {
+                "type": "integer"
+              },
+              "bool64Offset": {
+                "type": "string"
+              },
+              "bool64Stored": {
+                "type": "integer"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "sha256RecordTable": {
+                "type": "string"
+              },
+              "sha256DataArea": {
+                "type": "string"
+              },
+              "rebuiltIdentical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "set",
+              "file",
+              "size",
+              "dataStart",
+              "keyRecords",
+              "bool64Offset",
+              "bool64Stored",
+              "sha256",
+              "sha256RecordTable",
+              "sha256DataArea",
+              "rebuiltIdentical"
+            ]
+          }
+        }
+      },
+      "required": [
+        "procedure",
+        "result",
+        "fingerprints"
+      ]
+    },
+    "testVector": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer"
+        },
+        "dataStart": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "sha256RecordTable": {
+          "type": "string"
+        },
+        "sha256DataArea": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "array",
+                  "boolean",
+                  "number",
+                  "string"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              },
+              "offset": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "hash",
+              "value"
+            ]
+          }
+        },
+        "otherTypes": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "size",
+        "dataStart",
+        "sha256",
+        "sha256RecordTable",
+        "sha256DataArea",
+        "records",
+        "otherTypes",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "hashing",
+    "gameDataList",
+    "saveFormat",
+    "ports",
+    "roundTrip",
+    "testVector",
+    "openQuestions"
+  ]
+}

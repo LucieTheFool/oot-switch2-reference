@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "write-recipes",
+  "description": "Key safety classes and write recipes.",
+  "type": "object",
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "confidenceLevels": {
+      "type": "object",
+      "properties": {
+        "confirmed": {
+          "type": "string"
+        },
+        "likely": {
+          "type": "string"
+        },
+        "guess": {
+          "type": "string"
+        },
+        "verifiedInGame": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "confirmed",
+        "likely",
+        "guess",
+        "verifiedInGame"
+      ]
+    },
+    "copies": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "Bool": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Int": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Enum": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "String64": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Int64": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "note",
+        "Bool",
+        "Int",
+        "Enum",
+        "String64",
+        "Int64",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "keyClasses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "rule",
+          "examples",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "verifiedInGame": {
+            "type": "boolean"
+          },
+          "stepsMask0": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "boolean",
+                    "integer"
+                  ]
+                },
+                "resetType": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "type",
+                "action",
+                "hash",
+                "value",
+                "resetType"
+              ]
+            }
+          },
+          "stepsMask1": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "boolean",
+                    "integer"
+                  ]
+                },
+                "resetType": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "type",
+                "action",
+                "hash",
+                "value",
+                "resetType"
+              ]
+            }
+          },
+          "order": {
+            "type": "string"
+          },
+          "optional": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "type",
+                "action",
+                "value",
+                "note"
+              ]
+            }
+          },
+          "pickup": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "also": {
+            "type": "string"
+          },
+          "saveFile": {
+            "type": "string"
+          },
+          "wornState": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "type": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "boolean",
+                    "integer",
+                    "string"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "resetType": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "key",
+                "action"
+              ]
+            }
+          },
+          "invariant": {
+            "type": "string"
+          },
+          "caveat": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "scope",
+          "verifiedInGame",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "liveRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "saveRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "gameVersion",
+    "about",
+    "confidenceLevels",
+    "copies",
+    "keyClasses",
+    "recipes",
+    "liveRules",
+    "saveRules",
+    "invariants",
+    "openQuestions"
+  ]
+}
