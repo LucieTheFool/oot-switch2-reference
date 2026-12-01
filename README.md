@@ -18,7 +18,7 @@ recipes are specific to one project and live in
 |---|---|
 | How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
 | How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
-| What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 404) |
+| What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 966) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
 | When keys reset (per scene, on load, never) and their defaults | [docs/reset-types.md](docs/reset-types.md) |
 | Allowed values of every Enum key (144 keys: bottles, steps, options, UI, appearance) and the equipment text ids | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |
@@ -32,6 +32,14 @@ recipes are specific to one project and live in
 | What each check needs (region, age, items, songs; tricks off), the region graph and warp songs, bean patches, quest-chain turn-ins, dungeon maps and compasses, and where the remake differs from N64 | [docs/logic.md](docs/logic.md) · [data/logic.json](data/logic.json) |
 | Day/night flags across saves, sunrise and sunset per world, lighting hours, fishing windows, the unsaved clock keys, and what is still unknown about the clock | [docs/time-of-day.md](docs/time-of-day.md) · [data/time-of-day.json](data/time-of-day.json) |
 | Every 100% item and location (hearts, Skulltulas, songs, equipment, masks, Great Fairies, bosses, side quests, Big Poes, beans, trade turn-ins) with the save key(s) that mark it done, confidence and saves check | [docs/checklist.md](docs/checklist.md) · [data/checklist.json](data/checklist.json) |
+
+Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.
+
+## Versioning
+
+- All facts are for game version **1.1.1** unless a row says otherwise; other builds are listed where tested (see `testedBuilds` in [data/live-memory.json](data/live-memory.json)).
+- Releases are git tags `game-<version>-r<N>`, e.g. `game-1.1.1-r1`: the game build the facts describe, plus a revision counter for the data. The [CHANGELOG](CHANGELOG.md) has dated entries.
+- When a new game build appears, facts are re-checked and the tag's version part changes; unchecked facts keep their old confidence and are not retagged.
 
 ## Confidence levels
 
@@ -48,6 +56,18 @@ Reading a save or the live tables is safe. Writing live memory changes the runni
 
 `docs/` is human-readable; `data/` holds the same facts machine-readable.
 Generated — do not edit by hand; it is regenerated after data changes.
+
+## License
+
+Code and our own prose and data: [MIT](LICENSE). Facts that came from other CC-licensed sources are cited where they appear and keep that license. No game files, assets, extracted text, save files or memory dumps are included; only names, hashes, offsets, types and counts.
+
+## How to contribute findings
+
+1. Pick the doc/data pair the finding belongs to (see the table above); for a new topic, add a `docs/<topic>.md` and `data/<topic>.json` pair and link it from this README.
+2. Give each fact a confidence (confirmed / likely / guess) and one line of evidence (a save diff, a live read, a data table, the game version).
+3. Black-box only: saves, read-only live memory and data tables. No disassembly or decompilation, and no copied game text; write in your own words.
+4. Edit the JSON, then run `python3 tools/validate.py`; update the doc to match and add a dated line to the [CHANGELOG](CHANGELOG.md).
+5. Open an issue or pull request. Keep local paths, real names and private notes out.
 
 ## How to contribute corrections
 
