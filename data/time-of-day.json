@@ -1,0 +1,1030 @@
+{
+ "meta": {
+  "gameVersion": "1.1.1",
+  "about": "Time of day: the day/night flags in saves, the hour tables in the game's data (sunrise, sunset, lighting hours, fishing windows), the unsaved clock keys, and counters checked as clock candidates. No live reads in this pass.",
+  "confidence": "confirmed = read from a table or seen in saves; likely = names and numbers agree; guess = indirect",
+  "savesChecked": 12,
+  "games": "A and B are two separate playthroughs, six slot copies each, taken at different moments"
+ },
+ "facts": [
+  {
+   "id": "flags-41",
+   "claim": "41 Bool keys follow day/night: 15 true by day, 23 true at night, 4 night-only actors that are true whenever the night flags are.",
+   "confidence": "confirmed",
+   "evidence": "Live watcher flipped them together on each Sun's Song (earlier work); in 12 save copies a save is either day-like (day 14-15 of 15, night 0) or night-like (night 19-22 of 23, day 0-2)."
+  },
+  {
+   "id": "flags-snapshot",
+   "claim": "A save taken by day has 14-15 of 15 day flags true and no night flag; one taken at night has 19-22 of 23 night flags, all 4 night actors and 0-2 day flags.",
+   "confidence": "confirmed",
+   "evidence": "Two games, 6 copies each: 4 day, 8 night; per-copy counts in flagStates."
+  },
+  {
+   "id": "flags-not-one-switch",
+   "claim": "The flags are not one global switch: a night save can have 1-4 night flags false and 1-2 day flags true, and one day save has a day flag false. A few flags belong to scenes or actors that update lazily.",
+   "confidence": "likely",
+   "evidence": "Game B (6 identical copies) holds night 19/23 and day 1/15; game A slot_05 holds 22/23 and 2/15; slot_04 holds day 14/15."
+  },
+  {
+   "id": "no-saved-clock",
+   "claim": "No saved key holds the time of day. No Float, Int, UInt or Int64 key that differs between the 12 copies behaves like an hour, minute, 0-1 phase or tick count of a repeating day.",
+   "confidence": "likely",
+   "evidence": "Compared every numeric key across the 12 copies (all 76 Float keys, every differing Int, UInt, Int64); smoothly varying ones are playtime-like counters and rise monotonically with playtime instead of wrapping."
+  },
+  {
+   "id": "clock-keys-unsaved",
+   "claim": "The game exposes the clock to scripts as keys that are not saved: Npc_TimeSignal.Hour / .Minute / .HourAMPM (Int), SimpleHourForMessage and SimpleHourForMessageAs24Hour (Int), and Bool helpers GossipStone_CheckTimeZone_01..04, KakarikoVillage_Npc_Hylia_016_Child_Night and SunEffectStart.",
+   "confidence": "confirmed",
+   "evidence": "Data-list entries have save file index -1 and none appears in any of the 12 saves; names and types from the list."
+  },
+  {
+   "id": "clock-live-only",
+   "claim": "The real clock value is not in the saves. The unsaved keys above are the first things to read live while time passes.",
+   "confidence": "guess",
+   "evidence": "Absent from saves; no live run in this pass."
+  },
+  {
+   "id": "sun-table-main",
+   "claim": "The open-field world data (parent MainField) sets sun up at 06:00 and down at 19:40; both Hyrule Field worlds override sunrise to 04:00 and keep sunset 19:40. Sun and moon move (solar motion on).",
+   "confidence": "confirmed",
+   "evidence": "World parameter tables read directly; parent chain HyruleField_Adult -> HyruleField_Child -> MainField resolved."
+  },
+  {
+   "id": "sun-table-fixed",
+   "claim": "Town, mountain, river, valley, graveyard, castle and fortress worlds inherit FixedField: sunrise 04:00, sunset 18:00, solar motion off (sun and moon sit fixed; the lighting still follows the hour).",
+   "confidence": "confirmed",
+   "evidence": "World parameter tables; 19 worlds resolve to this, listed in sunMoonByWorld."
+  },
+  {
+   "id": "sun-table-none",
+   "claim": "Dungeons, boss rush, sage room, museum and the Goron City worlds have no sun or moon data; Kokiri Forest, Lost Woods, Sacred Forest Meadow, Zora's Domain and the Haunted Wasteland say the sky has no sun or moon.",
+   "confidence": "confirmed",
+   "evidence": "World parameter tables: IsExistSunMoon false or absent."
+  },
+  {
+   "id": "palette-hours",
+   "claim": "Field lighting is a per-hour palette table. The sunny field table has 11 slots: BeforeSunrise 03:20, Sunrise 05:00, Morning1 06:00, Morning2 07:00, Noon 09:00, Evening1 15:00, Evening2 16:00, Sunset 17:00, AfterSunset 19:00, Night 19:40, MidNight 23:00, blending over 10-80 minutes. Visible dusk starts about 17:00; full night from 19:40.",
+   "confidence": "confirmed",
+   "evidence": "Environment palette time tables (MainField_Bluesky); the cloudy table has the same hours minus Morning2, Evening1 and MidNight."
+  },
+  {
+   "id": "sun-moon-swap",
+   "claim": "Sun and moon swap over 80 minutes (40 with the soft setting); moon rise and set offsets are 0; lens flare starts 120 minutes after sunrise and ends 30 minutes before sunset.",
+   "confidence": "likely",
+   "evidence": "Global world parameters SwitchSunAndMoonLerpMin 80, SoftSwitchSunAndMoonLerpMin 40, MoonRiseOffsetMin 0, MoonSetOffsetMin 0, LensFalreStartOffsetMin 120, LensFalreEndOffsetMin -30; offset signs read from the names."
+  },
+  {
+   "id": "fishing-windows",
+   "claim": "The pond's best-bite windows are 05:15-06:15 and 17:30-18:30.",
+   "confidence": "confirmed",
+   "evidence": "Global world parameters Morning/EveningPrimeFishingTimeStart/End. The saved Bool MiniGame_Fishing_IsDawnOrDusk (0x63CF2999) is false in all 12 copies."
+  },
+  {
+   "id": "counter-ce97",
+   "claim": "Int64 0xCE97845E is a play-time-like counter: play seconds minus 248-344, rising one per second with it. Not the day clock.",
+   "confidence": "likely",
+   "evidence": "12 copies: playtime minus counter is 329-344 in game A and 248-267 in game B; rank correlation with playtime 1.0 in both."
+  },
+  {
+   "id": "counter-3f8d",
+   "claim": "UInt 0x3F8D9D86 rises with playtime (rank correlation 1.0 in both games) at about 1.4-1.5 units per play-second over long spans but irregularly over short ones (0.2-4.3). Unit unknown; it could be an accumulated world-clock count that stops and jumps, but that is a guess.",
+   "confidence": "guess",
+   "evidence": "12 copies, values 103440-141291; no repeating window of any tested length separates the 4 day saves from the 8 night saves, so it is not a day readout by itself."
+  },
+  {
+   "id": "event-time-stop",
+   "claim": "Six event kinds (flowchart events without pause, NPC near/chase/gather/each-frame talk, sub-events) carry a setting 'KeepWorldTimeRunning' with IsWorldTimeStop = false, i.e. the world clock keeps running during them; other event kinds do not carry it and presumably stop the clock.",
+   "confidence": "likely",
+   "evidence": "Event setting lists NoPauseEvent, NPCChaseNear, NPCEachFrame, NPCGatherNear, NPCNear, SubEvent reference the setting file whose only field is IsWorldTimeStop=false; that other kinds stop time is inferred from the field name."
+  },
+  {
+   "id": "day-length-open",
+   "claim": "The length of a game day and the clock time at which the 41 flags flip are not in the data tables read; no day-length or clock-speed value was found.",
+   "confidence": "guess",
+   "evidence": "Searched the world, game-parameter, condition and environment tables and the program's string table: names ClockwiseRatio, IsWorldTimeStop, WorldTime and SunMotionModify exist, but only SunMotionModify (0.75 sun, 0.5 moon) has a value in the files."
+  }
+ ],
+ "flagStates": [
+  {
+   "game": "A",
+   "slot": "slot_01",
+   "playSeconds": 84753,
+   "dayFlagsTrueOf15": 0,
+   "nightFlagsTrueOf23": 20,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 136148,
+   "counter0xCE97845E": 84424
+  },
+  {
+   "game": "A",
+   "slot": "slot_00",
+   "playSeconds": 86877,
+   "dayFlagsTrueOf15": 15,
+   "nightFlagsTrueOf23": 0,
+   "nightActorsTrueOf4": 0,
+   "state": "day",
+   "counter0x3F8D9D86": 138423,
+   "counter0xCE97845E": 86538
+  },
+  {
+   "game": "A",
+   "slot": "slot_03",
+   "playSeconds": 87212,
+   "dayFlagsTrueOf15": 15,
+   "nightFlagsTrueOf23": 0,
+   "nightActorsTrueOf4": 0,
+   "state": "day",
+   "counter0x3F8D9D86": 139854,
+   "counter0xCE97845E": 86873
+  },
+  {
+   "game": "A",
+   "slot": "slot_02",
+   "playSeconds": 87525,
+   "dayFlagsTrueOf15": 15,
+   "nightFlagsTrueOf23": 0,
+   "nightActorsTrueOf4": 0,
+   "state": "day",
+   "counter0x3F8D9D86": 140242,
+   "counter0xCE97845E": 87186
+  },
+  {
+   "game": "A",
+   "slot": "slot_05",
+   "playSeconds": 87693,
+   "dayFlagsTrueOf15": 2,
+   "nightFlagsTrueOf23": 22,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 140369,
+   "counter0xCE97845E": 87354
+  },
+  {
+   "game": "A",
+   "slot": "slot_04",
+   "playSeconds": 88104,
+   "dayFlagsTrueOf15": 14,
+   "nightFlagsTrueOf23": 0,
+   "nightActorsTrueOf4": 0,
+   "state": "day",
+   "counter0x3F8D9D86": 141291,
+   "counter0xCE97845E": 87760
+  },
+  {
+   "game": "B",
+   "slot": "slot_01",
+   "playSeconds": 59296,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 103440,
+   "counter0xCE97845E": 59048
+  },
+  {
+   "game": "B",
+   "slot": "slot_05",
+   "playSeconds": 63114,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 108954,
+   "counter0xCE97845E": 62847
+  },
+  {
+   "game": "B",
+   "slot": "slot_04",
+   "playSeconds": 63284,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 109241,
+   "counter0xCE97845E": 63017
+  },
+  {
+   "game": "B",
+   "slot": "slot_00",
+   "playSeconds": 63380,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 109359,
+   "counter0xCE97845E": 63113
+  },
+  {
+   "game": "B",
+   "slot": "slot_02",
+   "playSeconds": 63442,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 109399,
+   "counter0xCE97845E": 63175
+  },
+  {
+   "game": "B",
+   "slot": "slot_03",
+   "playSeconds": 63480,
+   "dayFlagsTrueOf15": 1,
+   "nightFlagsTrueOf23": 19,
+   "nightActorsTrueOf4": 4,
+   "state": "night",
+   "counter0x3F8D9D86": 109407,
+   "counter0xCE97845E": 63213
+  }
+ ],
+ "sunMoonByWorld": [
+  {
+   "world": "BossRush",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "BottomOfTheWell",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "DeathMountainCrater_Child",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "DeathMountainTrail_Adult",
+   "parent": "DeathMountainTrail_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "DeathMountainTrail_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "DemoField_Tapestry",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "DesertColossus_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "DodongoCavern",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "Dungeon",
+   "parent": null,
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "EnemyMuseum",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "FinalBattleField",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "FireTemple",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "FixedField",
+   "parent": null,
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "ForestTemple",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "GanonCastle",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "GerudoFortress_Adult",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "GerudoTrainingGround",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "GerudoValley_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "GoronCity_Adult",
+   "parent": "GoronCity_Child",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "GoronCity_Child",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "Graveyard_Adult",
+   "parent": "Graveyard_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "Graveyard_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "GrumblingGanonCastle",
+   "parent": "FixedField",
+   "sunMoonPresent": false,
+   "solarMotion": false,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "HountedWasteland_Child",
+   "parent": "SpecialField",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "HyruleCastle",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "HyruleField_Adult",
+   "parent": "HyruleField_Child",
+   "sunMoonPresent": true,
+   "solarMotion": true,
+   "sunrise": "04:00",
+   "sunset": "19:40"
+  },
+  {
+   "world": "HyruleField_Child",
+   "parent": "MainField",
+   "sunMoonPresent": true,
+   "solarMotion": true,
+   "sunrise": "04:00",
+   "sunset": "19:40"
+  },
+  {
+   "world": "IceCavern",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "InsideGanonCastle",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "InsideJabuJabuBelly",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "InsideTheDekuTree",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "KakarikoVillage_Adult",
+   "parent": "KakarikoVillage_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "KakarikoVillage_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "KokiriForest_Adult",
+   "parent": "KokiriForest_Child",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "KokiriForest_Child",
+   "parent": "SpecialField",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "LostWood_Adult",
+   "parent": "LostWood_Child",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "LostWood_Child",
+   "parent": "SpecialField",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "MainField",
+   "parent": null,
+   "sunMoonPresent": true,
+   "solarMotion": true,
+   "sunrise": "06:00",
+   "sunset": "19:40"
+  },
+  {
+   "world": "Market_Adult",
+   "parent": "Market_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "Market_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "SacredForestMeadow_Adult",
+   "parent": "SacredForestMeadow_Child",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "SacredForestMeadow_Child",
+   "parent": "KokiriForest_Child",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "SageRoom",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "ShadowTemple",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "SpecialField",
+   "parent": null,
+   "sunMoonPresent": true,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "SpiritTemple",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "WaterTemple",
+   "parent": "Dungeon",
+   "sunMoonPresent": null,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "ZoraDomain_Adult",
+   "parent": "ZoraDomain_Child",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "ZoraDomain_Child",
+   "parent": "SpecialField",
+   "sunMoonPresent": false,
+   "solarMotion": null,
+   "sunrise": null,
+   "sunset": null
+  },
+  {
+   "world": "ZoraFountain_Adult",
+   "parent": "ZoraFountain_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "ZoraFountain_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "ZoraRiver_Adult",
+   "parent": "ZoraRiver_Child",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  },
+  {
+   "world": "ZoraRiver_Child",
+   "parent": "FixedField",
+   "sunMoonPresent": true,
+   "solarMotion": false,
+   "sunrise": "04:00",
+   "sunset": "18:00"
+  }
+ ],
+ "worldGroups": {
+  "no sun/moon data (dungeon-type, no sky)": [
+   "BossRush",
+   "BottomOfTheWell",
+   "DeathMountainCrater_Child",
+   "DemoField_Tapestry",
+   "DodongoCavern",
+   "Dungeon",
+   "EnemyMuseum",
+   "FireTemple",
+   "ForestTemple",
+   "GerudoTrainingGround",
+   "GoronCity_Adult",
+   "GoronCity_Child",
+   "IceCavern",
+   "InsideGanonCastle",
+   "InsideJabuJabuBelly",
+   "InsideTheDekuTree",
+   "SageRoom",
+   "ShadowTemple",
+   "SpiritTemple",
+   "WaterTemple"
+  ],
+  "sun/moon present, rise 04:00, set 18:00, solarMotion=False": [
+   "DeathMountainTrail_Adult",
+   "DeathMountainTrail_Child",
+   "DesertColossus_Child",
+   "FinalBattleField",
+   "FixedField",
+   "GanonCastle",
+   "GerudoFortress_Adult",
+   "GerudoValley_Child",
+   "Graveyard_Adult",
+   "Graveyard_Child",
+   "HyruleCastle",
+   "KakarikoVillage_Adult",
+   "KakarikoVillage_Child",
+   "Market_Adult",
+   "Market_Child",
+   "ZoraFountain_Adult",
+   "ZoraFountain_Child",
+   "ZoraRiver_Adult",
+   "ZoraRiver_Child"
+  ],
+  "sky without sun/moon": [
+   "GrumblingGanonCastle",
+   "HountedWasteland_Child",
+   "KokiriForest_Adult",
+   "KokiriForest_Child",
+   "LostWood_Adult",
+   "LostWood_Child",
+   "SacredForestMeadow_Adult",
+   "SacredForestMeadow_Child",
+   "ZoraDomain_Adult",
+   "ZoraDomain_Child"
+  ],
+  "sun/moon present, rise 04:00, set 19:40, solarMotion=True": [
+   "HyruleField_Adult",
+   "HyruleField_Child"
+  ],
+  "sun/moon present, rise 06:00, set 19:40, solarMotion=True": [
+   "MainField"
+  ],
+  "sun/moon present, no rise/set hours given": [
+   "SpecialField"
+  ]
+ },
+ "paletteTimeTables": {
+  "MainField_Bluesky": [
+   {
+    "name": "BeforeSunrise",
+    "hour": 3,
+    "minute": 20,
+    "blendMinutes": 20
+   },
+   {
+    "name": "Sunrise",
+    "hour": 5,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Morning1",
+    "hour": 6,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Morning2",
+    "hour": 7,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Noon",
+    "hour": 9,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Evening1",
+    "hour": 15,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Evening2",
+    "hour": 16,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Sunset",
+    "hour": 17,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "AfterSunset",
+    "hour": 19,
+    "minute": 0,
+    "blendMinutes": 20
+   },
+   {
+    "name": "Night",
+    "hour": 19,
+    "minute": 40,
+    "blendMinutes": 10
+   },
+   {
+    "name": "MidNight",
+    "hour": 23,
+    "minute": 0,
+    "blendMinutes": 80
+   }
+  ],
+  "MainField_Cloudy": [
+   {
+    "name": "BeforeSunrise",
+    "hour": 3,
+    "minute": 20,
+    "blendMinutes": 20
+   },
+   {
+    "name": "Sunrise",
+    "hour": 5,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Morning1",
+    "hour": 6,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Noon",
+    "hour": 9,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Evening2",
+    "hour": 16,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Sunset",
+    "hour": 17,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "AfterSunset",
+    "hour": 19,
+    "minute": 0,
+    "blendMinutes": 20
+   },
+   {
+    "name": "Night",
+    "hour": 19,
+    "minute": 40,
+    "blendMinutes": 10
+   }
+  ],
+  "FixedField_Bluesky": [
+   {
+    "name": "Sunrise",
+    "hour": 5,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Morning1",
+    "hour": 6,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Morning2",
+    "hour": 7,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Noon",
+    "hour": 9,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Evening1",
+    "hour": 15,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Evening2",
+    "hour": 16,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Sunset",
+    "hour": 17,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Night",
+    "hour": 19,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "MidNight",
+    "hour": 23,
+    "minute": 0,
+    "blendMinutes": 80
+   }
+  ],
+  "MainField_GanonCloudy": [
+   {
+    "name": "BoforeSunrise",
+    "hour": 2,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Noon",
+    "hour": 6,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "AfterSunset",
+    "hour": 18,
+    "minute": 0,
+    "blendMinutes": 30
+   },
+   {
+    "name": "Night",
+    "hour": 20,
+    "minute": 0,
+    "blendMinutes": 30
+   }
+  ]
+ },
+ "globalParams": {
+  "morningPrimeFishing": "05:15-06:15",
+  "eveningPrimeFishing": "17:30-18:30",
+  "switchSunAndMoonLerpMin": 80,
+  "softSwitchSunAndMoonLerpMin": 40,
+  "moonRiseOffsetMin": 0,
+  "moonSetOffsetMin": 0,
+  "lensFlareStartOffsetMin": 120,
+  "lensFlareEndOffsetMin": -30,
+  "sunMotionModify": 0.75,
+  "moonMotionModify": 0.5
+ },
+ "unsavedClockKeys": [
+  {
+   "name": "Npc_TimeSignal.Hour",
+   "hash": "0x20DE11CA",
+   "type": "Int",
+   "saved": false
+  },
+  {
+   "name": "Npc_TimeSignal.HourAMPM",
+   "hash": "0x2F32E980",
+   "type": "Int",
+   "saved": false
+  },
+  {
+   "name": "Npc_TimeSignal.Minute",
+   "hash": "0xB704A9B1",
+   "type": "Int",
+   "saved": false
+  },
+  {
+   "name": "Npc_TimeSignal",
+   "hash": "0x5FFDD697",
+   "type": "Struct",
+   "saved": false
+  },
+  {
+   "name": "SimpleHourForMessage",
+   "hash": "0x4D22AE4A",
+   "type": "Int",
+   "saved": false
+  },
+  {
+   "name": "SimpleHourForMessageAs24Hour",
+   "hash": "0x10BCEEAC",
+   "type": "Int",
+   "saved": false
+  },
+  {
+   "name": "GossipStone_CheckTimeZone_01",
+   "hash": "0x5C07B95E",
+   "type": "Bool",
+   "saved": false
+  },
+  {
+   "name": "GossipStone_CheckTimeZone_02",
+   "hash": "0x196E51E0",
+   "type": "Bool",
+   "saved": false
+  },
+  {
+   "name": "GossipStone_CheckTimeZone_03",
+   "hash": "0x720AA69D",
+   "type": "Bool",
+   "saved": false
+  },
+  {
+   "name": "GossipStone_CheckTimeZone_04",
+   "hash": "0xA480BB36",
+   "type": "Bool",
+   "saved": false
+  },
+  {
+   "name": "KakarikoVillage_Npc_Hylia_016_Child_Night",
+   "hash": "0x880E7F14",
+   "type": "Bool",
+   "saved": false
+  },
+  {
+   "name": "SunEffectStart",
+   "hash": "0x10C5E8BB",
+   "type": "Bool",
+   "saved": false
+  }
+ ],
+ "openQuestions": [
+  "Live: read the unsaved clock keys (Npc_TimeSignal.*, SimpleHourForMessage*) while time passes to get the real clock unit and day length.",
+  "Live: find the float or counter that moves continuously; the saved counters 0x3F8D9D86 and 0xCE97845E are not it as far as the saves show.",
+  "What value does ClockwiseRatio have, and does the clock stop in menus and interiors? The name exists in the program; no value found in data files.",
+  "At which clock time do the 41 flags flip (sunrise 06:00 / sunset 19:40 suggest it, unconfirmed)?",
+  "Why do the Hyrule Field worlds override sunrise to 04:00 while the palette's Sunrise slot starts at 05:00?",
+  "Does the clock run indoors, in dungeons (no sun data) and in the Temple of Time?"
+ ]
+}
