@@ -55,7 +55,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "Hookshot, 2026-11-17: the store record is a per-frame copy (writes snapped back). Writing the game’s own value object (vtable 0x84b83438, key hash at +0xC) healed Link in game, the HUD followed, and later damage was normal. Same layout after a game restart. The “Infinite health” lock held through 30 damage refills with 0 failures (local/probe/lock.log, user-confirmed).",
+    "evidence": "Hookshot, 2026-11-17: the store record is a per-frame copy (writes snapped back). Writing the game’s own value object (vtable 0x84b83438, key hash at +0xC) healed Link in game, the HUD followed, and later damage was normal. Same layout after a game restart. The “Infinite health” lock held through 30 damage refills with 0 failures (confirmed in game).",
     "usedBy": [
       "grant"
     ]
