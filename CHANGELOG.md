@@ -1,0 +1,35 @@
+# Changelog
+
+Dated entries, newest first. Every entry applies to game version 1.1.1 (Switch 2 remake)
+unless stated. Format: what changed in the facts, not in the tooling, unless marked *(tooling)*.
+Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning)).
+
+## 2026-11-30
+
+- *(tooling)* JSON Schemas for all data files in `schemas/`; `tools/validate.py` checks them.
+- README: index of every doc/data pair, versioning, license note and contribution steps.
+- Time of day: day/night flags across saves, sunrise and sunset per world, lighting hours, unsaved clock keys.
+- Checklist: 339 100% rows with save keys, confidence and per-save check.
+- Logic: expression language, regions, 313 checks, beans, quest chains, maps and compasses, remake differences.
+- Threads of Time: 20 entries with step keys, values and completing events; `Step_AllSage` meaning.
+- Live memory: six ports, guest-to-host mapping, table strides and copies, per-port changes.
+- Editing guide: key safety classes and 12 write recipes.
+- Save format: header, section scheme, all 33 type layouts, Int64 area, checksum (none), ports, round-trip vector.
+- Rooms: 80-stage scene table, area numbers, rooms and per-room checks and keys for 12 dungeons.
+- Items: pouch table mapped to key names, capacity steps, slots, amiibo masks.
+- Enums: all 144 Enum/EnumArray keys with value tables and equipment text vocabularies.
+- Keys: reset types and defaults for all 966 keys; confidence and evidence on every key; 416 new keys with GameDataList metadata.
+
+## 2026-11-29
+
+- Keys: 146 new (Zelda Notes stat counters, 56 enemy-defeat counters, time of day, bean patches, pouch, area numbers); 29 confidence upgrades.
+- Achievements: Zelda Notes medal counters and Hall of the Fallen Foes keys.
+- Docs: per-category key links fixed.
+
+## 2026-11-24
+
+- Docs: keys README and category links regenerated.
+
+## 2026-11-22
+
+- First release: GameData key reference, MIT license.
