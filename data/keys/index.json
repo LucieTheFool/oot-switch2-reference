@@ -1,5 +1,5 @@
 {
-  "count": 966,
+  "count": 967,
   "files": {
     "cutscene-event-seen": {
       "category": "Cutscene / event seen",
@@ -20,6 +20,10 @@
     "minigame": {
       "category": "Minigame",
       "count": 11
+    },
+    "masks": {
+      "category": "Masks",
+      "count": 1
     },
     "other": {
       "category": "Unknown",

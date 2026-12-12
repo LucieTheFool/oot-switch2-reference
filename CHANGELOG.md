@@ -4,6 +4,12 @@ Dated entries, newest first. Every entry applies to game version 1.1.1 (Switch 2
 unless stated. Format: what changed in the facts, not in the tooling, unless marked *(tooling)*.
 Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning)).
 
+## 2026-12-12
+
+- Keys: `IsAfterSell_Mask_Bunny` (0x7D3ACD77) — new "Masks" category; Bunny Hood sold flag from game-file name + 2026-11-23 save evidence.
+- External references: `docs/external-references.md` — public projects that researched the same format (Bomb Flower BYML schema, Ocarina-Atlas live-memory reader, OOTRR/Clawshot randomizer data, save editors, recompiles, Hermes plugins).
+- Save format: cross-validation against Bomb Flower's independent schema dump (216 hash overlaps, 210 name agreements, 1 resolved conflict, 0 type conflicts).
+
 ## 2026-11-30
 
 - *(tooling)* JSON Schemas for all data files in `schemas/`; `tools/validate.py` checks them.
@@ -18,7 +24,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Rooms: 80-stage scene table, area numbers, rooms and per-room checks and keys for 12 dungeons.
 - Items: pouch table mapped to key names, capacity steps, slots, amiibo masks.
 - Enums: all 144 Enum/EnumArray keys with value tables and equipment text vocabularies.
-- Keys: reset types and defaults for all 966 keys; confidence and evidence on every key; 416 new keys with GameDataList metadata.
+- Keys: reset types and defaults for all 967 keys; confidence and evidence on every key; 416 new keys with GameDataList metadata.
 
 ## 2026-11-29
 

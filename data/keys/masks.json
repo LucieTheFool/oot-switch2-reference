@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "0x7D3ACD77",
+    "name": "IsAfterSell_Mask_Bunny",
+    "category": "Masks",
+    "type": "Bool",
+    "confidence": "likely",
+    "evidence": "Flag name from the game files (IsAfterSell_Mask_Bunny = after the Bunny Hood was sold). 2026-11-23 saves: true together with Bunny StockNum 0, Mask of Truth held and Step_SubEvent_MaskSalesman == Complete; the sale moment was not in a diff at hand.",
+    "default": false,
+    "resetType": 8,
+    "drives": [
+      "masks.bunny_hood_sold"
+    ],
+    "usedBy": [
+      "checklist"
+    ]
+  }
+]

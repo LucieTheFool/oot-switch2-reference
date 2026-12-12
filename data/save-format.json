@@ -1305,5 +1305,46 @@
     "Whether Binary 0x70D7C5CB (8-byte entries, grows with play) and Binary 0x3339DF55 (8-byte pairs) are persistent object lists.",
     "Layouts of types never seen (Vector2, String16, WString scalars and their arrays) are assumptions.",
     "Save paths for Longshot, NX2navi and ReLink come from the tracker's reader and were not re-checked here."
-  ]
+  ],
+  "externalCrossValidation": {
+    "bombFlower": {
+      "repository": "https://github.com/dazemc/bomb-flower",
+      "license": "MIT",
+      "date": "2026-12-12",
+      "schemaSource": "GameDataList.Product.110.byml.zs (their dump)",
+      "theirSchemaRevision": 2982123,
+      "ourGameDataListRevision": 110,
+      "revisionNote": "Both document the same schema revision 0x2D80EB (2982123) at header offset 0x04; their 'schemaRevision' equals our 'format version word'. Their 'game v131072' is game build 1.1.0; ours is 1.1.1. Key sets and container layout match.",
+      "overlapStats": {
+        "ourIdentifiedKeys": 966,
+        "theirNamedFields": 3608,
+        "theirTotalFields": 11925,
+        "overlap": 216,
+        "nameAgreements": 210,
+        "nameConflicts": 1,
+        "typeConflicts": 0,
+        "oursPresentButUnnamedTheirs": 643,
+        "oursAbsentFromTheirSchema": 107
+      },
+      "conflicts": [
+        {
+          "hash": "0x79DAF80A",
+          "ourName": "DungeonInfo.WaterTemple.IsGetBossKey",
+          "ourEvidence": "Flag name from game files",
+          "theirName": "GXaBp24",
+          "theirNameSource": "string",
+          "resolution": "Keep our name: more specific and from game data; theirs is an opaque string-corpus token. Both agree on type Bool.",
+          "confidence": "likely"
+        }
+      ],
+      "notableFacts": [
+        "PlayerStatus.Life and MaxLife are quarter hearts in their host bridge (default 12 = three hearts); do not silently convert to whole hearts.",
+        "No PlayerStatus.MaxRupee, wallet level, or rupee-capacity field found in their schema; CurrentRupee is the stored count, not to be clamped to an invented maximum.",
+        "Player_Pos_For_Map (0x960AD56A, Vector3) and Player_Rot_For_Map (0xA4AEE8CD, Float) are the saved map position/facing; PlayerStatus.CurrentPos/CurrentDir are runtime-only (not serialized).",
+        "Their 107 fields we lack are mostly Bool64bitKey placed-object entries and PouchData variants; they confirm our 11925 on-disk key count exactly."
+      ],
+      "documentation": "docs/external-references.md"
+    },
+    "conclusion": "Bomb Flower's independent BYML-dump research confirms our container layout, key count, hashing and type interpretations. No structural disagreements found."
+  }
 }

@@ -6,7 +6,7 @@ mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi po
 Everything here was found by observing saves and the running game, not decompiled.
 Facts taken from other sources are CC-licensed and cited where they appear.
 
-Counts: 966 identified keys, 122 64-bit keys, 6 ports (5 game processes), 80 stages, 12 dungeons with 274 rooms.
+Counts: 967 identified keys, 122 64-bit keys, 6 ports (5 game processes), 80 stages, 12 dungeons with 274 rooms.
 
 Grant recipes (the exact writes that give each item) and per-location checklist
 recipes are specific to one project and live in
@@ -16,9 +16,9 @@ recipes are specific to one project and live in
 
 | I want to know… | Read |
 |---|---|
-| How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
+| How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed; includes cross-validation against Bomb Flower's independent BYML-dump schema | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
 | How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
-| What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 966) |
+| What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 967) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
 | When keys reset (per scene, on load, never) and their defaults | [docs/reset-types.md](docs/reset-types.md) |
 | Allowed values of every Enum key (144 keys: bottles, steps, options, UI, appearance) and the equipment text ids | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |
@@ -32,6 +32,7 @@ recipes are specific to one project and live in
 | What each check needs (region, age, items, songs; tricks off), the region graph and warp songs, bean patches, quest-chain turn-ins, dungeon maps and compasses, and where the remake differs from N64 | [docs/logic.md](docs/logic.md) · [data/logic.json](data/logic.json) |
 | Day/night flags across saves, sunrise and sunset per world, lighting hours, fishing windows, the unsaved clock keys, and what is still unknown about the clock | [docs/time-of-day.md](docs/time-of-day.md) · [data/time-of-day.json](data/time-of-day.json) |
 | Every 100% item and location (hearts, Skulltulas, songs, equipment, masks, Great Fairies, bosses, side quests, Big Poes, beans, trade turn-ins) with the save key(s) that mark it done, confidence and saves check | [docs/checklist.md](docs/checklist.md) · [data/checklist.json](data/checklist.json) |
+| Public projects that researched the same format (save editors, randomizers, live-memory trackers, recompiles) and how they cross-validate our facts | [docs/external-references.md](docs/external-references.md) |
 
 Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.
 
