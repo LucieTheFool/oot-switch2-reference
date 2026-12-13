@@ -9,6 +9,8 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Keys: `IsAfterSell_Mask_Bunny` (0x7D3ACD77) — new "Masks" category; Bunny Hood sold flag from game-file name + 2026-11-23 save evidence.
 - External references: `docs/external-references.md` — public projects that researched the same format (Bomb Flower BYML schema, Ocarina-Atlas live-memory reader, OOTRR/Clawshot randomizer data, save editors, recompiles, Hermes plugins).
 - Save format: cross-validation against Bomb Flower's independent schema dump (216 hash overlaps, 210 name agreements, 1 resolved conflict, 0 type conflicts).
+- Correction: area-number keys `0x73736CDE` (current) and `0x37C3F735` (previous) retyped Int64 → Int (s32) after Bomb Flower's independent decode of the same revision agreed; the values are small area indices confirmed across six saves, so the Int64 label came from 64-bit live-memory reads, not the save container (docs/rooms.md, docs/keys/other.md, data/keys/other.json).
+- Bomb Flower corroboration pass: 14/16 of our Int64-labeled keys match their Int64 set (section-23 medal counters); no MaxRupee/wallet-capacity field on either side; quarter-heart Life units agree; their defaults-differs appendix (86 fields) overlaps 19 of our keys with matching schema defaults.
 
 ## 2026-11-30
 

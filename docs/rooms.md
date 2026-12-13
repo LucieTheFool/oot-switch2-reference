@@ -7,7 +7,7 @@ Facts come from the game's data tables, the program's string table (names only) 
 
 | Fact | Confidence | Evidence |
 |---|---|---|
-| Key `0x73736CDE` holds the area index of the current stage; `0x37C3F735` holds the previous one (`0xFFFFFFFF` = none) | confirmed | in six reference saves the value equals the stage's area index from the scene table (child town 23, field 15, village 19, Shadow Temple 25, meadow 24, graveyard 13) |
+| Key `0x73736CDE` holds the area index of the current stage; `0x37C3F735` holds the previous one (`0xFFFFFFFF` = none) | confirmed | in six reference saves the value equals the stage's area index from the scene table (child town 23, field 15, village 19, Shadow Temple 25, meadow 24, graveyard 13). Type is Int (s32) in the save container — corrected 2026-12-12 after Bomb Flower's independent decode agreed; an earlier Int64 label came from 64-bit live-memory reads |
 | One index covers both eras of a place and its sub-places; Lake Hylia and Lon Lon Ranch have no index of their own (they use 15, the field) | likely | the scene table has no stage for them; saves taken at the lake show 15 |
 | The town has two indices: 22 (adult) and 23 (child) | confirmed | scene table |
 

@@ -153,19 +153,19 @@
     "default": 376
   },
   {
-    "hash": "0x37C3F735",
-    "label": "Previous area number",
-    "category": "Other (uncategorized)",
-    "type": "Int64",
-    "meaning": "set to the area you came from on each transition (-1 at load)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load).",
-    "usedBy": [
-      "live"
-    ],
-    "resetType": 8,
-    "default": -1
-  },
+  "hash": "0x37C3F735",
+  "label": "Previous area number",
+  "category": "Other (uncategorized)",
+  "type": "Int",
+  "meaning": "set to the area you came from on each transition (-1 at load)",
+  "confidence": "likely",
+  "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
+  "usedBy": [
+    "live"
+  ],
+  "resetType": 8,
+  "default": -1
+},
   {
     "hash": "0x397957CA",
     "name": "IsGet_SmallKey_GerudoFortress.SmallKey04",
@@ -483,19 +483,19 @@
     "default": 0
   },
   {
-    "hash": "0x73736CDE",
-    "label": "Current area number",
-    "category": "Other (uncategorized)",
-    "type": "Int64",
-    "meaning": "number of the area Link is in; changes on area transitions (looked like Places Visited at first)",
-    "confidence": "likely",
-    "evidence": "Read-only live watcher during play: number of the area Link is in; changes on area transitions (looked like Places Visited at first).",
-    "usedBy": [
-      "live"
-    ],
-    "resetType": 8,
-    "default": -1
-  },
+  "hash": "0x73736CDE",
+  "label": "Current area number",
+  "category": "Other (uncategorized)",
+  "type": "Int",
+  "meaning": "number of the area Link is in; changes on area transitions (looked like Places Visited at first)",
+  "confidence": "likely",
+  "evidence": "Read-only live watcher during play: number of the area Link is in; changes on area transitions (looked like Places Visited at first). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
+  "usedBy": [
+    "live"
+  ],
+  "resetType": 8,
+  "default": -1
+},
   {
     "hash": "0x7627AABB",
     "name": "HyruleField_Defeat_BigPoe_10",
