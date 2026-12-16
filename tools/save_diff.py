@@ -195,6 +195,7 @@ def load_names(repo=ROOT, names_tsv=None):
                           "confidence": e.get("confidence"), "meaning": None,
                           "source": "data/key-name-leads.json"}
     if names_tsv:
+        csv.field_size_limit(1 << 30)  # the private tsv holds large default blobs
         with open(names_tsv, encoding="utf-8", newline="") as fh:
             rows = list(csv.reader(fh, delimiter="\t"))
         col = 0
