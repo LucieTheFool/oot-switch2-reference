@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameData function and pointer offsets from a third-party symbol pack",
+  "type": "object",
+  "required": [
+    "doc",
+    "source",
+    "builds",
+    "moduleBase",
+    "offsetRule",
+    "chain",
+    "crossChecks",
+    "functions",
+    "globals"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "commit",
+        "license",
+        "verification"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "string"
+        }
+      }
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "buildId"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "buildId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "moduleBase": {
+      "type": "string"
+    },
+    "offsetRule": {
+      "type": "string"
+    },
+    "chain": {
+      "type": "object",
+      "required": [
+        "version",
+        "singletonSlots",
+        "note"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "singletonSlots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "offset",
+              "pointsTo",
+              "confidence",
+              "evidence"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "pointsTo": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "likely",
+                  "guess"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "ours",
+          "theirs",
+          "result",
+          "note"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "ours": {
+            "type": "string"
+          },
+          "theirs": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "agrees",
+              "differ",
+              "no-overlap"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "offsets",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "offsets": {
+            "type": "object"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "returns": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "globals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "offsets",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "offsets": {
+            "type": "object"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "returns": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

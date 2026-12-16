@@ -1,0 +1,443 @@
+{
+  "doc": "docs/gamedata-functions.md",
+  "source": {
+    "repository": "https://github.com/Kabosune/oot-remake-modding",
+    "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+    "license": "MIT",
+    "verification": "read from the published symbol packs and notes; nothing run or checked against a game by us"
+  },
+  "builds": [
+    {
+      "version": "1.1.1",
+      "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348"
+    },
+    {
+      "version": "1.0.0",
+      "buildId": "33FA6C2C23848282A77E8B88A0A93F4887C55920"
+    }
+  ],
+  "moduleBase": "0x80020000",
+  "offsetRule": "offset into main = address - 0x80020000; each offset belongs only to the build version it is listed under",
+  "chain": {
+    "version": "1.1.1",
+    "singletonSlots": [
+      {
+        "name": "GameDataMgr singleton slot",
+        "offset": "0x4C7E180",
+        "pointsTo": "GameDataMgrPtr",
+        "confidence": "likely",
+        "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (slot credited to Hookshot in the pack)"
+      },
+      {
+        "name": "EventMgr singleton slot",
+        "offset": "0x4C7E090",
+        "pointsTo": "EventMgrPtr",
+        "confidence": "likely",
+        "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (slot credited to Hookshot in the pack)"
+      }
+    ],
+    "note": "Per the pack, each slot is a GOT-style entry whose content is the address of the matching pointer variable; the variable holds the manager object. Slots are listed for 1.1.1 only. The PouchMgr has a pointer variable but no slot in the pack."
+  },
+  "crossChecks": [
+    {
+      "topic": "GameDataMgr location",
+      "ours": "live-memory-emulators: Atlas reads a u64 at main+0x04E90CE8 and expects an object vtable at main+0x04C58270",
+      "theirs": "pointer variable at main+0x4E842A8 (1.1.1) / main+0x4E13E48 (1.0.0)",
+      "result": "differ",
+      "note": "Neither pack offset equals the Atlas offset. Atlas does not name a game build (our record has gameRevision null), so this is unresolved, not proven wrong; the pack offsets are unverified too."
+    },
+    {
+      "topic": "Engine vtable main+0x4B63438",
+      "ours": "live-memory.md: found live in two ports (confirmed)",
+      "theirs": "no vtable at that offset in the pack",
+      "result": "no-overlap",
+      "note": "Nothing to compare."
+    },
+    {
+      "topic": "GameData is the store the saves come from",
+      "ours": "live-memory.md: live tables are a copy of the GameData store",
+      "theirs": "engine notes: flags and values are looked up by name hash through the GameDataMgr",
+      "result": "agrees",
+      "note": "Consistent in kind only; hash scheme not compared."
+    }
+  ],
+  "functions": [
+    {
+      "name": "GameDataFindStruct",
+      "description": "Finds a GameData struct by its hash and fills a key handle.",
+      "offsets": {
+        "1.1.1": "0x9B3EB0",
+        "1.0.0": "0xEFBC60"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "Key* out",
+        "u32 structHash"
+      ]
+    },
+    {
+      "name": "GameDataGetBool",
+      "description": "Reads a bool member of a struct.",
+      "offsets": {
+        "1.1.1": "0x179F70",
+        "1.0.0": "0x59A6C0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "bool* out",
+        "Key*",
+        "u32 memberHash"
+      ]
+    },
+    {
+      "name": "GameDataGetInt",
+      "description": "Reads an int member of a struct.",
+      "offsets": {
+        "1.1.1": "0x17B3B0",
+        "1.0.0": "0x59BB00"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "int* out",
+        "Key*",
+        "u32 memberHash"
+      ]
+    },
+    {
+      "name": "GameDataGetEnum",
+      "description": "Reads an enum member of a struct.",
+      "offsets": {
+        "1.1.1": "0x17BF90",
+        "1.0.0": "0x59C6E0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "u32* out",
+        "Key*",
+        "u32 memberHash"
+      ]
+    },
+    {
+      "name": "GameDataSetBool",
+      "description": "Writes a bool member of a struct.",
+      "offsets": {
+        "1.1.1": "0x608A10",
+        "1.0.0": "0x6DCFA0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "bool value",
+        "Key*",
+        "u32 memberHash"
+      ]
+    },
+    {
+      "name": "GameDataSetInt",
+      "description": "Writes an int member of a struct.",
+      "offsets": {
+        "1.1.1": "0x9B39E0",
+        "1.0.0": "0xBAE7D0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "int value",
+        "Key*",
+        "u32 memberHash"
+      ]
+    },
+    {
+      "name": "GameDataSetBoolByHash",
+      "description": "Writes a bool that is not inside a struct, by its own hash.",
+      "offsets": {
+        "1.1.1": "0x682B20",
+        "1.0.0": "0x691500"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "bool value",
+        "u32 hash"
+      ]
+    },
+    {
+      "name": "GameDataSetEnumByHash",
+      "description": "Writes an enum by its own hash.",
+      "offsets": {
+        "1.1.1": "0x3E0980",
+        "1.0.0": "0x397A20"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "GameDataMgr*",
+        "u32 value",
+        "u32 hash"
+      ]
+    },
+    {
+      "name": "BoolExpEvaluate",
+      "description": "Evaluates a GameData condition expression (BoolExp); the pack lists no signature.",
+      "offsets": {
+        "1.1.1": "0x3E29E0",
+        "1.0.0": "0x399D20"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "BoolExpCompareEnumOrder",
+      "description": "Compares the order of two enum values for the BoolExp evaluators; no signature listed.",
+      "offsets": {
+        "1.1.1": "0x4048F0",
+        "1.0.0": "0xA07490"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchAddContent",
+      "description": "Adds a content (item, ammo, rupees...) to the pouch. Behaves differently in 1.0.0 (no separate notification, per the pack).",
+      "offsets": {
+        "1.1.1": "0x110D570",
+        "1.0.0": "0x11378F0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchGetContentNum",
+      "description": "How many of a content the pouch holds, by actor name; no signature listed.",
+      "offsets": {
+        "1.1.1": "0x5963E0",
+        "1.0.0": "0x47B950"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchInfoFind",
+      "description": "Finds a content's pouch info by actor name; no signature listed.",
+      "offsets": {
+        "1.1.1": "0x58ED10",
+        "1.0.0": "0x473490"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchCategoryFromString",
+      "description": "Converts a pouch category name to its number.",
+      "offsets": {
+        "1.1.1": "0x13FDD0",
+        "1.0.0": "0x47AAF0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "u32* out",
+        "const char** name"
+      ],
+      "returns": "bool"
+    },
+    {
+      "name": "PouchPushPickedUp",
+      "description": "Pushes a picked-up item's content into the pouch; no signature listed.",
+      "offsets": {
+        "1.1.1": "0xC6F620",
+        "1.0.0": "0x2E34EF0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchEquip",
+      "description": "Equips an item by actor name into its equipment slot (the pause menu passes a fixed mode).",
+      "offsets": {
+        "1.1.1": "0xA7ACD0",
+        "1.0.0": "0xA12F60"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "PouchMgr*",
+        "name",
+        "int mode",
+        "int flag"
+      ]
+    },
+    {
+      "name": "PouchIsEquipped",
+      "description": "Whether the item is the one in its slot.",
+      "offsets": {
+        "1.1.1": "0xA71080",
+        "1.0.0": "0xA0CA40"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "PouchMgr*",
+        "name"
+      ],
+      "returns": "bool-like (1 if the item is the one in its slot)"
+    },
+    {
+      "name": "PouchUnequip",
+      "description": "The pause menu's unequip: finds the item's category and writes the empty string into that equip slot.",
+      "offsets": {
+        "1.1.1": "0x33A6A40",
+        "1.0.0": "0x3347170"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "PouchMgr*",
+        "name",
+        "int flag (0)"
+      ]
+    },
+    {
+      "name": "DungeonAddSmallKey",
+      "description": "Adds small keys.",
+      "offsets": {
+        "1.1.1": "0x3283160",
+        "1.0.0": "0x3224110"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "DungeonMgr*",
+        "int count"
+      ]
+    },
+    {
+      "name": "DungeonSetBossKey",
+      "description": "Sets the boss key flag. 1.1.1 makes one extra call when the value is true; 1.0.0 only sets the flag.",
+      "offsets": {
+        "1.1.1": "0x32830E0",
+        "1.0.0": "0x32240E0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "DungeonMgr*",
+        "bool"
+      ]
+    },
+    {
+      "name": "DungeonSetMap",
+      "description": "Sets the dungeon map flag. Same 1.0.0/1.1.1 difference as the boss key.",
+      "offsets": {
+        "1.1.1": "0x3282FE0",
+        "1.0.0": "0x3224080"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "DungeonMgr*",
+        "bool"
+      ]
+    },
+    {
+      "name": "DungeonSetCompass",
+      "description": "Sets the compass flag. Same 1.0.0/1.1.1 difference as the boss key.",
+      "offsets": {
+        "1.1.1": "0x3283060",
+        "1.0.0": "0x32240B0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "DungeonMgr*",
+        "bool"
+      ]
+    },
+    {
+      "name": "EventRequest",
+      "description": "Requests an event.",
+      "offsets": {
+        "1.1.1": "0xD7A820",
+        "1.0.0": "0xD3D2B0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us",
+      "args": [
+        "EventMgr*",
+        "EventRequest*"
+      ],
+      "returns": "bool"
+    },
+    {
+      "name": "GameDataGetIntByHash",
+      "description": "Reads an int by its own hash. Only in the pack's sloperinaGZ notes, not in its symbol file; 1.1.1 only.",
+      "offsets": {
+        "1.1.1": "0x163D20"
+      },
+      "args": [
+        "GameDataMgr*",
+        "int* out",
+        "u32 hash"
+      ],
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (docs/sloperina-findings.md)"
+    },
+    {
+      "name": "GameDataSetIntByHash",
+      "description": "Writes an int by its own hash. Only in the pack's sloperinaGZ notes, not in its symbol file; 1.1.1 only.",
+      "offsets": {
+        "1.1.1": "0x163B70"
+      },
+      "args": [
+        "GameDataMgr*",
+        "int value",
+        "u32 hash"
+      ],
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (docs/sloperina-findings.md)"
+    }
+  ],
+  "globals": [
+    {
+      "name": "GameDataMgrPtr",
+      "description": "Pointer variable holding the GameDataMgr.",
+      "offsets": {
+        "1.1.1": "0x4E842A8",
+        "1.0.0": "0x4E13E48"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "PouchMgrPtr",
+      "description": "Pointer variable holding the PouchMgr.",
+      "offsets": {
+        "1.1.1": "0x4E78E28",
+        "1.0.0": "0x4E08A30"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    },
+    {
+      "name": "EventMgrPtr",
+      "description": "Pointer variable holding the EventMgr.",
+      "offsets": {
+        "1.1.1": "0x4E94840",
+        "1.0.0": "0x4E243E0"
+      },
+      "confidence": "likely",
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
+    }
+  ]
+}
