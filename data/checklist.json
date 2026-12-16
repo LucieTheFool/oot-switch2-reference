@@ -3798,7 +3798,7 @@
      "hash": "0x5E86FB4D",
      "name": "IsGet.Item_Melody_ScarecrowSong",
      "type": "Bool",
-     "catalogue": "item-owned"
+     "catalogue": "scarecrow"
     }
    ],
    "confidence": "likely",

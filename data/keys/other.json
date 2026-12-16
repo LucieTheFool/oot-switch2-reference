@@ -144,18 +144,6 @@
     "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
-    "hash": "0x3339DF55",
-    "type": "Binary",
-    "meaning": "created on a real learn: Scarecrow's Song",
-    "usedBy": [
-      "grant"
-    ],
-    "confidence": "likely",
-    "evidence": "GameDataList entry: type=Binary, default=undefined, resetType=undefined",
-    "resetType": 8,
-    "default": 376
-  },
-  {
   "hash": "0x37C3F735",
   "label": "Previous area number",
   "category": "Other (uncategorized)",
@@ -796,18 +784,6 @@
     ],
     "resetType": 8,
     "default": ""
-  },
-  {
-    "hash": "0xCC535536",
-    "type": "UIntArray",
-    "meaning": "notes: Scarecrow's Song",
-    "usedBy": [
-      "grant"
-    ],
-    "confidence": "likely",
-    "evidence": "GameDataList entry: type=UIntArray, default=undefined, resetType=undefined",
-    "resetType": 8,
-    "default": 0
   },
   {
     "hash": "0xCDCC9ADD",

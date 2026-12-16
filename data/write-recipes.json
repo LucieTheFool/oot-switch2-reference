@@ -579,16 +579,11 @@
      "hash": "0x5E86FB4D",
      "value": true,
      "resetType": 8
-    },
-    {
-     "key": "note array (UIntArray in the save, not in the live tables)",
-     "action": "set",
-     "note": "the timing Binary 0x3339DF55 is 376 bytes; same-size writes only"
     }
    ],
-   "caveat": "The IsGet flag made the song appear in the songbook; the AskBonooru conversation flag alone did not. Playing a granted song as a child froze the game once (cause unknown).",
-   "confidence": "confirmed (flag); guess (note array content)",
-   "evidence": "the edited save parsed and loaded in one in-game session"
+   "caveat": "This step affects songbook visibility only. The AskBonooru conversation flag with notes present did not show the song. The likely note array (0xCC535536) and 376-byte timing blob (0x3339DF55) are observations, not playback steps. Child playback froze once (cause unknown); adult playback was not tested.",
+   "confidence": "confirmed (songbook flag); likely (note array and timing blob); playback unverified",
+   "evidence": "The maintainer observed songbook visibility on 2026-11-17; the note array and timing blob appeared in a save comparison after learning the song through normal gameplay."
   }
  ],
  "liveRules": [

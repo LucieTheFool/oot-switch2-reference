@@ -2,6 +2,8 @@
 
 Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo README](../../README.md)
 
+The [Scarecrow's Song note array and timing data](scarecrow.md) are listed with their related keys.
+
 
 | Name | Hash | Type | Meaning | Confidence |
 |---|---|---|---|---|
@@ -42,7 +44,6 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | Npc_Hylia_045_HasDived | 0xAD7A21CE | Bool | heart_pieces.022 | likely |
 | Npc_SkullKid_Child_IsGetHeartPiece | 0x5FF7AA30 | Bool | heart_pieces.009 | likely |
 | *CurrentStage* | 0x1D6189DA | String64 | current stage name, e.g. "LostWood_Child" (also in the save) | confirmed |
-| ** | 0x3339DF55 | Binary | created on a real learn: Scarecrow's Song |  |
 | *Capacity.Arrow* | 0x418DB791 | Int | Arrow capacity | likely |
 | *Capacity.DekuStick* | 0x457616B0 | Int | Deku Stick capacity | confirmed |
 | ** | 0x59979321 | Enum |  |  |
@@ -50,7 +51,6 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | *Capacity.DekuNut* | 0x735B00F7 | Int | Deku Nut capacity | confirmed |
 | *Capacity.DekuSeed* | 0xAE8CC742 | Int | Deku Seed capacity | confirmed |
 | *LocationList* | 0xC458F1EB | String64Array | where you are inside the stage, e.g. ["HyruleField","LakeHylia"] | confirmed |
-| ** | 0xCC535536 | UIntArray | notes: Scarecrow's Song |  |
 | *SunSongCount* | 0xD457EE3A | Int64 | goes up by one each time Sun's Song is played (cannot tell day from night) | confirmed |
 | *Capacity.Wallet* | 0xE0010A50 | Int | Wallet size | confirmed |
 | *Capacity.Bomb* | 0xE753508B | Int | Bomb capacity | confirmed |

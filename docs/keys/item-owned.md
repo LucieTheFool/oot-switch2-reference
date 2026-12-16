@@ -2,6 +2,8 @@
 
 Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo README](../../README.md)
 
+The [Scarecrow's Song songbook flag](scarecrow.md) is listed with its related keys.
+
 
 | Name | Hash | Type | Meaning | Confidence |
 |---|---|---|---|---|
@@ -88,7 +90,6 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGet.Item_Melody_ForestMinuet | 0xDC0A0B54 | Bool | owned: Minuet of Forest | confirmed |
 | IsGet.Item_Melody_LightPrelude | 0xD6320BA4 | Bool | owned: Prelude of Light | confirmed |
 | IsGet.Item_Melody_SariaSong | 0xD3F8BFCC | Bool | owned: Saria’s Song | confirmed |
-| IsGet.Item_Melody_ScarecrowSong | 0x5E86FB4D | Bool | songs.scarecrows_song | likely |
 | IsGet.Item_Melody_ShadowNocturne | 0xC2FB95F4 | Bool | owned: Nocturne of Shadow | confirmed |
 | IsGet.Item_Melody_SpiritRequiem | 0x802A36A8 | Bool | owned: Requiem of Spirit | confirmed |
 | IsGet.Item_Melody_StormSong | 0x2B39DD4F | Bool | owned: Song of Storms | confirmed |

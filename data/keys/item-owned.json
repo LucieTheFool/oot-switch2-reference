@@ -1128,24 +1128,6 @@
     ]
   },
   {
-    "hash": "0x5E86FB4D",
-    "name": "IsGet.Item_Melody_ScarecrowSong",
-    "category": "Item owned",
-    "group": "Items, gear & songs (IsGet.*)",
-    "type": "Bool",
-    "default": false,
-    "resetType": 8,
-    "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Flag name from game files: IsGet.Item_Melody_ScarecrowSong",
-    "drives": [
-      "songs.scarecrows_song"
-    ],
-    "usedBy": [
-      "checklist"
-    ]
-  },
-  {
     "hash": "0x5FA190E6",
     "name": "IsGet.Armor_Adult_HeavyBoot",
     "category": "Item owned",

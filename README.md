@@ -20,6 +20,7 @@ recipes are specific to one project and live in
 | How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
 | How Ocarina Atlas reaches each backend, locates GameData, and reads live collectibles and player position | [docs/live-memory-emulators.md](docs/live-memory-emulators.md) · [data/live-memory-emulators.json](data/live-memory-emulators.json) |
 | What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 967) |
+| Which Scarecrow's Song key controls the songbook, and what is known about the notes and timing data | [docs/keys/scarecrow.md](docs/keys/scarecrow.md) · [data/keys/scarecrow.json](data/keys/scarecrow.json) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
 | When keys reset (per scene, on load, never) and their defaults | [docs/reset-types.md](docs/reset-types.md) |
 | Allowed values of every Enum key (144 keys: bottles, steps, options, UI, appearance) and the equipment text ids | [docs/enums.md](docs/enums.md) · [data/enums.json](data/enums.json) |

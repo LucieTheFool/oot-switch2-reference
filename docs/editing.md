@@ -82,7 +82,7 @@ With the game closed, copy seven values from a save made at the destination: `Se
 
 ### Scarecrow's Song
 
-Flag `IsGet.Item_Melody_ScarecrowSong` (`0x5E86FB4D`) plus the note array, which exists only in the save (a UIntArray; the timing Binary `0x3339DF55` is 376 bytes, same-size writes only). The conversation flag `AskBonooru_listentothesong` alone did not show the song. Playing a granted song as a child froze the game once, cause unknown. **confirmed** (flag) / **guess** (notes)
+`IsGet.Item_Melody_ScarecrowSong` (`0x5E86FB4D`) is **confirmed** for songbook visibility only. The [note array and timing blob](keys/scarecrow.md) are **likely** associations from a save comparison, not a verified recipe for playback. One child playback attempt froze the game; adult playback was not tested.
 
 ## 3. Invariants real saves keep
 

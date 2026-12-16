@@ -15,7 +15,7 @@
     },
     "item-owned": {
       "category": "Item owned",
-      "count": 173
+      "count": 172
     },
     "minigame": {
       "category": "Minigame",
@@ -27,7 +27,7 @@
     },
     "other": {
       "category": "Unknown",
-      "count": 63
+      "count": 61
     },
     "player-status": {
       "category": "Player status",
@@ -47,7 +47,7 @@
     },
     "scarecrow": {
       "category": "Scarecrow",
-      "count": 1
+      "count": 4
     },
     "shop": {
       "category": "Shop",
