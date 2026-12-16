@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "placement-flag-derivation",
+  "description": "How placed actors in a Banc map to save flag keys (build 1.1.1), with confidence per rule.",
+  "type": "object",
+  "required": [
+    "gameVersion",
+    "buildId",
+    "method",
+    "functions",
+    "bancActorRecord",
+    "derivationRules",
+    "families",
+    "howToComputeKeys",
+    "openQuestions"
+  ],
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "offset",
+          "role",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bancActorRecord": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "type",
+          "meaning",
+          "confidence"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "parserDest": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          }
+        }
+      }
+    },
+    "bancTopLevelKeys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derivationRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "struct",
+          "structHash",
+          "memberRule",
+          "type",
+          "confidence"
+        ],
+        "properties": {
+          "struct": {
+            "type": "string"
+          },
+          "structHash": {
+            "type": "string"
+          },
+          "memberRule": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "gameDataListMembers": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ootrrRows": {
+            "type": "integer"
+          },
+          "idInBool64": {
+            "type": "integer"
+          },
+          "idXor2InBool64": {
+            "type": "integer"
+          },
+          "reproducedExample": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed-by-reproduction",
+              "likely",
+              "guess"
+            ]
+          }
+        }
+      }
+    },
+    "howToComputeKeys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "consistency": {
+      "type": "object"
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "gameVersion": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "method": "Static analysis (Ghidra) of main on the maintainer's own install, plus hash checks against OOTRR flag_names.tsv (public) and aggregate counts from the install's GameDataList. No placement data, ids lists or decompiler output stored. Offsets are into main (Ghidra address = 0x7100000000 + offset), build 1.1.1 only.",
+  "functions": [
+    {
+      "name": "BANC_LOAD",
+      "offset": "0xBFBA50",
+      "role": "Loads one Banc (area placement file); reads Actors, AiGroups, Links, Rails; recurses for sub-Bancs",
+      "confidence": "likely",
+      "evidence": "Kabosune label; decompile reads the keys FilePath, AiGroups, Actors, Links, Rails, Hash, Dst, Name"
+    },
+    {
+      "name": "BancLoadCaller",
+      "offset": "0xBFAC20",
+      "role": "Only static caller of BANC_LOAD (1 call site)",
+      "confidence": "likely",
+      "evidence": "xref scan: one caller"
+    },
+    {
+      "name": "BancPathFormat",
+      "offset": "0x016C20",
+      "role": "Builds the file path from the pattern 'Banc/<name>.byml'",
+      "confidence": "likely",
+      "evidence": "function references that rodata format string"
+    },
+    {
+      "name": "BancActorRecordParser",
+      "offset": "0x3AF2EA0",
+      "role": "Parses one record of the Actors array into a placement struct",
+      "confidence": "likely",
+      "evidence": "reads keys Gyaml, Hash, Name, SRTHash, Dynamic, Phive.Placement.GroupGUID, Translate, Rotate, Scale, Bakeable"
+    },
+    {
+      "name": "BancActorSpawn",
+      "offset": "0x3AE72B0",
+      "role": "Creates the actor from a parsed record (called once per record from BANC_LOAD)",
+      "confidence": "likely",
+      "evidence": "called in the Actors loop after the parser"
+    },
+    {
+      "name": "ActorInit",
+      "offset": "0x5AF0E0",
+      "role": "Actor initialiser: formats the actor's u64 id as decimal text, Murmur3-hashes it into a u32 member hash, looks up the id and id^2 in the 64-bit flag table, looks up the per-id Bool in struct 0xCE0C4DFE, evaluates the Presence.FlagName condition",
+      "confidence": "likely",
+      "evidence": "decompiled body; one vtable data reference"
+    },
+    {
+      "name": "GoldSkulltulaMapLoader",
+      "offset": "0xB65260",
+      "role": "Reads the CollectSign list (InstanceID per Gold Skulltula), builds the member name 'IsGoldSkullDead_<decimal InstanceID>' with snprintf and hashes it; checks the 64-bit flag table with InstanceID^2",
+      "confidence": "likely",
+      "evidence": "rodata format string 'IsGoldSkullDead_%llu' referenced only here"
+    },
+    {
+      "name": "FacilityMapLoaders",
+      "offset": "0xB63320 / 0xB646E0 / 0xB64E60 / 0xB643A0",
+      "role": "Read the Facility list (InstanceID, IconType, Trans, GameDataHashName string, HeartPieceHash0/1 u64)",
+      "confidence": "likely",
+      "evidence": "string keys referenced inside these functions"
+    },
+    {
+      "name": "Murmur3_32",
+      "offset": "0x1739E0",
+      "role": "Murmur3 x86_32 over a NUL-terminated string, seed in 2nd argument (0 for GameData keys)",
+      "confidence": "likely",
+      "evidence": "decompiled body; matches gamedata-key-tables.md"
+    },
+    {
+      "name": "U64ToDecimal",
+      "offset": "0x5B26B0",
+      "role": "Writes an unsigned 64-bit number as decimal digits",
+      "confidence": "likely",
+      "evidence": "decompiled body (digit-pair table)"
+    }
+  ],
+  "bancActorRecord": [
+    {
+      "field": "Gyaml",
+      "type": "string",
+      "parserDest": "+0x28 (pointer)",
+      "meaning": "Actor definition file path; flag at +0x74 set when the path does not start with 'Work/'",
+      "confidence": "likely"
+    },
+    {
+      "field": "Hash",
+      "type": "u64",
+      "parserDest": "+0x38",
+      "meaning": "Placement id; Links and Rails entries refer to actors by this value (binary search over a sorted {u64 hash, u32 slot} table, 16-byte entries)",
+      "confidence": "likely"
+    },
+    {
+      "field": "Name",
+      "type": "string(hash)",
+      "parserDest": "+0x30",
+      "meaning": "Placement name",
+      "confidence": "likely"
+    },
+    {
+      "field": "SRTHash",
+      "type": "u64",
+      "parserDest": "+0x40",
+      "meaning": "Hash of the scale/rotate/translate triple",
+      "confidence": "guess"
+    },
+    {
+      "field": "Dynamic",
+      "type": "container",
+      "parserDest": "+0x50",
+      "meaning": "Per-instance parameter dictionary (where per-instance overrides such as flag-name parameters live)",
+      "confidence": "guess"
+    },
+    {
+      "field": "Phive.Placement.GroupGUID",
+      "type": "u64",
+      "parserDest": "+0x48",
+      "meaning": "Physics placement group id",
+      "confidence": "likely"
+    },
+    {
+      "field": "Translate / Rotate / Scale",
+      "type": "3 x float each",
+      "parserDest": "+0x00..+0x20",
+      "meaning": "Transform",
+      "confidence": "likely"
+    },
+    {
+      "field": "Bakeable",
+      "type": "bool",
+      "parserDest": "+0x70 bit0",
+      "meaning": "Bake flag",
+      "confidence": "guess"
+    }
+  ],
+  "bancTopLevelKeys": [
+    "FilePath",
+    "AiGroups",
+    "Actors",
+    "Links",
+    "Rails"
+  ],
+  "derivationRules": [
+    {
+      "id": "R1",
+      "rule": "Every GameData key hash is Murmur3 x86_32 (seed 0) of the text 'Struct.Member'.",
+      "confidence": "confirmed",
+      "evidence": "4,061 of 4,061 OOTRR names reproduce their hash; consistent with docs/gamedata-key-tables.md (4,805 of 4,805)"
+    },
+    {
+      "id": "R2",
+      "rule": "Per-placement Bool families are structs whose member name is derived from the placement id written as unsigned decimal (no padding): member = '<id>' (IsTreasureBoxOpen, IsGoBackHome, IsPlantedMagicBean_SmallFarm, the three Scrub families, IsCounterAlreadyStarted, IsChainLockDoorOpen, IsDoorKeepOpen, IsOpenHole) or 'IsGoldSkullDead_<id>' (IsGoldSkullDead). Full key = Murmur3('<Struct>.<member>').",
+      "confidence": "confirmed",
+      "evidence": "0x7001F17C (seen in play) = Murmur3('IsTreasureBoxOpen.15856256242099990922'); 0x0EA180A0 = Murmur3('IsGoBackHome.11271556320072678979'); 0x274B7E3D = Murmur3('IsPlantedMagicBean_SmallFarm.17500344509500247365'). For the 100 IsGoldSkullDead rows, 0x1A9D30E9 = Murmur3('IsGoldSkullDead.IsGoldSkullDead_186694424287048567') and the member hash is in the GameDataList struct's member list"
+    },
+    {
+      "id": "R3",
+      "rule": "At run time the game does not join strings for chests and similar actors: ActorInit hashes the decimal text of the actor's u64 id (actor +0x88) into a u32 stored at actor +0x8; that is the member hash. The struct is addressed by its own hash (chest struct 'IsTreasureBoxOpen' = 0xCE0C4DFE, an instanced struct, instance count > 1) and the typed lookup is called with the member hash. Gold Skulltula map markers instead build the text 'IsGoldSkullDead_<id>' with snprintf.",
+      "confidence": "likely",
+      "evidence": "decompiled ActorInit (constant 0xCE0C4DFE equals Murmur3('IsTreasureBoxOpen')); 206 of 206 IsTreasureBoxOpen member hashes in the GameDataList struct equal Murmur3 of the decimal id"
+    },
+    {
+      "id": "R4",
+      "rule": "The 64-bit flag table (Bool64bitKey, sorted by u64 key in memory, 16-byte entries, state byte at +0xC bit0) holds TWO keys per placement of these families: the placement id X and X xor 2. ActorInit looks up X (sets actor state bit 0x8, and if the state byte is set, marks the actor inactive via +0x98 bit0) and X xor 2 (sets actor state bit 0x10, no deactivation seen). The Gold Skulltula map loader tests X xor 2.",
+      "confidence": "likely",
+      "evidence": "all 100 IsGoldSkullDead ids and all 206 IsTreasureBoxOpen ids have both X and X^2 present as Bool64bitKey hashes; 51/51 per Scrub family too; the 122 keys in keys64.json are all present, 100 of their X^2 partners are too"
+    },
+    {
+      "id": "R5",
+      "rule": "Saved 64-bit keys in keys64.json are the plain placement ids (Banc 'Hash'), e.g. a Gold Skulltula or heart container id, not X xor 2.",
+      "confidence": "likely",
+      "evidence": "100 of 122 keys64 ids equal the id inside an OOTRR IsGoldSkullDead name; 0 equal it only after xor 2"
+    },
+    {
+      "id": "R6",
+      "rule": "Room clear state is not per placement: struct 'DungeonRoomStep.<Dungeon>.DungeonRoomNNN' style names are per room (see docs/rooms.md), member names ClearRoom/Step/ClearAutoSave etc.; they are not derived from placement ids.",
+      "confidence": "likely",
+      "evidence": "OOTRR names 'DungeonRoomStep.<Dungeon>.DungeonRoomNNN.<Member>' (2,913 rows) contain no 64-bit id"
+    },
+    {
+      "id": "R7",
+      "rule": "Actors can carry a Presence parameter with FlagName (string): ActorInit hashes the string (name text as given, Murmur3 seed 0) and reads it from the Bool table, falling back to the BoolExp table, to decide presence.",
+      "confidence": "likely",
+      "evidence": "decompiled ActorInit, both table lookups"
+    },
+    {
+      "id": "R8",
+      "rule": "Heart pieces and map facilities carry GameDataHashName (a string name) and up to two u64 hashes HeartPieceHash0/1 in the map Facility list; these are explicit, not derived.",
+      "confidence": "likely",
+      "evidence": "Facility loaders read those keys"
+    },
+    {
+      "id": "R9",
+      "rule": "Many actor parameter structs store pre-hashed u32 flag references (e.g. SpawnLiftableGameDataHash, DefeatedNumGameDataHash, EnableGameDataHash, GameDataHash, LifeGameDataHash): the hash is data, not computed from the placement id.",
+      "confidence": "likely",
+      "evidence": "parameter reflection tables list these names as u32 fields"
+    }
+  ],
+  "families": [
+    {
+      "struct": "IsTreasureBoxOpen",
+      "structHash": "0xCE0C4DFE",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 206,
+      "ootrrRows": 206,
+      "idInBool64": 206,
+      "idXor2InBool64": 206,
+      "reproducedExample": {
+        "hash": "0x7001F17C",
+        "name": "IsTreasureBoxOpen.15856256242099990922"
+      },
+      "confidence": "confirmed-by-reproduction"
+    },
+    {
+      "struct": "IsGoldSkullDead",
+      "structHash": "0xAD201C8E",
+      "memberRule": "IsGoldSkullDead_<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 100,
+      "ootrrRows": 100,
+      "idInBool64": 100,
+      "idXor2InBool64": 100,
+      "reproducedExample": {
+        "hash": "0x1A9D30E9",
+        "name": "IsGoldSkullDead.IsGoldSkullDead_186694424287048567"
+      },
+      "confidence": "likely"
+    },
+    {
+      "struct": "IsGoBackHome",
+      "structHash": "0x5522E472",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 49,
+      "ootrrRows": 49,
+      "idInBool64": 0,
+      "idXor2InBool64": 0,
+      "reproducedExample": {
+        "hash": "0x0EA180A0",
+        "name": "IsGoBackHome.11271556320072678979"
+      },
+      "confidence": "confirmed-by-reproduction"
+    },
+    {
+      "struct": "IsPlantedMagicBean_SmallFarm",
+      "structHash": "0x820C6B5E",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 11,
+      "ootrrRows": 11,
+      "idInBool64": 0,
+      "idXor2InBool64": 0,
+      "reproducedExample": {
+        "hash": "0x274B7E3D",
+        "name": "IsPlantedMagicBean_SmallFarm.17500344509500247365"
+      },
+      "confidence": "confirmed-by-reproduction"
+    },
+    {
+      "struct": "IsAttacked_ScrubBusiness",
+      "structHash": "0x67003A3A",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 51,
+      "ootrrRows": 51,
+      "idInBool64": 51,
+      "idXor2InBool64": 51,
+      "reproducedExample": null,
+      "confidence": "likely"
+    },
+    {
+      "struct": "HaveTalked_ScrubBusiness",
+      "structHash": "0x22CD1003",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 51,
+      "ootrrRows": 51,
+      "idInBool64": 51,
+      "idXor2InBool64": 51,
+      "reproducedExample": null,
+      "confidence": "likely"
+    },
+    {
+      "struct": "IsNPC_ScrubBusiness",
+      "structHash": "0x169A147C",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": 51,
+      "ootrrRows": 51,
+      "idInBool64": 51,
+      "idXor2InBool64": 51,
+      "reproducedExample": null,
+      "confidence": "likely"
+    },
+    {
+      "struct": "IsCounterAlreadyStarted",
+      "structHash": "0x1471894A",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": null,
+      "ootrrRows": 17,
+      "idInBool64": 17,
+      "idXor2InBool64": 0,
+      "reproducedExample": null,
+      "confidence": "likely"
+    },
+    {
+      "struct": "IsChainLockDoorOpen",
+      "structHash": "0x5DCE1B79",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": null,
+      "ootrrRows": 56,
+      "idInBool64": 0,
+      "idXor2InBool64": 0,
+      "reproducedExample": null,
+      "confidence": "likely"
+    },
+    {
+      "struct": "IsDoorKeepOpen",
+      "structHash": "0x8957D5D9",
+      "memberRule": "<decimal id>",
+      "type": "Bool",
+      "gameDataListMembers": null,
+      "ootrrRows": 26,
+      "idInBool64": 0,
+      "idXor2InBool64": 0,
+      "reproducedExample": null,
+      "confidence": "likely"
+    }
+  ],
+  "howToComputeKeys": [
+    "Take the placement id (Banc actor 'Hash', u64) as an unsigned decimal string.",
+    "32-bit Bool key = Murmur3_x86_32(seed 0) of '<Struct>.<member>' with the struct/member rule of the placement's family (table 'families').",
+    "64-bit flag keys for the same placement: id and id xor 2 (Bool64bitKey table), where the family has them.",
+    "Which family a placement uses (chest vs NPC vs Scrub) comes from its actor class, not from the id: the class-to-family map is not recovered here."
+  ],
+  "consistency": {
+    "randomizerCrossref": "Clawshot/OOTRR object ids equal the Banc 'Hash' placement id: the id appears verbatim as IsTreasureBoxOpen / IsGoldSkullDead member and as a keys64 entry; OOTRR flag_names.tsv rows are exactly the R2 names. Consistent with docs/randomizer-crossref.md.",
+    "keyNameLeads": "The 53 leads in key-name-leads.md (IsGoBackHome, IsPlantedMagicBean_SmallFarm, IsTreasureBoxOpen) are all R2 names; the rule predicts keys for every placement id once a placement list exists."
+  },
+  "openQuestions": [
+    "Whether the saved 64-bit entry for a placement is X (keys64 shows plain ids) while the map loader tests X xor 2: role of the pair partner unknown (a second state such as 'seen' or 'collected on map').",
+    "Which actor classes map to which family (chest, pot, grass, rupee, enemy counters): the class parameter that selects the struct was not traced.",
+    "Where ActorInit's +0x88 u64 is written from the Banc record (Hash vs a derived value): expected Hash, not traced end to end.",
+    "Single (unpaired) Bool64bitKey entries (2,895 of 11,657 keys) and IsGoBackHome/IsPlantedMagicBean ids that are not in the 64-bit table: origin unknown.",
+    "Pots, grass, rupee and heart-piece pickup flags: no per-id named family found; heart pieces use explicit hashes (R8), others probably the 64-bit table only."
+  ]
+}
