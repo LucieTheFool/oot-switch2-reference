@@ -1,0 +1,548 @@
+{
+  "type": "object",
+  "required": [
+    "doc",
+    "build",
+    "buildId",
+    "method",
+    "addressRule",
+    "lookup",
+    "hashFunction",
+    "combine",
+    "getPath",
+    "structEntry",
+    "keyHandle",
+    "tables",
+    "otherTypeCounts",
+    "totalEntries",
+    "loader",
+    "nameStrings",
+    "openQuestions"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "addressRule": {
+      "type": "string"
+    },
+    "lookup": {
+      "type": "object",
+      "required": [
+        "structure",
+        "slot",
+        "probe",
+        "capacity",
+        "tables",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "structure": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "string"
+        },
+        "probe": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "string"
+        },
+        "tables": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "hashFunction": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "function",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "function": {
+          "type": "object",
+          "required": [
+            "ghidraAddress",
+            "mainOffset",
+            "callers",
+            "callsWithSeedZero"
+          ],
+          "properties": {
+            "ghidraAddress": {
+              "type": "string"
+            },
+            "mainOffset": {
+              "type": "string"
+            },
+            "callers": {
+              "type": "integer"
+            },
+            "callsWithSeedZero": {
+              "type": "integer"
+            }
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "combine": {
+      "type": "object",
+      "required": [
+        "rule",
+        "confidence",
+        "evidence",
+        "structMemberTableEntry",
+        "structCount",
+        "memberCount",
+        "distinctMemberHashes",
+        "sharedFullHashes",
+        "memberFullHashTypes"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "structMemberTableEntry": {
+          "type": "string"
+        },
+        "structCount": {
+          "type": "integer"
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "distinctMemberHashes": {
+          "type": "integer"
+        },
+        "sharedFullHashes": {
+          "type": "integer"
+        },
+        "memberFullHashTypes": {
+          "type": "object",
+          "required": [
+            "Bool",
+            "Int",
+            "Struct",
+            "IntArray",
+            "UInt",
+            "Float",
+            "Enum",
+            "UIntArray",
+            "Int64",
+            "String64",
+            "EnumArray",
+            "Vector3",
+            "String64Array",
+            "Int64Array",
+            "BoolArray",
+            "UInt64Array",
+            "FloatArray",
+            "WString16Array",
+            "BinaryArray",
+            "Binary"
+          ],
+          "properties": {
+            "Bool": {
+              "type": "integer"
+            },
+            "Int": {
+              "type": "integer"
+            },
+            "Struct": {
+              "type": "integer"
+            },
+            "IntArray": {
+              "type": "integer"
+            },
+            "UInt": {
+              "type": "integer"
+            },
+            "Float": {
+              "type": "integer"
+            },
+            "Enum": {
+              "type": "integer"
+            },
+            "UIntArray": {
+              "type": "integer"
+            },
+            "Int64": {
+              "type": "integer"
+            },
+            "String64": {
+              "type": "integer"
+            },
+            "EnumArray": {
+              "type": "integer"
+            },
+            "Vector3": {
+              "type": "integer"
+            },
+            "String64Array": {
+              "type": "integer"
+            },
+            "Int64Array": {
+              "type": "integer"
+            },
+            "BoolArray": {
+              "type": "integer"
+            },
+            "UInt64Array": {
+              "type": "integer"
+            },
+            "FloatArray": {
+              "type": "integer"
+            },
+            "WString16Array": {
+              "type": "integer"
+            },
+            "BinaryArray": {
+              "type": "integer"
+            },
+            "Binary": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "getPath": {
+      "type": "object",
+      "required": [
+        "signature",
+        "steps",
+        "setBoolByHash",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "signature": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "setBoolByHash": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "structEntry": {
+      "type": "object",
+      "required": [
+        "size",
+        "fields",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "size": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "type",
+              "meaning"
+            ],
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "keyHandle": {
+      "type": "object",
+      "required": [
+        "size",
+        "fields",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "size": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "type",
+              "meaning"
+            ],
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "count",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "containerOffsets": {
+            "type": "object"
+          },
+          "hashTableCapacity": {
+            "type": "string"
+          },
+          "entryStride": {
+            "type": "string"
+          },
+          "hashWidth": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "otherTypeCounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "count"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "totalEntries": {
+      "type": "integer"
+    },
+    "loader": {
+      "type": "object",
+      "required": [
+        "dataFile",
+        "loaderFunctions",
+        "parent",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "dataFile": {
+          "type": "string"
+        },
+        "loaderFunctions": {
+          "type": "object",
+          "required": [
+            "Bool",
+            "Int",
+            "Struct",
+            "Bool64bitKey",
+            "BoolArray",
+            "IntArray",
+            "EnumArray",
+            "Enum"
+          ],
+          "properties": {
+            "Bool": {
+              "type": "string"
+            },
+            "Int": {
+              "type": "string"
+            },
+            "Struct": {
+              "type": "string"
+            },
+            "Bool64bitKey": {
+              "type": "string"
+            },
+            "BoolArray": {
+              "type": "string"
+            },
+            "IntArray": {
+              "type": "string"
+            },
+            "EnumArray": {
+              "type": "string"
+            },
+            "Enum": {
+              "type": "string"
+            }
+          }
+        },
+        "parent": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "nameStrings": {
+      "type": "object",
+      "required": [
+        "keyNameTableInModule",
+        "finding",
+        "rodataBlock",
+        "stringsScanned",
+        "fullNameMatchesOurKeys",
+        "fullNameMatchesAnyGameDataListHash",
+        "memberNameMatches",
+        "structNameMatches",
+        "newNamesForUnnamedKeys",
+        "localFile",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "keyNameTableInModule": {
+          "type": "boolean"
+        },
+        "finding": {
+          "type": "string"
+        },
+        "rodataBlock": {
+          "type": "string"
+        },
+        "stringsScanned": {
+          "type": "integer"
+        },
+        "fullNameMatchesOurKeys": {
+          "type": "integer"
+        },
+        "fullNameMatchesAnyGameDataListHash": {
+          "type": "integer"
+        },
+        "memberNameMatches": {
+          "type": "integer"
+        },
+        "structNameMatches": {
+          "type": "integer"
+        },
+        "newNamesForUnnamedKeys": {
+          "type": "integer"
+        },
+        "localFile": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameData key tables and hash lookup layout, build 1.1.1"
+}

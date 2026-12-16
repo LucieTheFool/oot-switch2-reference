@@ -1,0 +1,310 @@
+{
+  "doc": "docs/gamedata-key-tables.md",
+  "build": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "method": "Ghidra 12.1.2 decompiler read of main (private, nothing committed from it) cross-checked against the install's GameDataList (revision 110).",
+  "addressRule": "Ghidra address = 0x7100000000 + main offset",
+  "lookup": {
+    "structure": "open-addressed hash tables, NOT sorted arrays and no binary search",
+    "slot": "8 bytes: u32 key hash, u32 index into the entry array; hash 0 marks an empty slot",
+    "probe": "start at hash modulo capacity, step +1 with wrap to 0, stop on a match, an empty slot, or after a full lap",
+    "capacity": "twice the entry count, fixed at load time",
+    "tables": "one hash table per type (Bool, Int, Enum, Struct, ...) plus one per Struct for its member hashes",
+    "confidence": "likely",
+    "evidence": "static analysis of main (build 1.1.1), decompiler read in a private Ghidra project; not yet confirmed by a live read"
+  },
+  "hashFunction": {
+    "algorithm": "Murmur3 x86_32, seed 0 (finaliser constants 0x85ebca6b / 0xc2b2ae35)",
+    "function": {
+      "ghidraAddress": "0x71001739e0",
+      "mainOffset": "0x1739E0",
+      "callers": 2487,
+      "callsWithSeedZero": 2430
+    },
+    "confidence": "likely",
+    "evidence": "decompiled body matches Murmur3 x86_32 with a NUL-terminated input; 2430 of 2487 call sites pass seed 0; the combine test below confirms seed 0 against 4805 named keys"
+  },
+  "combine": {
+    "rule": "full key hash = Murmur3(\"<StructName>.<MemberName>\"); struct hash = Murmur3(StructName); member hash = Murmur3(MemberName). It is the hash of a joined string, not an arithmetic combine. The runtime never combines: the member-to-full-hash pair is stored in the GameDataList and read at load.",
+    "confidence": "confirmed",
+    "evidence": "4805 of 4805 keys we have names for that are struct members satisfy hash(structPrefix)=struct hash and hash(rest)=member hash for some split at a dot; 0 failures; struct member tables hold 10560 members in 874 structs",
+    "structMemberTableEntry": "{u32 member hash, u32 full key hash}; the full key hash is then looked up in the typed table",
+    "structCount": 874,
+    "memberCount": 10560,
+    "distinctMemberHashes": 6480,
+    "sharedFullHashes": 0,
+    "memberFullHashTypes": {
+      "Bool": 8239,
+      "Int": 1027,
+      "Struct": 805,
+      "IntArray": 154,
+      "UInt": 72,
+      "Float": 65,
+      "Enum": 65,
+      "UIntArray": 30,
+      "Int64": 27,
+      "String64": 26,
+      "EnumArray": 14,
+      "Vector3": 11,
+      "String64Array": 4,
+      "Int64Array": 4,
+      "BoolArray": 4,
+      "UInt64Array": 3,
+      "FloatArray": 3,
+      "WString16Array": 2,
+      "BinaryArray": 2,
+      "Binary": 1
+    }
+  },
+  "getPath": {
+    "signature": "(container, out, Key*, memberHash)",
+    "steps": [
+      "if Key flag bit0 clear: look memberHash up in the Key's struct member table (entry +8 table, +0x14 capacity) to get the full key hash; look the full hash up in the typed table; read the value from the entry",
+      "if Key flag bit0 set (instanced struct): a separate path on a second sub-store at container+0x68 (Bool), +0x128 (Int), +0x2a8 (Enum) is tried first",
+      "fallback: a second function on the same sub-store is tried when the first lookup misses"
+    ],
+    "setBoolByHash": "looks the hash up in the Bool table, then pushes {value byte, hash} into a lock-free ring (container +0x30 capacity, +0x38 ring array of 8-byte records, +0x40 counter masked with 0xfffff); the write is deferred, not stored in place. If the hash is in no table, the instanced Bool store at +0x68 is tried (via the table at +0x80).",
+    "confidence": "likely",
+    "evidence": "static analysis of main (build 1.1.1), decompiler read in a private Ghidra project; not yet confirmed by a live read"
+  },
+  "structEntry": {
+    "size": "0x20",
+    "fields": [
+      {
+        "offset": "0x08",
+        "type": "pointer",
+        "meaning": "member hash table (8-byte slots)"
+      },
+      {
+        "offset": "0x10",
+        "type": "u32",
+        "meaning": "member count in table"
+      },
+      {
+        "offset": "0x14",
+        "type": "u32",
+        "meaning": "table capacity (2 x members)"
+      },
+      {
+        "offset": "0x18",
+        "type": "u32",
+        "meaning": "instance count (Size), default 1"
+      }
+    ],
+    "confidence": "likely",
+    "evidence": "FIND_STRUCT and the Struct loader; the GameDataList carries Size only on 8 of 874 structs (others default to 1)"
+  },
+  "keyHandle": {
+    "size": "0x10 (at least)",
+    "fields": [
+      {
+        "offset": "0x00",
+        "type": "pointer",
+        "meaning": "struct entry (from FIND_STRUCT)"
+      },
+      {
+        "offset": "0x08",
+        "type": "u32",
+        "meaning": "instance index (0 for non-instanced)"
+      },
+      {
+        "offset": "0x0c",
+        "type": "u8",
+        "meaning": "bit0 set when the struct has more than one instance"
+      }
+    ],
+    "confidence": "likely",
+    "evidence": "FIND_STRUCT writes these fields; GET_* and SET_BOOL test bit0 at +0xc and multiply the index at +8 by the struct size"
+  },
+  "tables": [
+    {
+      "type": "Bool",
+      "count": 11292,
+      "containerOffsets": {
+        "count": "0x10",
+        "entries": "0x18",
+        "entryStride": "0x18",
+        "valueByteInEntry": "0x16",
+        "hashTable": "0x20",
+        "hashTableCapacity": "0x2c"
+      },
+      "hashTableCapacity": "2 x count",
+      "confidence": "likely",
+      "evidence": "GET_BOOL / SET_BOOL_BY_HASH read these offsets; loader doubles the entry count for the table size; count from the install's GameDataList"
+    },
+    {
+      "type": "Int",
+      "count": 1259,
+      "containerOffsets": {
+        "count": "0xd0",
+        "entries": "0xd8",
+        "entryStride": "0x28",
+        "valueDwordInEntry": "0x1c",
+        "hashTable": "0xe0",
+        "hashTableCapacity": "0xec"
+      },
+      "hashTableCapacity": "2 x count",
+      "confidence": "likely",
+      "evidence": "GET_INT reads these offsets"
+    },
+    {
+      "type": "Enum",
+      "count": 130,
+      "containerOffsets": {
+        "count": "0x250",
+        "entries": "0x258",
+        "entryStride": "0x38",
+        "valueDwordInEntry": "0x1c",
+        "hashTable": "0x260",
+        "hashTableCapacity": "0x26c"
+      },
+      "hashTableCapacity": "2 x count",
+      "confidence": "likely",
+      "evidence": "GET_ENUM reads these offsets"
+    },
+    {
+      "type": "Struct",
+      "count": 874,
+      "containerOffsets": {
+        "count": "0xc10",
+        "entries": "0xc18",
+        "entryStride": "0x20",
+        "hashTable": "0xc20",
+        "hashTableCapacity": "0xc2c"
+      },
+      "hashTableCapacity": "2 x count",
+      "confidence": "likely",
+      "evidence": "GAMEDATA_FIND_STRUCT reads these offsets"
+    },
+    {
+      "type": "Bool64bitKey",
+      "count": 11657,
+      "entryStride": "0x10",
+      "hashWidth": "64 bit",
+      "confidence": "likely",
+      "evidence": "loader function for the Bool64bitKey section stores {u64 hash, u32 reset type, u8 save file index at +0xd, u8 extra byte at +0xf} per entry, capped at 0x400 entries per sub-table"
+    }
+  ],
+  "otherTypeCounts": [
+    {
+      "type": "BoolArray",
+      "count": 13
+    },
+    {
+      "type": "Float",
+      "count": 89
+    },
+    {
+      "type": "FloatArray",
+      "count": 4
+    },
+    {
+      "type": "IntArray",
+      "count": 156
+    },
+    {
+      "type": "UInt",
+      "count": 97
+    },
+    {
+      "type": "UIntArray",
+      "count": 33
+    },
+    {
+      "type": "Int64",
+      "count": 33
+    },
+    {
+      "type": "Int64Array",
+      "count": 4
+    },
+    {
+      "type": "UInt64",
+      "count": 6
+    },
+    {
+      "type": "UInt64Array",
+      "count": 4
+    },
+    {
+      "type": "EnumArray",
+      "count": 14
+    },
+    {
+      "type": "Vector3",
+      "count": 26
+    },
+    {
+      "type": "String16",
+      "count": 1
+    },
+    {
+      "type": "String32",
+      "count": 2
+    },
+    {
+      "type": "String64",
+      "count": 54
+    },
+    {
+      "type": "String64Array",
+      "count": 5
+    },
+    {
+      "type": "WString16",
+      "count": 2
+    },
+    {
+      "type": "WString16Array",
+      "count": 2
+    },
+    {
+      "type": "Binary",
+      "count": 11
+    },
+    {
+      "type": "BinaryArray",
+      "count": 2
+    },
+    {
+      "type": "BoolExp",
+      "count": 884
+    }
+  ],
+  "totalEntries": 26654,
+  "loader": {
+    "dataFile": "GameData/GameDataList.<name>.byml (format string in the module); each section name (Bool, Int, Struct, Bool64bitKey, ...) is read by its own loader function",
+    "loaderFunctions": {
+      "Bool": "0x71005aed90",
+      "Int": "0x71005b18f0",
+      "Struct": "0x71005b2b60",
+      "Bool64bitKey": "0x71005ae6b0",
+      "BoolArray": "0x7100e03a20",
+      "IntArray": "0x7100e00320",
+      "EnumArray": "0x7100e02c40",
+      "Enum": "0x7100dfeac0"
+    },
+    "parent": "0x7100dff1c0",
+    "confidence": "likely",
+    "evidence": "each function reads its section name string then 'Hash' per entry and builds the table"
+  },
+  "nameStrings": {
+    "keyNameTableInModule": false,
+    "finding": "No table of key names. The module holds about 100,000 NUL-terminated ASCII strings in rodata and data (about 83,800 distinct); only a few are key names. Hashing every string finds 6 full-name matches against our named keys and 22 against all 26,654 GameDataList hashes, plus 862 distinct member names and 3 struct names (e.g. the six bottle slot keys, a Cucco minigame flag). Strings such as IsGoBackHome, PouchData, DungeonRoomStep and Bool64bitKey exist only as parts of unrelated names or section labels, not as key names.",
+    "rodataBlock": "7103c82fc8-710484c07f (.rodata.1, 12357816 bytes)",
+    "stringsScanned": 100262,
+    "fullNameMatchesOurKeys": 6,
+    "fullNameMatchesAnyGameDataListHash": 22,
+    "memberNameMatches": 862,
+    "structNameMatches": 3,
+    "newNamesForUnnamedKeys": 0,
+    "localFile": "private, not in this repo",
+    "confidence": "likely",
+    "evidence": "string scan + Murmur3 seed 0 of every string, same logic as tools/murmur_dict.py; 0 new names for unnamed keys"
+  },
+  "openQuestions": [
+    "How the instanced (Key flag set) stores at container +0x68/+0x128/+0x2a8 map bits to instances.",
+    "How Bool64bitKey 64-bit hashes (up to 47 bits) are derived; not Murmur3 x86_32 of a name as far as we can tell.",
+    "Which object holds the container and its offset from GameDataMgr (Kabosune and Atlas offsets still disagree)."
+  ]
+}
