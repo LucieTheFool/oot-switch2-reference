@@ -439,5 +439,59 @@
       "confidence": "likely",
       "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
     }
-  ]
+  ],
+  "staticCheck": {
+    "build": "1.1.1 (E0F3CCFA...)",
+    "method": "Loaded our own copy of the 1.1.1 main module in a disassembler, labelled the pack's offsets, and counted references to each. Structure only; nothing was run.",
+    "confidence": "likely",
+    "evidence": "static reference counts on our own 1.1.1 main, 2026-12-16; function behaviour not yet read or observed in game",
+    "results": {
+      "GameDataMgrPtr": {
+        "references": 2243,
+        "distinctCallers": 1044
+      },
+      "PouchMgrPtr": {
+        "references": 653,
+        "distinctCallers": 268
+      },
+      "EventMgrPtr": {
+        "references": 425,
+        "distinctCallers": 280
+      },
+      "GameDataGetBool": {
+        "references": 138
+      },
+      "GameDataGetInt": {
+        "references": 77
+      },
+      "GameDataGetEnum": {
+        "references": 48
+      },
+      "GameDataSetBool": {
+        "references": 83
+      },
+      "GameDataSetInt": {
+        "references": 51
+      },
+      "GameDataSetBoolByHash": {
+        "references": 119
+      },
+      "GameDataSetEnumByHash": {
+        "references": 28
+      },
+      "GameDataFindStruct": {
+        "references": 125
+      },
+      "BoolExpEvaluate": {
+        "references": 94
+      },
+      "PouchAddContent": {
+        "references": 13
+      },
+      "DungeonAddSmallKey": {
+        "references": 4
+      }
+    },
+    "note": "Offsets land in the expected segments (pointer variables in the data/bss area, functions in code) and the counts look like real call sites, so the pack's 1.1.1 offsets are structurally consistent with our build. The module has 185,387 functions after auto-analysis. This supports the offsets, it does not confirm what each function does."
+  }
 }

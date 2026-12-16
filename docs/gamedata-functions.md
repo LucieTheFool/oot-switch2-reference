@@ -68,6 +68,25 @@ Arguments are the pack's own wording as a type list; `Key*` is a struct handle f
 
 Hash scheme: the pack's engine notes say values are looked up by name hash through the GameDataMgr. Our key tables use Murmur3 hashes; this pack's notes were not compared for the hash function.
 
+## Static check on our own 1.1.1 module
+
+We loaded our own copy of the 1.1.1 main module in a disassembler, labelled the pack's offsets and counted references to each (structure only, nothing run). Confidence stays **likely**: the offsets are consistent with our build, which is not the same as knowing what each function does.
+
+| Entry | References | Distinct callers |
+|---|---|---|
+| GameDataMgr pointer variable | 2,243 | 1,044 |
+| PouchMgr pointer variable | 653 | 268 |
+| EventMgr pointer variable | 425 | 280 |
+| GameDataGetBool / Int / Enum | 138 / 77 / 48 | n/a |
+| GameDataSetBool / Int | 83 / 51 | n/a |
+| GameDataSetBoolByHash / EnumByHash | 119 / 28 | n/a |
+| GameDataFindStruct | 125 | n/a |
+| BoolExpEvaluate | 94 | n/a |
+| PouchAddContent | 13 | n/a |
+| DungeonAddSmallKey | 4 | n/a |
+
+The pointer variables sit in the data area and the functions in code, with call counts that look like real call sites. The module has 185,387 functions after auto-analysis. The Ocarina Atlas offset conflict below is not settled by this: it supports the pack's pointer variable as a heavily used one, but Atlas's build is unknown.
+
 ## Cross-check against our live-memory docs
 
 | Topic | Ours | Theirs | Result |
