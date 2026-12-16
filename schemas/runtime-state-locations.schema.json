@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runtime-state-locations",
+  "description": "Static locations of runtime state in build 1.1.1 (player, scene, event, dialogue, clock, medals).",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "gameVersion": {
+          "type": "string"
+        },
+        "buildId": {
+          "type": "string"
+        },
+        "about": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "string"
+        },
+        "moduleAddressNote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gameVersion",
+        "buildId",
+        "about",
+        "confidence",
+        "sources",
+        "moduleAddressNote"
+      ]
+    },
+    "globals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "gotSlot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "use": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "likely"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "mainOffset",
+          "gotSlot",
+          "use",
+          "confidence"
+        ]
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "likely"
+            ]
+          },
+          "build": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "offset": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "offset",
+                "type",
+                "meaning"
+              ]
+            }
+          },
+          "updated": {
+            "type": "string"
+          },
+          "recipe": {
+            "type": "string"
+          },
+          "validity": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "open": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "status",
+          "build",
+          "chain",
+          "fields",
+          "updated",
+          "recipe",
+          "validity",
+          "evidence",
+          "open"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "globals",
+    "entries"
+  ]
+}
