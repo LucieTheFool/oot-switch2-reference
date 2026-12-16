@@ -1,0 +1,1662 @@
+{
+  "formatVersion": 1,
+  "gameBuild": "1.1.1 (build E0F3CCFA…)",
+  "referenceBaseline": "119be6bef75dd4d80e87ae27fca7f48b70bec2fb",
+  "counts": {
+    "questions": 51,
+    "missingMedals": 6,
+    "unnamedHallStatues": 5,
+    "guessedHallStatues": 1,
+    "roomTaggedChests": 138,
+    "rawChestIdHits": 3,
+    "namedChestCandidates": 132,
+    "chestIdsWithoutNamedCandidate": 6,
+    "threadEntriesWithLocalQuestions": 14,
+    "atlasU32Leads": 25,
+    "editorOnlyU32": 11890,
+    "editorOnlyU64": 4872,
+    "editorGuessRows": 10693,
+    "taggedSourceRows": 10889
+  },
+  "sourceStatusCounts": {
+    "status: not found yet": 6,
+    "status: guess": 1,
+    "confidence: guess": 10882
+  },
+  "questions": [
+    {
+      "id": "small-keys",
+      "title": "Small-key count and accounting",
+      "section": "First live checks",
+      "confidence": "likely",
+      "unknown": "The save key and owning struct for each dungeon's current count, total acquired, and first-key flag are not mapped.",
+      "evidence": "The 1.1.1 reference has member candidates `SmallKeyNum` (`0x1AF87831`), `SmallKeyTotalNum` (`0x642F7364`), and `IsGetSmallKeyOnce` (`0x251D4C2A`). These are not full per-dungeon save hashes. Map/Compass/Boss Key Bools and small-key pickup placements are separate; no pickup/spend diff verifies the count.",
+      "verification": "In a dungeon with zero keys, capture before the first pickup, after that pickup, after opening a locked door, and after save/reload. Seek a +1/−1 current count, a +1-only total, and a first-pickup Bool. Repeat in another dungeon and keep the chest/door flags separate.",
+      "sources": [
+        "docs/grant-and-warp-paths.md#3-dungeon-items",
+        "data/grant-and-warp-paths.json",
+        "docs/rooms.md",
+        "data/areas.json",
+        "data/keys/dungeon-map-compass-keys.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "dungeon",
+            "members",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 3
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "chest-open",
+      "title": "Ordinary chest open state",
+      "section": "First live checks",
+      "confidence": "likely",
+      "unknown": "Which named Bools persist in vanilla, and what stores open state for the six room-tagged placements without a named candidate?",
+      "evidence": "The room census saw 3/138 raw u64 placement IDs in one finished save; that is not three resolved open flags. The later OOTRR schema joins 132/138 placements to likely `IsTreasureBoxOpen.<decimal placement ID>` u32 Bools (all six unmatched IDs are in `chestAudit.roomPlacements`, including the three raw hits). One local Gerudo Valley chest diff saw `0x7001F17C` flip; Clawshot's tests are independent leads, not local vanilla confirmation.",
+      "verification": "Open one overworld and one ordinary dungeon chest on an unmodified build, then save/reload. Read the named Bool, raw u64 list and an unopened neighbor at every step. Repeat for the six unmatched placements separately; do not use event rewards as native open-state controls.",
+      "sources": [
+        "docs/randomizer-crossref.md#chest-opened-flags",
+        "docs/rooms.md#placed-objects-and-save-flags",
+        "data/randomizer-crossref.json",
+        "data/areas.json"
+      ],
+      "sourceRows": [],
+      "cases": [
+        {
+          "id": "876108895472176682",
+          "item": "SpiritTemple, room 18",
+          "check": "No named candidate; raw ID not seen in the finished-save sample."
+        },
+        {
+          "id": "7881496104962067240",
+          "item": "GerudoTrainingGround, room 10",
+          "check": "No named candidate; raw ID not seen in the finished-save sample."
+        },
+        {
+          "id": "3253191540272036329",
+          "item": "InsideGanonCastle, room 5",
+          "check": "No named candidate; raw ID not seen in the finished-save sample."
+        },
+        {
+          "id": "11406545451127340703",
+          "item": "InsideGanonCastle, room 12",
+          "check": "No named candidate; raw ID present in the finished-save sample."
+        },
+        {
+          "id": "17726220643880970879",
+          "item": "InsideGanonCastle, room 12",
+          "check": "No named candidate; raw ID present in the finished-save sample."
+        },
+        {
+          "id": "5732331492537302993",
+          "item": "InsideGanonCastle, room 12",
+          "check": "No named candidate; raw ID present in the finished-save sample."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "Running clock and real-time day length",
+      "section": "First live checks",
+      "confidence": "likely",
+      "unknown": "The live seconds/float location, its update and pause rules, `ClockwiseRatio` or equivalent speed, and the real seconds per game day remain unmeasured. The role of saved counters `0x3F8D9D86` and `0xCE97845E` is unresolved.",
+      "evidence": "The 1.1.1 WorldMgr state/sub-clock is a pointer-read lead, with a wrap constant of 86,400 game seconds, not 86,400 wall seconds. No live run validated the layout. The save series shows the two UInts are not clean clock readouts; `Npc_TimeSignal.*` and `SimpleHourForMessage*` are leads outside those saves.",
+      "verification": "Poll the candidate clock, live hour/minute keys and a monotonic timer across midnight, first outdoors in the same area with no menus. Repeat in interiors, dungeons, the Temple of Time, menus, and before/after a time skip. Compare the saved UInts against idle, movement, pause and time-skip controls.",
+      "sources": [
+        "docs/time-of-day.md#open-questions-need-the-running-game",
+        "data/time-of-day.json",
+        "data/keys/time-of-day.json",
+        "docs/runtime-state-locations.md#running-game-clock-time-of-day-day-counter",
+        "data/runtime-state-locations.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/time-of-day.json",
+          "path": [
+            "facts",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 3
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "day-flags",
+      "title": "Dawn, dusk, and day-sensitive flags",
+      "section": "First live checks",
+      "confidence": "guess",
+      "unknown": "The clock times of the 41 observed Bool transitions, the meaning of four night-only candidates, and the reason for differing lighting and schedule boundaries are unknown.",
+      "evidence": "Saves group the flags by day/night. Hyrule Field overrides sunrise to 04:00 while the palette's Sunrise slot starts at 05:00; transition correlation does not identify an actor or scheduled effect.",
+      "verification": "While standing in one area, log the clock, flags, sky and NPC/enemy availability across dawn and dusk; repeat after an area change and after a time skip to separate clock thresholds from load-time updates.",
+      "sources": [
+        "docs/time-of-day.md",
+        "data/time-of-day.json",
+        "data/keys/time-of-day.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/keys/time-of-day.json",
+          "path": [
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 4
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "room-floor",
+      "title": "Current room and floor",
+      "section": "First live checks",
+      "confidence": "guess",
+      "unknown": "No live field has been shown to track the current dungeon room or floor. The scene component and its `0x1AF87831` member read have not been validated as location telemetry.",
+      "evidence": "`CurrentStage` works live and the current/previous area Ints are backed by save evidence; none is a room or floor. Per-room keys are progress proxies. The same member hash in the dungeon audit is a small-key-count lead, not proof of a room index.",
+      "verification": "Walk A→B→A on one floor, go up and back down, then pick up or spend a key while staying in one room. Correlate candidate cells with map tabs and room IDs while the stage stays fixed; use a stage transition as a separate control.",
+      "sources": [
+        "docs/rooms.md#open-questions",
+        "data/areas.json",
+        "data/keys/room-door-puzzle.json",
+        "docs/runtime-state-locations.md#current-scene-room-and-floor-id",
+        "data/runtime-state-locations.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "cutscene",
+      "title": "Cutscene running flag and active event ID",
+      "section": "First live checks",
+      "confidence": "likely",
+      "unknown": "No live value has been confirmed for active cutscene, event index or the behavior of `SeqQueryIsEventRunning`.",
+      "evidence": "The 1.1.1 `EventMgr` fields `+0xB8` (bits 11 and 14) and `+0x3C/+0x40` are leads. `HavePlayedEvent.*` marks past events, not a currently running cutscene.",
+      "verification": "Poll before, during, and after a skippable cutscene, then compare a normal NPC conversation and an idle loading transition. Repeat skipping and watching to completion; separate request acceptance from active duration and teardown.",
+      "sources": [
+        "docs/runtime-state-locations.md#cutscene--event-flow-running-state",
+        "data/runtime-state-locations.json",
+        "docs/grant-and-warp-paths.md",
+        "data/keys/cutscene-event-seen.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "dialogue",
+      "title": "Dialogue window open/closed state",
+      "section": "First live checks",
+      "confidence": "likely",
+      "unknown": "Neither a stable pointer chain to the dialogue window nor a UI-open value is confirmed.",
+      "evidence": "The 1.1.1 candidate window has message file/label buffers; they are not cleared by the setter, so a nonempty buffer is not an open flag.",
+      "verification": "Compare read-only samples at window open, line advance, close and idle, including reopening the same line. Include a cutscene without a text box; require the candidate to clear at close even when the message buffers remain populated.",
+      "sources": [
+        "docs/runtime-state-locations.md#dialogue--talk-window-state-window_set_message",
+        "data/runtime-state-locations.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "medal-quest-challenger",
+      "title": "Quest Challenger medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "No stat key or counting rule has been found.",
+      "evidence": "The visible tiers are 5/10/15/complete. Story and side-quest flags exist, but neither a counter nor the link to Threads of Time is established.",
+      "verification": "Record the medal before and after one completed side quest, such as frog choir, and a separate Threads of Time completion. Diff saves and read live counters; test repeat completion to distinguish a sum of flags from an incrementing total.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "docs/threads-of-time.md",
+        "data/threads-of-time.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "8",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-traveler",
+      "title": "Traveler medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The visited-location tally or source of the displayed total has no mapped key.",
+      "evidence": "`0x73736CDE` reverted on returning to Kokiri Forest; it is the current area number, not visits. `0x37C3F735` is the previous area.",
+      "verification": "Enter a new location, return to an old one and re-enter the new one, then save/reload. Compare the displayed total to candidate counts and first-visit Bools, not just area numbers.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "docs/rooms.md"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "10",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-battles",
+      "title": "Hero of Historic Battles medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "No counter or rule distinguishes battles started, finished or won.",
+      "evidence": "The medal counts battles and Hall timer/statue fields exist; none is identified as this total.",
+      "verification": "Record the medal and diff live/save values after starting and abandoning one Hall fight, then finishing it and repeating the same fight. Compare any monotonic delta against changes in timer or statue state.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "12",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-explorer",
+      "title": "Explorer medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The map-completion numerator, denominator and whether it is a stored stat are unknown.",
+      "evidence": "Zelda Notes shows a percentage; neither a matching field nor the area-versus-map-reveal interpretation is verified.",
+      "verification": "Compare first entry into a new area, revealing a room or map segment within an existing area, and revisiting both. Compare the display to live candidates and save diffs; allow for a value derived from flags.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/areas.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "18",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-amiibo",
+      "title": "amiibo Enthusiast medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "No mapped total of amiibo uses or rule for attempts versus successful scans.",
+      "evidence": "Two reward-mask flags and the amiibo pouch stock key are known; an owned mask or stock change is not a use counter.",
+      "verification": "Record successful scans across sessions and unsuccessful repeat attempts separately; compare medal progress and live/save deltas. Include a successful scan that does not grant a new mask.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "docs/items.md"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "19",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-hall",
+      "title": "Hall Conqueror medal",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The total or underlying set of earned Hall medals is unmapped.",
+      "evidence": "The displayed tiers are 20/40/60/complete; related DreamWorld timer and statue keys do not identify the medal count.",
+      "verification": "Earn one new medal, then repeat the same result without earning another one. Check Zelda Notes, the Hall result screen and live/save diffs across both runs.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "medals",
+            "20",
+            "status"
+          ],
+          "equals": "not found yet",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-dodongo",
+      "title": "Dodongo statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "No defeat counter/key is bound to the ordinary Dodongo statue.",
+      "evidence": "Baby Dodongo and King Dodongo have separate mappings; neither supplies evidence for the ordinary statue.",
+      "verification": "Defeat one ordinary Dodongo with the statue still locked and compare before/after counters, save/reload and Hall display. Do not kill a Baby or King Dodongo in the same sample.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "18",
+            "keyName"
+          ],
+          "equals": null,
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-flying-tile",
+      "title": "Flying Tile statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The statue trigger and its key are not mapped.",
+      "evidence": "There is no key for it in the Hall table; the table does not distinguish intercepting a tile from one breaking on its own.",
+      "verification": "Compare deliberately destroying one tile with letting one break without intervention; diff saves and live counters and check which action unlocks the statue.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "27",
+            "keyName"
+          ],
+          "equals": null,
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-tailpasaran",
+      "title": "Tailpasaran statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The defeat key for this statue is unmapped.",
+      "evidence": "The Hall table has a separate unmapped Tailpasaran row; it does not tie it to another enemy's count.",
+      "verification": "Defeat one Tailpasaran without fighting another enemy, watch changed counters and save, then verify the statue after reload.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "31",
+            "keyName"
+          ],
+          "equals": null,
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-iron-knuckle",
+      "title": "Iron Knuckle statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The non-Castle Iron Knuckle statue has no bound key.",
+      "evidence": "The Nabooru variant is already mapped as `0xA3490368`; that is not proof for either unmapped variant.",
+      "verification": "Defeat one standard Iron Knuckle outside the Castle, compare the counters and save, then check the ordinary and Castle statues separately.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "54",
+            "keyName"
+          ],
+          "equals": null,
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-iron-knuckle-castle",
+      "title": "Iron Knuckle (Castle) statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "The Castle statue and whether it has a separate counter remain unmapped.",
+      "evidence": "The Hall table lists it apart from the standard and Nabooru Iron Knuckles, but contains no bound key.",
+      "verification": "Defeat just the Castle version, diff the counters and save, and check both Iron Knuckle statues against the standard-fight control.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "79",
+            "keyName"
+          ],
+          "equals": null,
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "hall-false-door",
+      "title": "False Door (Fire Temple) statue",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "guess",
+      "unknown": "Does `0xDCB9F374` unlock this specific statue, or does a variant-specific key do it?",
+      "evidence": "`DefeatedEnemyNum.Enemy_TrickyDoor` is the candidate Int and was seen at zero; the assumed threshold of one has not been witnessed.",
+      "verification": "On a slot with the statue locked, destroy one false door in the Fire Temple, verify the +1 and statue appearing, and use a different door variant as a control if available.",
+      "sources": [
+        "docs/achievements.md",
+        "data/achievements.json",
+        "data/keys/enemies-defeated-count.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/achievements.json",
+          "path": [
+            "hallOfTheFallenFoes",
+            "26",
+            "status"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/keys/enemies-defeated-count.json",
+          "path": [
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "medal-runtime",
+      "title": "Medal table and Zelda Notes event feed",
+      "section": "Zelda Notes and the Hall",
+      "confidence": "likely",
+      "unknown": "The Int64 map offsets, Distance Trekker live-vs-save lag, and the full recorder kind-code map are unverified.",
+      "evidence": "The reference watched Musician live at the documented Int64 stride and value offset; the full manager lookup and recorder ring have only reference leads.",
+      "verification": "Log one song, one short walk and one unrelated action with timestamps. Check the Int64 map against the known hashes, compare Distance Trekker before/after save, and correlate each action with a recorder entry using an idle control.",
+      "sources": [
+        "docs/runtime-state-locations.md#zelda-notes-medal-counters-int64-stats",
+        "data/runtime-state-locations.json",
+        "docs/live-memory.md",
+        "data/keys/zelda-notes-stats.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "editor-coverage",
+      "title": "Save-editor IDs, aliases and storage",
+      "section": "Third-party audit follow-ups",
+      "confidence": "guess",
+      "unknown": "Most unbound editor rows need a name, section, storage location or behavior; several existing matches also carry guesses. The 14 small-key aliases with hash mismatches and the four conflict records cannot substitute for a verified field.",
+      "evidence": "The three pinned editors contribute 11,890 distinct u32 and 4,872 distinct u64 IDs absent from the comparison baseline and 66 leads on existing entries. Per-editor rows can repeat IDs. Some metadata leaves persistence unspecified; 4,994 printable placement labels did not reproduce their IDs under FNV-1a64.",
+      "verification": "Start with a named lead and one isolated in-game action, diff the correct save sections and live cells, then reload. Require repeatable behavior and exact hashing before assigning a name. For `referenceConflicts` (`0x0B7F5726`, `0x2BB74CC4`, `0x7A5B9537`, `0x7BA3C368`), check the type plus behavior even if both spellings hash to the ID.",
+      "sources": [
+        "docs/save-editor-coverage.md#method-and-limits",
+        "data/save-editor-coverage.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/save-editor-coverage.json",
+          "path": [
+            "editors",
+            "*",
+            "matched",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 207
+        },
+        {
+          "file": "data/save-editor-coverage.json",
+          "path": [
+            "editors",
+            "*",
+            "missing",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 10482
+        },
+        {
+          "file": "data/save-editor-coverage.json",
+          "path": [
+            "editors",
+            "*",
+            "referenceConflicts",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 4
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "editor-account-options",
+      "title": "Account Bool, option IDs and large option blocks",
+      "section": "Third-party audit follow-ups",
+      "confidence": "guess",
+      "unknown": "The meaning of `0x5526DB84`, hash-only option fields, and the layout of the two large `option.sav` Binaries (`0x5392E233`, `0x3C99C416`) are unresolved.",
+      "evidence": "The account Bool differed across two sets; the editor audit lists 31 hash-only option records and a likely voice-language mapping. Several Enum value sets suggest settings without proving them.",
+      "verification": "Toggle one option at a time (targeting, performance, ocarina input, speed, vibration and dialogue language) and revert it; diff `option.sav`. Separately change profile or quest-mode selection and check `account.sav`. Look for repeatable per-setting byte changes in the Binaries.",
+      "sources": [
+        "docs/save-editor-coverage.md#account-options-and-slot-captions",
+        "data/save-editor-coverage.json",
+        "docs/save-format.md",
+        "data/save-format.json",
+        "docs/enums.md",
+        "data/enums.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/save-format.json",
+          "path": [
+            "saveFormat",
+            "accountSav",
+            "keys",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "editor-display",
+      "title": "Health, magic and caption interpretation",
+      "section": "Third-party audit follow-ups",
+      "confidence": "likely",
+      "unknown": "Raw health units disagree among editors; 480 raw for double magic still needs a game-written example. Caption Int/Bool widths and types should not be conflated.",
+      "evidence": "Two editors agree with four health units per heart; one displays raw health divided by 16. The reference has seen 240 raw magic. Caption clock and autosave fields have likely typed sections even when an editor reads them as u32.",
+      "verification": "Take one quarter-heart of damage, save, then gain double magic at the Great Fairy and save again. Compare displayed health/magic and raw progress/caption fields; compare an autosave caption with a manual one while recording the section markers.",
+      "sources": [
+        "docs/save-editor-coverage.md#differences-worth-checking-in-game",
+        "data/save-editor-coverage.json",
+        "docs/save-format.md"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "editor-progress",
+      "title": "Editor-only progress fields",
+      "section": "Third-party audit follow-ups",
+      "confidence": "likely",
+      "unknown": "The suggested dive depth, equipped hand armor, wallet ID, and final-castle barrier Bools need local confirmation.",
+      "evidence": "The editor uses `0x61466C21`, `0x7CE1CB81`, `0x3E42AFFA`, and `0x36AADC2D` respectively; spelling and source use are evidence, not a gameplay observation.",
+      "verification": "Get a scale, change hand equipment, upgrade the wallet, and clear a castle barrier in separate trials. Compare typed save diffs and live values, then reload; distinguish capacity/equip state from ever owning a reward.",
+      "sources": [
+        "docs/save-editor-coverage.md#account-options-and-slot-captions",
+        "data/save-editor-coverage.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "randomizer-special-chests",
+      "title": "Scripted or repeatable chest events",
+      "section": "Third-party audit follow-ups",
+      "confidence": "guess",
+      "unknown": "Native per-box state, reward flags and event dependencies must be separated for minigames and scripted chests. Dampé's named Heart Piece placement `7277816997830770001` is not reconciled with goal chest `5534919361313859554`.",
+      "evidence": "The audit has 54 chest placements in 36 events (one supposedly strippable placement untested). The Treasure Chest Game clear flag, Dampé variant/reward flags, Jabu-Jabu story steps and the Ice Cavern song sequence are separate from ordinary open-state evidence.",
+      "verification": "On vanilla, record first clear and repeat attempts for the Treasure Chest Game and Dampé, then diff after spawning a box, opening it, granting the item and reloading. For Jabu-Jabu and Ice Cavern, compare story state immediately before and after each event without changing other checks.",
+      "sources": [
+        "docs/randomizer-crossref.md#chest-opened-flags",
+        "data/randomizer-crossref.json",
+        "data/keys/minigame.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1310",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "randomizer-skulltulas",
+      "title": "Skulltula labels and the paired key",
+      "section": "Third-party audit follow-ups",
+      "confidence": "guess",
+      "unknown": "Eight OOTRR Skulltula label bindings remain uncertain. The role of the second u64 key and whether enemy defeat, token pickup and persistence use different state are unknown.",
+      "evidence": "Clawshot has 100 placement joins. Atlas also joins all 100, using either member of a pair (`X XOR 2`); that does not explain which member changes or whether a pair indicates reward collection in a shuffled seed.",
+      "verification": "Use the eight disputed/provisional rows in the cross-reference. Record actual placement, both keys and token stock before defeat, after defeat but before pickup, after pickup and after save/reload. Compare a deliberately uncollected token and one verified baseline placement.",
+      "sources": [
+        "docs/randomizer-crossref.md#coverage",
+        "data/randomizer-crossref.json",
+        "docs/live-memory-emulators.md#hash-cross-check-and-what-remains-untested",
+        "data/live-memory-emulators.json",
+        "data/keys64.json",
+        "docs/placement-flag-derivation.md#open"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1416",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1417",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1458",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1461",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "1512",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "2321",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "2322",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "locations",
+            "2323",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": [
+        {
+          "id": "LH GS Lab Wall",
+          "item": "LH GS Lab Wall",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "LH GS Tree",
+          "item": "LH GS Tree",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "Shadow Temple GS Invisible Blades Room",
+          "item": "Shadow Temple GS Invisible Blades Room",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "Shadow Temple GS Triple Giant Pot",
+          "item": "Shadow Temple GS Triple Giant Pot",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "Water Temple GS Ceiling Central Structure",
+          "item": "Water Temple GS Ceiling Central Structure",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "12370559827741970774",
+          "item": "ZR GS Tree",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "15057756765324812936",
+          "item": "Colossus GS Tree",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        },
+        {
+          "id": "4335656213162247230",
+          "item": "LW GS Above Theater",
+          "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
+        }
+      ]
+    },
+    {
+      "id": "randomizer-locations",
+      "title": "Other catalog gaps: containers, entrances, shelves and rewards",
+      "section": "Third-party audit follow-ups",
+      "confidence": "guess",
+      "unknown": "Unmatched scans and retired rows, six unclassified entrance actors, 13 broken age fields, per-shelf persistence, and usefully persistent pot/rock/grass/loose-rupee flags remain open. The missing census binding for the Goron City spinning-pot Heart Piece does not establish another vanilla reward.",
+      "evidence": "Catalogs provide placement and route candidates (including 96 shelf-counter names); the source placement/label joins are not proof of permanent completion. OOTRR accounts for the 36 existing Heart Piece IDs.",
+      "verification": "Buy twice from one shelf, leave/reload and compare its candidate counter to a neighbor; break or collect one object per class and test respawn and save persistence. Walk unresolved entrances at both ages and compare actual destinations; isolate the spinning-pot reward and match by grant rather than label.",
+      "sources": [
+        "docs/randomizer-crossref.md#tracker-checklist-gaps",
+        "data/randomizer-crossref.json",
+        "data/keys64.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "randomizer-logic",
+      "title": "Randomizer rules that need vanilla controls",
+      "section": "Third-party audit follow-ups",
+      "confidence": "likely",
+      "unknown": "Unverified leads include Jabu-Jabu's Stinger trigger and Ruto requirement, the Death Mountain Trail roof and Colossus routes, three silver-rupee puzzle flags, and the reward bindings of the two frog events.",
+      "evidence": "Clawshot's Kokiri bean key `0xE7BB7F2F` differs from the watched `0xB55ACADD`; 13/16 named silver-rupee bindings join room flags. Randomizer rules can describe reachability or restocking, not necessarily items held now.",
+      "verification": "Isolate the Stinger kills and Carry Ruto states; plant Kokiri and watch both Bools through reload. Solve the GTG lava, Shadow scythe shortcut and Shadow invisible-spikes puzzles one at a time, then compare clear flags separately from coins. Play the rain song and frog choir separately, matching `Event384` vs `Event161`/`Event75` by reward. Check route claims under vanilla age and inventory controls.",
+      "sources": [
+        "docs/randomizer-crossref.md#logic-cross-reference",
+        "data/randomizer-crossref.json",
+        "data/checklist.json",
+        "data/logic.json",
+        "data/areas.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/randomizer-crossref.json",
+          "path": [
+            "logicAudit",
+            "trackerBindings",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "atlas-leads",
+      "title": "Atlas u32 leads and Poe coupon semantics",
+      "section": "Third-party audit follow-ups",
+      "confidence": "likely",
+      "unknown": "The 25 Atlas u32 leads need event bindings or persistence checks; whether `GhostShop_CouponNum` is points and what grants the fifth-Poe bottle remain open.",
+      "evidence": "The leads comprise 22 read-note Bools and candidates for the Graveyard Heart Piece, Lake Hylia bottle and Epona. The checklist currently uses a 500-point threshold; the Ruto's Letter step exists elsewhere but is not confirmation of the bottle binding.",
+      "verification": "Read one note, gain each proposed reward and compare the candidates with live/save values before and after reload. Sell a Poe and a Big Poe separately and compare raw coupon value, displayed points, count, and when the bottle is granted.",
+      "sources": [
+        "docs/live-memory-emulators.md#hash-cross-check-and-what-remains-untested",
+        "data/live-memory-emulators.json",
+        "data/checklist.json",
+        "data/keys/minigame.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "atlas-ports",
+      "title": "Atlas backends, address models and slot switches",
+      "section": "Third-party audit follow-ups",
+      "confidence": "likely",
+      "unknown": "The two NX2navi naming/address families (including which package build uses `Triforce.exe`), native RPC mappings, GameDataMgr/container offset discrepancy, Master/SaveBuf stability, and slot-35 scene/position are not reconciled.",
+      "evidence": "Atlas reports telemetry and GameData paths but does not pin the game revision; its manager offset differs from Kabosune's published offsets. Some processes share names across port releases and address models.",
+      "verification": "Record exact package and game build IDs. On a matching build, validate both candidate roots against known hashes and compare slot-35 telemetry to `CurrentStage` through a load, then switch slot and restart. Repeat read-only on the named backends; do not assume equal process names imply equal bases.",
+      "sources": [
+        "docs/live-memory-emulators.md",
+        "data/live-memory-emulators.json",
+        "docs/live-memory.md",
+        "data/live-memory.json",
+        "docs/gamedata-functions.md"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "checklist-flips",
+      "title": "Checklist mappings not directly watched",
+      "section": "Checklist, rooms and progression",
+      "confidence": "likely",
+      "unknown": "Four chest Heart Piece rows, two Lost Woods bean patches and the Desert Colossus patch still need watched flips. The adult-trade sequence (egg hatch and ten hand-ins) and Bunny Hood sale also need their own observed transitions.",
+      "evidence": "The checklist reports 11 mappings by area elimination and 101 by third-party ID; the child trade supports owned-and-gone, but it does not prove every adult hand-in. The Gerudo Valley road Heart Piece logic binding is still flagged as a guess despite a local chest-open diff.",
+      "verification": "Save before and after each single action and check ownership, lost-item, location and reward state separately. For each elimination or ID candidate use one unopened neighbor or unused patch as a control; compare Heart Piece 35's pickup and chest-open flags independently.",
+      "sources": [
+        "docs/checklist.md#open-questions",
+        "data/checklist.json",
+        "docs/logic.md#open-questions-need-the-game",
+        "data/logic.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "completion-rules",
+      "title": "What counts toward 100% and mask progress",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "Whether the completion display counts the Zora and Gerudo masks, Echo Gem and the two amiibo masks like original checks is unknown. The mask quest-complete fallback is not distinguished from each mask being held.",
+      "evidence": "The relevant keys exist, but no save demonstrates the shop mask ownership differing from the quest flag in the required way.",
+      "verification": "Record the in-game completion display and diff saves after each extra reward. Sample opening the shop reward access and each first mask pickup separately; compare ownership flags with the overall quest-complete flag.",
+      "sources": [
+        "docs/checklist.md#open-questions",
+        "data/checklist.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "logic-routes",
+      "title": "Vanilla route requirements and bean predicates",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "Several requirements in the vanilla model are assumptions: Bombchu Bowling entry, Gohma stun, the spinning pot, the child rooftop route and three Skulltula routes. Known per-patch bean state is used only by the Graveyard Heart Piece predicate.",
+      "evidence": "The model requires Bombs/Ruby for bowling, Slingshot for Gohma, Bombs or Bracelet for the pot, and gives conservative routes for the child rooftop behind Impa's house, the ranch rain-shed, the Colossus tree and Dodongo's Cavern alcove above the stairs.",
+      "verification": "Try the alley before and after Bombs/Ruby; use Deku Nuts on Gohma and a bomb flower on the pot; compare the daytime climb with the post-Din's Fire owl route. Try a child daytime roll at the ranch, Hookshot vs Longshot at Colossus, and explosives for the child's alcove. For bean routes, compare child planting with adult access before and after reload.",
+      "sources": [
+        "docs/logic.md#open-questions-need-the-game",
+        "data/logic.json",
+        "docs/randomizer-crossref.md#logic-cross-reference"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "logic-maps",
+      "title": "Dungeon maps, compasses and child-side routes",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "Which of the eight tentative map/compass routes actually require more than entry, whether the Spirit Temple map's child route fits the region model, and whether six extra Map/Compass names are used.",
+      "evidence": "The extra Gerudo Fortress, Ganon's Castle and Final Battle Field keys stayed false in the sampled slots; the Spirit Temple model currently uses an adult-only graph. The proposed Water Temple Compass route (1F bombable wall, switch and Hookshot) is also untested.",
+      "verification": "Reach the eight marked chests from fresh dungeon entry, recording age and minimal prerequisites; verify the Water Temple Compass and the child-side Spirit Temple routes specifically. Treat the extra fields as vestigial leads until a controlled pickup or map-screen change flips them.",
+      "sources": [
+        "docs/logic.md",
+        "data/logic.json",
+        "docs/rooms.md",
+        "data/areas.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/logic.json",
+          "path": [
+            "locations",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 8
+        },
+        {
+          "file": "data/logic.json",
+          "path": [
+            "mapsCompasses",
+            "entries",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 8
+        },
+        {
+          "file": "data/logic.json",
+          "path": [
+            "mapsCompasses",
+            "extraFlagsInNameTable",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/logic.json",
+          "path": [
+            "remakeDifferences",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 2
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "room-maps",
+      "title": "Dungeon letter keys, map-pattern types and stage aliases",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "The Deku Tree letter-key-to-room mapping and `FieldMapPattern`/`FieldMiniMapPattern` value tables are unknown. Three raw area spellings also need live stage-to-region checks.",
+      "evidence": "Room census IDs and map-floor tabs are indexed; the letter keys cannot be joined to a room by number. `underthegrave`, `undetthegrave` and `icecaven` have Banc-name evidence, not equivalent live controls for each spelling.",
+      "verification": "Clear one Deku Tree room per diff, watch the map pattern across areas and floors, and log the live stage and caption when entering the Well and Ice Cavern via distinct transitions.",
+      "sources": [
+        "docs/rooms.md#open-questions",
+        "docs/area-names.md#gaps-found-aliases-to-add-in-srccoreareasts-aliases",
+        "data/areas.json",
+        "data/keys/room-door-puzzle.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "threads-layout",
+      "title": "Threads of Time display, order and silent steps",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "The pause-menu ordering/grouping of entries and the meaning of step values without log text are unknown. Their relation to Quest Challenger is not proved.",
+      "evidence": "The archive has 20 entry files; public guides list 13 headings. The reference records `hasText`, but event-flow string-table order is not execution order.",
+      "verification": "Record the pause menu before and after individual quests at different progression points. Compare step Enum transitions and medal progress and use episodes with no visible update to isolate silent hand-offs.",
+      "sources": [
+        "docs/threads-of-time.md#open-questions",
+        "data/threads-of-time.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "threads-events",
+      "title": "Threads of Time completion events and step branches",
+      "section": "Checklist, rooms and progression",
+      "confidence": "guess",
+      "unknown": "Fourteen entries have event-order, completion, or step-value questions in the per-entry data. Seven completion-event leads and one Complete Enum value are marked guess.",
+      "evidence": "The candidate step keys and flags narrow the windows, but not all events are observed; some guesses tie a step to a nearby cutscene rather than the exact writer.",
+      "verification": "Poll the step key and event flags immediately before and after each candidate cutscene or action below and compare the pause-menu step. Use save diffs where saving is possible; vary completion order for branch tests.",
+      "sources": [
+        "docs/threads-of-time.md#per-entry",
+        "data/threads-of-time.json",
+        "data/keys/cutscene-event-seen.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/threads-of-time.json",
+          "path": [
+            "entries",
+            "*",
+            "completionEvents",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 7
+        },
+        {
+          "file": "data/threads-of-time.json",
+          "path": [
+            "entries",
+            "*",
+            "completeValue",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": [
+        {
+          "id": "Meet_DekuTree",
+          "item": "Link Wakes Up",
+          "check": "Bracket `Dm_Kokiri_0070` and `Dm_Kokiri_0075` separately to find which step completes the entry."
+        },
+        {
+          "id": "Get_StoneOfForest",
+          "item": "The Great Deku Tree",
+          "check": "Read the final step after the boss defeat, at the warp point and through each exit cutscene."
+        },
+        {
+          "id": "Goto_HyruleCastle",
+          "item": "Princess of Hyrule Castle",
+          "check": "Watch the entry across the initial approach and each part of meeting Zelda."
+        },
+        {
+          "id": "Get_StoneOfFire",
+          "item": "Spiritual Stone of Fire",
+          "check": "Separate escaping the dungeon from the stone hand-over and observe the Complete write."
+        },
+        {
+          "id": "Get_StoneOfWater",
+          "item": "Spiritual Stone of Water",
+          "check": "Track `Step13`, `Step13_01` and `Step14` through the ending; note what changes without a log update."
+        },
+        {
+          "id": "DoorOfTime",
+          "item": "Three Spiritual Stones",
+          "check": "Collect the stones in different valid orders and compare `Step2_1`, `Srep2_1_1` and `Step2_2`."
+        },
+        {
+          "id": "SageOfForest",
+          "item": "Forest Temple Mysteries",
+          "check": "Follow the Forest Temple sequence and map `Step06_1_x` and `Step07`–`Step09` to observed actions."
+        },
+        {
+          "id": "SageOfShadow",
+          "item": "Creature of Darkness",
+          "check": "Sample after the boss exit, before/after the medallion scene and at the Complete write."
+        },
+        {
+          "id": "AllSage",
+          "item": "Awakening the Five Sages",
+          "check": "Bracket `Step01_00`–`Step01_00_03` and `Step01_02` with distinct sage completions; record when and which `Step02` value appears."
+        },
+        {
+          "id": "Defeat_Ganon",
+          "item": "Light and Darkness",
+          "check": "Sample `Step05`–`Step09` and Complete during each `Dm_FinalBattle_*` and `Dm_Ending_0000` transition."
+        },
+        {
+          "id": "Get_Epona",
+          "item": "Malon's Friend",
+          "check": "Record the step before the races, after the wins and after the ranch escape to find the finishing cutscene."
+        },
+        {
+          "id": "SubEvent_GetMelodySun",
+          "item": "A Song of the Royal Family",
+          "check": "Check Complete after opening the tomb and separately after learning the song."
+        },
+        {
+          "id": "SubEvent_GetScarecrow",
+          "item": "Stir the Scarecrow's Soul!",
+          "check": "Check Complete after recording the song, adult replay with Bonooru and summoning; do not infer it from the songbook."
+        },
+        {
+          "id": "SubEvent_GetStormSong",
+          "item": "Broken Windmill, Dry Well",
+          "check": "Separate the song from the Well sequence and Lens pickup to identify `BeforeBossRoom`, `step04`, `step05` and Complete."
+        }
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "title": "Scarecrow's Song playback and names",
+      "section": "Checklist, rooms and progression",
+      "confidence": "likely",
+      "unknown": "What the 376-byte layout encodes, what extra state playback needs, and the internal names of the note and timing records are unverified. Child playback froze once; adult playback was not tested in the correction.",
+      "evidence": "The maintainer confirmed `0x5E86FB4D` for songbook visibility and `0xFDF0F4B8` for a conversation step. `0xCC535536` (eight notes) and `0x3339DF55` (Binary) appeared after learning the song in a save comparison; that is not a playback recipe.",
+      "verification": "Use unmodified gameplay on disposable slots: record two same-note songs with different timing and then one different-note song. Compare the array, Binary and other changed records; use normal child replay, adult recognition and a valid summon as separate positive controls. Confirm a proposed internal name independently of byte behavior.",
+      "sources": [
+        "docs/keys/scarecrow.md",
+        "data/keys/scarecrow.json",
+        "docs/editing.md",
+        "data/write-recipes.json",
+        "docs/threads-of-time.md#stir-the-scarecrows-soul"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "mask-state",
+      "title": "Worn mask ID, wardrobe refresh and amiibo identifiers",
+      "section": "Equipment, enums and live object details",
+      "confidence": "guess",
+      "unknown": "It is unknown how a worn mask is chosen, whether `IsActiveHeadArmor` and `0x59D9C7B3` are sufficient, why a second amiibo mask can require reload, or whether clearing the other owned Bool changes the menu. The origin of 101/102/103 and existence of a third mask are not established.",
+      "evidence": "No Enum or String key has been identified for the worn mask; a pouch entry with active head armor is a candidate. The two known amiibo masks have game-table entries; the three proposed numbers do not identify them there.",
+      "verification": "Equip, swap and remove masks individually while reading live state and diffing a normal save. Acquire the second amiibo mask before and after a reload and compare inventory and menu state; compare a documented external index or another build for the proposed numeric IDs. Normal gameplay cannot isolate a manual flag clear, so leave that claim unverified without an approved disposable-slot test.",
+      "sources": [
+        "docs/items.md#open-questions",
+        "data/items.json",
+        "docs/enums.md#open-questions",
+        "data/enums.json",
+        "docs/editing.md#open-questions",
+        "data/write-recipes.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "pouch-capacity",
+      "title": "Starting capacity, upgrades and actor variants",
+      "section": "Equipment, enums and live object details",
+      "confidence": "likely",
+      "unknown": "The pre-bag capacities, several bag steps/fixed maxima, and the `Shop_*`/`Obj_*`/`TBox_*` actor-to-pouch bindings have not been tested one by one.",
+      "evidence": "The item tables identify bag steps and variant actor names; they do not prove starting caps or the item granted by every variant.",
+      "verification": "On a fresh slot, try to exceed each initial cap, then acquire steps 1 and 2 separately. Test the fixed bean, token and business-scrub-seed limits. Acquire one variant at a time and diff pouch stock, capacity and ownership.",
+      "sources": [
+        "docs/items.md#open-questions",
+        "data/items.json",
+        "docs/grant-and-warp-paths.md",
+        "data/grant-and-warp-paths.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "enum-guesses",
+      "title": "Unnamed enums, shortcut slots and equipment vocabulary",
+      "section": "Equipment, enums and live object details",
+      "confidence": "guess",
+      "unknown": "The identities and inferred meanings of 78 enum keys and eight guessed text-vocabulary values need proof, including four unnamed shortcut/assignment keys, new/update markers, color slots, horse appearance and large index groups.",
+      "evidence": "The value pools and sampled assignments narrow the possible roles (Longshot, Boomerang, Bow and Empty for shortcut slots). A vocabulary hash alone does not establish which field uses it.",
+      "verification": "Move one item through each assignable button or shortcut; toggle settings individually; change horse appearance or trigger one fresh update marker where possible. Compare typed before/after values against the exact candidate rows and test clear/reload.",
+      "sources": [
+        "docs/enums.md#open-questions",
+        "data/enums.json",
+        "docs/save-format.md",
+        "data/save-format.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/enums.json",
+          "path": [
+            "enums",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 78
+        },
+        {
+          "file": "data/enums.json",
+          "path": [
+            "textVocabularies",
+            "*",
+            "values",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 8
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "editing-behavior",
+      "title": "Live/edit behavior not established by normal gameplay",
+      "section": "Equipment, enums and live object details",
+      "confidence": "guess",
+      "unknown": "Which backing copy the game consumes for store Ints/Bools, whether `MaxLife`, `MP` and `MPMax` edits hold, whether medal Int64 records are editable live/on disk, and whether Rekarina accepts writes to idle regions are open.",
+      "evidence": "The reference sees copies, different engine/store behavior for Life, and successful reads of Musician. Agreement under normal updates does not prove what happens when copies disagree or a writer attempts a change.",
+      "verification": "First log normal damage, capacity grants, magic use/refill and one medal increment through read-only samples and game-written saves. Edit acceptance and single-copy precedence cannot be settled by those observations alone; leave them open without a separate authorized disposable-slot validation.",
+      "sources": [
+        "docs/editing.md#open-questions",
+        "data/write-recipes.json",
+        "docs/live-memory.md#open-questions-need-the-running-game",
+        "data/live-memory.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/write-recipes.json",
+          "path": [
+            "liveRules",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 2
+        },
+        {
+          "file": "data/live-memory.json",
+          "path": [
+            "copies",
+            "rules",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "store-ports",
+      "title": "Float/UInt/Vector3 stores and port-specific layout",
+      "section": "Equipment, enums and live object details",
+      "confidence": "guess",
+      "unknown": "Where the Float, UInt and Vector3 stores/copies live, whether Fritchii's Life/MaxLife vtable survives restarts, whether Longshot/NX2navi/ReLink share Hookshot's value, and whether other game versions share table strides are unverified. The three ports' save paths were not rechecked.",
+      "evidence": "Hookshot's restart and Rekarina are the available vtable controls; most layouts were observed on 1.1.1. The save-path claims are reader-derived.",
+      "verification": "Track one known Float, UInt and Vector3 while changing the corresponding state; confirm stride, key and copy on repeat. On each port and revision record the vtable before/after restart and identify which slot files a normal in-game save actually updates.",
+      "sources": [
+        "docs/live-memory.md#open-questions-need-the-running-game",
+        "data/live-memory.json",
+        "docs/save-format.md#open-questions",
+        "data/save-format.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/live-memory.json",
+          "path": [
+            "portChanges",
+            "otherGameVersions",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "player-object",
+      "title": "Player actor identity, position and rotation",
+      "section": "Equipment, enums and live object details",
+      "confidence": "likely",
+      "unknown": "No stable ActorMgr-to-Player chain is known; whether simultaneous Player objects exist and which slot is the real ActorMgr is unknown. The coordinate units/up-axis and matrix ordering are unmeasured.",
+      "evidence": "The Player vtable, resource name, location and matrix are 1.1.1 leads. The purported actor-manager slot `main+0x4E90D90` resembles a thread/job object, not a demonstrated actor list.",
+      "verification": "Sweep read-only for Player-vtable candidates during normal control, a cutscene and an age/stage change. Walk straight, turn 90°, climb and fall to distinguish axes, matrix layout and active Player identity; seek a pointer chain that resolves across reload.",
+      "sources": [
+        "docs/runtime-state-locations.md#player-actor-link-object",
+        "data/runtime-state-locations.json",
+        "docs/live-memory-emulators.md",
+        "data/live-memory-emulators.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "pouch-event-runtime",
+      "title": "Pouch arguments, event requests and warp state",
+      "section": "Equipment, enums and live object details",
+      "confidence": "guess",
+      "unknown": "Pouch arguments 5–8, equipment path, grant differences, PouchMgr fields, struct `0x543E7CB4`, deferred setter behavior, full EventRequest layout and area-change argument types remain unknown. No single warp with a time-of-day argument was established, and threading guidance is unverified.",
+      "evidence": "The reference lists likely call/argument layouts and Farore's Wind fields, while labeling the uncertain PouchMgr and request slots. No live run proved those roles or call safety.",
+      "verification": "Compare read-only observations during a normal pickup, re-pickup, buy and equip, then when using Farore's Wind, a loading boundary and a time-changing warp event. Correlate fields by frame and test for immediate vs queued state changes. Runtime call/thread safety is outside what these observations alone establish.",
+      "sources": [
+        "docs/grant-and-warp-paths.md#not-determined",
+        "data/grant-and-warp-paths.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "pouch",
+            "differences",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "pouch",
+            "arguments",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 4
+        },
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "pouch",
+            "pouchMgrFields",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 6
+        },
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "warp",
+            "requestLayout",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 2
+        },
+        {
+          "file": "data/grant-and-warp-paths.json",
+          "path": [
+            "threading",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 3
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "container-acceptance",
+      "title": "Save parser limits and recovery",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "The game's response to rejected parses, extra/missing records or bad ordering, its repair triggers and maximum accepted size are unknown. The ordering rule within each typed section is not mapped.",
+      "evidence": "Reference saves round-tripped byte-for-byte and some value/size edits re-parsed in offline readers; that does not establish game acceptance. The newer container notes distinguish sorted Bool64 keys from other section records.",
+      "verification": "First compare repeated game-written saves (including a growing variable-length field) for ordering and size. Parser acceptance and recovery require a separately approved set of disposable-slot load cases, one layout change per case with an untouched control; never use a main slot.",
+      "sources": [
+        "docs/save-format.md#open-questions",
+        "data/save-format.json",
+        "docs/gamedata-container-path.md#not-determined",
+        "data/gamedata-container-path.json",
+        "docs/editing.md#open-questions",
+        "data/write-recipes.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "container-version",
+      "title": "Header revision and save dispatch",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "What header word `0x002D80EB` and key `0x0179EC2D` mean, whether 1.0.0 differs, and how autosave timing and slot-folder selection work are unresolved.",
+      "evidence": "The header has a stable value in 1.1.1 samples. The reference has a rough autosave observation and candidate entry points, not the exact timer, slot-selection implementation or all header checks.",
+      "verification": "Generate clean manual and automatic saves across matching stages and two slots, on 1.0.0 and 1.1.1 where available. Log timestamps and the actual output folder, compare headers and changed records, and check that any timing result repeats with activity and idle controls.",
+      "sources": [
+        "docs/save-format.md#open-questions",
+        "data/save-format.json",
+        "docs/gamedata-container-path.md#not-determined",
+        "data/gamedata-container-path.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/gamedata-container-path.json",
+          "path": [
+            "autosave",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/gamedata-container-path.json",
+          "path": [
+            "slotSelection",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/gamedata-container-path.json",
+          "path": [
+            "functions",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        },
+        {
+          "file": "data/save-format.json",
+          "path": [
+            "ports",
+            "gameVersions",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "unknown-save-records",
+      "title": "Unseen types, counters and object-list candidates",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "The layouts of 11 unsampled type entries, meanings of five UInt64s and 15 unnamed Int64s, and the interpretation of Binary `0x70D7C5CB` are open. The older object-list hypothesis for `0x3339DF55` must now be tested against its likely song association.",
+      "evidence": "The record types with no save examples remain provisional. The object-list candidate has 8-byte entries and grows with play; the Scarecrow correction saw `0x3339DF55` appear when learning the song.",
+      "verification": "Find game-written examples of each missing type and check the section boundaries, length and encoding. Repeat one isolated counter action or object pickup at a time, test current vs historical effects, and use the separate song/timing tests for `0x3339DF55`.",
+      "sources": [
+        "docs/save-format.md#open-questions",
+        "data/save-format.json",
+        "docs/keys/scarecrow.md",
+        "data/keys/scarecrow.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/save-format.json",
+          "path": [
+            "saveFormat",
+            "types",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 11
+        },
+        {
+          "file": "data/save-format.json",
+          "path": [
+            "saveFormat",
+            "int64Area",
+            "progress",
+            "UInt64",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 1
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "key-list-reset",
+      "title": "GameDataList names, reset codes, ExtraByte and BoolExp",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "GameDataList lacks names; meanings of reset codes, Bool64 `ExtraByte`, and the BoolExp opcode table still need evidence.",
+      "evidence": "The build 1.1.1 list enumerates 26,654 typed entries and 19 observed reset values; guesses such as 0 persistent, 8 new-game and 24 scene reset are not a reset matrix. OOTRR name leads are candidate preimages, not verified behavior.",
+      "verification": "For representative keys of each code, observe room exit, stage load, death, reload and new slot. Compare matched/unmatched Bool64 examples under the same pickup conditions. Change one known gate condition at a time for BoolExp; verify name candidates by exact hash plus an in-game flip.",
+      "sources": [
+        "docs/gamedatalist-facts.md#not-determined",
+        "data/gamedatalist-facts.json",
+        "docs/reset-types.md#verification-needed",
+        "data/flag-groups.json",
+        "docs/key-name-leads.md",
+        "data/key-name-leads.json"
+      ],
+      "sourceRows": [],
+      "cases": []
+    },
+    {
+      "id": "placement-encoding",
+      "title": "Instanced bits, 64-bit IDs and placement field mapping",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "The three instanced-store bit mappings, derivation of Bool64 IDs, meaning of three Banc fields, actor-class-to-key-family mapping, and whether `ActorInit+0x88` holds the original or a derived ID are unresolved. The origin of 2,895 unpaired keys and the absence of bean/IsGoBackHome IDs in the 64-bit table are unexplained.",
+      "evidence": "The reference can reproduce named u32 placement hashes from decimal IDs; this is not a u64 derivation. Paired IDs, named heart-piece keys and different actor families have separate evidence. No named per-ID family was established for pots, grass or loose rupees.",
+      "verification": "Compare two same-type placements in one room and corresponding entries across room loads. Isolate a chest open, pot break, grass cut, rupee pickup, bean planting and heart-piece pickup in different samples; record the actor/record IDs, instance bits and named/u64 deltas, then repeat after respawn or reload.",
+      "sources": [
+        "docs/gamedata-key-tables.md#open",
+        "data/gamedata-key-tables.json",
+        "docs/placement-flag-derivation.md#open",
+        "data/placement-flag-derivation.json",
+        "data/keys64.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/placement-flag-derivation.json",
+          "path": [
+            "bancActorRecord",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 3
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "original-crosswalk",
+      "title": "N64 flag-to-remake semantic matches",
+      "section": "Save format, key identities and placement encoding",
+      "confidence": "guess",
+      "unknown": "Guessed semantic links and 311 unmatched original flags are not an established remake map.",
+      "evidence": "The table scans 364 original flags and links 53 by meaning or identity evidence. The old bit position is not a remake save location; guesses include the Bombchu Bowling reward order and Gold Skulltula bit versus count.",
+      "verification": "For a named original event or item, perform only its remake equivalent and compare the proposed Bool and neighboring/related keys. Test each bowling round and a token pickup separately; leave numbered placeholders unmapped without evidence.",
+      "sources": [
+        "docs/oot-original-flag-crosswalk.md",
+        "data/oot-original-flag-crosswalk.json"
+      ],
+      "sourceRows": [
+        {
+          "file": "data/oot-original-flag-crosswalk.json",
+          "path": [
+            "rows",
+            "*",
+            "confidence"
+          ],
+          "equals": "guess",
+          "count": 15
+        }
+      ],
+      "cases": []
+    }
+  ],
+  "thirdParty": [
+    {
+      "repo": "Traiver/OOT-SW2SE",
+      "revision": "738bd1dd1736e7754ae3358301f67bb88bf1f448",
+      "licence": "MIT",
+      "audit": "docs/save-editor-coverage.md"
+    },
+    {
+      "repo": "mrissaoussama/oot26-save-editor",
+      "revision": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+      "licence": "no licence declared at this revision",
+      "audit": "docs/save-editor-coverage.md"
+    },
+    {
+      "repo": "ZhaowTao/oot-sw2-save",
+      "revision": "34f453c37968f88354eec5c3340cfe646c5398e8",
+      "licence": "MIT",
+      "audit": "docs/save-editor-coverage.md"
+    },
+    {
+      "repo": "REALAZK/ootrr",
+      "revision": "1e9248f5dd603374b5c87fa4083cedf6d0e87263",
+      "licence": "GPL-3.0-or-later",
+      "audit": "docs/randomizer-crossref.md#sources-and-method"
+    },
+    {
+      "repo": "hiKareeem/Clawshot",
+      "revision": "fd03e78b53b9551232503e2f7afe4f94764240a9",
+      "licence": "MIT",
+      "audit": "docs/randomizer-crossref.md#sources-and-method"
+    },
+    {
+      "repo": "antonioalvromero/Ocarina-Atlas",
+      "revision": "4ae9f3c985741be118a130aef1be7a85804070cd",
+      "licence": "AGPL-3.0-or-later (package metadata)",
+      "audit": "docs/live-memory-emulators.md#sources"
+    },
+    {
+      "repo": "Kabosune/oot-remake-modding",
+      "revision": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+      "licence": "MIT",
+      "audit": "docs/gamedata-functions.md"
+    },
+    {
+      "repo": "zeldaret/oot",
+      "revision": "9c488d1fc73b1706eeabaf6cda76798161ca1ede",
+      "licence": "no licence declared at this revision",
+      "audit": "docs/oot-original-flag-crosswalk.md"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ Grant recipes (the exact writes that give each item) and per-location checklist
 recipes are specific to one project and live in
 [Boomerang Tracker's reference section](https://github.com/LucieTheFool/boomerang-tracker/tree/main/reference).
 
+Looking for something to verify in game? See [open questions](docs/open-questions.md) and the [JSON index](data/open-questions.json).
+
 ## Start here
 
 | I want to know… | Read |

@@ -6,6 +6,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 
 ## 2026-12-16
 
+- [Open questions](docs/open-questions.md): indexed unresolved mappings and proposed checks, including the three recent public-source audits.
 - Keys: corrected the [Scarecrow's Song reference](docs/keys/scarecrow.md). `IsGet.Item_Melody_ScarecrowSong` controls songbook visibility; `AskBonooru_listentothesong` marks a conversation step. The note array and timing data are likely; playback is still unverified.
 - Live-memory audit: documented Ocarina Atlas v3.0.0's RPC and process-bridge backends, GameDataMgr and SaveBuf lookups, and live player telemetry. All 100 Skulltula pairs join to the reference; 25 u32 hashes are leads outside the structured key lists.
 - Randomizer cross-reference: compared pinned OOTRR and Clawshot locations, flag evidence and reachability; 132 of 138 room-tagged chest placement IDs join to named open-state candidates.

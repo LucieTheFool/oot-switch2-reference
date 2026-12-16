@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open questions",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "gameBuild",
+    "referenceBaseline",
+    "counts",
+    "sourceStatusCounts",
+    "questions",
+    "thirdParty"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "gameBuild": {
+      "type": "string"
+    },
+    "referenceBaseline": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "questions",
+        "missingMedals",
+        "unnamedHallStatues",
+        "guessedHallStatues",
+        "roomTaggedChests",
+        "rawChestIdHits",
+        "namedChestCandidates",
+        "chestIdsWithoutNamedCandidate",
+        "threadEntriesWithLocalQuestions",
+        "atlasU32Leads",
+        "editorOnlyU32",
+        "editorOnlyU64",
+        "editorGuessRows",
+        "taggedSourceRows"
+      ],
+      "properties": {
+        "questions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missingMedals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unnamedHallStatues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guessedHallStatues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "roomTaggedChests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rawChestIdHits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "namedChestCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chestIdsWithoutNamedCandidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "threadEntriesWithLocalQuestions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "atlasU32Leads": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "editorOnlyU32": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "editorOnlyU64": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "editorGuessRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taggedSourceRows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceStatusCounts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "section",
+          "confidence",
+          "unknown",
+          "evidence",
+          "verification",
+          "sources",
+          "sourceRows",
+          "cases"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "unknown": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceRows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "file",
+                "path",
+                "equals",
+                "count"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "equals": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "item",
+                "check"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "item": {
+                  "type": "string"
+                },
+                "check": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "thirdParty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repo",
+          "revision",
+          "licence",
+          "audit"
+        ],
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "audit": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
