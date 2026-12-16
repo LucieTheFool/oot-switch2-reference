@@ -1,0 +1,427 @@
+{
+ "itemGetInf:ITEMGETINF_FARORES_WIND": {
+  "keys": [
+   "IsGet.Item_FaroreWind"
+  ],
+  "basis": "same item (Farore's Wind obtained)",
+  "confidence": "likely",
+  "evidence": "Both name the Farore's Wind pickup; original flag is the spell-grant event, ours is the ownership bool."
+ },
+ "itemGetInf:ITEMGETINF_DINS_FIRE": {
+  "keys": [
+   "IsGet.Item_DinFire"
+  ],
+  "basis": "same item (Din's Fire obtained)",
+  "confidence": "likely",
+  "evidence": "Both name the Din's Fire pickup; semantic match only."
+ },
+ "itemGetInf:ITEMGETINF_NAYRUS_LOVE": {
+  "keys": [
+   "IsGet.Item_NayruLove"
+  ],
+  "basis": "same item (Nayru's Love obtained)",
+  "confidence": "likely",
+  "evidence": "Both name the Nayru's Love pickup; semantic match only."
+ },
+ "itemGetInf:ITEMGETINF_TALON_BOTTLE": {
+  "keys": [
+   "IsClear_Minigame_FindOutCucco"
+  ],
+  "basis": "same reward (Lon Lon bottle from the Cucco-finding game)",
+  "confidence": "likely",
+  "evidence": "Our key evidence: became true when the Lon Lon bottle was received; original flag is the bottle from Talon."
+ },
+ "eventChkInf:EVENTCHKINF_OBTAINED_SILVER_SCALE": {
+  "keys": [
+   "IsGet.Item_Scale_Silver",
+   "HavePlayedGetEvent.Item_Scale_Silver"
+  ],
+  "basis": "same item (Silver Scale obtained)",
+  "confidence": "likely",
+  "evidence": "Both name the Silver Scale; ownership bool and get-event bool respectively."
+ },
+ "eventChkInf:EVENTCHKINF_OBTAINED_ZELDAS_LETTER": {
+  "keys": [
+   "IsGet.Item_ZeldaLetter"
+  ],
+  "basis": "same item (Zelda's Letter obtained)",
+  "confidence": "likely",
+  "evidence": "Both name Zelda's Letter; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_OBTAINED_MASTER_SWORD": {
+  "keys": [
+   "IsGet.Weapon_Sword_Master"
+  ],
+  "basis": "related item (Master Sword obtained)",
+  "confidence": "guess",
+  "evidence": "Original flag marks pulling the sword in the Temple of Time; ours is a weapon-owned bool that may behave differently in the remake."
+ },
+ "eventChkInf:EVENTCHKINF_RECEIVED_WEIRD_EGG": {
+  "keys": [
+   "IsGet.Item_WeirdEgg"
+  ],
+  "basis": "same item (Weird Egg received)",
+  "confidence": "likely",
+  "evidence": "Both name the Weird Egg; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_EPONA_OBTAINED": {
+  "keys": [
+   "Step_Get_Epona"
+  ],
+  "basis": "same event (getting Epona)",
+  "confidence": "likely",
+  "evidence": "Our quest step Step_Get_Epona is documented as Complete when Epona is obtained; original is the Epona-obtained bit."
+ },
+ "eventChkInf:EVENTCHKINF_PAID_BACK_BUNNY_HOOD": {
+  "keys": [
+   "IsAfterSell_Mask_Bunny"
+  ],
+  "basis": "same event (Bunny Hood sold and paid back)",
+  "confidence": "guess",
+  "evidence": "Our key name says after the Bunny mask sale; original bit is paying the mask back, which may be a different stage of the same sequence."
+ },
+ "eventChkInf:EVENTCHKINF_SKULLTULA_REWARD_10": {
+  "keys": [
+   "KakarikoVillage_GatheringTokenGold_GetReward10"
+  ],
+  "basis": "same event (Gold Skulltula token reward for 10)",
+  "confidence": "likely",
+  "evidence": "Both name the 10-token reward from the Kakariko house; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_SKULLTULA_REWARD_20": {
+  "keys": [
+   "KakarikoVillage_GatheringTokenGold_GetReward20"
+  ],
+  "basis": "same event (Gold Skulltula token reward for 20)",
+  "confidence": "likely",
+  "evidence": "Both name the 20-token reward from the Kakariko house; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_SKULLTULA_REWARD_30": {
+  "keys": [
+   "KakarikoVillage_GatheringTokenGold_GetReward30"
+  ],
+  "basis": "same event (Gold Skulltula token reward for 30)",
+  "confidence": "likely",
+  "evidence": "Both name the 30-token reward from the Kakariko house; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_SKULLTULA_REWARD_40": {
+  "keys": [
+   "KakarikoVillage_GatheringTokenGold_GetReward40"
+  ],
+  "basis": "same event (Gold Skulltula token reward for 40)",
+  "confidence": "likely",
+  "evidence": "Both name the 40-token reward from the Kakariko house; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_SKULLTULA_REWARD_50": {
+  "keys": [
+   "KakarikoVillage_GatheringTokenGold_GetReward50"
+  ],
+  "basis": "same event (Gold Skulltula token reward for 50)",
+  "confidence": "likely",
+  "evidence": "Both name the 50-token reward from the Kakariko house; semantic match only."
+ },
+ "eventChkInf:EVENTCHKINF_SONGS_FOR_FROGS_STORMS": {
+  "keys": [
+   "MiniGame_FrogTenors_StormSong"
+  ],
+  "basis": "same event (Zora's River frogs, Song of Storms)",
+  "confidence": "likely",
+  "evidence": "Both name the Song of Storms frog round; our key carries a heart-piece map marker."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_GOHMA_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_Deku_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Our key is the boss-intro cutscene seen flag for this dungeon; original bit is set when the fight begins."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_KING_DODONGO_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_DodongoCave_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Our key is the boss-intro cutscene seen flag for this dungeon; original bit is set when the fight begins."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_BARINADE_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_InsideJabu_Jabu_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Our key is the boss-intro cutscene seen flag for this dungeon; original bit is set when the fight begins."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_PHANTOM_GANON_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_ForestTemple_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Our key is the boss-intro cutscene seen flag for this dungeon; original bit is set when the fight begins."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_VOLVAGIA_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_FireTemple_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Our key is the boss-intro cutscene seen flag for this dungeon; original bit is set when the fight begins."
+ },
+ "eventChkInf:EVENTCHKINF_BEGAN_GANONDORF_BATTLE": {
+  "keys": [
+   "HavePlayedEvent.Dm_InsideGanonCastle_BossIn"
+  ],
+  "basis": "related event (boss intro cutscene vs battle started)",
+  "confidence": "guess",
+  "evidence": "Dungeon boss intro flag; may belong to the Ganon's Castle boss or the final battle, not checked."
+ },
+ "eventChkInf:EVENTCHKINF_CARPENTER_0_RESCUED": {
+  "keys": [
+   "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped"
+  ],
+  "basis": "related event (carpenters rescued; counter vs per-carpenter bit)",
+  "confidence": "guess",
+  "evidence": "Our key is a count of carpenters helped, the original has one bit per carpenter."
+ },
+ "eventChkInf:EVENTCHKINF_CARPENTER_1_RESCUED": {
+  "keys": [
+   "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped"
+  ],
+  "basis": "related event (carpenters rescued; counter vs per-carpenter bit)",
+  "confidence": "guess",
+  "evidence": "Our key is a count of carpenters helped, the original has one bit per carpenter."
+ },
+ "eventChkInf:EVENTCHKINF_CARPENTER_2_RESCUED": {
+  "keys": [
+   "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped"
+  ],
+  "basis": "related event (carpenters rescued; counter vs per-carpenter bit)",
+  "confidence": "guess",
+  "evidence": "Our key is a count of carpenters helped, the original has one bit per carpenter."
+ },
+ "eventChkInf:EVENTCHKINF_CARPENTER_3_RESCUED": {
+  "keys": [
+   "GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped"
+  ],
+  "basis": "related event (carpenters rescued; counter vs per-carpenter bit)",
+  "confidence": "guess",
+  "evidence": "Our key is a count of carpenters helped, the original has one bit per carpenter."
+ },
+ "infTable:INFTABLE_HORSEBACK_ARCHERY_GOT_HEART_PIECE": {
+  "keys": [
+   "MiniGame_HorsebackArchery_GotaHeart"
+  ],
+  "basis": "same event (horseback archery heart piece)",
+  "confidence": "likely",
+  "evidence": "Both name the horseback archery heart-piece reward."
+ },
+ "itemGetInf:ITEMGETINF_BOWLING_HEART_PIECE": {
+  "keys": [
+   "MiniGame_BombchuBowling_ClearThirdTime"
+  ],
+  "basis": "related event (bombchu bowling heart piece)",
+  "confidence": "guess",
+  "evidence": "Our key carries a heart-piece map marker in the Market; which bowling round gives it in the remake is unverified."
+ },
+ "questItems:QUEST_MEDALLION_FOREST": {
+  "keys": [
+   "IsGet.Item_Medal_Forest"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Forest."
+ },
+ "questItems:QUEST_MEDALLION_FIRE": {
+  "keys": [
+   "IsGet.Item_Medal_Fire"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Fire."
+ },
+ "questItems:QUEST_MEDALLION_WATER": {
+  "keys": [
+   "IsGet.Item_Medal_Water"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Water."
+ },
+ "questItems:QUEST_MEDALLION_SPIRIT": {
+  "keys": [
+   "IsGet.Item_Medal_Spirit"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Spirit."
+ },
+ "questItems:QUEST_MEDALLION_SHADOW": {
+  "keys": [
+   "IsGet.Item_Medal_Shadow"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Shadow."
+ },
+ "questItems:QUEST_MEDALLION_LIGHT": {
+  "keys": [
+   "IsGet.Item_Medal_Light"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Medal_Light."
+ },
+ "questItems:QUEST_SONG_MINUET": {
+  "keys": [
+   "IsGet.Item_Melody_ForestMinuet"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_ForestMinuet."
+ },
+ "questItems:QUEST_SONG_BOLERO": {
+  "keys": [
+   "IsGet.Item_Melody_FireBolero"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_FireBolero."
+ },
+ "questItems:QUEST_SONG_SERENADE": {
+  "keys": [
+   "IsGet.Item_Melody_WaterSerenade"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_WaterSerenade."
+ },
+ "questItems:QUEST_SONG_REQUIEM": {
+  "keys": [
+   "IsGet.Item_Melody_SpiritRequiem"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_SpiritRequiem."
+ },
+ "questItems:QUEST_SONG_NOCTURNE": {
+  "keys": [
+   "IsGet.Item_Melody_ShadowNocturne"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_ShadowNocturne."
+ },
+ "questItems:QUEST_SONG_PRELUDE": {
+  "keys": [
+   "IsGet.Item_Melody_LightPrelude"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_LightPrelude."
+ },
+ "questItems:QUEST_SONG_LULLABY": {
+  "keys": [
+   "IsGet.Item_Melody_ZeldaLullaby"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_ZeldaLullaby."
+ },
+ "questItems:QUEST_SONG_EPONA": {
+  "keys": [
+   "IsGet.Item_Melody_EponaSong"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_EponaSong."
+ },
+ "questItems:QUEST_SONG_SARIA": {
+  "keys": [
+   "IsGet.Item_Melody_SariaSong"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_SariaSong."
+ },
+ "questItems:QUEST_SONG_SUN": {
+  "keys": [
+   "IsGet.Item_Melody_SunSong"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_SunSong."
+ },
+ "questItems:QUEST_SONG_TIME": {
+  "keys": [
+   "IsGet.Item_Melody_TimeSong"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_TimeSong."
+ },
+ "questItems:QUEST_SONG_STORMS": {
+  "keys": [
+   "IsGet.Item_Melody_StormSong"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Melody_StormSong."
+ },
+ "questItems:QUEST_KOKIRI_EMERALD": {
+  "keys": [
+   "IsGet.Item_Stone_Forest"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Stone_Forest."
+ },
+ "questItems:QUEST_GORON_RUBY": {
+  "keys": [
+   "IsGet.Item_Stone_Fire"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Stone_Fire."
+ },
+ "questItems:QUEST_ZORA_SAPPHIRE": {
+  "keys": [
+   "IsGet.Item_Stone_Water"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Stone_Water."
+ },
+ "questItems:QUEST_STONE_OF_AGONY": {
+  "keys": [
+   "IsGet.Item_AgonyStone"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_AgonyStone."
+ },
+ "questItems:QUEST_GERUDOS_CARD": {
+  "keys": [
+   "IsGet.Item_Token_Gerudo"
+  ],
+  "basis": "same item (quest-status item owned)",
+  "confidence": "likely",
+  "evidence": "Both name the same item; ours is IsGet.Item_Token_Gerudo."
+ },
+ "questItems:QUEST_SKULL_TOKEN": {
+  "keys": [
+   "IsGet.Item_Token_Gold"
+  ],
+  "basis": "related item (Gold Skulltula token)",
+  "confidence": "guess",
+  "evidence": "Original bit is the quest-screen entry; our key is a Gold token owned bool, count handling unverified."
+ },
+ "questItems:QUEST_HEART_PIECE": {
+  "keys": [
+   "IsGet.Obj_Heart_Piece"
+  ],
+  "basis": "related item (piece of heart)",
+  "confidence": "guess",
+  "evidence": "Original value 0x18 is only a pause-menu cursor slot; real piece count lives at bit 0x1C. Names match only."
+ }
+}

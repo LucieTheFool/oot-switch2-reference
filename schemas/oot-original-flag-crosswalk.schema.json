@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "oot-original-flag-crosswalk",
+  "description": "Original N64 flag names (zeldaret/oot) linked to our keys by meaning.",
+  "type": "object",
+  "required": ["source", "counts", "rows"],
+  "properties": {
+    "source": {"type": "object"},
+    "counts": {
+      "type": "object",
+      "required": ["scanned", "named", "matched", "unmatched"],
+      "properties": {"scanned": {"type": "integer"}, "named": {"type": "integer"}, "matched": {"type": "integer"}, "unmatched": {"type": "integer"}}
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "name", "index", "bit", "named", "ourKeys", "hash64", "basis", "confidence", "evidence"],
+        "properties": {
+          "category": {"type": "string"},
+          "name": {"type": "string"},
+          "index": {"type": ["integer", "null"]},
+          "bit": {"type": "integer"},
+          "named": {"type": "boolean"},
+          "ourKeys": {"type": ["array", "null"], "items": {"type": "string"}},
+          "ourKeyNames": {"type": ["array", "null"], "items": {"type": "string"}},
+          "hash64": {"type": ["string", "null"]},
+          "basis": {"type": ["string", "null"]},
+          "confidence": {"type": ["string", "null"], "enum": ["likely", "guess", null]},
+          "evidence": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
