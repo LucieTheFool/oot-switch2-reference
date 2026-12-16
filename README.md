@@ -4,7 +4,7 @@ What has been mapped of the game's GameData store: save file format, key hashes,
 names, types, what each key means, live process memory layout, and area/stage
 mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi ports).
 Everything here was found by observing saves and the running game, not decompiled.
-Facts taken from other sources are CC-licensed and cited where they appear.
+Facts taken from other sources are cited where they appear.
 
 Counts: 967 identified keys, 122 64-bit keys, 6 ports (5 game processes), 80 stages, 12 dungeons with 274 rooms.
 
@@ -33,6 +33,7 @@ recipes are specific to one project and live in
 | Day/night flags across saves, sunrise and sunset per world, lighting hours, fishing windows, the unsaved clock keys, and what is still unknown about the clock | [docs/time-of-day.md](docs/time-of-day.md) · [data/time-of-day.json](data/time-of-day.json) |
 | Every 100% item and location (hearts, Skulltulas, songs, equipment, masks, Great Fairies, bosses, side quests, Big Poes, beans, trade turn-ins) with the save key(s) that mark it done, confidence and saves check | [docs/checklist.md](docs/checklist.md) · [data/checklist.json](data/checklist.json) |
 | What public save editors know that our key lists lack, and which mappings disagree | [docs/save-editor-coverage.md](docs/save-editor-coverage.md) · [data/save-editor-coverage.json](data/save-editor-coverage.json) |
+| How OOTRR and Clawshot locations map to reference save keys and logic, and how ordinary chest-open flags differ from placement IDs | [docs/randomizer-crossref.md](docs/randomizer-crossref.md) · [data/randomizer-crossref.json](data/randomizer-crossref.json) |
 | Public projects that researched the same format (save editors, randomizers, live-memory trackers, recompiles) and how they cross-validate our facts | [docs/external-references.md](docs/external-references.md) |
 
 Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.
@@ -61,7 +62,7 @@ Generated — do not edit by hand; it is regenerated after data changes.
 
 ## License
 
-Code and our own prose and data: [MIT](LICENSE). Facts that came from other CC-licensed sources are cited where they appear and keep that license. No game files, assets, extracted text, save files or memory dumps are included; only names, hashes, offsets, types and counts.
+Code and our own prose and data: [MIT](LICENSE). Third-party sources and their licenses are cited where used; those sources are not relicensed here. No game files, assets, extracted text, save files or memory dumps are included; only names, hashes, offsets, types and counts.
 
 ## How to contribute findings
 

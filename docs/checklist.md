@@ -39,6 +39,8 @@ Confidence per row: confirmed / likely / guess; the evidence is one line each (i
 - Most item keys are `IsGet.*` Bools: a pickup sets the flag and it stays true when the item is used up. A consumed trade item or sold mask is therefore tested as "flag true and stock count 0" (a `PouchData.<item>.StockNum` Int).
 - Big Poes and bean patches use unnamed keys: an array of ten sold flags (hash `0x40772671`) and ten separate Bool hashes.
 
+The [randomizer cross-reference](randomizer-crossref.md#tracker-checklist-gaps) indexes additional location types: ordinary chests, shop shelves, pots and rocks, entrances, and silver-rupee puzzle clears. Those are separate research leads, not extra requirements for this 100% checklist.
+
 ## Heart Pieces
 
 | # | Name | Location | Done when | Confidence | Saves | Evidence |

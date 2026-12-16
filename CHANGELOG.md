@@ -6,6 +6,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 
 ## 2026-12-16
 
+- Randomizer cross-reference: compared pinned OOTRR and Clawshot locations, flag evidence and reachability; 132 of 138 room-tagged chest placement IDs join to named open-state candidates.
 - Save-editor coverage: compared three pinned catalogs with the reference and indexed 11,890 u32 and 4,872 u64 IDs not in the structured key lists. Recorded 66 editor leads on existing keys without promoting them to confirmed.
 
 ## 2026-12-12

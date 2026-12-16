@@ -54,7 +54,9 @@ Public projects and tools that have researched the Ocarina of Time Switch 2 rema
 
 ## Randomizers and logic data
 
-### OOTRR (GPL-3.0, Rust)
+See the [pinned location, flag and logic cross-reference](randomizer-crossref.md) for both projects.
+
+### OOTRR (GPL-3.0-or-later, Rust)
 **Repository:** https://github.com/REALAZK/ootrr  
 **Focus:** Randomizer for the Ocarina of Time remake (2026), supports Archipelago multiworld
 
@@ -66,7 +68,7 @@ Public projects and tools that have researched the Ocarina of Time Switch 2 rema
 **Repository:** https://github.com/hiKareeem/Clawshot  
 **Focus:** Item randomizer with tracker-friendly logic data
 
-- **Data:** `src/clawshot/data/world/*.toml` (world.toml, port.toml, helpers.toml, items.toml, settings.toml, remake.toml)
+- **Data:** `src/clawshot/data/locations.toml` (location IDs and native items), `src/clawshot/data/world/*.toml` (world, port, helpers, items, settings, remake)
 - **Port:** Translates from OoT Randomizer (N64) logic; pins upstream commit
 - **Remake corrections:** Documents remake-specific regions, checks, items, and helpers
 - **Tracker guide:** `docs/logic.md` explicitly maps data for ports and trackers

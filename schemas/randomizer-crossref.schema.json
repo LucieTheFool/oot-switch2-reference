@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pinned randomizer location and reference-key crosswalk",
+  "type": "object",
+  "required": ["format", "referenceCommit", "sources", "coverage", "sharedPlacementIds", "sourceCounts", "logicAudit", "chestAudit", "scanAudit", "entranceDiagnostics", "locations"],
+  "properties": {
+    "format": {"type": "integer", "enum": [1]},
+    "referenceCommit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "sources": {
+      "type": "object", "required": ["ootrr", "clawshot"],
+      "additionalProperties": {
+        "type": "object", "required": ["repo", "commit", "date", "license"],
+        "properties": {
+          "repo": {"type": "string"}, "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+          "date": {"type": "string"}, "license": {"type": "string"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object", "required": ["ootrr", "clawshot"],
+      "additionalProperties": {
+        "type": "object", "required": ["rows", "catalogs", "categories"],
+        "properties": {
+          "rows": {"type": "integer"},
+          "catalogs": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "categories": {
+            "type": "object", "required": ["chests", "skulltulas", "heartPieces", "shops", "pots", "rocks", "entrances"],
+            "additionalProperties": {
+              "type": "object", "required": ["rows", "distinctNames", "withOurKey", "withCompletionKey", "withChecklist", "withReferenceLogic", "withSourceLogic", "distinctPlacementIds"],
+              "additionalProperties": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "sharedPlacementIds": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "sourceCounts": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "logicAudit": {
+      "type": "object", "required": ["ootrr", "clawshot", "trackerBindings"],
+      "properties": {
+        "ootrr": {"type": "object"}, "clawshot": {"type": "object"},
+        "trackerBindings": {
+          "type": "array", "items": {
+            "type": "object", "required": ["group", "name", "flag", "checklist", "confidence", "evidence"],
+            "properties": {"group": {"type": "string"}, "name": {"type": "string"}, "flag": {"type": "object"}, "checklist": {"type": "array"}, "confidence": {"type": "string", "enum": ["likely", "guess"]}, "evidence": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "chestAudit": {
+      "type": "object", "required": ["structHash", "namedFlags", "roomPlacements", "events", "eventPlacements", "stripUntested", "confidence", "evidence"],
+      "properties": {
+        "structHash": {"type": "string"},
+        "namedFlags": {"type": "array", "items": {"type": "object", "required": ["hash", "memberHash", "placementId", "name", "type", "saveFile", "reset", "ourKey", "confidence", "evidence"]}},
+        "roomPlacements": {"type": "array", "items": {"type": "object", "required": ["dungeon", "room", "placementId", "namedFlag", "rawIdSeenInFullSave", "ourKey", "confidence", "evidence"]}},
+        "events": {"type": "array", "items": {"type": "object", "required": ["id", "verdict", "reads", "writes", "confidence", "evidence"]}},
+        "eventPlacements": {"type": "array", "items": {"type": "object", "required": ["id", "name", "event", "verdict", "confidence", "evidence"]}},
+        "stripUntested": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"type": "string", "enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+      }
+    },
+    "scanAudit": {"type": "object"},
+    "entranceDiagnostics": {"type": "object", "required": ["brokenAgeFields", "unclassifiedActors", "broken", "unclassified", "evidence", "confidence"]},
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "catalog", "id", "name", "kind", "categories", "flags", "ourKeys", "checklist", "referenceLogic", "logic", "confidence", "evidence"],
+        "properties": {
+          "source": {"type": "string", "enum": ["ootrr", "clawshot"]},
+          "catalog": {"type": "string"}, "id": {"type": "string"}, "name": {"type": "string"}, "kind": {"type": "string"},
+          "categories": {"type": "array", "items": {"type": "string", "enum": ["chests", "skulltulas", "heartPieces", "shops", "pots", "rocks", "entrances"]}},
+          "placementIds": {"type": "array", "items": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"}},
+          "ourKeys": {
+            "type": ["array", "string"],
+            "if": {"type": "string"}, "then": {"const": "no key in our list"},
+            "items": {
+              "type": "object", "required": ["hash", "file", "type", "confidence"],
+              "properties": {"hash": {"type": "string"}, "file": {"type": "string"}, "type": {"type": "string"}, "confidence": {"type": "string", "enum": ["confirmed", "likely", "guess"]}}
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["role", "hash", "type", "ourKey", "confidence", "evidence"],
+              "properties": {
+                "role": {"type": "string"}, "hash": {"type": "string"}, "name": {"type": "string"},
+                "type": {"type": ["string", "null"]}, "saveFile": {"type": ["string", "null"]},
+                "ourKey": {"type": ["object", "string"]},
+                "confidence": {"type": "string", "enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+              }
+            }
+          },
+          "logic": {"type": "array", "items": {"type": "object", "required": ["source", "file", "name", "kind"]}},
+          "checklist": {"type": "array", "items": {"type": "string"}},
+          "referenceLogic": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "string", "enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+        }
+      }
+    }
+  }
+}

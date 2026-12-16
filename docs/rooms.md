@@ -182,7 +182,7 @@ Floor numbers are the tabs of the dungeon map; negative = below the entrance flo
 | Fact | Confidence | Evidence |
 |---|---|---|
 | A placed object's 64-bit save key is its placement id from the scene file | confirmed | 325 dungeon placement ids appear in the 64-bit list of a finished save (every Gold Skulltula, heart container, silver rupee token, plus enemy counters and crack walls) |
-| Chest-opened flags are mostly not 64-bit placement ids | likely | only 3 of 138 chest ids (all in Ganon's Castle) are in the finished save's list; the rest are probably named flags, not found yet |
+| Ordinary chests use a named Bool, `IsTreasureBoxOpen.<decimal placement ID>` | likely | [Randomizer cross-reference](randomizer-crossref.md#chest-opened-flags): 132 of 138 room-tagged IDs have a named Bool in OOTRR's schema; the three raw IDs seen in the finished save are all in Ganon's Castle and are not proof of open state |
 | The room an object belongs to is its `DefaultDungeonRoomIndex` | confirmed | on 4,148 placed objects, always inside the dungeon's room count |
 
 ### Per-dungeon room tables
@@ -529,5 +529,5 @@ Names come from the program's string table and the layout files, values from dat
 
 - Live current room: needs the running game; no room key found yet that acts as a plain "current room" number.
 - Value tables behind `FieldMapPattern` / `FieldMiniMapPattern` (index or name).
-- Where the opened-chest flags live (only 3 of 138 chests are 64-bit placement ids).
+- Which save cells, if any, record open state for the six room-tagged chests without a named match, and whether the 132 named candidates persist after saving and reloading on an unmodified game.
 - Inside the Deku Tree, the room keys use letters, so none are assigned to a room.
