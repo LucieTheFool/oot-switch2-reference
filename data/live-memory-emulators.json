@@ -1,0 +1,164 @@
+{
+  "doc": "docs/live-memory-emulators.md",
+  "reference": "data/live-memory.json",
+  "source": {
+    "repository": "https://github.com/antonioalvromero/Ocarina-Atlas",
+    "commit": "4ae9f3c985741be118a130aef1be7a85804070cd",
+    "version": "3.0.0",
+    "license": "AGPL-3.0-or-later",
+    "titleId": "0400486024DEC000",
+    "gameRevision": null,
+    "verification": "Published source only; no live game tested for this comparison."
+  },
+  "backends": [
+    {"id": "lichii", "processNames": ["lichii"], "transport": "native-rpc", "addressModel": "emulator-guest", "reader": "shared", "referenceRelation": "not-tested", "comparison": "The Atlas client does not obtain a process handle or resolve the native emulator's guest-to-host mapping.", "confidence": "likely", "evidence": "launcher/desktop-electron/shared-core.cjs:57-64; src/lib/lichii/rpc-client.ts:458-490"},
+    {"id": "fritchii", "processNames": ["fritchii"], "transport": "native-rpc", "addressModel": "emulator-guest", "reader": "shared", "referenceRelation": "different-method", "comparison": "Desktop detection recognizes fritchii; our v5.8.4 game ran as lichii.exe. Atlas works in guest addresses; our sweep works in mapped host regions.", "confidence": "likely", "evidence": "launcher/desktop-electron/shared-core.cjs:57-64; src/lib/lichii/rpc-client.ts:458-490; data/live-memory.json games.Fritchii"},
+    {"id": "cheezyemu", "processNames": ["cheezyemu"], "transport": "native-rpc", "addressModel": "emulator-guest", "reader": "shared", "referenceRelation": "not-tested", "comparison": "Desktop emulator detection and a recognized RPC label; no host mapping available in Atlas.", "confidence": "likely", "evidence": "launcher/desktop-electron/shared-core.cjs:57-85; src/lib/lichii-server.ts:474-485; README.md:199-205"},
+    {"id": "eden", "processNames": ["eden"], "transport": "native-rpc", "addressModel": "emulator-guest", "reader": "shared", "referenceRelation": "not-tested", "comparison": "Recognized desktop profile and RPC label, not a local compatibility result.", "confidence": "likely", "evidence": "launcher/desktop-electron/shared-core.cjs:57-85; src/lib/lichii-server.ts:474-485"},
+    {"id": "hookshot", "processNames": ["hookshot"], "transport": "process-bridge", "addressModel": "offset", "reader": "shared", "referenceRelation": "agrees", "comparison": "Atlas groups hookshot with Longshot. The process stem and translation match Hookshot v2.1.0.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:31-60,250-264,1144-1187; data/live-memory.json games.Hookshot"},
+    {"id": "longshot", "processNames": ["hookshot", "longshot-game", "longshot"], "transport": "process-bridge", "addressModel": "offset", "reader": "shared", "referenceRelation": "agrees", "comparison": "Matches Longshot v1.0.0 hookshot.exe and translation. The other names are candidates, rejected unless game code is mapped.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:31-60,183-289,669-741; data/live-memory.json games.Longshot"},
+    {"id": "relink", "processNames": ["relink-game", "relink"], "transport": "process-bridge", "addressModel": "offset", "reader": "shared", "referenceRelation": "agrees", "comparison": "Matches ReLink v0.7.7 relink-game.exe and translation. There is no ReLink-specific GDM layout in the TypeScript reader.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:31-60,250-264,1144-1187; src/lib/lichii/memory-reader.ts:184-208,493-523; data/live-memory.json games.ReLink"},
+    {"id": "heylisten", "processNames": ["heylisten"], "transport": "process-bridge", "addressModel": "offset", "reader": "shared", "referenceRelation": "not-tested", "comparison": "Windows/macOS label it heylisten; Linux labels it longshot. The telemetry server omits heylisten from its explicit RPC status-label list but does not gate reads on the label.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:250-264; launcher/linux/longshot_rpc_bridge.c:115-137; launcher/macos/longshot_rpc_bridge.c:132-156; src/lib/lichii-server.ts:282-289,474-488"},
+    {"id": "triforce", "processNames": ["triforce"], "transport": "process-bridge", "addressModel": "offset", "reader": "shared", "referenceRelation": "agrees", "comparison": "Matches the NX2navi v0.4.0 build we know as Triforce.exe; do not conflate this with Atlas's ootpc aliases.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:250-264,1144-1187; data/live-memory.json games.NX2navi"},
+    {"id": "ootpc-nx2navi", "processNames": ["ocarina", "nx2navi"], "transport": "process-bridge", "addressModel": "identity", "reader": "shared", "referenceRelation": "different-process", "comparison": "The ootpc bridge alias uses identity, unlike the reference's NX2navi v0.4.0 Triforce.exe. These are different matches; no contradiction established for the same binary.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:250-264,669-721,1144-1187; launcher/linux/longshot_rpc_bridge.c:124-137; launcher/macos/longshot_rpc_bridge.c:143-156; data/live-memory.json games.NX2navi"},
+    {"id": "rekarina", "processNames": ["rekarina"], "transport": "process-bridge", "addressModel": "identity", "reader": "shared", "referenceRelation": "agrees", "comparison": "Matches Rekarina 1.2.1 identity mapping and code base. Atlas's module-relative Bool vtable computes to our observed 0x7004C20658.", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:38-40,250-264,669-721; src/lib/lichii/rpc-client.ts:346-355; data/live-memory.json games.Rekarina"},
+    {"id": "nx2saria", "processNames": ["ocarina", "nx2saria"], "transport": "native-rpc", "addressModel": "native-identity", "reader": "shared", "referenceRelation": "not-tested", "comparison": "Installed ocarina.exe and developer nx2saria.exe names locate the save profile. The game serves RPC itself; ocarina is also an OOT-PC bridge alias when no endpoint is listening.", "confidence": "likely", "evidence": "launcher/win/MainForm.cs:3165-3184,3281-3290; launcher/desktop-electron/shared-core.cjs:52-64; src/lib/lichii/rpc-client.ts:303-322"}
+  ],
+  "addressModels": {
+    "emulator-guest": {"hostOffset": null, "confidence": "likely", "evidence": "src/lib/lichii/rpc-client.ts:458-490 sends guest addresses to the endpoint; no native emulator translation is implemented there."},
+    "offset": {"hostOffset": "0x100000000000", "rpcAddressMin": "0x0", "rpcAddressMaxExclusive": "0x8000000000", "codeProbeGuest": "0x80000000", "codeProbeHost": "0x100080000000", "heapRetryGuestRange": ["0x1000000000", "0x2000000000"], "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:31-40,669-741,1144-1276; also launcher/linux/longshot_rpc_bridge.c and launcher/macos/longshot_rpc_bridge.c"},
+    "identity": {"hostOffset": "0x0", "rpcAddressMin": "0x100000000", "rpcAddressMaxExclusive": "0x8000000000", "codeProbeStartHost": "0x7000000000", "confidence": "likely", "evidence": "launcher/win/LongshotRpcBridge.cs:38-40,669-721,1144-1162; also launcher/linux/longshot_rpc_bridge.c and launcher/macos/longshot_rpc_bridge.c"},
+    "native-identity": {"hostOffset": "0x0", "reportedHeapStarts": ["0x1030000000", "0x130000000"], "confidence": "likely", "evidence": "src/lib/lichii/rpc-client.ts:303-322 comments and pointer guard; NX2Saria built-in server not audited."}
+  },
+  "rpc": {
+    "defaultHost": "127.0.0.1", "defaultPort": 6545,
+    "methodsUsed": ["status", "read_memory", "search_memory"],
+    "defaultHeapPointerMustExceed": "0x1000000000",
+    "lowerHeapPointerMustExceed": "0x100000000",
+    "lowerHeapPointerStatusLabels": ["nx2saria", "ootpc", "rekarina"],
+    "reportedEmulatorHeapStart": "0x2000000000",
+    "reportedEmulatorHeapStartAppliesTo": ["lichii", "fritchii", "eden"],
+    "confidence": "likely",
+    "evidence": "src/lib/lichii/rpc-client.ts:3-24,303-322,458-529 and src/lib/lichii-server.ts:266-289"
+  },
+  "sharedReader": {
+    "byteOrder": "little-endian",
+    "mainModule": {
+      "mod0Offset": "0x03C4705C",
+      "headerU32": ["0x1", "0x03C4705C"],
+      "firstSearchRange": ["0x08000000", "0x200000000"],
+      "signatures": [{"hex": "4d4f44305467030124fb0f016c342501", "mod0FromHit": "0x0"}, {"hex": "4f776c2e6e7373004d4f4430", "mod0FromHit": "0x8"}],
+      "fallbackRegion": "all",
+      "confidence": "likely", "evidence": "src/lib/lichii/rpc-client.ts:298-301,340-355,539-629"
+    },
+    "gameDataMgr": {
+      "pointerFromMain": "0x04E90CE8",
+      "vtableFromMain": "0x04C58270",
+      "containerHeader": {"countU32": "0x08", "entriesPtrU64": "0x10", "hashTablePtrU64": "0x18", "capacityU32": "0x24"},
+      "hashSlot": {"stride": "0x8", "keyHashU32": "0x0", "indexU32": "0x4"},
+      "records": [
+        {"type": "Bool", "fromManager": "0x170", "vtableFromMain": "0x04C20658", "stride": "0x18", "valueOffset": "0x16", "valueType": "u8", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:18-20,568-577; src/lib/lichii/rpc-client.ts:346-355"},
+        {"type": "Int", "fromManager": "0x230", "vtableFromMain": "0x04C20718", "stride": "0x28", "valueOffset": "0x1C", "valueType": "i32", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:19-21,579-588; src/lib/lichii/rpc-client.ts:346-355"}
+      ],
+      "lookup": "Scan capacity slots from the header's hash table pointer; take target slots with index < count. Address is entriesPtr + index times stride. Check the vtable of returned records.",
+      "comparison": "Matches the reference's Bool and Int primary values and hash/index slots. Atlas follows the header instead of scanning backwards and scoring against a save. It does not validate other typed containers, secondary copies, or the Life/MaxLife engine pair.",
+      "confidence": "likely", "evidence": "src/lib/lichii/rpc-client.ts:303-305,346-355,402-423; src/lib/lichii/memory-reader.ts:184-193,426-523; src/lib/lichii/collectible-hashes.ts:550-588"
+    },
+    "masterFlags": {
+      "metadataFromManager": "0xDC0",
+      "metadata": {"countU64": "0x0", "tablePtrU64": "0x8", "minCount": 100, "maxCount": 65536},
+      "firstSearchRange": ["0x2160000000", "0x21C0000000"],
+      "fallbackRegion": "heap",
+      "firstHashSignatureLe": "e83898f7566e0000",
+      "firstKeysU64": ["0x00006E56F79838E8", "0x00006E56F79838EA"],
+      "stride": "0x10", "keyU64": "0x0", "flagsU64": "0x8", "collectedMask": "0x100000000",
+      "chunkBytes": 32768, "metadataMaxBytes": 393216, "scanMaxBytes": 196608,
+      "validation": "Both initial keys must match. Walk increasing keys until zero or nonascending; reject if known Skulltula locations are not covered.",
+      "outputs": ["Gold Skulltula locations", "boss heart containers", "instance-ID heart pieces"],
+      "comparison": "The mask checks bit 0 of the byte at row +0x0C, consistent with the reference's set byte. It does not verify the class byte or respawn semantics.",
+      "confidence": "likely", "evidence": "src/lib/lichii/memory-reader.ts:195-311; src/lib/lichii/collectible-hashes.ts:24-29,434-534; data/live-memory.json bool64Table"
+    },
+    "tokenStock": {
+      "stockHash": "0x04735978",
+      "stockTagOffset": "0x08", "stockTagU32": "0x20",
+      "objectVtableFromMain": "0x04C20E98", "objectTagOffset": "0x08", "objectTagU32": "0x8", "objectValueU32": "0x20",
+      "minValue": 0, "maxValue": 100,
+      "order": ["GDM Int stock record", "heap vtable/tag match", "RAM SaveBuf directory"],
+      "confidence": "likely", "evidence": "src/lib/lichii/memory-reader.ts:726-802; src/lib/lichii/collectible-hashes.ts:15-22,665-685; data/keys/pouch-contents.json"
+    },
+    "saveBuf": {
+      "pointerFromManager": "0x1160", "directoryStart": "0x28", "payloadStartFieldU32": "0x08",
+      "directoryRecord": {"stride": "0x8", "hashU32": "0x0", "valueOrOffsetU32": "0x4"},
+      "sections": {"zeroHashMarker": "stored value + 1", "targetBool": 1, "couponInt": 3, "referenceBoolTypeId": 0, "referenceIntTypeId": 2},
+      "requiredBoolHashes": 64, "requiredIntHashes": 1, "optionalRequirementBoolHashes": 34,
+      "couponHash": "0xE3407CEE", "couponBottleThreshold": 500,
+      "ramHashListDirectoryKey": "0xA3DB7114", "ramHashListReadBytes": 3216,
+      "outputs": ["Bool heart pieces", "planted beans", "Great Fairy rewards", "bottle events and coupon credit", "read notes", "owned requirements"],
+      "validation": "Cache the directory offsets and read the span covering them in chunks; validate cached hashes and retry discovery on failure. The separate u64 hash-list fallback uses ascending nonzero keys and does not imply a universal disk layout.",
+      "confidence": "likely", "evidence": "src/lib/lichii/memory-reader.ts:576-723,1050-1083; src/lib/lichii/collectible-hashes.ts:334-395,725-828"
+    },
+    "player": {
+      "singletonPointersFromMain": ["0x04E6C7A8", "0x04E6C938"],
+      "parentFromSingleton": "0x10", "parentVtableFromMain": "0x04BA27C8",
+      "parentSlotCountU32": "0x50", "parentSlotArrayPtrU64": "0x58",
+      "heapFirstSearchRange": ["0x2140000000", "0x21C0000000"],
+      "transform": {"slot": 35, "vtablePairFromMain": ["0x04BA0628", "0x03EE4F8C"], "xyzF32": ["0x28", "0x2C", "0x30"], "forwardXzF32": ["0x3C", "0x54"]},
+      "fallback": {"slot": 36, "vtablePairFromMain": ["0x04BA1818", "0x03EE4F8C"], "xyzF32": ["0x1C", "0x20", "0x24"], "forwardXzF32": ["0x28", "0x30"]},
+      "yaw": "degrees(atan2(forwardX, -forwardZ)), wrapped to [0,360); zero for invalid or negligible direction",
+      "scene": {"slot": 7, "textOffset": "0x34", "selfTextPtrU64": "0x28", "parentPtrU64": "0x10", "fallbackParentOffset": "0x768"},
+      "ageHint": {"slot": 23, "textOffset": "0x80", "meaning": "Inferred from scene/resource suffixes; server can default from its place map. Not a standalone memory field."},
+      "confidence": "likely", "evidence": "src/lib/lichii/rpc-client.ts:303-305,324-398; src/lib/lichii/memory-reader.ts:314-421,846-985; src/lib/lichii-server.ts:319-347"
+    },
+    "diskFallback": {
+      "caption": {"position": "0x8B26618E", "yaw": "0xACCBDA17", "scene": "0xF74E0E8E", "subscene": "0x0CCCC6CD", "tokens": "0xDC941483"},
+      "progress": {"fallbackPositions": ["0x960AD56A", "0xC884818D"], "yaw": "0xA4AEE8CD", "fallbackScene": "0x4A6BDB7D", "tokens": "0x04735978", "lastPickup": "0x72C4152B"},
+      "age": "Uses live/scene/place cues where available; defaults to adult if the save is present and no cue wins.",
+      "selection": "When live position or scene is missing, load the save and prefer available live position/scene fields. Do not fill active RAM collectible progress with another disk slot's flags.",
+      "confidence": "likely", "evidence": "src/lib/lichii/save-parser.ts:1040-1147; src/lib/lichii-server.ts:319-361,424-469"
+    }
+  },
+  "hashCrosscheck": [
+    {"type": "u64", "group": "Gold Skulltula pairs", "atlasRows": 100, "atlasHashes": 200, "referenceMatches": 100, "comparison": "Exactly one reference Skulltula key per Atlas pair; all pairs differ by XOR 0x2. Atlas accepts collection via either member. The companion's individual meaning is unverified.", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:32-168,466-481 compared with data/keys64.json drives gold_skulltulas.*"},
+    {"type": "u64", "group": "Boss heart containers", "atlasHashes": 8, "referenceMatches": 8, "confidence": "likely", "evidence": "KNOWN_HEART_CONTAINER_HASH_MAP compared with data/keys64.json"},
+    {"type": "u64", "group": "Instance-ID heart pieces", "atlasHashes": 14, "referenceMatches": 14, "confidence": "likely", "evidence": "KNOWN_HEART_PIECE_HASH_MAP compared with data/keys64.json"},
+    {"type": "u32", "group": "Heart piece Bool", "atlasHashes": 22, "referenceMatches": 21, "confidence": "likely", "evidence": "KNOWN_HEART_PIECE_BOOL_HASH_MAP compared with data/keys/*.json"},
+    {"type": "u32", "group": "Bean Bool", "atlasHashes": 10, "referenceMatches": 10, "comparison": "Hash match only; the structured bean rows omit a type. Atlas's Kokiri hash is 0xB55ACADD.", "confidence": "likely", "evidence": "KNOWN_BEAN_BOOL_HASH_MAP compared with data/keys/*.json"},
+    {"type": "u32", "group": "Fairy Bool", "atlasHashes": 6, "referenceMatches": 6, "confidence": "likely", "evidence": "KNOWN_FAIRY_BOOL_HASH_MAP compared with data/keys/*.json"},
+    {"type": "u32", "group": "Bottle Bool", "atlasHashes": 4, "referenceMatches": 3, "confidence": "likely", "evidence": "KNOWN_BOTTLE_BOOL_HASH_MAP compared with data/keys/*.json"},
+    {"type": "u32", "group": "Read-note Bool", "atlasHashes": 22, "referenceMatches": 0, "confidence": "likely", "evidence": "KNOWN_THOUGHT_BOOL_HASH_MAP compared with data/keys/*.json"},
+    {"type": "u32", "group": "Optional requirement Bool", "atlasHashes": 34, "referenceMatches": 33, "confidence": "likely", "evidence": "KNOWN_REQUIREMENT_BOOL_HASH_MAP compared with data/keys/*.json"}
+  ],
+  "uncataloguedU32Leads": [
+    {"hash": "0x8331E107", "group": "heart-piece", "atlasId": "cementerio-heart-02", "meaning": "Graveyard heart-piece chest", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:217-224"},
+    {"hash": "0x77DC0488", "group": "bottle", "atlasId": "lago-bottle-01", "meaning": "Lake Hylia bottle; also listed as a Ruto's Letter step in Threads of Time.", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:290-295; docs/threads-of-time.md"},
+    {"hash": "0x64DC5440", "group": "requirement", "atlasId": "epona", "meaning": "Epona prerequisite", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:388"},
+    {"hash": "0x2E9D02CA", "group": "read-note", "atlasId": "cementerio-thought-01", "meaning": "Graveyard read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:306"},
+    {"hash": "0x444057DA", "group": "read-note", "atlasId": "cementerio-thought-02", "meaning": "Graveyard read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:307"},
+    {"hash": "0xBB7912C6", "group": "read-note", "atlasId": "coloso-thought-01", "meaning": "Desert Colossus read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:308"},
+    {"hash": "0x304C49C8", "group": "read-note", "atlasId": "hielo-thought-01", "meaning": "Ice Cavern read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:309"},
+    {"hash": "0x8B8F3A34", "group": "read-note", "atlasId": "lago-thought-01", "meaning": "Lake Hylia read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:310"},
+    {"hash": "0xEA520731", "group": "read-note", "atlasId": "llanura-thought-01", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:311"},
+    {"hash": "0x668DE3C8", "group": "read-note", "atlasId": "llanura-thought-02", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:312"},
+    {"hash": "0x74F0B017", "group": "read-note", "atlasId": "llanura-thought-03", "name": "HaveReadHrlField_Note12", "meaning": "Hyrule Field read-note variant, adult", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:313"},
+    {"hash": "0x8199EEA2", "group": "read-note", "atlasId": "llanura-thought-03", "name": "HaveReadHrlField_Note12_1", "meaning": "Hyrule Field read-note variant, child", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:314"},
+    {"hash": "0xDA186A0E", "group": "read-note", "atlasId": "llanura-thought-03", "name": "HaveReadHrlField_Note12_2", "meaning": "Hyrule Field read-note variant", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:315"},
+    {"hash": "0x61B1D5C1", "group": "read-note", "atlasId": "llanura-thought-03", "name": "HaveReadHrlField_Note12_3", "meaning": "Hyrule Field read-note variant", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:316"},
+    {"hash": "0x8E8F3AE5", "group": "read-note", "atlasId": "llanura-thought-04", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:317"},
+    {"hash": "0x00F5171F", "group": "read-note", "atlasId": "llanura-thought-05", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:318"},
+    {"hash": "0x151ED981", "group": "read-note", "atlasId": "llanura-thought-06", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:319"},
+    {"hash": "0xED1A38AD", "group": "read-note", "atlasId": "llanura-thought-07", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:320"},
+    {"hash": "0x4AC77991", "group": "read-note", "atlasId": "llanura-thought-08", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:321"},
+    {"hash": "0x87917159", "group": "read-note", "atlasId": "llanura-thought-09", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:322"},
+    {"hash": "0x80DFFA7D", "group": "read-note", "atlasId": "llanura-thought-10", "meaning": "Hyrule Field read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:323"},
+    {"hash": "0x494CF2AC", "group": "read-note", "atlasId": "lonlon-thought-01", "meaning": "Lon Lon Ranch read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:324"},
+    {"hash": "0xD74884BE", "group": "read-note", "atlasId": "pozo-thought-01", "meaning": "Bottom of the Well read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:325"},
+    {"hash": "0x39885D67", "group": "read-note", "atlasId": "sendero-thought-01", "meaning": "Death Mountain Trail read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:326"},
+    {"hash": "0xA2C78425", "group": "read-note", "atlasId": "sombra-thought-01", "meaning": "Shadow Temple read-note flag", "confidence": "likely", "evidence": "src/lib/lichii/collectible-hashes.ts:327"}
+  ],
+  "openQuestions": [
+    "Which Skulltula pair member changes before pickup, after pickup and after save/reload, and what does the companion mean?",
+    "How do the two NX2navi name families map within one release, and which native RPC emulator mappings can be independently confirmed?",
+    "Do the master and SaveBuf paths survive slot switches or game updates, and does slot-35 position/scene agree with reference observations through a transition?",
+    "Does GhostShop_CouponNum measure Poe points, and do the uncatalogued Boolean leads turn on for the proposed events?"
+  ]
+}

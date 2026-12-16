@@ -1,6 +1,7 @@
 # Live process memory: attaching to a port
 
 Game version 1.1.1. Machine-readable: [../data/live-memory.json](../data/live-memory.json).
+For a separate source-based comparison of RPC backends, GameDataMgr pointers and player telemetry, see [the Ocarina Atlas audit](live-memory-emulators.md).
 Key hashing and the save container: [save-format.md](save-format.md). What is safe to write: [editing.md](editing.md).
 Step-by-step recovery after a port update moves the tables: the [re-derive guide](https://github.com/LucieTheFool/boomerang-tracker/blob/main/docs/rederive-layout.md) (also summarised in section 8).
 

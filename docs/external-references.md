@@ -29,28 +29,9 @@ Public projects and tools that have researched the Ocarina of Time Switch 2 rema
 
 ## Live memory reading
 
-### Ocarina-Atlas (AGPL-3.0, TypeScript/Electron)
-**Repository:** https://github.com/antonioalvromero/Ocarina-Atlas  
-**Focus:** Interactive map and collectible tracker with live telemetry from 8+ backends
+### Ocarina-Atlas (AGPL-3.0-or-later, TypeScript/Electron)
 
-- **Backends:** Lichii, Fritchii, CheezyEmu, Longshot, Project ReLink, Rekarina, Triforce, HeyListen, NX2Saria, NX2navi/OOT-PC
-- **Memory reader:** `src/lib/lichii/memory-reader.ts` (37k chars)
-  - Scans for GDM container hash-table
-  - Reads master flag table chunks
-  - Parses SaveBuf collectible and requirement ranges
-  - Reads live position (x/y/z), yaw, scene name, age hint (child/adult)
-  - Tracks 184/184 collectibles automatically
-- **Approach:** Uses Lichii RPC as primary interface; reads guest heap pointers, validates sub36/sub6/sub24 buffers, derives dynamic vtables
-- **Collectibles:** Maintains hash tables for master collected/heart container/heart piece IDs, SaveBuf collectibles, owned requirements
-
-**Key techniques for trainer:**
-- Container hash-table scanning with fallback strategies
-- Master flag table validation and chunk parsing
-- SaveBuf range parsing for collectibles vs requirements
-- Live position/scene/age reading with address caching
-- Session cache reset listeners for clean state management
-
-**License:** AGPL-3.0 — reference approaches and hash constants only; do not copy code into MIT repos
+[Ocarina-Atlas v3.0.0](https://github.com/antonioalvromero/Ocarina-Atlas/tree/4ae9f3c985741be118a130aef1be7a85804070cd) uses one reader for native emulator RPC endpoints and its own read-only bridges for ports. The [pinned live-memory audit](live-memory-emulators.md) compares process and address models, the GameDataMgr/SaveBuf lookups, and player-state reads with our observations. It also checks collectible hashes against the reference. These are source-based leads, not additional tested builds.
 
 ## Randomizers and logic data
 

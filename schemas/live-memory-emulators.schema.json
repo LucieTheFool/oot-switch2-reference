@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pinned third-party live-memory backend audit",
+  "type": "object",
+  "required": ["doc", "reference", "source", "backends", "addressModels", "rpc", "sharedReader", "hashCrosscheck", "uncataloguedU32Leads", "openQuestions"],
+  "properties": {
+    "doc": {"type": "string"},
+    "reference": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["repository", "commit", "version", "license", "titleId", "gameRevision", "verification"],
+      "properties": {
+        "repository": {"type": "string"}, "commit": {"type": "string"}, "version": {"type": "string"},
+        "license": {"type": "string"}, "titleId": {"type": "string"}, "gameRevision": {"type": ["null", "string"]},
+        "verification": {"type": "string"}
+      }
+    },
+    "backends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "processNames", "transport", "addressModel", "reader", "referenceRelation", "comparison", "confidence", "evidence"],
+        "properties": {
+          "id": {"type": "string"}, "processNames": {"type": "array", "items": {"type": "string"}},
+          "transport": {"enum": ["native-rpc", "process-bridge"]},
+          "addressModel": {"enum": ["emulator-guest", "offset", "identity", "native-identity"]},
+          "reader": {"enum": ["shared"]},
+          "referenceRelation": {"enum": ["agrees", "different-method", "different-process", "not-tested"]},
+          "comparison": {"type": "string"}, "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+        }
+      }
+    },
+    "addressModels": {
+      "type": "object",
+      "required": ["emulator-guest", "offset", "identity", "native-identity"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hostOffset", "confidence", "evidence"],
+        "properties": {"hostOffset": {"type": ["string", "null"]}, "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}}
+      }
+    },
+    "rpc": {
+      "type": "object",
+      "required": ["defaultHost", "defaultPort", "methodsUsed", "defaultHeapPointerMustExceed", "lowerHeapPointerMustExceed", "lowerHeapPointerStatusLabels", "confidence", "evidence"],
+      "properties": {
+        "defaultHost": {"type": "string"}, "defaultPort": {"type": "integer"}, "methodsUsed": {"type": "array", "items": {"type": "string"}},
+        "defaultHeapPointerMustExceed": {"type": "string"}, "lowerHeapPointerMustExceed": {"type": "string"},
+        "lowerHeapPointerStatusLabels": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+      }
+    },
+    "sharedReader": {
+      "type": "object",
+      "required": ["byteOrder", "mainModule", "gameDataMgr", "masterFlags", "tokenStock", "saveBuf", "player", "diskFallback"],
+      "properties": {"byteOrder": {"enum": ["little-endian"]}},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["confidence", "evidence"],
+        "properties": {
+          "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"},
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["type", "fromManager", "vtableFromMain", "stride", "valueOffset", "valueType", "confidence", "evidence"],
+              "properties": {
+                "type": {"enum": ["Bool", "Int"]}, "fromManager": {"type": "string"}, "vtableFromMain": {"type": "string"},
+                "stride": {"type": "string"}, "valueOffset": {"type": "string"}, "valueType": {"enum": ["u8", "i32"]},
+                "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "hashCrosscheck": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "group", "atlasHashes", "referenceMatches", "confidence", "evidence"],
+        "properties": {
+          "type": {"enum": ["u32", "u64"]}, "group": {"type": "string"}, "atlasRows": {"type": "integer"},
+          "atlasHashes": {"type": "integer"}, "referenceMatches": {"type": "integer"},
+          "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+        }
+      }
+    },
+    "uncataloguedU32Leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "group", "atlasId", "meaning", "confidence", "evidence"],
+        "properties": {
+          "hash": {"type": "string"}, "group": {"enum": ["heart-piece", "bottle", "requirement", "read-note"]},
+          "atlasId": {"type": "string"}, "meaning": {"type": "string"},
+          "confidence": {"enum": ["likely", "guess"]}, "evidence": {"type": "string"}
+        }
+      }
+    },
+    "openQuestions": {"type": "array", "items": {"type": "string"}}
+  }
+}

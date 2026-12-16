@@ -18,6 +18,7 @@ recipes are specific to one project and live in
 |---|---|
 | How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed; includes cross-validation against Bomb Flower's independent BYML-dump schema | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
 | How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
+| How Ocarina Atlas reaches each backend, locates GameData, and reads live collectibles and player position | [docs/live-memory-emulators.md](docs/live-memory-emulators.md) · [data/live-memory-emulators.json](data/live-memory-emulators.json) |
 | What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 967) |
 | 64-bit placed-object flags (Skulltulas, some heart pieces) | [docs/keys64.md](docs/keys64.md) · [data/keys64.json](data/keys64.json) |
 | When keys reset (per scene, on load, never) and their defaults | [docs/reset-types.md](docs/reset-types.md) |
