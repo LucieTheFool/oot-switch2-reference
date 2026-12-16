@@ -1,0 +1,1216 @@
+{
+  "doc": "docs/grant-and-warp-paths.md",
+  "build": {
+    "version": "1.1.1",
+    "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348"
+  },
+  "method": "Static analysis only (disassembler + decompiler on the maintainer's own 1.1.1 main module, 185,387 functions, third-party symbol pack labels applied). Nothing was run or hooked. Every row is likely or guess, never confirmed.",
+  "offsetRule": "mainOffset = offset into main (pack address - 0x80020000). Valid for build 1.1.1 only.",
+  "slots": [
+    {
+      "name": "PouchMgr slot",
+      "mainOffset": "0x4C7E0D0",
+      "holds": "address of the PouchMgr pointer variable (0x4E78E28); dereference twice to get the PouchMgr",
+      "note": "The pack lists the variable but no slot; the slot is what the code loads.",
+      "confidence": "likely",
+      "evidence": "every PouchMgr use loads this slot, then the variable"
+    },
+    {
+      "name": "GameDataMgr slot",
+      "mainOffset": "0x4C7E180",
+      "holds": "address of the GameDataMgr pointer variable (0x4E842A8)",
+      "note": "matches the pack",
+      "confidence": "likely",
+      "evidence": "read in all grant paths"
+    },
+    {
+      "name": "EventMgr slot",
+      "mainOffset": "0x4C7E090",
+      "holds": "address of the EventMgr pointer variable (0x4E94840)",
+      "note": "matches the pack",
+      "confidence": "likely",
+      "evidence": "first argument of every EventRequest call"
+    },
+    {
+      "name": "World/scene holder slot",
+      "mainOffset": "0x4C7E178",
+      "holds": "address of a pointer variable to the object whose sub-object at +0x1F0 owns the per-scene service array (DungeonMgr is entry 31)",
+      "note": "unnamed in the pack",
+      "confidence": "likely",
+      "evidence": "used by the dungeon actions and the scene-change action"
+    }
+  ],
+  "functions": [
+    {
+      "name": "POUCH_ADD_CONTENT",
+      "mainOffset": "0x110D570",
+      "signature": "(PouchMgr* this, const char** nameRef, u32 category, int count, u32 reason, u32 flag6, u32 flag7, u32 flag8, u8 extra)",
+      "returns": "bool in bit 0 (0 = nothing added)",
+      "thread": "game thread (see threading table)",
+      "notes": "nameRef points at a record whose first 8 bytes are a pointer to the NUL-terminated content actor name. count may be negative for removal in the event action. reason: 0 pickup, 8 event push, 10 and 11 pouch rebuild from GameData. Bit 0 of flag6 skips the rupee clamp (set by its own recursive call); bit 0 of flag7 selects the overwrite-item (minigame ammo) branch; bit 0 of flag8 is set by quiet pickups and suppresses an extra acquisition call. Meanings of flag6-8 and extra are guesses from use.",
+      "confidence": "likely",
+      "evidence": "13 call sites in 9 functions; arguments read from the pickup and event callers"
+    },
+    {
+      "name": "Pouch add wrapper (adds UI notice)",
+      "mainOffset": "0x110D020",
+      "signature": "same as POUCH_ADD_CONTENT plus one extra byte",
+      "returns": "bool",
+      "thread": "game thread",
+      "notes": "Single caller (a pickup path).",
+      "confidence": "likely",
+      "evidence": "calls POUCH_ADD_CONTENT, then the pouch notifier when bit 0 of its 7th argument is clear"
+    },
+    {
+      "name": "SeqOneShotPushToPouch executor",
+      "mainOffset": "0x110D370",
+      "signature": "(action* self)",
+      "returns": "void (marks the action done)",
+      "thread": "game thread, inside the event-flow update",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "action vtable slot 20; reads item name and count from the action's own parameters, category from the pouch row, calls POUCH_ADD_CONTENT with reason 8"
+    },
+    {
+      "name": "OneShotAddOrRemovePouchContent executor",
+      "mainOffset": "0x28B4A70",
+      "signature": "(action* self)",
+      "returns": "void",
+      "thread": "game thread, inside the event-flow update",
+      "notes": "Takes count (may be negative) and a silent flag from the action.",
+      "confidence": "likely",
+      "evidence": "action vtable slot 20; calls POUCH_ADD_CONTENT then the notifier"
+    },
+    {
+      "name": "POUCH_PUSH_PICKED_UP",
+      "mainOffset": "0xC6F620",
+      "signature": "(pickup* self, bool noPush, bool a, bool b, bool c, ...)",
+      "returns": "u64 (1)",
+      "thread": "game thread",
+      "notes": "Three modes selected by a field at self+0x60: 0 normal item, 1 armour/equipment swap, 2 event-only.",
+      "confidence": "likely",
+      "evidence": "reads item name at actor+0x260 and category at itemParam+0x64, calls POUCH_ADD_CONTENT with count 1, reason 0"
+    },
+    {
+      "name": "PICKUP_HANDLER",
+      "mainOffset": "0x2E8A1E0",
+      "signature": "(pickup* self, ...)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "either calls POUCH_PUSH_PICKED_UP directly (quick pickup) or builds an EventRequest (get-item event) and sends it through the actor's event component"
+    },
+    {
+      "name": "POUCH_INFO_FIND",
+      "mainOffset": "0x58ED10",
+      "signature": "(const char** nameRef)",
+      "returns": "pointer to the content row, or null",
+      "thread": "any thread that already owns the PouchMgr (read only)",
+      "notes": "Row fields: +0x28 and +0x40 name strings (+0x40 is the row name used for PouchData keys), +0x70 category string, +0xC4 int units per grant (stock added = +0xC4 * count), +0xD4 int (KeyItem category: 0 means plain StockNum add), +0xFA byte flag.",
+      "confidence": "likely",
+      "evidence": "used by every pouch path before category lookup"
+    },
+    {
+      "name": "POUCH_GET_CONTENT_NUM",
+      "mainOffset": "0x5963E0",
+      "signature": "(PouchMgr*, const char** nameRef, bool, bool)",
+      "returns": "int count held",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "called by POUCH_ADD_CONTENT for ammo clamp"
+    },
+    {
+      "name": "POUCH_CATEGORY_FROM_STRING",
+      "mainOffset": "0x13FDD0",
+      "signature": "(u32* out, const char** categoryName)",
+      "returns": "bool",
+      "thread": "any thread (pure)",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "compares against an 11-entry name table"
+    },
+    {
+      "name": "GAMEDATA_SET_INT",
+      "mainOffset": "0x9B39E0",
+      "signature": "(GameDataMgr*, int value, Key*, u32 memberHash)",
+      "returns": "u64",
+      "thread": "queues, see threading",
+      "notes": "No store write is visible in the function; the entry is presumably applied later.",
+      "confidence": "likely",
+      "evidence": "looks the member up in a hash table, then appends a 12-byte entry {value, index, op=0} to a ring at mgr+0xF8 with a packed counter at mgr+0x100; Key flag bit at +0xC sends it to a slower path instead"
+    },
+    {
+      "name": "GAMEDATA add-int (not in pack)",
+      "mainOffset": "0x3748350",
+      "signature": "(GameDataMgr*, int delta, Key*, u32 memberHash)",
+      "returns": "u64",
+      "thread": "queues, see threading",
+      "notes": "Used for StockNum, SmallKeyNum, SmallKeyTotalNum, OverwriteItemNum.",
+      "confidence": "likely",
+      "evidence": "same body as GAMEDATA_SET_INT but the ring entry carries op=1"
+    },
+    {
+      "name": "GAMEDATA get-int variant (not in pack)",
+      "mainOffset": "0x5960B0",
+      "signature": "(GameDataMgr*, int* out, Key*, u32 memberHash)",
+      "returns": "bool",
+      "thread": "reads without locking",
+      "notes": "Separate from the pack's GameDataGetInt at 0x17B3B0.",
+      "confidence": "likely",
+      "evidence": "used for CurrentRupee, MaxLife, OverwriteItemMaxNum reads"
+    },
+    {
+      "name": "DUNGEON_ADD_SMALL_KEY",
+      "mainOffset": "0x3283160",
+      "signature": "(DungeonMgr*, int delta)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "no-op if DungeonMgr+0x268 (current dungeon key) is null; negative delta is refused if it would go below 0; positive delta sets IsGetSmallKeyOnce on first key, adds to SmallKeyTotalNum, shows the notice 'Item_Dungeon_SmallKey', then adds to SmallKeyNum"
+    },
+    {
+      "name": "DUNGEON_SET_BOSS_KEY",
+      "mainOffset": "0x32830E0",
+      "signature": "(DungeonMgr*, bool)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "writes IsGetBossKey; on true also shows 'Item_Dungeon_BossKey'"
+    },
+    {
+      "name": "DUNGEON_SET_MAP",
+      "mainOffset": "0x3282FE0",
+      "signature": "(DungeonMgr*, bool)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "writes IsGetMap; on true shows 'Item_Dungeon_Map'"
+    },
+    {
+      "name": "DUNGEON_SET_COMPASS",
+      "mainOffset": "0x3283060",
+      "signature": "(DungeonMgr*, bool)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "writes IsGetCompass; on true shows 'Item_Dungeon_Compass'"
+    },
+    {
+      "name": "DungeonMgr accessor step 1",
+      "mainOffset": "0xB2AF20",
+      "signature": "(sceneHolder*)",
+      "returns": "pointer to the service container (holder+0x1F0)",
+      "thread": "owner thread only",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "returns holder+0x1F0 only if the calling thread's TLS value equals the owner thread id at holder->+0x430->+0x18, or if bit 5 of holder+0x490 is clear"
+    },
+    {
+      "name": "DungeonMgr accessor step 2",
+      "mainOffset": "0xB2AFC0",
+      "signature": "(container*)",
+      "returns": "DungeonMgr* or null",
+      "thread": "owner thread only",
+      "notes": "The same index 31 is passed to a generic getter at 0x29CCAA0 elsewhere.",
+      "confidence": "likely",
+      "evidence": "needs container+0x50 >= 32, returns entry at (*(container+0x58))+0xF8 (index 31), after a type check"
+    },
+    {
+      "name": "EVENT_REQUEST",
+      "mainOffset": "0xD7A820",
+      "signature": "(EventMgr*, EventRequest*, ...)",
+      "returns": "bool",
+      "thread": "game thread",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "returns false if EventMgr flag bit 11 at +0xB8 is set; takes a mutex stored in the request; hands over to an inner worker at 0xD7A9D0; sets EventMgr+0xB8 bit 14 on success"
+    },
+    {
+      "name": "EVENT_REQUEST_INIT",
+      "mainOffset": "0xD79F10",
+      "signature": "(EventRequest*)",
+      "returns": "void",
+      "thread": "any thread (fills a caller-owned buffer)",
+      "notes": "The request buffer is larger than 0x1A90 bytes; callers use stack buffers up to 0x1BF0.",
+      "confidence": "likely",
+      "evidence": "zeroes the argument-array header and sets 0x80-byte string capacities"
+    },
+    {
+      "name": "EventRequest set Vec3 arg",
+      "mainOffset": "0x26F2870",
+      "signature": "(EventRequest*, const char** keyRef, float[3])",
+      "returns": "void",
+      "thread": "caller-owned buffer",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "writes entry type 5, key string and 12 value bytes"
+    },
+    {
+      "name": "EventRequest set float arg",
+      "mainOffset": "0x32B0AA0",
+      "signature": "(EventRequest*, const char** keyRef, float*)",
+      "returns": "void",
+      "thread": "caller-owned buffer",
+      "notes": "",
+      "confidence": "likely",
+      "evidence": "writes entry type 3, key string and a 4-byte value"
+    },
+    {
+      "name": "Farore's Wind request helper",
+      "mainOffset": "0x32B0800",
+      "signature": "(float yRad, const char** eventNameRef, float pos[3], ...)",
+      "returns": "bool",
+      "thread": "game thread",
+      "notes": "Its only wrapper at 0x32B0BA0 passes the event name 'FaroreWind'.",
+      "confidence": "likely",
+      "evidence": "builds a request with args 'Pos' (Vec3) and 'YRad' (float) and calls EVENT_REQUEST; on success reads the GameData string WarpPoint_FaroreWind.BancMainPath and loads 'Work/Banc/Scene/<path>'"
+    },
+    {
+      "name": "EVFL_BIND_ACTION",
+      "mainOffset": "0xD3C9A0",
+      "signature": "(ActorBinding* binding, ActionNameRef* name)",
+      "returns": "void",
+      "thread": "game thread (event load)",
+      "notes": "Registration by name, not a handler table: the handler classes are found elsewhere (see events).",
+      "confidence": "likely",
+      "evidence": "appends the action name to a growable vector of 0x18-byte records unless it is already present"
+    },
+    {
+      "name": "SeqOneShotChangeScene executor",
+      "mainOffset": "0x3BB2B30",
+      "signature": "(action* self)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "This is the engine-level scene (title, game, menu...), not a field or dungeon area change.",
+      "confidence": "likely",
+      "evidence": "formats 'Scene/<name>.engine__scene__SceneParam.bgyml' from its string parameter and, if the scene manager accepts it, starts that engine scene"
+    },
+    {
+      "name": "QueryBancChangeEventRequestArg executor",
+      "mainOffset": "0x29BF380",
+      "signature": "(query* self, EventRequest*)",
+      "returns": "void",
+      "thread": "game thread",
+      "notes": "Which of Adult and Child is used follows GameData bool Sequence_IsChildhood; MQ naming follows IsLastSelectedMQMode.",
+      "confidence": "likely",
+      "evidence": "fills the request args for an area change from the entrance actor: NextBanc (from NextBancParamNameAdult or Child, with _Alternative or _MQ variants), NextStartPos, NextStartPosAir, BootEventName, NextEventName, InitEventName, AddEventName, InitEventFlag, AddEventFlag, IsChangableAirPos, IsCheckAir"
+    },
+    {
+      "name": "FRAMEWORK_FRAME",
+      "mainOffset": "0x3B4EA90",
+      "signature": "(Framework*)",
+      "returns": "void",
+      "thread": "this is the game thread's per-frame function",
+      "notes": "Pack name; hook point for running queued grants on the game thread.",
+      "confidence": "likely",
+      "evidence": "per-frame function that queries display state then calls several virtual steps of the framework"
+    }
+  ],
+  "pouch": {
+    "categories": [
+      {
+        "id": 0,
+        "name": "Weapon"
+      },
+      {
+        "id": 1,
+        "name": "Bow"
+      },
+      {
+        "id": 2,
+        "name": "Arrow"
+      },
+      {
+        "id": 3,
+        "name": "Shield"
+      },
+      {
+        "id": 4,
+        "name": "Armor"
+      },
+      {
+        "id": 5,
+        "name": "Material"
+      },
+      {
+        "id": 6,
+        "name": "KeyItem"
+      },
+      {
+        "id": 7,
+        "name": "Rupee"
+      },
+      {
+        "id": 8,
+        "name": "CureItem"
+      },
+      {
+        "id": 9,
+        "name": "HeadArmor"
+      },
+      {
+        "id": 10,
+        "name": "Boot"
+      }
+    ],
+    "categoryNote": "Order read from the 11-entry name table behind POUCH_CATEGORY_FROM_STRING. Category 7 (Rupee) and 8 (CureItem, bottle contents) have their own branches; 6 (KeyItem) with row field +0xD4 = 0 is a plain StockNum add; the equipment categories reach a separate equip step (not traced); ammo (Bow, Arrow) is clamped by capacity.",
+    "categoryConfidence": "likely",
+    "differences": [
+      {
+        "kind": "rupees",
+        "behaviour": "category 7: the amount is clamped so CurrentRupee (PlayerStatus member) does not exceed the wallet capacity read from struct PouchContentMaxNum member Rupee; the remainder is dropped; the function returns 0 if nothing fits; IsGet for the rupee row is set; the pouch tracks the amount at PouchMgr+0x3BD4 and the new total at +0x3BD8; a statistics counter is told the amount.",
+        "confidence": "likely",
+        "evidence": "branch on category 7 reads CurrentRupee and PouchContentMaxNum.Rupee, recurses with the clamped amount"
+      },
+      {
+        "kind": "ammo",
+        "behaviour": "arrows, bombs, bombchus, seeds: stock added = row units (+0xC4) * count; if (held + added) exceeds the capacity returned by the capacity getter at 0x595CF0 the excess is subtracted; a negative result returns 0. Minigame override: if PlayerStatus.OverwriteItem names this item, the count goes to OverwriteItemNum capped by OverwriteItemMaxNum instead.",
+        "confidence": "likely",
+        "evidence": "clamp arithmetic around the capacity getter; overwrite branch reads three PlayerStatus members whose names were recovered by hashing"
+      },
+      {
+        "kind": "hearts",
+        "behaviour": "no heart category exists. Heart containers and pieces do not go through POUCH_ADD_CONTENT. A pouch sync function (0x33AB1A0) mirrors PlayerStatus.MaxLife into PouchMgr+0x824 and PouchMgr+0x828 into PlayerStatus.MPMax.",
+        "confidence": "guess",
+        "evidence": "absence of a category; sync function reads MaxLife and writes MPMax"
+      },
+      {
+        "kind": "key items and equipment",
+        "behaviour": "adds to PouchData.<row>.StockNum with the add-int call and sets IsGet.<row>; for the equipment categories it also reaches an equip step that writes equip-related PlayerStatus members (guess; not traced).",
+        "confidence": "likely",
+        "evidence": "StockNum and IsGet writes inside the main body"
+      }
+    ],
+    "arguments": [
+      {
+        "index": 0,
+        "name": "this",
+        "meaning": "PouchMgr*, from slot 0x4C7E0D0 dereferenced twice",
+        "confidence": "likely"
+      },
+      {
+        "index": 1,
+        "name": "nameRef",
+        "meaning": "pointer to a record starting with a char* to the content's actor name (example: 'Obj_Mask_Amiibo0' style names from docs/items.md); used with POUCH_INFO_FIND",
+        "confidence": "likely"
+      },
+      {
+        "index": 2,
+        "name": "category",
+        "meaning": "0..10, see categories; normally from POUCH_CATEGORY_FROM_STRING on the row string at row+0x70",
+        "confidence": "likely"
+      },
+      {
+        "index": 3,
+        "name": "count",
+        "meaning": "signed int",
+        "confidence": "likely"
+      },
+      {
+        "index": 4,
+        "name": "reason",
+        "meaning": "0 pickup, 8 event push, 10 and 11 rebuild from GameData",
+        "confidence": "likely"
+      },
+      {
+        "index": 5,
+        "name": "flag6",
+        "meaning": "bit 0: this is the clamped recursive call",
+        "confidence": "guess"
+      },
+      {
+        "index": 6,
+        "name": "flag7",
+        "meaning": "bit 0: take the overwrite-item (minigame ammo) branch",
+        "confidence": "guess"
+      },
+      {
+        "index": 7,
+        "name": "flag8",
+        "meaning": "bit 0: quiet (no acquisition call)",
+        "confidence": "guess"
+      },
+      {
+        "index": 8,
+        "name": "extra",
+        "meaning": "byte, always 0 in the callers seen",
+        "confidence": "guess"
+      }
+    ],
+    "minimalCall": "POUCH_ADD_CONTENT(*PouchMgr, &namePtr, category, count, 0, 0, 0, 0, 0), exactly as the pickup path calls it with count 1. The UI notice is a separate call (notifier at 0x110D0B0 after the call, argument = success bit, reason).",
+    "callers": [
+      {
+        "mainOffset": "0xC6F620",
+        "name": "POUCH_PUSH_PICKED_UP",
+        "sites": 2,
+        "role": "world pickup"
+      },
+      {
+        "mainOffset": "0x110D020",
+        "name": "wrapper with UI notice",
+        "sites": 1,
+        "role": "pickup path"
+      },
+      {
+        "mainOffset": "0x110D370",
+        "name": "SeqOneShotPushToPouch executor",
+        "sites": 1,
+        "role": "event-flow grant, reason 8"
+      },
+      {
+        "mainOffset": "0x110D570",
+        "name": "POUCH_ADD_CONTENT itself",
+        "sites": 2,
+        "role": "recursion (rupee clamp, ammo clamp)"
+      },
+      {
+        "mainOffset": "0x28B4A70",
+        "name": "OneShotAddOrRemovePouchContent executor",
+        "sites": 1,
+        "role": "event-flow add or remove"
+      },
+      {
+        "mainOffset": "0x33A44F0",
+        "name": "item add helper",
+        "sites": 1,
+        "role": "adds count 1 with caller-supplied flags"
+      },
+      {
+        "mainOffset": "0x33A8FB0",
+        "name": "pouch rebuild A",
+        "sites": 2,
+        "role": "rebuild from GameData, reason 10"
+      },
+      {
+        "mainOffset": "0x33AA980",
+        "name": "pouch rebuild B",
+        "sites": 2,
+        "role": "rebuild from GameData, reason 10"
+      },
+      {
+        "mainOffset": "0x33AB1A0",
+        "name": "pouch sync",
+        "sites": 1,
+        "role": "rebuild/sync, reason 11; also mirrors MaxLife and MPMax"
+      }
+    ],
+    "callerCount": {
+      "sites": 13,
+      "distinctFunctions": 9,
+      "note": "the pack's own count was 13 references; the nine distinct functions include POUCH_ADD_CONTENT itself",
+      "confidence": "likely"
+    },
+    "saveKeyMap": [
+      {
+        "saveKey": "PouchData.<row>.StockNum",
+        "gameDataAccess": "add-int on the PouchData struct key, member StockNum (hash 0x22344481)",
+        "confidence": "likely"
+      },
+      {
+        "saveKey": "IsGet.<row>",
+        "gameDataAccess": "set-bool on struct IsGet (hash 0xADE0EF78), member = hash of the row name",
+        "confidence": "likely"
+      },
+      {
+        "saveKey": "PlayerStatus.CurrentRupee",
+        "gameDataAccess": "member hash 0xC995BBB8 on the PlayerStatus struct key at PouchMgr+0x3BC0",
+        "confidence": "likely"
+      },
+      {
+        "saveKey": "capacity of the wallet (PouchContentMaxNum.Rupee)",
+        "gameDataAccess": "struct PouchContentMaxNum (hash 0xF80F8077), member Rupee (hash 0x3B58CA14)",
+        "confidence": "likely"
+      },
+      {
+        "saveKey": "PlayerStatus.OverwriteItem / OverwriteItemNum / OverwriteItemMaxNum",
+        "gameDataAccess": "members 0xC27E3537, 0x2A765CCA, 0xF5E70380 on the same PlayerStatus key",
+        "confidence": "likely"
+      },
+      {
+        "saveKey": "PlayerStatus.MP / MPMax / MaxLife",
+        "gameDataAccess": "members 0xCBCA2F4D, 0x39E8A20D, 0xAF7068E9 on the same key",
+        "confidence": "likely"
+      }
+    ],
+    "pouchMgrFields": [
+      {
+        "offset": "0x3BC0",
+        "meaning": "Key handle for the PlayerStatus struct",
+        "confidence": "likely"
+      },
+      {
+        "offset": "0x3BB8",
+        "meaning": "int read as a multiplier base in the add path; meaning unknown",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x3BD4",
+        "meaning": "running total of rupees picked up",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x3BD8",
+        "meaning": "last rupee total after an add",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x3B50",
+        "meaning": "mutex guarding queue work in the sync function",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x824",
+        "meaning": "mirror of a life value compared with PlayerStatus.MaxLife",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x828",
+        "meaning": "mirror written to PlayerStatus.MPMax",
+        "confidence": "guess"
+      }
+    ]
+  },
+  "dungeon": {
+    "manager": "The DungeonMgr is service index 31 of the per-scene service container (see accessor rows). Its field +0x268 holds a Key handle for the current dungeon's GameData struct (DungeonInfo.<Dungeon>); it is null outside a dungeon, and then every call below does nothing.",
+    "managerConfidence": "likely",
+    "members": [
+      {
+        "member": "IsGetBossKey",
+        "hash": "0x5FB83617",
+        "setBy": "DUNGEON_SET_BOSS_KEY",
+        "savedAs": "DungeonInfo.<Dungeon>.IsGetBossKey",
+        "confidence": "likely"
+      },
+      {
+        "member": "IsGetMap",
+        "hash": "0x58AEB8FB",
+        "setBy": "DUNGEON_SET_MAP",
+        "savedAs": "DungeonInfo.<Dungeon>.IsGetMap",
+        "confidence": "likely"
+      },
+      {
+        "member": "IsGetCompass",
+        "hash": "0xC7692E3F",
+        "setBy": "DUNGEON_SET_COMPASS",
+        "savedAs": "DungeonInfo.<Dungeon>.IsGetCompass",
+        "confidence": "likely"
+      },
+      {
+        "member": "SmallKeyNum",
+        "hash": "0x1AF87831",
+        "setBy": "DUNGEON_ADD_SMALL_KEY (add-int)",
+        "savedAs": "no matching key in our save key tables (see open questions)",
+        "confidence": "guess"
+      },
+      {
+        "member": "SmallKeyTotalNum",
+        "hash": "0x642F7364",
+        "setBy": "DUNGEON_ADD_SMALL_KEY (positive delta only)",
+        "savedAs": "no matching key in our save key tables",
+        "confidence": "guess"
+      },
+      {
+        "member": "IsGetSmallKeyOnce",
+        "hash": "0x251D4C2A",
+        "setBy": "DUNGEON_ADD_SMALL_KEY (first key)",
+        "savedAs": "no matching key in our save key tables",
+        "confidence": "guess"
+      }
+    ],
+    "actions": [
+      {
+        "name": "OneShotDungeonGetBossKey",
+        "executor": "0x28CAE10",
+        "calls": "DUNGEON_SET_BOSS_KEY(mgr, true)"
+      },
+      {
+        "name": "OneShotDungeonGetCompass",
+        "executor": "0x28CAFF0",
+        "calls": "DUNGEON_SET_COMPASS(mgr, true)"
+      },
+      {
+        "name": "OneShotDungeonGetMap",
+        "executor": "0x28CB1C0",
+        "calls": "DUNGEON_SET_MAP(mgr, true)"
+      },
+      {
+        "name": "OneShotDungeonGetSmallKey",
+        "executor": "0x28CB390",
+        "calls": "DUNGEON_ADD_SMALL_KEY(mgr, 1)"
+      },
+      {
+        "name": "OneShotDungeonUseSmallKey",
+        "executor": "0x28CBD20",
+        "calls": "DUNGEON_ADD_SMALL_KEY(mgr, -1)"
+      }
+    ],
+    "confidence": "likely",
+    "evidence": "each executor sits in slot 20 of the vtable of the like-named class from the pack's command table and calls the matching dungeon function"
+  },
+  "events": {
+    "model": "Event flows are not a static handler table in the executable. EVFL_BIND_ACTION and its sibling for queries register action and query names per flow actor while a flow file loads. The behaviours are C++ classes (one vtable each) listed in the pack's command table; the executor of a one-shot action is in vtable slot 20 (offset 0xA0) for most classes, and slot 6 holds one shared function for all of them.",
+    "modelConfidence": "likely",
+    "tableCounts": {
+      "rows": 5238,
+      "AI": 4636,
+      "Sequence": 456,
+      "Logic": 119,
+      "CommonSequence": 24,
+      "CommonNode": 2,
+      "slot6SharedFunction": "0x750AC0",
+      "slot6SharedCount": 5237,
+      "slot20Null": {
+        "AI": 949,
+        "Sequence": 99,
+        "CommonSequence": 3,
+        "Logic": "not counted"
+      },
+      "distinctSlot20Targets": {
+        "AI": 3416,
+        "Sequence": 355,
+        "Logic": 85,
+        "CommonSequence": 17,
+        "CommonNode": 2
+      },
+      "confidence": "likely",
+      "evidence": "pack table rows (counts) read against the 1.1.1 vtables; slot 6 resolves to one function for 5,237 of 5,238 rows (one row has an empty name field and was not resolved)"
+    },
+    "bindActionCallers": [
+      {
+        "mainOffset": "0xD3C820",
+        "role": "loads a flow's actor and action lists and binds each action name"
+      },
+      {
+        "mainOffset": "0x122C6E0",
+        "role": "walks flow nodes and binds the actions of action nodes"
+      },
+      {
+        "mainOffset": "0x122C920",
+        "role": "larger flow walker doing the same"
+      },
+      {
+        "mainOffset": "0x3B3E4D0",
+        "role": "second loader doing the same as 0xD3C820"
+      }
+    ],
+    "caveat": "Several slot-20 targets are a 51-byte stub shared by a whole family (SeqOneShotSetGameData* all point at one stub; OneShotPouchContentPushToPouchOwnInEvent at another); for those the work is in another slot. OneShotSetGameData{Base,Bool,Enum,Int,UInt} share one slot-20 function that hashes the flow's string parameter and calls per-type setters through its own vtable (slots 0x140-0x158 bytes in).",
+    "relevantActions": [
+      {
+        "name": "OneShotAddOrRemovePouchContent",
+        "category": "AI",
+        "vtableMainOffset": "0x49F0B90",
+        "slot20MainOffset": "0x28B4A70"
+      },
+      {
+        "name": "OneShotBancRequestBeforehandLoad",
+        "category": "AI",
+        "vtableMainOffset": "0x49F3888",
+        "slot20MainOffset": "0x28B98D0"
+      },
+      {
+        "name": "OneShotDungeonGetBossKey",
+        "category": "AI",
+        "vtableMainOffset": "0x49FC0D0",
+        "slot20MainOffset": "0x28CAE10"
+      },
+      {
+        "name": "OneShotDungeonGetCompass",
+        "category": "AI",
+        "vtableMainOffset": "0x49FC220",
+        "slot20MainOffset": "0x28CAFF0"
+      },
+      {
+        "name": "OneShotDungeonGetMap",
+        "category": "AI",
+        "vtableMainOffset": "0x49FC370",
+        "slot20MainOffset": "0x28CB1C0"
+      },
+      {
+        "name": "OneShotDungeonGetSmallKey",
+        "category": "AI",
+        "vtableMainOffset": "0x49FC4C0",
+        "slot20MainOffset": "0x28CB390"
+      },
+      {
+        "name": "OneShotDungeonUseSmallKey",
+        "category": "AI",
+        "vtableMainOffset": "0x49FCB50",
+        "slot20MainOffset": "0x28CBD20"
+      },
+      {
+        "name": "OneShotPouchContentPushToPouchOwnInEvent",
+        "category": "AI",
+        "vtableMainOffset": "0x4A22210",
+        "slot20MainOffset": "0xC6F590"
+      },
+      {
+        "name": "OneShotPouchContentRequestAttentionOffInEvent",
+        "category": "AI",
+        "vtableMainOffset": "0x4A22360",
+        "slot20MainOffset": "0x2915310"
+      },
+      {
+        "name": "OneShotPouchContentReserveNotPushToPouchProcessInEvent",
+        "category": "AI",
+        "vtableMainOffset": "0x4A224B0",
+        "slot20MainOffset": "0x29154B0"
+      },
+      {
+        "name": "OneShotRegisterChangeBancPoint",
+        "category": "AI",
+        "vtableMainOffset": "0x4A24C80",
+        "slot20MainOffset": "0x2918F00"
+      },
+      {
+        "name": "OneShotSetGameDataBase",
+        "category": "AI",
+        "vtableMainOffset": "0x4A32BD0",
+        "slot20MainOffset": "0x2936390"
+      },
+      {
+        "name": "OneShotSetGameDataBool",
+        "category": "AI",
+        "vtableMainOffset": "0x4A32D40",
+        "slot20MainOffset": "0x2936390"
+      },
+      {
+        "name": "OneShotSetGameDataEnum",
+        "category": "AI",
+        "vtableMainOffset": "0x4A32EC8",
+        "slot20MainOffset": "0x2936390"
+      },
+      {
+        "name": "OneShotSetGameDataInt",
+        "category": "AI",
+        "vtableMainOffset": "0x4A33038",
+        "slot20MainOffset": "0x2936390"
+      },
+      {
+        "name": "OneShotSetGameDataUInt",
+        "category": "AI",
+        "vtableMainOffset": "0x4A331A8",
+        "slot20MainOffset": "0x2936390"
+      },
+      {
+        "name": "OneShotWarpMgrRequestCancelForbidSet",
+        "category": "AI",
+        "vtableMainOffset": "0x4A426E0",
+        "slot20MainOffset": "0x2957970"
+      },
+      {
+        "name": "OneShotWarpMgrRequestForbidSet",
+        "category": "AI",
+        "vtableMainOffset": "0x4A42830",
+        "slot20MainOffset": "0x2957B70"
+      },
+      {
+        "name": "QueryBancChangeEventRequestArg",
+        "category": "AI",
+        "vtableMainOffset": "0x4A6E240",
+        "slot20MainOffset": "0x29BF380"
+      },
+      {
+        "name": "QueryBancStartPosByName",
+        "category": "AI",
+        "vtableMainOffset": "0x4A6E8D0",
+        "slot20MainOffset": "0x29C1170"
+      },
+      {
+        "name": "QueryDungeonGetNaviHelpHeaderType",
+        "category": "AI",
+        "vtableMainOffset": "0x4A7E340",
+        "slot20MainOffset": "0x29EB5D0"
+      },
+      {
+        "name": "QueryDungeonGetPlayerPos",
+        "category": "AI",
+        "vtableMainOffset": "0x4A7E490",
+        "slot20MainOffset": "0x29EB6F0"
+      },
+      {
+        "name": "QueryDungeonGetSmallKeyNum",
+        "category": "AI",
+        "vtableMainOffset": "0x4A7E5E0",
+        "slot20MainOffset": "0x29EBB10"
+      },
+      {
+        "name": "QueryDungeonGetTotalGetSmallKeyNum",
+        "category": "AI",
+        "vtableMainOffset": "0x4A7E730",
+        "slot20MainOffset": "0x29EBC40"
+      },
+      {
+        "name": "QueryPouchContentGetRequestedTargetProcess",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE07F0",
+        "slot20MainOffset": "0x2AC98B0"
+      },
+      {
+        "name": "QueryPouchContentGetSpecialDeal",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0940",
+        "slot20MainOffset": "0x2AC9980"
+      },
+      {
+        "name": "QueryPouchContentGetSpecialDealFromActorInfo",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0A90",
+        "slot20MainOffset": "0x8360C0"
+      },
+      {
+        "name": "QueryPouchContentGetType",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0BE0",
+        "slot20MainOffset": "0x2AC9BC0"
+      },
+      {
+        "name": "QueryPouchContentIsAutoSaveAfterPlayGet",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0D30",
+        "slot20MainOffset": "0x2AC9E90"
+      },
+      {
+        "name": "QueryPouchContentIsNotPushToPouchInEvent",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0E80",
+        "slot20MainOffset": "0x2ACA020"
+      },
+      {
+        "name": "QueryPouchContentIsRequestingGetEvent",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE0FD0",
+        "slot20MainOffset": "0x2ACA150"
+      },
+      {
+        "name": "QueryPouchMgrIsEnablePushToPouch",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE1120",
+        "slot20MainOffset": "0x2ACA350"
+      },
+      {
+        "name": "QueryPouchPlayerASInfo",
+        "category": "AI",
+        "vtableMainOffset": "0x4AE1270",
+        "slot20MainOffset": "0x2ACA460"
+      },
+      {
+        "name": "QueryWarpMgrCanUseFaroreWind",
+        "category": "AI",
+        "vtableMainOffset": "0x4AF57F8",
+        "slot20MainOffset": "0x2B02540"
+      },
+      {
+        "name": "QueryWarpMgrIsForbidWarpPointFaroreWind",
+        "category": "AI",
+        "vtableMainOffset": "0x4AF5948",
+        "slot20MainOffset": "0x2B02820"
+      },
+      {
+        "name": "SeqOneShotChangeScene",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4C6D430",
+        "slot20MainOffset": "0x3BB2B30"
+      },
+      {
+        "name": "SeqOneShotChangeScenery",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BAD980",
+        "slot20MainOffset": "0x32CD770"
+      },
+      {
+        "name": "SeqOneShotLoadBancParam",
+        "category": "AI",
+        "vtableMainOffset": "0x4BB3398",
+        "slot20MainOffset": null
+      },
+      {
+        "name": "SeqOneShotPushToPouch",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BB59A0",
+        "slot20MainOffset": "0x110D370"
+      },
+      {
+        "name": "SeqOneShotRequestLoadBancAsync",
+        "category": "CommonSequence",
+        "vtableMainOffset": "0x4C6E150",
+        "slot20MainOffset": "0x3BB2040"
+      },
+      {
+        "name": "SeqOneShotSetDebugBancParam",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BBA710",
+        "slot20MainOffset": "0x9B76A0"
+      },
+      {
+        "name": "SeqOneShotSetGameDataBase",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBB970",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataBinary",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBBAE0",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataBool",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBBC68",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataEnum",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBBDD8",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataFloat",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBBF48",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataInt",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC0B8",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataString16",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC228",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataString32",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC398",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataString64",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC508",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataUInt",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC678",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataVector2",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC7E8",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotSetGameDataVector3",
+        "category": "AI",
+        "vtableMainOffset": "0x4BBC958",
+        "slot20MainOffset": "0xDDB790"
+      },
+      {
+        "name": "SeqOneShotWarpMgrReset",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BC2CD8",
+        "slot20MainOffset": "0x32EC830"
+      },
+      {
+        "name": "SeqQueryGetStartPosFromGameBancParam",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BC9F08",
+        "slot20MainOffset": "0xB679E0"
+      },
+      {
+        "name": "SeqQueryStartPosByName",
+        "category": "Sequence",
+        "vtableMainOffset": "0x4BCF608",
+        "slot20MainOffset": "0x3302490"
+      }
+    ]
+  },
+  "warp": {
+    "summary": "Area and dungeon changes are EventRequests: a named event plus typed args. The entrance actor's query (0x29BF380) fills NextBanc, NextStartPos and event names; EVENT_REQUEST starts the flow. A scene change needs: the GameBancParam scene name, a StartPos name from the start-position table, and the event names; time of day is not an argument of the request and no argument for it was found. Adult or child is not an argument either; it follows GameData bool Sequence_IsChildhood. MQ choice follows IsLastSelectedMQMode.",
+    "confidence": "likely",
+    "requestLayout": [
+      {
+        "offset": "0x00",
+        "meaning": "u32 capacity or count word of the argument array (initialised to 0)",
+        "confidence": "guess"
+      },
+      {
+        "offset": "0x08",
+        "meaning": "pointer to the argument array",
+        "confidence": "likely"
+      },
+      {
+        "offset": "0x10",
+        "meaning": "u32 number of arguments used",
+        "confidence": "likely"
+      },
+      {
+        "offset": "argument entry",
+        "meaning": "0xC8 bytes: u32 type at +0x00 (3 = float, 5 = Vec3), pointer to the key string at +0x08, string capacity 0x80 at +0x10, inline key buffer from +0x1C, value at +0x98 (up to 12 bytes)",
+        "confidence": "likely"
+      },
+      {
+        "offset": "0x1950..0x1A98",
+        "meaning": "further string slots (event name and entry-point strings) with 0x80 or 0x100 capacity; exact roles not resolved",
+        "confidence": "guess"
+      }
+    ],
+    "areaChangeArgs": [
+      "NextBanc",
+      "NextStartPos",
+      "NextStartPosAir",
+      "BootEventName",
+      "NextEventName",
+      "InitEventName",
+      "AddEventName",
+      "InitEventFlag",
+      "AddEventFlag",
+      "IsChangableAirPos",
+      "IsCheckAir"
+    ],
+    "areaChangeArgsNote": "Key strings built by the entrance query. Value types of each were not resolved.",
+    "farore": {
+      "event": "FaroreWind",
+      "args": [
+        "Pos (Vec3)",
+        "YRad (float)"
+      ],
+      "gameData": [
+        "WarpPoint_FaroreWind.BancMainPath (string, hash 0x067AF928)",
+        "WarpPoint_FaroreWind.BancName",
+        "WarpPoint_FaroreWind.Pos",
+        "WarpPoint_FaroreWind.YRad",
+        "WarpPoint_FaroreWind.DungeonRoomID",
+        "WarpPoint_FaroreWind.LocationName",
+        "WarpPoint_FaroreWind.MapIconPos",
+        "WarpPoint_FaroreWind.MapIconYRad"
+      ],
+      "confidence": "likely",
+      "evidence": "helper at 0x32B0800 and the pack's recovered key names (member names only checked by hashing for BancMainPath)"
+    },
+    "otherRequestCallers": [
+      {
+        "mainOffset": "0xBD1670",
+        "role": "typed request dispatcher: kind index below 8 selects a source slot via a table, builds the name string and requests it; kinds 2, 4 and 7 also nudge the player's request state"
+      },
+      {
+        "mainOffset": "0xF61460",
+        "role": "actor event-component request; used by PICKUP_HANDLER for get-item events"
+      },
+      {
+        "mainOffset": "0x326BEF0",
+        "role": "request built from a string at a manager object's +0x150 field"
+      },
+      {
+        "mainOffset": "0x32B0800",
+        "role": "Pos+YRad request (Farore's Wind)"
+      }
+    ],
+    "warpRelatedActions": [
+      "SeqOneShotChangeScene (engine scene only)",
+      "SeqOneShotChangeScenery (audio scenery)",
+      "OneShotRegisterChangeBancPoint",
+      "OneShotWarpMgrRequestForbidSet",
+      "OneShotWarpMgrRequestCancelForbidSet",
+      "SeqOneShotWarpMgrReset",
+      "QueryWarpMgrCanUseFaroreWind",
+      "QueryWarpMgrIsForbidWarpPointFaroreWind",
+      "QueryBancStartPosByName",
+      "SeqOneShotSetDebugBancParam"
+    ],
+    "gameDataHashes": [
+      {
+        "name": "Sequence_IsChildhood",
+        "hash": "0xCEA220D3",
+        "note": "bool, set by the debug banc setter from DebugParam.IsSetChildhoodManually"
+      },
+      {
+        "name": "IsLastSelectedMQMode",
+        "hash": "0x605E5DF8",
+        "note": "bool read when building the next banc name"
+      },
+      {
+        "name": "DebugParam",
+        "hash": "0x58131BC2",
+        "note": "struct read by the debug banc setter"
+      },
+      {
+        "name": "IsSetChildhoodManually",
+        "hash": "0x078EF520",
+        "note": "member of DebugParam"
+      },
+      {
+        "name": "WarpPoint_FaroreWind.BancMainPath",
+        "hash": "0x067AF928",
+        "note": "string"
+      },
+      {
+        "name": "PlayerStatus.CurrentPos",
+        "hash": "0x307D7D97",
+        "note": "read by the request dispatcher as the player position"
+      }
+    ],
+    "notDetermined": "A single call that teleports to an arbitrary scene, start position and time was not found. A same-session route that is plausible but untested: fill the WarpPoint_FaroreWind GameData members and drive the Farore's Wind return, or build an EventRequest by hand with the entrance args and call EVENT_REQUEST on a frame hook."
+  },
+  "threading": [
+    {
+      "call": "GAMEDATA_GET_*",
+      "verdict": "readable from another thread without a lock, but may see a value that is one frame behind pending writes",
+      "confidence": "guess",
+      "evidence": "no mutex or thread check in the getters"
+    },
+    {
+      "call": "GAMEDATA_SET_* / add-int",
+      "verdict": "appends to a ring buffer with a packed counter and no mutex; looks designed to be called from any game thread but the consumer and the counter's atomicity were not verified; do not call from a foreign thread without a frame hook",
+      "confidence": "guess",
+      "evidence": "ring append pattern in 0x9B39E0 and 0x3748350"
+    },
+    {
+      "call": "POUCH_ADD_CONTENT and wrappers",
+      "verdict": "game thread only: touches UI notifier, statistics counters, mutexes and the PouchMgr's own lists",
+      "confidence": "likely",
+      "evidence": "mutex and thread-local use in its body and its callees"
+    },
+    {
+      "call": "DUNGEON_* functions",
+      "verdict": "game thread only: the DungeonMgr accessor checks the calling thread against an owner thread id",
+      "confidence": "likely",
+      "evidence": "TLS comparison in 0xB2AF20"
+    },
+    {
+      "call": "EVENT_REQUEST",
+      "verdict": "game thread only: takes a mutex from the request and checks event state; call between frames",
+      "confidence": "likely",
+      "evidence": "mutex and state checks at its start"
+    },
+    {
+      "call": "recommended design",
+      "verdict": "queue grant/warp jobs from the outside and run them from a hook at FRAMEWORK_FRAME (main+0x3B4EA90) on the game thread",
+      "confidence": "guess",
+      "evidence": "all call chains above assume the game thread; not tried"
+    }
+  ],
+  "notDetermined": [
+    "Exact meaning of POUCH_ADD_CONTENT arguments 6 to 9 (guessed from use).",
+    "Full EventRequest layout beyond the argument array; roles of the string slots at 0x1950-0x1A98.",
+    "Whether scene/start-position/time can be passed in one call; no time argument found.",
+    "Which struct holds SmallKeyNum, SmallKeyTotalNum and IsGetSmallKeyOnce: our save key tables have no DungeonInfo.<Dungeon> keys with those names.",
+    "Whether the GameData setters really defer writes (ring append seen, consumer not traced).",
+    "The unnamed struct hash 0x543E7CB4 that the content-add body looks up (likely a per-content table).",
+    "Nothing here was run in a live game."
+  ]
+}

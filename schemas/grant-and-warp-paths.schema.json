@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Item grant, dungeon item, flag and warp call paths (build 1.1.1)",
+  "type": "object",
+  "required": [
+    "doc",
+    "build",
+    "method",
+    "offsetRule",
+    "slots",
+    "functions",
+    "pouch",
+    "dungeon",
+    "events",
+    "warp",
+    "threading",
+    "notDetermined"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "offsetRule": {
+      "type": "string"
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "version",
+        "buildId"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "buildId": {
+          "type": "string"
+        }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "mainOffset",
+          "holds",
+          "note",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "holds": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "mainOffset",
+          "signature",
+          "returns",
+          "thread",
+          "notes",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "returns": {
+            "type": "string"
+          },
+          "thread": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pouch": {
+      "type": "object",
+      "required": [
+        "categories",
+        "categoryNote",
+        "categoryConfidence",
+        "differences",
+        "arguments",
+        "minimalCall",
+        "callers",
+        "callerCount",
+        "saveKeyMap",
+        "pouchMgrFields"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "categoryNote": {
+          "type": "string"
+        },
+        "categoryConfidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "behaviour",
+              "confidence",
+              "evidence"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "behaviour": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "name",
+              "meaning",
+              "confidence"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        },
+        "minimalCall": {
+          "type": "string"
+        },
+        "callers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mainOffset",
+              "name",
+              "sites",
+              "role"
+            ],
+            "properties": {
+              "mainOffset": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sites": {
+                "type": "integer"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "callerCount": {
+          "type": "object",
+          "required": [
+            "sites",
+            "distinctFunctions",
+            "note",
+            "confidence"
+          ],
+          "properties": {
+            "sites": {
+              "type": "integer"
+            },
+            "distinctFunctions": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "likely",
+                "guess"
+              ]
+            }
+          }
+        },
+        "saveKeyMap": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "saveKey",
+              "gameDataAccess",
+              "confidence"
+            ],
+            "properties": {
+              "saveKey": {
+                "type": "string"
+              },
+              "gameDataAccess": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        },
+        "pouchMgrFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "meaning",
+              "confidence"
+            ],
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "dungeon": {
+      "type": "object",
+      "required": [
+        "manager",
+        "managerConfidence",
+        "members",
+        "actions",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "manager": {
+          "type": "string"
+        },
+        "managerConfidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "member",
+              "hash",
+              "setBy",
+              "savedAs",
+              "confidence"
+            ],
+            "properties": {
+              "member": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "setBy": {
+                "type": "string"
+              },
+              "savedAs": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "executor",
+              "calls"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "executor": {
+                "type": "string"
+              },
+              "calls": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "required": [
+        "model",
+        "modelConfidence",
+        "tableCounts",
+        "bindActionCallers",
+        "caveat",
+        "relevantActions"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "modelConfidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "tableCounts": {
+          "type": "object"
+        },
+        "bindActionCallers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mainOffset",
+              "role"
+            ],
+            "properties": {
+              "mainOffset": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "caveat": {
+          "type": "string"
+        },
+        "relevantActions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "category",
+              "vtableMainOffset",
+              "slot20MainOffset"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "vtableMainOffset": {
+                "type": "string"
+              },
+              "slot20MainOffset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "warp": {
+      "type": "object",
+      "required": [
+        "summary",
+        "confidence",
+        "requestLayout",
+        "areaChangeArgs",
+        "areaChangeArgsNote",
+        "farore",
+        "otherRequestCallers",
+        "warpRelatedActions",
+        "gameDataHashes",
+        "notDetermined"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "requestLayout": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "meaning",
+              "confidence"
+            ],
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        },
+        "areaChangeArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "areaChangeArgsNote": {
+          "type": "string"
+        },
+        "farore": {
+          "type": "object"
+        },
+        "otherRequestCallers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mainOffset",
+              "role"
+            ],
+            "properties": {
+              "mainOffset": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "warpRelatedActions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gameDataHashes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "hash",
+              "note"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notDetermined": {
+          "type": "string"
+        }
+      }
+    },
+    "threading": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "call",
+          "verdict",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "call": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notDetermined": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
