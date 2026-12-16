@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gamebanana-mods-survey",
+  "description": "Survey of the mods listed on GameBanana for the Ocarina of Time (Switch 2) game page: facts only.",
+  "type": "object",
+  "required": [
+    "snapshot",
+    "gameId",
+    "source",
+    "gameVersion",
+    "method",
+    "counts",
+    "mods",
+    "nameLeads",
+    "offsets",
+    "crossReferences"
+  ],
+  "properties": {
+    "snapshot": {
+      "type": "string"
+    },
+    "gameId": {
+      "type": "integer"
+    },
+    "source": {
+      "type": "string"
+    },
+    "gameVersion": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "mods",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "properties": {
+        "mods": {
+          "type": "integer"
+        },
+        "HIGH": {
+          "type": "integer"
+        },
+        "MEDIUM": {
+          "type": "integer"
+        },
+        "LOW": {
+          "type": "integer"
+        }
+      }
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url",
+          "category",
+          "handle",
+          "added",
+          "updated",
+          "touches",
+          "classification",
+          "buildIds",
+          "inspected",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "added": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "touches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "classification": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "buildIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inspected": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nameLeads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hash",
+          "candidateName",
+          "type",
+          "confidence",
+          "evidence",
+          "modIds"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "candidateName": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "confirmed-by-reproduction",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "modIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "offsets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "mainOffset",
+          "buildId",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "buildId": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "crossReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "licence",
+          "why"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

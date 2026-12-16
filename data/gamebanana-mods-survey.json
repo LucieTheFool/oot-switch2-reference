@@ -1,0 +1,4675 @@
+{
+ "snapshot": "2026-12-16",
+ "gameId": 26242,
+ "source": "GameBanana public listing for the Ocarina of Time (Switch 2) game page",
+ "gameVersion": "1.1.1",
+ "method": "Listing read through GameBanana's public API; archives of non-texture/non-audio mods up to 30 MB (plus four larger tool mods, two fetched) inspected locally for file types, build ids and documentation; hashes checked with Murmur3 x86_32 seed 0 against our GameDataList hash table.",
+ "counts": {
+  "mods": 284,
+  "HIGH": 8,
+  "MEDIUM": 88,
+  "LOW": 188
+ },
+ "mods": [
+  {
+   "id": 736583,
+   "name": "Navi Recolours",
+   "url": "https://gamebanana.com/mods/736583",
+   "category": "Textures and Models",
+   "handle": "The5thTear",
+   "added": "2026-11-05",
+   "updated": "2026-11-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 736765,
+   "name": "Hero of Time Retexture",
+   "url": "https://gamebanana.com/mods/736765",
+   "category": "Textures and Models",
+   "handle": "-alpha-",
+   "added": "2026-11-05",
+   "updated": "2026-11-06",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737074,
+   "name": "Dualsense/XBOX/Steamdeck UI",
+   "url": "https://gamebanana.com/mods/737074",
+   "category": "UI",
+   "handle": "DoctorTwitch",
+   "added": "2026-11-06",
+   "updated": "2026-11-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737280,
+   "name": "Classic UI (+ Controller Support)",
+   "url": "https://gamebanana.com/mods/737280",
+   "category": "UI",
+   "handle": "kuledawg",
+   "added": "2026-11-06",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737306,
+   "name": "Mirror Mode",
+   "url": "https://gamebanana.com/mods/737306",
+   "category": "Gameplay",
+   "handle": "HanSoloBlaster",
+   "added": "2026-11-07",
+   "updated": "2026-11-20",
+   "touches": [
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737307,
+   "name": "Play as Leon",
+   "url": "https://gamebanana.com/mods/737307",
+   "category": "Textures and Models",
+   "handle": "joaobyss",
+   "added": "2026-11-07",
+   "updated": "2026-11-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737343,
+   "name": "Japanese VA Navi Callouts",
+   "url": "https://gamebanana.com/mods/737343",
+   "category": "Audio",
+   "handle": "Aster",
+   "added": "2026-11-07",
+   "updated": "2026-11-21",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737495,
+   "name": "Ultrawide + HUD fix",
+   "url": "https://gamebanana.com/mods/737495",
+   "category": "UI",
+   "handle": "Jbuck7",
+   "added": "2026-11-07",
+   "updated": "2026-11-14",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737501,
+   "name": "N64 Adult Link",
+   "url": "https://gamebanana.com/mods/737501",
+   "category": "Textures and Models",
+   "handle": "Walfou",
+   "added": "2026-11-07",
+   "updated": "2026-11-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737597,
+   "name": "Conan Edogawa & Shinichi Kudo/Child & Adult Link",
+   "url": "https://gamebanana.com/mods/737597",
+   "category": "Textures and Models",
+   "handle": "BastienDruker",
+   "added": "2026-11-07",
+   "updated": "2026-11-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737610,
+   "name": "Bunny Hood Speed Boost",
+   "url": "https://gamebanana.com/mods/737610",
+   "category": "Data and Parameters",
+   "handle": "ZO_Matrix",
+   "added": "2026-11-07",
+   "updated": "2026-12-03",
+   "touches": [
+    "actor-pack",
+    "exefs-ips",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737634,
+   "name": "N64 Young Link",
+   "url": "https://gamebanana.com/mods/737634",
+   "category": "Textures and Models",
+   "handle": "Walfou",
+   "added": "2026-11-07",
+   "updated": "2026-11-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737662,
+   "name": "Ultrawide & 16:10 Mod",
+   "url": "https://gamebanana.com/mods/737662",
+   "category": "Miscellaneous",
+   "handle": "CraftyCorvid",
+   "added": "2026-11-07",
+   "updated": "2026-11-11",
+   "touches": [
+    "exefs-ips"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737663,
+   "name": "PlayStation & Xbox Button Icons (UI & HUD)",
+   "url": "https://gamebanana.com/mods/737663",
+   "category": "UI",
+   "handle": "Hotoni",
+   "added": "2026-11-07",
+   "updated": "2026-11-07",
+   "touches": [
+    "exefs-ips",
+    "model-tex"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737722,
+   "name": "Water Temple Wall Fix",
+   "url": "https://gamebanana.com/mods/737722",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-07",
+   "updated": "2026-11-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737737,
+   "name": "Lank and Lonk",
+   "url": "https://gamebanana.com/mods/737737",
+   "category": "Textures and Models",
+   "handle": "The5thTear",
+   "added": "2026-11-07",
+   "updated": "2026-11-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737829,
+   "name": "Always-On Rupee Counter",
+   "url": "https://gamebanana.com/mods/737829",
+   "category": "UI",
+   "handle": "PixelSage",
+   "added": "2026-11-08",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737834,
+   "name": "Edge-to-Edge Ultrawide HUD",
+   "url": "https://gamebanana.com/mods/737834",
+   "category": "UI",
+   "handle": "PixelSage",
+   "added": "2026-11-08",
+   "updated": "2026-11-14",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737848,
+   "name": "DualSense & Xbox Button Prompts",
+   "url": "https://gamebanana.com/mods/737848",
+   "category": "UI",
+   "handle": "bhasenes36",
+   "added": "2026-11-08",
+   "updated": "2026-11-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737849,
+   "name": "Classic Swords Reshape",
+   "url": "https://gamebanana.com/mods/737849",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-08",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737865,
+   "name": "Classic Item Slots & Tweaks",
+   "url": "https://gamebanana.com/mods/737865",
+   "category": "Gameplay",
+   "handle": "sonofsilvanus",
+   "added": "2026-11-08",
+   "updated": "2026-11-20",
+   "touches": [
+    "bgyml-params",
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "model-tex",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 737882,
+   "name": "Fast Travel",
+   "url": "https://gamebanana.com/mods/737882",
+   "category": "Miscellaneous",
+   "handle": "HanSoloBlaster",
+   "added": "2026-11-08",
+   "updated": "2026-11-11",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "HIGH",
+   "buildIds": [],
+   "inspected": true,
+   "note": "Fast-travel ExeFS patch for 1.1.1 using a very large pchtxt (shift 0x100) touching many functions."
+  },
+  {
+   "id": 737915,
+   "name": "Simple Young Link Outfit Recolors",
+   "url": "https://gamebanana.com/mods/737915",
+   "category": "Textures and Models",
+   "handle": "Wet_Band-Aid",
+   "added": "2026-11-08",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 737963,
+   "name": "MOUSE + KEYBOARD NATIVE SUPPORT Mod",
+   "url": "https://gamebanana.com/mods/737963",
+   "category": "Miscellaneous",
+   "handle": "joaobyss",
+   "added": "2026-11-08",
+   "updated": "2026-11-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738009,
+   "name": "Be Quiet!",
+   "url": "https://gamebanana.com/mods/738009",
+   "category": "Other/Misc",
+   "handle": "TingleIsLiterallyMe",
+   "added": "2026-11-08",
+   "updated": "2026-11-08",
+   "touches": [
+    "actor-pack",
+    "event-flow",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738023,
+   "name": "Shut Up, Navi!",
+   "url": "https://gamebanana.com/mods/738023",
+   "category": "Other/Misc",
+   "handle": "TingleIsLiterallyMe",
+   "added": "2026-11-08",
+   "updated": "2026-11-23",
+   "touches": [
+    "actor-pack",
+    "audio",
+    "bgyml-params",
+    "event-flow",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738050,
+   "name": "Veteran Mode",
+   "url": "https://gamebanana.com/mods/738050",
+   "category": "Overhaul",
+   "handle": "REXCRAFT88",
+   "added": "2026-11-08",
+   "updated": "2026-11-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738051,
+   "name": "HUD of Time",
+   "url": "https://gamebanana.com/mods/738051",
+   "category": "UI",
+   "handle": "PixelSage",
+   "added": "2026-11-08",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738115,
+   "name": "Cutscene Lag Fix",
+   "url": "https://gamebanana.com/mods/738115",
+   "category": "Other/Misc",
+   "handle": "vterra",
+   "added": "2026-11-08",
+   "updated": "2026-11-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738175,
+   "name": "Classic Link Voice",
+   "url": "https://gamebanana.com/mods/738175",
+   "category": "Audio",
+   "handle": "kuledawg",
+   "added": "2026-11-08",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738261,
+   "name": "Invisible Gauntlets",
+   "url": "https://gamebanana.com/mods/738261",
+   "category": "Textures and Models",
+   "handle": "Aster",
+   "added": "2026-11-09",
+   "updated": "2026-11-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738306,
+   "name": "DualSense Controller UI (Black)",
+   "url": "https://gamebanana.com/mods/738306",
+   "category": "UI",
+   "handle": "Stellarznith",
+   "added": "2026-11-09",
+   "updated": "2026-11-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738554,
+   "name": "Ocarina of Time: SOUL RESTORED",
+   "url": "https://gamebanana.com/mods/738554",
+   "category": "Miscellaneous",
+   "handle": "MrCleopatra",
+   "added": "2026-11-09",
+   "updated": "2026-11-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738578,
+   "name": "Arachnophobia mode (for Zelda OOT Switch 2)",
+   "url": "https://gamebanana.com/mods/738578",
+   "category": "Textures and Models",
+   "handle": "Cobalt",
+   "added": "2026-11-09",
+   "updated": "2026-11-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738610,
+   "name": "Camera Distance (FOV)",
+   "url": "https://gamebanana.com/mods/738610",
+   "category": "Data and Parameters",
+   "handle": "p3k07",
+   "added": "2026-11-09",
+   "updated": "2026-11-09",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738662,
+   "name": "1998 - Hookshot",
+   "url": "https://gamebanana.com/mods/738662",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-09",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738670,
+   "name": "1998 - Young Link's Gear",
+   "url": "https://gamebanana.com/mods/738670",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-09",
+   "updated": "2026-11-27",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738678,
+   "name": "Restored Temple of Time Gregorian Chants",
+   "url": "https://gamebanana.com/mods/738678",
+   "category": "Audio",
+   "handle": "kuledawg",
+   "added": "2026-11-10",
+   "updated": "2026-11-21",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738810,
+   "name": "Freecam",
+   "url": "https://gamebanana.com/mods/738810",
+   "category": "Miscellaneous",
+   "handle": "EDMIRE",
+   "added": "2026-11-10",
+   "updated": "2026-12-12",
+   "touches": [
+    "actor-pack",
+    "exefs-subsdk/main",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738822,
+   "name": "100% Save Game File",
+   "url": "https://gamebanana.com/mods/738822",
+   "category": "Data and Parameters",
+   "handle": "HugAMuffin",
+   "added": "2026-11-10",
+   "updated": "2026-12-07",
+   "touches": [
+    "save-file"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738835,
+   "name": "Ukrainian localization",
+   "url": "https://gamebanana.com/mods/738835",
+   "category": "UI",
+   "handle": "SAN4EZDREAMS",
+   "added": "2026-11-10",
+   "updated": "2026-11-10",
+   "touches": [
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738935,
+   "name": "Faster Sprint",
+   "url": "https://gamebanana.com/mods/738935",
+   "category": "Miscellaneous",
+   "handle": "spid3r4live",
+   "added": "2026-11-10",
+   "updated": "2026-11-11",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 738941,
+   "name": "Eye Color Mods",
+   "url": "https://gamebanana.com/mods/738941",
+   "category": "Textures and Models",
+   "handle": "esuramods",
+   "added": "2026-11-10",
+   "updated": "2026-11-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 738951,
+   "name": "Eye Texture Mods",
+   "url": "https://gamebanana.com/mods/738951",
+   "category": "Textures and Models",
+   "handle": "esuramods",
+   "added": "2026-11-10",
+   "updated": "2026-11-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739034,
+   "name": "Auto Jump",
+   "url": "https://gamebanana.com/mods/739034",
+   "category": "Gameplay",
+   "handle": "HanSoloBlaster",
+   "added": "2026-11-10",
+   "updated": "2026-11-20",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 739038,
+   "name": "Simple Hero Mode Options",
+   "url": "https://gamebanana.com/mods/739038",
+   "category": "Data and Parameters",
+   "handle": "borkiee",
+   "added": "2026-11-10",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739115,
+   "name": "Link Black/Brown Hair Colors",
+   "url": "https://gamebanana.com/mods/739115",
+   "category": "Textures and Models",
+   "handle": "z3ph0s",
+   "added": "2026-11-11",
+   "updated": "2026-11-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739234,
+   "name": "Movement Speed Increase",
+   "url": "https://gamebanana.com/mods/739234",
+   "category": "Gameplay",
+   "handle": "Zerossa",
+   "added": "2026-11-11",
+   "updated": "2026-11-20",
+   "touches": [
+    "exefs-pchtxt",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 739361,
+   "name": "Playable Zelda",
+   "url": "https://gamebanana.com/mods/739361",
+   "category": "Textures and Models",
+   "handle": "ascendantlight",
+   "added": "2026-11-11",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739365,
+   "name": "Fire Temple Original Chants",
+   "url": "https://gamebanana.com/mods/739365",
+   "category": "Audio",
+   "handle": "eblueapocalypse",
+   "added": "2026-11-11",
+   "updated": "2026-11-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739397,
+   "name": "Goron Tunic Recolor",
+   "url": "https://gamebanana.com/mods/739397",
+   "category": "Textures and Models",
+   "handle": "eblueapocalypse",
+   "added": "2026-11-11",
+   "updated": "2026-11-21",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739480,
+   "name": "Playable Malon",
+   "url": "https://gamebanana.com/mods/739480",
+   "category": "Textures and Models",
+   "handle": "ascendantlight",
+   "added": "2026-11-12",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739507,
+   "name": "Dark Link",
+   "url": "https://gamebanana.com/mods/739507",
+   "category": "Textures and Models",
+   "handle": "FiendMods",
+   "added": "2026-11-12",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739625,
+   "name": "PxExYxTxOxN's MM Hero Shield",
+   "url": "https://gamebanana.com/mods/739625",
+   "category": "Textures and Models",
+   "handle": "PxExYxTxOxN",
+   "added": "2026-11-12",
+   "updated": "2026-11-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739699,
+   "name": "Tael",
+   "url": "https://gamebanana.com/mods/739699",
+   "category": "Textures and Models",
+   "handle": "thopking123",
+   "added": "2026-11-12",
+   "updated": "2026-11-22",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739737,
+   "name": "Link Hair Colors Swaps",
+   "url": "https://gamebanana.com/mods/739737",
+   "category": "Textures and Models",
+   "handle": "esuramods",
+   "added": "2026-11-12",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739770,
+   "name": "1998 - Biggoron's Sword",
+   "url": "https://gamebanana.com/mods/739770",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-12",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739811,
+   "name": "No Hylian Shield",
+   "url": "https://gamebanana.com/mods/739811",
+   "category": "Textures and Models",
+   "handle": "esuramods",
+   "added": "2026-11-12",
+   "updated": "2026-11-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739813,
+   "name": "Dark Hylian Shield",
+   "url": "https://gamebanana.com/mods/739813",
+   "category": "Textures and Models",
+   "handle": "esuramods",
+   "added": "2026-11-12",
+   "updated": "2026-11-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739863,
+   "name": "Squitter (Donkey Kong Country 2) Over Gohma",
+   "url": "https://gamebanana.com/mods/739863",
+   "category": "Textures and Models",
+   "handle": "Behon",
+   "added": "2026-11-12",
+   "updated": "2026-11-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 739993,
+   "name": "Zelda Notes - In-Game Interactive Map & Progress",
+   "url": "https://gamebanana.com/mods/739993",
+   "category": "Audio",
+   "handle": "diefrtt",
+   "added": "2026-11-13",
+   "updated": "2026-11-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740007,
+   "name": "Save Profiles (Profile 1 to 9 in the Options menu)",
+   "url": "https://gamebanana.com/mods/740007",
+   "category": "Miscellaneous",
+   "handle": "juvxncio",
+   "added": "2026-11-13",
+   "updated": "2026-11-13",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main"
+   ],
+   "classification": "HIGH",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": "Save-profile switcher module (GPL-3.0) that redirects save files via an ExeFS module and IPS."
+  },
+  {
+   "id": 740014,
+   "name": "Maskless Sheik",
+   "url": "https://gamebanana.com/mods/740014",
+   "category": "Textures and Models",
+   "handle": "largemoose568",
+   "added": "2026-11-13",
+   "updated": "2026-11-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740191,
+   "name": "Original Mirror Shield",
+   "url": "https://gamebanana.com/mods/740191",
+   "category": "Textures and Models",
+   "handle": "eblueapocalypse",
+   "added": "2026-11-13",
+   "updated": "2026-11-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740265,
+   "name": "Türkçe Yama / Turkish patch",
+   "url": "https://gamebanana.com/mods/740265",
+   "category": "UI",
+   "handle": "HarunSins",
+   "added": "2026-11-13",
+   "updated": "2026-11-17",
+   "touches": [
+    "bgyml-params",
+    "model-tex",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 740272,
+   "name": "Slightly more Nostalgic Kokiri Sword",
+   "url": "https://gamebanana.com/mods/740272",
+   "category": "Textures and Models",
+   "handle": "Fado",
+   "added": "2026-11-13",
+   "updated": "2026-11-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740296,
+   "name": "OoT Infinite Health",
+   "url": "https://gamebanana.com/mods/740296",
+   "category": "Miscellaneous",
+   "handle": "Deano309",
+   "added": "2026-11-13",
+   "updated": "2026-11-13",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 740342,
+   "name": "OG Mirror Shield",
+   "url": "https://gamebanana.com/mods/740342",
+   "category": "Textures and Models",
+   "handle": "RedSteel",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740378,
+   "name": "Tosca's Link Overhaul",
+   "url": "https://gamebanana.com/mods/740378",
+   "category": "Textures and Models",
+   "handle": "xTosca",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740589,
+   "name": "Hugga's Young Link (DEPRECIATED)",
+   "url": "https://gamebanana.com/mods/740589",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-14",
+   "updated": "2026-11-27",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740628,
+   "name": "Adult Malon n64 Proportions",
+   "url": "https://gamebanana.com/mods/740628",
+   "category": "Textures and Models",
+   "handle": "Adverrr",
+   "added": "2026-11-14",
+   "updated": "2026-11-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740650,
+   "name": "Ragdoll Button",
+   "url": "https://gamebanana.com/mods/740650",
+   "category": "Gameplay",
+   "handle": "Clausioporosis",
+   "added": "2026-11-14",
+   "updated": "2026-12-09",
+   "touches": [
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 740689,
+   "name": "Immersive Camera",
+   "url": "https://gamebanana.com/mods/740689",
+   "category": "Gameplay",
+   "handle": "Clausioporosis",
+   "added": "2026-11-14",
+   "updated": "2026-12-09",
+   "touches": [
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 740716,
+   "name": "Majora's Mask - New Wearable Mask & Side Quest",
+   "url": "https://gamebanana.com/mods/740716",
+   "category": "Gameplay",
+   "handle": "Lunixx",
+   "added": "2026-11-14",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740727,
+   "name": "Mario Portraits at the Courtyard",
+   "url": "https://gamebanana.com/mods/740727",
+   "category": "Textures and Models",
+   "handle": "ash_link",
+   "added": "2026-11-14",
+   "updated": "2026-11-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740777,
+   "name": "Ocarina Autoplayer",
+   "url": "https://gamebanana.com/mods/740777",
+   "category": "Miscellaneous",
+   "handle": "NoMerciMods",
+   "added": "2026-11-14",
+   "updated": "2026-12-02",
+   "touches": [
+    "exefs-ips",
+    "external-tool",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 740835,
+   "name": "SHB-OcarinaTweaks - Stamina, HUD, difficulty & +",
+   "url": "https://gamebanana.com/mods/740835",
+   "category": "Gameplay",
+   "handle": "kuribox",
+   "added": "2026-11-14",
+   "updated": "2026-11-26",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740922,
+   "name": "Dark Link & Demise Glow",
+   "url": "https://gamebanana.com/mods/740922",
+   "category": "Textures and Models",
+   "handle": "DenizenofWhite",
+   "added": "2026-11-15",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740933,
+   "name": "True Master Sword",
+   "url": "https://gamebanana.com/mods/740933",
+   "category": "Textures and Models",
+   "handle": "Lunixx",
+   "added": "2026-11-15",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 740938,
+   "name": "Hyrule Armory",
+   "url": "https://gamebanana.com/mods/740938",
+   "category": "UI",
+   "handle": "PixelSage",
+   "added": "2026-11-15",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool",
+    "model-tex"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741053,
+   "name": "OG Adult Malon",
+   "url": "https://gamebanana.com/mods/741053",
+   "category": "Textures and Models",
+   "handle": "GeekyGami",
+   "added": "2026-11-15",
+   "updated": "2026-11-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741161,
+   "name": "PxExYxTxOxN's ALTTP Style Master Sword",
+   "url": "https://gamebanana.com/mods/741161",
+   "category": "Textures and Models",
+   "handle": "PxExYxTxOxN",
+   "added": "2026-11-15",
+   "updated": "2026-11-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741250,
+   "name": "Majora's Mask Mirror Shield",
+   "url": "https://gamebanana.com/mods/741250",
+   "category": "Textures and Models",
+   "handle": "RedSteel",
+   "added": "2026-11-15",
+   "updated": "2026-11-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741365,
+   "name": "Lost Minimap",
+   "url": "https://gamebanana.com/mods/741365",
+   "category": "UI",
+   "handle": "KiLLerBoY-001",
+   "added": "2026-11-15",
+   "updated": "2026-11-17",
+   "touches": [
+    "model-tex"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741388,
+   "name": "Sasa´s Zelda Overhaul",
+   "url": "https://gamebanana.com/mods/741388",
+   "category": "Textures and Models",
+   "handle": "SasaBorgi",
+   "added": "2026-11-15",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741501,
+   "name": "Sprint Lock",
+   "url": "https://gamebanana.com/mods/741501",
+   "category": "Gameplay",
+   "handle": "Zerossa",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "exefs-pchtxt",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741561,
+   "name": "BOTW Biggoron Sword Sheath Port",
+   "url": "https://gamebanana.com/mods/741561",
+   "category": "Textures and Models",
+   "handle": "SkullEater2812",
+   "added": "2026-11-16",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741596,
+   "name": "Harder Combat Mod",
+   "url": "https://gamebanana.com/mods/741596",
+   "category": "Data and Parameters",
+   "handle": "whitesun046",
+   "added": "2026-11-16",
+   "updated": "2026-11-21",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741611,
+   "name": "100% Save File completed Gauntlet",
+   "url": "https://gamebanana.com/mods/741611",
+   "category": "Data and Parameters",
+   "handle": "PrefixNA",
+   "added": "2026-11-16",
+   "updated": "2026-11-16",
+   "touches": [
+    "save-file"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741615,
+   "name": "Child Link Uses Hylian Shield",
+   "url": "https://gamebanana.com/mods/741615",
+   "category": "Gameplay",
+   "handle": "DenizenofWhite",
+   "added": "2026-11-16",
+   "updated": "2026-11-17",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "pouch-table",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741636,
+   "name": "Quiet Hyrule — Adjustable Exploration Music",
+   "url": "https://gamebanana.com/mods/741636",
+   "category": "Audio",
+   "handle": "fungiazz",
+   "added": "2026-11-16",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741655,
+   "name": "1998 - Link Overhaul",
+   "url": "https://gamebanana.com/mods/741655",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-16",
+   "updated": "2026-12-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741660,
+   "name": "1998 - Familiar Foes",
+   "url": "https://gamebanana.com/mods/741660",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-16",
+   "updated": "2026-12-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741762,
+   "name": "Eye Clarity Fix",
+   "url": "https://gamebanana.com/mods/741762",
+   "category": "Textures and Models",
+   "handle": "LeCrispy",
+   "added": "2026-11-16",
+   "updated": "2026-11-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741862,
+   "name": "No Melee Auto-aim",
+   "url": "https://gamebanana.com/mods/741862",
+   "category": "Gameplay",
+   "handle": "sonofsilvanus",
+   "added": "2026-11-16",
+   "updated": "2026-11-19",
+   "touches": [
+    "exefs-ips"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 741880,
+   "name": "Dark Link Goron Tunic",
+   "url": "https://gamebanana.com/mods/741880",
+   "category": "Textures and Models",
+   "handle": "DenizenofWhite",
+   "added": "2026-11-17",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741894,
+   "name": "Unrestricted Items & Equipment",
+   "url": "https://gamebanana.com/mods/741894",
+   "category": "Gameplay",
+   "handle": "Serfrost",
+   "added": "2026-11-17",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741966,
+   "name": "Goku Kid & Adult",
+   "url": "https://gamebanana.com/mods/741966",
+   "category": "Textures and Models",
+   "handle": "BastienDruker",
+   "added": "2026-11-17",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 741979,
+   "name": "Caked Up Moblins",
+   "url": "https://gamebanana.com/mods/741979",
+   "category": "Textures and Models",
+   "handle": "Taullo",
+   "added": "2026-11-17",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742028,
+   "name": "OOT Čeština",
+   "url": "https://gamebanana.com/mods/742028",
+   "category": "Other/Misc",
+   "handle": "ZIPEEK",
+   "added": "2026-11-17",
+   "updated": "2026-11-17",
+   "touches": [
+    "model-tex",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742129,
+   "name": "Majora's Mask Mirror Shield HD Version",
+   "url": "https://gamebanana.com/mods/742129",
+   "category": "Textures and Models",
+   "handle": "RedSteel",
+   "added": "2026-11-17",
+   "updated": "2026-11-17",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742185,
+   "name": "Better Adult Link Voice",
+   "url": "https://gamebanana.com/mods/742185",
+   "category": "Audio",
+   "handle": "BrockStarr",
+   "added": "2026-11-17",
+   "updated": "2026-11-22",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742264,
+   "name": "Hard Mode: Biggoron's Forge Quest",
+   "url": "https://gamebanana.com/mods/742264",
+   "category": "Gameplay",
+   "handle": "timeskip5",
+   "added": "2026-11-18",
+   "updated": "2026-11-24",
+   "touches": [
+    "actor-pack",
+    "ainb-logic",
+    "bgyml-params",
+    "byml",
+    "event-flow",
+    "gamedata-list",
+    "model-tex",
+    "pouch-table",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742267,
+   "name": "Fully Playable Invisible Link",
+   "url": "https://gamebanana.com/mods/742267",
+   "category": "Miscellaneous",
+   "handle": "YeetYeeter",
+   "added": "2026-11-18",
+   "updated": "2026-11-18",
+   "touches": [
+    "model-tex"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742285,
+   "name": "Paraglider",
+   "url": "https://gamebanana.com/mods/742285",
+   "category": "Gameplay",
+   "handle": "HanSoloBlaster",
+   "added": "2026-11-18",
+   "updated": "2026-11-18",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "exefs-pchtxt",
+    "gamedata-list",
+    "model-tex",
+    "pouch-table",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742296,
+   "name": "Ocarina of Time  - Time Freeze",
+   "url": "https://gamebanana.com/mods/742296",
+   "category": "Gameplay",
+   "handle": "PomPom500",
+   "added": "2026-11-18",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742310,
+   "name": "L3 Sprint Toggle",
+   "url": "https://gamebanana.com/mods/742310",
+   "category": "Gameplay",
+   "handle": "Serfrost",
+   "added": "2026-11-18",
+   "updated": "2026-12-05",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742366,
+   "name": "Easy Fishing - Customizable Fishing Difficulty",
+   "url": "https://gamebanana.com/mods/742366",
+   "category": "Gameplay",
+   "handle": "pophip8",
+   "added": "2026-11-18",
+   "updated": "2026-12-04",
+   "touches": [
+    "exefs-ips",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742389,
+   "name": "WolForan's Equipements",
+   "url": "https://gamebanana.com/mods/742389",
+   "category": "Textures and Models",
+   "handle": "WolForan",
+   "added": "2026-11-18",
+   "updated": "2026-11-24",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742439,
+   "name": "1998 - Familiar Faces",
+   "url": "https://gamebanana.com/mods/742439",
+   "category": "Overhaul",
+   "handle": "HugAMuffin",
+   "added": "2026-11-18",
+   "updated": "2026-11-27",
+   "touches": [
+    "model-tex"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742514,
+   "name": "Easy Fishing",
+   "url": "https://gamebanana.com/mods/742514",
+   "category": "Miscellaneous",
+   "handle": "dmafeb",
+   "added": "2026-11-18",
+   "updated": "2026-11-19",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742522,
+   "name": "Ukranian Localization",
+   "url": "https://gamebanana.com/mods/742522",
+   "category": "UI",
+   "handle": "rashevskyv",
+   "added": "2026-11-18",
+   "updated": "2026-11-18",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742561,
+   "name": "Fog Remover (for Emulator)",
+   "url": "https://gamebanana.com/mods/742561",
+   "category": "Overhaul",
+   "handle": "Project Ark",
+   "added": "2026-11-18",
+   "updated": "2026-11-20",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742791,
+   "name": "tomtee Restorations - Script",
+   "url": "https://gamebanana.com/mods/742791",
+   "category": "Data and Parameters",
+   "handle": "tomtee_",
+   "added": "2026-11-19",
+   "updated": "2026-11-24",
+   "touches": [
+    "text-archives"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742810,
+   "name": "Farores Wind Anywhere",
+   "url": "https://gamebanana.com/mods/742810",
+   "category": "Miscellaneous",
+   "handle": "NoMerciMods",
+   "added": "2026-11-19",
+   "updated": "2026-11-25",
+   "touches": [
+    "event-flow"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 742819,
+   "name": "The Legend of MOAB - Bigger Bombs",
+   "url": "https://gamebanana.com/mods/742819",
+   "category": "Miscellaneous",
+   "handle": "NoMerciMods",
+   "added": "2026-11-19",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742864,
+   "name": "3DS Hylian Shield",
+   "url": "https://gamebanana.com/mods/742864",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-19",
+   "updated": "2026-11-20",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 742970,
+   "name": "Wind Gear – Feather Tunic and Pegasus Boots",
+   "url": "https://gamebanana.com/mods/742970",
+   "category": "Gameplay",
+   "handle": "saityro",
+   "added": "2026-11-19",
+   "updated": "2026-11-19",
+   "touches": [
+    "external-tool",
+    "pouch-table"
+   ],
+   "classification": "HIGH",
+   "buildIds": [],
+   "inspected": true,
+   "note": "Wearable boots/tunic mod generator that adds pouch/GameData entries and references player-status keys."
+  },
+  {
+   "id": 743105,
+   "name": "Classic Projectile Targeting",
+   "url": "https://gamebanana.com/mods/743105",
+   "category": "Gameplay",
+   "handle": "sonofsilvanus",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "exefs-ips"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)",
+    "B0110087 (unknown build)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743107,
+   "name": "Classic Hit Sounds",
+   "url": "https://gamebanana.com/mods/743107",
+   "category": "Audio",
+   "handle": "sonofsilvanus",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743141,
+   "name": "BigPoe Hint Remover",
+   "url": "https://gamebanana.com/mods/743141",
+   "category": "Miscellaneous",
+   "handle": "Miggers",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743215,
+   "name": "1998 - Lens Of Truth",
+   "url": "https://gamebanana.com/mods/743215",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-20",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743249,
+   "name": "Original 1998 Menu Video",
+   "url": "https://gamebanana.com/mods/743249",
+   "category": "UI",
+   "handle": "YeetYeeter",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743269,
+   "name": "Hyrule Survivors [DLC] The Village and the Temple",
+   "url": "https://gamebanana.com/mods/743269",
+   "category": "Overhaul",
+   "handle": "Hyraald",
+   "added": "2026-11-20",
+   "updated": "2026-12-14",
+   "touches": [
+    "external-tool"
+   ],
+   "classification": "HIGH",
+   "buildIds": [],
+   "inspected": true,
+   "note": "Large story/world mod; its build scripts append new records to the GameData list and use hashed key names and boolean-expression terms."
+  },
+  {
+   "id": 743296,
+   "name": "Zelda+ (Male+Female)",
+   "url": "https://gamebanana.com/mods/743296",
+   "category": "Other/Misc",
+   "handle": "Ghostwolf13",
+   "added": "2026-11-20",
+   "updated": "2026-12-06",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "external-tool",
+    "gamedata-list",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743347,
+   "name": "Raz (Psychonauts) Over Young Link",
+   "url": "https://gamebanana.com/mods/743347",
+   "category": "Textures and Models",
+   "handle": "Behon",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743396,
+   "name": "Young Link Mirror Shield",
+   "url": "https://gamebanana.com/mods/743396",
+   "category": "Gameplay",
+   "handle": "idy26",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743400,
+   "name": "Young Link Hylian Shield",
+   "url": "https://gamebanana.com/mods/743400",
+   "category": "Gameplay",
+   "handle": "idy26",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743402,
+   "name": "Young Link Use All Items",
+   "url": "https://gamebanana.com/mods/743402",
+   "category": "Gameplay",
+   "handle": "idy26",
+   "added": "2026-11-20",
+   "updated": "2026-11-21",
+   "touches": [
+    "actor-pack",
+    "bgyml-params",
+    "byml",
+    "pouch-table",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743405,
+   "name": "Biggoron One-Handed",
+   "url": "https://gamebanana.com/mods/743405",
+   "category": "Gameplay",
+   "handle": "idy26",
+   "added": "2026-11-20",
+   "updated": "2026-11-26",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743414,
+   "name": "Young Link Adult Motions",
+   "url": "https://gamebanana.com/mods/743414",
+   "category": "Gameplay",
+   "handle": "idy26",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743429,
+   "name": "1998 - Master Sword Scabbard",
+   "url": "https://gamebanana.com/mods/743429",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-20",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743454,
+   "name": "Simple Tunics",
+   "url": "https://gamebanana.com/mods/743454",
+   "category": "Textures and Models",
+   "handle": "eblueapocalypse",
+   "added": "2026-11-20",
+   "updated": "2026-11-21",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743459,
+   "name": "Higher difficulty enemies/bosses",
+   "url": "https://gamebanana.com/mods/743459",
+   "category": "Gameplay",
+   "handle": "hiuhbi32",
+   "added": "2026-11-20",
+   "updated": "2026-11-20",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743462,
+   "name": "Gilded Sword from Majora’s Mask",
+   "url": "https://gamebanana.com/mods/743462",
+   "category": "Textures and Models",
+   "handle": "thopking123",
+   "added": "2026-11-20",
+   "updated": "2026-11-22",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743650,
+   "name": "HS & LS: Double Reach and Any Surface",
+   "url": "https://gamebanana.com/mods/743650",
+   "category": "Miscellaneous",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-21",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack",
+    "exefs-ips",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743725,
+   "name": "1998 - Megaton Hammer",
+   "url": "https://gamebanana.com/mods/743725",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-21",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743783,
+   "name": "1998 - Mirror Shield",
+   "url": "https://gamebanana.com/mods/743783",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-21",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 743801,
+   "name": "Charged Spin N64 Restoration.",
+   "url": "https://gamebanana.com/mods/743801",
+   "category": "Gameplay",
+   "handle": "Zelding37",
+   "added": "2026-11-21",
+   "updated": "2026-11-21",
+   "touches": [
+    "audio",
+    "byml",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 743877,
+   "name": "Infinite Magic + Full Magic Radiance",
+   "url": "https://gamebanana.com/mods/743877",
+   "category": "Gameplay",
+   "handle": "PixelSage",
+   "added": "2026-11-21",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "HIGH",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": "ExeFS framework mod (IPS + module); its source notes document 1.1.1 function offsets, GameData getter/setter use, hook sites and event-request path."
+  },
+  {
+   "id": 743886,
+   "name": "Caked Up Zora",
+   "url": "https://gamebanana.com/mods/743886",
+   "category": "Textures and Models",
+   "handle": "Taullo",
+   "added": "2026-11-21",
+   "updated": "2026-11-23",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744075,
+   "name": "(Majoras Mask) Play As SkullKid Over Young Link",
+   "url": "https://gamebanana.com/mods/744075",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-11-22",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744088,
+   "name": "Hyrule Masquerade",
+   "url": "https://gamebanana.com/mods/744088",
+   "category": "Gameplay",
+   "handle": "PixelSage",
+   "added": "2026-11-22",
+   "updated": "2026-11-28",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744131,
+   "name": "Caked Up Darunia",
+   "url": "https://gamebanana.com/mods/744131",
+   "category": "Textures and Models",
+   "handle": "Taullo",
+   "added": "2026-11-22",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744372,
+   "name": "Classic ReDeads",
+   "url": "https://gamebanana.com/mods/744372",
+   "category": "Textures and Models",
+   "handle": "Kokobiel",
+   "added": "2026-11-22",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744530,
+   "name": "9,999 Giant's Wallet",
+   "url": "https://gamebanana.com/mods/744530",
+   "category": "Miscellaneous",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-22",
+   "updated": "2026-12-04",
+   "touches": [
+    "exefs-ips",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)",
+    "8E213F22 (unknown build)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744541,
+   "name": "Hyrule After Dark",
+   "url": "https://gamebanana.com/mods/744541",
+   "category": "Miscellaneous",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-22",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack",
+    "ainb-logic",
+    "byml",
+    "event-flow",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744548,
+   "name": "Use Hyrule Tracker In-game",
+   "url": "https://gamebanana.com/mods/744548",
+   "category": "UI",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-22",
+   "updated": "2026-12-04",
+   "touches": [
+    "external-tool"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744570,
+   "name": "Goggles of Truth Randomizer",
+   "url": "https://gamebanana.com/mods/744570",
+   "category": "Gameplay",
+   "handle": "AbysswalkerWolf",
+   "added": "2026-11-23",
+   "updated": "2026-12-16",
+   "touches": [
+    "external-tool"
+   ],
+   "classification": "HIGH",
+   "buildIds": [],
+   "inspected": true,
+   "note": "Item randomizer for the remake with its own docs, discord and repo; writes logic and GameData-related changes."
+  },
+  {
+   "id": 744572,
+   "name": "Scantily Clad Great Fairy",
+   "url": "https://gamebanana.com/mods/744572",
+   "category": "Textures and Models",
+   "handle": "ramenoodlz",
+   "added": "2026-11-23",
+   "updated": "2026-11-23",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744578,
+   "name": "Song of Time Age Swap",
+   "url": "https://gamebanana.com/mods/744578",
+   "category": "Overhaul",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-23",
+   "updated": "2026-12-04",
+   "touches": [
+    "bgyml-params",
+    "byml",
+    "event-flow",
+    "exefs-ips",
+    "external-tool",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)",
+    "8E213F22 (unknown build)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744587,
+   "name": "Lens of Truth – No Magic Drain",
+   "url": "https://gamebanana.com/mods/744587",
+   "category": "Miscellaneous",
+   "handle": "SteveTheTitan",
+   "added": "2026-11-23",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744634,
+   "name": "Skull Kid (Majora's Mask)",
+   "url": "https://gamebanana.com/mods/744634",
+   "category": "Textures and Models",
+   "handle": "FiendMods",
+   "added": "2026-11-23",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744637,
+   "name": "1998 - Gauntlets And Boots",
+   "url": "https://gamebanana.com/mods/744637",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-23",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744796,
+   "name": "No More Wallmaster Disco Lights",
+   "url": "https://gamebanana.com/mods/744796",
+   "category": "Gameplay",
+   "handle": "Zelding37",
+   "added": "2026-11-23",
+   "updated": "2026-11-23",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "model-tex"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744835,
+   "name": "Fierce Deity Sword",
+   "url": "https://gamebanana.com/mods/744835",
+   "category": "Textures and Models",
+   "handle": "Lital",
+   "added": "2026-11-23",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744847,
+   "name": "Fish Lips",
+   "url": "https://gamebanana.com/mods/744847",
+   "category": "Textures and Models",
+   "handle": "Taullo",
+   "added": "2026-11-23",
+   "updated": "2026-12-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744858,
+   "name": "No Hand Holding - Enemies",
+   "url": "https://gamebanana.com/mods/744858",
+   "category": "Gameplay",
+   "handle": "kuledawg",
+   "added": "2026-11-23",
+   "updated": "2026-11-24",
+   "touches": [
+    "actor-pack",
+    "audio",
+    "byml",
+    "model-tex"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 744893,
+   "name": "Carpenter Boss (Mutoh) OG Voice64",
+   "url": "https://gamebanana.com/mods/744893",
+   "category": "Audio",
+   "handle": "Project Ark",
+   "added": "2026-11-23",
+   "updated": "2026-11-23",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744905,
+   "name": "Classic Puzzle Solved Jingle",
+   "url": "https://gamebanana.com/mods/744905",
+   "category": "Audio",
+   "handle": "kuledawg",
+   "added": "2026-11-23",
+   "updated": "2026-12-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744925,
+   "name": "Kokobiel's Biggoron Sword",
+   "url": "https://gamebanana.com/mods/744925",
+   "category": "Textures and Models",
+   "handle": "Kokobiel",
+   "added": "2026-11-23",
+   "updated": "2026-11-23",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 744976,
+   "name": "The Lake Hylia Tree Restoration Project",
+   "url": "https://gamebanana.com/mods/744976",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-23",
+   "updated": "2026-11-24",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745023,
+   "name": "PlayStation Button Icons",
+   "url": "https://gamebanana.com/mods/745023",
+   "category": "UI",
+   "handle": "AngelWhite",
+   "added": "2026-11-24",
+   "updated": "2026-11-26",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745034,
+   "name": "Invisible Mask of Truth",
+   "url": "https://gamebanana.com/mods/745034",
+   "category": "Textures and Models",
+   "handle": "Divided By 0",
+   "added": "2026-11-24",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745121,
+   "name": "Master Mode",
+   "url": "https://gamebanana.com/mods/745121",
+   "category": "Gameplay",
+   "handle": "Ingy1990",
+   "added": "2026-11-24",
+   "updated": "2026-11-24",
+   "touches": [
+    "actor-pack",
+    "exefs-ips",
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745261,
+   "name": "Ocarina of Time Remake Randomizer (OOTRR)",
+   "url": "https://gamebanana.com/mods/745261",
+   "category": "Data and Parameters",
+   "handle": "RuizGl",
+   "added": "2026-11-24",
+   "updated": "2026-12-02",
+   "touches": [
+    "external-tool"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745277,
+   "name": "Epona Face Edit",
+   "url": "https://gamebanana.com/mods/745277",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-24",
+   "updated": "2026-12-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745321,
+   "name": "Flip Jump (Majoras Mask)",
+   "url": "https://gamebanana.com/mods/745321",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-11-24",
+   "updated": "2026-11-29",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745363,
+   "name": "Custom Enemy HP Increase, 2x/3x",
+   "url": "https://gamebanana.com/mods/745363",
+   "category": "Gameplay",
+   "handle": "ThatGuyOnCops",
+   "added": "2026-11-24",
+   "updated": "2026-11-24",
+   "touches": [
+    "actor-pack",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745390,
+   "name": "N64 Original Ocarina Songs",
+   "url": "https://gamebanana.com/mods/745390",
+   "category": "Audio",
+   "handle": "Zuhan",
+   "added": "2026-11-25",
+   "updated": "2026-11-25",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745416,
+   "name": "Improved Heals",
+   "url": "https://gamebanana.com/mods/745416",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-11-25",
+   "updated": "2026-12-05",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745436,
+   "name": "Alternative Goron Tunic",
+   "url": "https://gamebanana.com/mods/745436",
+   "category": "Textures and Models",
+   "handle": "GirKart64",
+   "added": "2026-11-25",
+   "updated": "2026-12-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745622,
+   "name": "Hyrule Weather System",
+   "url": "https://gamebanana.com/mods/745622",
+   "category": "Gameplay",
+   "handle": "LeCrispy",
+   "added": "2026-11-25",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack",
+    "ainb-logic",
+    "bgyml-params",
+    "byml",
+    "event-flow",
+    "gamedata-list",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745669,
+   "name": "Mute Cutscene Voice Acting (MuteCutsceneVA)",
+   "url": "https://gamebanana.com/mods/745669",
+   "category": "Audio",
+   "handle": "itsGami",
+   "added": "2026-11-25",
+   "updated": "2026-11-26",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745747,
+   "name": "Permanent Nayrus Love (10 min)",
+   "url": "https://gamebanana.com/mods/745747",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-11-25",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 745933,
+   "name": "Darker Deku Shield",
+   "url": "https://gamebanana.com/mods/745933",
+   "category": "Textures and Models",
+   "handle": "GirKart64",
+   "added": "2026-11-26",
+   "updated": "2026-12-01",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745937,
+   "name": "Greyscale Warp Points",
+   "url": "https://gamebanana.com/mods/745937",
+   "category": "Textures and Models",
+   "handle": "GirKart64",
+   "added": "2026-11-26",
+   "updated": "2026-12-01",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745941,
+   "name": "Black Sheep - CUSTOMIZABLE \"YN\" Black / Brown Link",
+   "url": "https://gamebanana.com/mods/745941",
+   "category": "Textures and Models",
+   "handle": "dat_Rasta",
+   "added": "2026-11-29",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 745992,
+   "name": "Stalchild Curfew",
+   "url": "https://gamebanana.com/mods/745992",
+   "category": "Gameplay",
+   "handle": "squirrelstyx",
+   "added": "2026-11-26",
+   "updated": "2026-11-26",
+   "touches": [
+    "actor-pack",
+    "bgyml-params"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746028,
+   "name": "Sabib al Mamoud - VF 1998 restaurée (French)",
+   "url": "https://gamebanana.com/mods/746028",
+   "category": "Miscellaneous",
+   "handle": "Rayanfromjapan",
+   "added": "2026-11-26",
+   "updated": "2026-11-26",
+   "touches": [
+    "text-archives"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746031,
+   "name": "Moon Mask of Truth (With Powers)",
+   "url": "https://gamebanana.com/mods/746031",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-11-26",
+   "updated": "2026-11-28",
+   "touches": [
+    "actor-pack",
+    "audio",
+    "byml",
+    "gamedata-list",
+    "model-tex",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746032,
+   "name": "Better Water Temple",
+   "url": "https://gamebanana.com/mods/746032",
+   "category": "Gameplay",
+   "handle": "Matowo",
+   "added": "2026-11-26",
+   "updated": "2026-11-28",
+   "touches": [
+    "byml",
+    "gamedata-list"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746107,
+   "name": "Perma Aura Mod",
+   "url": "https://gamebanana.com/mods/746107",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-11-26",
+   "updated": "2026-12-02",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746156,
+   "name": "Manual Guarding & Sword Parrying",
+   "url": "https://gamebanana.com/mods/746156",
+   "category": "Gameplay",
+   "handle": "Brandt1522",
+   "added": "2026-11-26",
+   "updated": "2026-12-14",
+   "touches": [
+    "ainb-logic",
+    "audio",
+    "bgyml-params",
+    "exefs-pchtxt",
+    "model-tex",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746157,
+   "name": "Custom Enemy Damage Increase, 2x/3x",
+   "url": "https://gamebanana.com/mods/746157",
+   "category": "Gameplay",
+   "handle": "ThatGuyOnCops",
+   "added": "2026-11-26",
+   "updated": "2026-11-26",
+   "touches": [
+    "actor-pack",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746170,
+   "name": "Custom Enemy Health/Damage/Speed COMBO PACK",
+   "url": "https://gamebanana.com/mods/746170",
+   "category": "Gameplay",
+   "handle": "ThatGuyOnCops",
+   "added": "2026-11-26",
+   "updated": "2026-11-30",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746177,
+   "name": "Custom Color Fairy Pack",
+   "url": "https://gamebanana.com/mods/746177",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-11-26",
+   "updated": "2026-12-04",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746347,
+   "name": "Original Wallmaster & Floormaster Coloring",
+   "url": "https://gamebanana.com/mods/746347",
+   "category": "Textures and Models",
+   "handle": "LochNessHamster",
+   "added": "2026-11-27",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746375,
+   "name": "Playable Linkle - Total Conversion",
+   "url": "https://gamebanana.com/mods/746375",
+   "category": "Textures and Models",
+   "handle": "ThatGuyOnCops",
+   "added": "2026-11-27",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746427,
+   "name": "Business Scrubs - Magic Beans",
+   "url": "https://gamebanana.com/mods/746427",
+   "category": "Gameplay",
+   "handle": "Zelding37",
+   "added": "2026-11-27",
+   "updated": "2026-11-27",
+   "touches": [
+    "event-flow",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746506,
+   "name": "Adult Crawl (+Mini-Dungeon Unlock)",
+   "url": "https://gamebanana.com/mods/746506",
+   "category": "Gameplay",
+   "handle": "kuledawg",
+   "added": "2026-11-27",
+   "updated": "2026-11-28",
+   "touches": [
+    "actor-pack",
+    "ainb-logic",
+    "byml",
+    "model-tex",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 746581,
+   "name": "Hyrule Warriors Mini Pack",
+   "url": "https://gamebanana.com/mods/746581",
+   "category": "Textures and Models",
+   "handle": "FiendMods",
+   "added": "2026-11-27",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746609,
+   "name": "Colourful Warp Pads",
+   "url": "https://gamebanana.com/mods/746609",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-27",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746686,
+   "name": "Mute the Music",
+   "url": "https://gamebanana.com/mods/746686",
+   "category": "Audio",
+   "handle": "BeanSeller",
+   "added": "2026-11-27",
+   "updated": "2026-11-27",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746806,
+   "name": "1998 - Fairy Bow",
+   "url": "https://gamebanana.com/mods/746806",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-11-28",
+   "updated": "2026-12-01",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746808,
+   "name": "Duck Ocarina",
+   "url": "https://gamebanana.com/mods/746808",
+   "category": "Audio",
+   "handle": "Zuhan",
+   "added": "2026-11-28",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 746847,
+   "name": "Remove Enemy Battle BGM",
+   "url": "https://gamebanana.com/mods/746847",
+   "category": "Audio",
+   "handle": "Resoami",
+   "added": "2026-11-28",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747039,
+   "name": "Dusklight Greatsword",
+   "url": "https://gamebanana.com/mods/747039",
+   "category": "Textures and Models",
+   "handle": "mrbruni",
+   "added": "2026-11-28",
+   "updated": "2026-11-29",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747041,
+   "name": "Remove flashy sword effect and others",
+   "url": "https://gamebanana.com/mods/747041",
+   "category": "Miscellaneous",
+   "handle": "jerm4613",
+   "added": "2026-11-28",
+   "updated": "2026-11-28",
+   "touches": [
+    "actor-pack",
+    "byml"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 747260,
+   "name": "Stone of Agony over Echo Gem",
+   "url": "https://gamebanana.com/mods/747260",
+   "category": "Textures and Models",
+   "handle": "ramenoodlz",
+   "added": "2026-11-28",
+   "updated": "2026-11-29",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747371,
+   "name": "Freddy Mask",
+   "url": "https://gamebanana.com/mods/747371",
+   "category": "Textures and Models",
+   "handle": "Lital",
+   "added": "2026-11-28",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747375,
+   "name": "Adventure (2) Boots",
+   "url": "https://gamebanana.com/mods/747375",
+   "category": "Textures and Models",
+   "handle": "Lital",
+   "added": "2026-11-28",
+   "updated": "2026-11-28",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747391,
+   "name": "CHEAT GUI - by a_cow_says",
+   "url": "https://gamebanana.com/mods/747391",
+   "category": "UI",
+   "handle": "a_cow_says",
+   "added": "2026-11-28",
+   "updated": "2026-12-12",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "external-tool"
+   ],
+   "classification": "HIGH",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)",
+    "33FA6C2C (1.0.0)"
+   ],
+   "inspected": true,
+   "note": "Standalone cheat GUI; its config documents live-memory save-table layout, record hashes and verified player-object signatures for build 1.1.1."
+  },
+  {
+   "id": 747653,
+   "name": "Moonlight Greatsword",
+   "url": "https://gamebanana.com/mods/747653",
+   "category": "Textures and Models",
+   "handle": "mrbruni",
+   "added": "2026-11-29",
+   "updated": "2026-11-29",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 747979,
+   "name": "OcarinaPlayer",
+   "url": "https://gamebanana.com/mods/747979",
+   "category": "Other/Misc",
+   "handle": "WeslieRainbow",
+   "added": "2026-11-29",
+   "updated": "2026-11-29",
+   "touches": [
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 748009,
+   "name": "QuickCast Magic",
+   "url": "https://gamebanana.com/mods/748009",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-11-29",
+   "updated": "2026-12-04",
+   "touches": [
+    "audio"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 748223,
+   "name": "Iron Knuckle Armor",
+   "url": "https://gamebanana.com/mods/748223",
+   "category": "Textures and Models",
+   "handle": "Kazurok",
+   "added": "2026-11-29",
+   "updated": "2026-12-01",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748325,
+   "name": "Navi - Voiced By Patrick Stewart",
+   "url": "https://gamebanana.com/mods/748325",
+   "category": "Audio",
+   "handle": "VoiceGuyChris",
+   "added": "2026-12-02",
+   "updated": "2026-12-02",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748343,
+   "name": "Equipment/Tunic Camo Pack (Tiger Camo)",
+   "url": "https://gamebanana.com/mods/748343",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-11-30",
+   "updated": "2026-12-04",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748402,
+   "name": "Remastered Classic Title Screen",
+   "url": "https://gamebanana.com/mods/748402",
+   "category": "UI",
+   "handle": "LochNessHamster",
+   "added": "2026-11-30",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 748472,
+   "name": "Nabooru White Lipstick",
+   "url": "https://gamebanana.com/mods/748472",
+   "category": "Textures and Models",
+   "handle": "LochNessHamster",
+   "added": "2026-11-30",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748572,
+   "name": "Keyboard Prompts KEY",
+   "url": "https://gamebanana.com/mods/748572",
+   "category": "UI",
+   "handle": "chilichocolate",
+   "added": "2026-11-30",
+   "updated": "2026-11-30",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748947,
+   "name": "Gerudo King Armor",
+   "url": "https://gamebanana.com/mods/748947",
+   "category": "Textures and Models",
+   "handle": "Kazurok",
+   "added": "2026-12-01",
+   "updated": "2026-12-02",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 748962,
+   "name": "Hound of Time - Link's Loyal Companion",
+   "url": "https://gamebanana.com/mods/748962",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-01",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack",
+    "audio",
+    "model-tex",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 749299,
+   "name": "Unequip Swords and Shields",
+   "url": "https://gamebanana.com/mods/749299",
+   "category": "Gameplay",
+   "handle": "Nayru1224",
+   "added": "2026-12-01",
+   "updated": "2026-12-06",
+   "touches": [
+    "exefs-ips",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 749362,
+   "name": "Play as Movie Venom",
+   "url": "https://gamebanana.com/mods/749362",
+   "category": "Textures and Models",
+   "handle": "TriforceVenom",
+   "added": "2026-12-01",
+   "updated": "2026-12-01",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 749503,
+   "name": "(TwP) Wolf Link - Companion",
+   "url": "https://gamebanana.com/mods/749503",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-01",
+   "updated": "2026-12-04",
+   "touches": [
+    "actor-pack",
+    "audio",
+    "model-tex",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 749554,
+   "name": "Triforce of Power (Link Has 3 Ganondorf Powers)",
+   "url": "https://gamebanana.com/mods/749554",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-02",
+   "updated": "2026-12-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 749923,
+   "name": "Playable Ruto",
+   "url": "https://gamebanana.com/mods/749923",
+   "category": "Textures and Models",
+   "handle": "EdgemasterFR",
+   "added": "2026-12-02",
+   "updated": "2026-12-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 749961,
+   "name": "(TwP) Play as Twilight Princess Link",
+   "url": "https://gamebanana.com/mods/749961",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-02",
+   "updated": "2026-12-13",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750001,
+   "name": "(TwP) Play as Hero's Shade",
+   "url": "https://gamebanana.com/mods/750001",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-02",
+   "updated": "2026-12-06",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750388,
+   "name": "play as Gerudo guard",
+   "url": "https://gamebanana.com/mods/750388",
+   "category": "Textures and Models",
+   "handle": "EdgemasterFR",
+   "added": "2026-12-03",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750408,
+   "name": "Playable Nabooru",
+   "url": "https://gamebanana.com/mods/750408",
+   "category": "Textures and Models",
+   "handle": "EdgemasterFR",
+   "added": "2026-12-03",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750568,
+   "name": "Press L to Levitate",
+   "url": "https://gamebanana.com/mods/750568",
+   "category": "Miscellaneous",
+   "handle": "Mirros3000",
+   "added": "2026-12-03",
+   "updated": "2026-12-05",
+   "touches": [
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 750646,
+   "name": "Solid Color Tunics",
+   "url": "https://gamebanana.com/mods/750646",
+   "category": "Textures and Models",
+   "handle": "LochNessHamster",
+   "added": "2026-12-04",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750651,
+   "name": "Impa - Remova Face Tattoo",
+   "url": "https://gamebanana.com/mods/750651",
+   "category": "Textures and Models",
+   "handle": "LochNessHamster",
+   "added": "2026-12-04",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750653,
+   "name": "Hide Echo Gem",
+   "url": "https://gamebanana.com/mods/750653",
+   "category": "Textures and Models",
+   "handle": "LochNessHamster",
+   "added": "2026-12-04",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 750933,
+   "name": "Semi-classic Young Link",
+   "url": "https://gamebanana.com/mods/750933",
+   "category": "Textures and Models",
+   "handle": "Gagou",
+   "added": "2026-12-04",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751164,
+   "name": "Majora's Mask inspired Transformation Masks",
+   "url": "https://gamebanana.com/mods/751164",
+   "category": "Textures and Models",
+   "handle": "Sethh",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751177,
+   "name": "Shadow Step (Shade Evade)",
+   "url": "https://gamebanana.com/mods/751177",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 751178,
+   "name": "Razor Sword",
+   "url": "https://gamebanana.com/mods/751178",
+   "category": "Textures and Models",
+   "handle": "ColonelBirdstrong",
+   "added": "2026-12-05",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751184,
+   "name": "Hero's Shield",
+   "url": "https://gamebanana.com/mods/751184",
+   "category": "Textures and Models",
+   "handle": "ColonelBirdstrong",
+   "added": "2026-12-05",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751190,
+   "name": "1998 - Total Item Overhaul",
+   "url": "https://gamebanana.com/mods/751190",
+   "category": "Overhaul",
+   "handle": "HugAMuffin",
+   "added": "2026-12-05",
+   "updated": "2026-12-12",
+   "touches": [
+    "model-tex",
+    "pouch-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 751317,
+   "name": "Adult Link's friendlier face",
+   "url": "https://gamebanana.com/mods/751317",
+   "category": "Textures and Models",
+   "handle": "Interactiart",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751542,
+   "name": "NPC Spawner / Custom NPCs",
+   "url": "https://gamebanana.com/mods/751542",
+   "category": "Data and Parameters",
+   "handle": "merydiano",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [
+    "ainb-logic",
+    "bgyml-params",
+    "event-flow"
+   ],
+   "classification": "HIGH",
+   "buildIds": [],
+   "inspected": true,
+   "note": "NPC spawner changing actor parameter, AI-logic and event-flow files."
+  },
+  {
+   "id": 751654,
+   "name": "HD Luster for Swords",
+   "url": "https://gamebanana.com/mods/751654",
+   "category": "Textures and Models",
+   "handle": "TriforceVenom",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751658,
+   "name": "Play as Finn",
+   "url": "https://gamebanana.com/mods/751658",
+   "category": "Textures and Models",
+   "handle": "TriforceVenom",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 751660,
+   "name": "Increased sword combat speed",
+   "url": "https://gamebanana.com/mods/751660",
+   "category": "Overhaul",
+   "handle": "TriforceVenom",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "touches": [
+    "audio"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 752080,
+   "name": "Longer day/night cycle",
+   "url": "https://gamebanana.com/mods/752080",
+   "category": "Gameplay",
+   "handle": "chilichocolate",
+   "added": "2026-12-06",
+   "updated": "2026-12-16",
+   "touches": [
+    "exefs-ips"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 752215,
+   "name": "The Milk Door",
+   "url": "https://gamebanana.com/mods/752215",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-06",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752224,
+   "name": "Heroes of Time - Online Co-op & Split Screen",
+   "url": "https://gamebanana.com/mods/752224",
+   "category": "Other/Misc",
+   "handle": "Hotoni",
+   "added": "2026-12-06",
+   "updated": "2026-12-16",
+   "touches": [
+    "external-tool"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 752236,
+   "name": "Play as CJ Johnson (GTA San Andreas)",
+   "url": "https://gamebanana.com/mods/752236",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-12-06",
+   "updated": "2026-12-06",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752256,
+   "name": "No Golden Webs",
+   "url": "https://gamebanana.com/mods/752256",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-06",
+   "updated": "2026-12-06",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752315,
+   "name": "Hole Hunters - Hidden Holes",
+   "url": "https://gamebanana.com/mods/752315",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-06",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752351,
+   "name": "ALTTP Fighter's Shield",
+   "url": "https://gamebanana.com/mods/752351",
+   "category": "Textures and Models",
+   "handle": "ramenoodlz",
+   "added": "2026-12-06",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752691,
+   "name": "Free Dive",
+   "url": "https://gamebanana.com/mods/752691",
+   "category": "Gameplay",
+   "handle": "EdgemasterFR",
+   "added": "2026-12-07",
+   "updated": "2026-12-12",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 752762,
+   "name": "Classic Gold Skulltula Audio",
+   "url": "https://gamebanana.com/mods/752762",
+   "category": "Audio",
+   "handle": "LeCrispy",
+   "added": "2026-12-07",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752808,
+   "name": "Red Biggoron's Sword",
+   "url": "https://gamebanana.com/mods/752808",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-07",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752827,
+   "name": "Item Wheel & C-button Items",
+   "url": "https://gamebanana.com/mods/752827",
+   "category": "Gameplay",
+   "handle": "PossibleYam",
+   "added": "2026-12-07",
+   "updated": "2026-12-13",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "model-tex",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 752837,
+   "name": "Sephiroth Masamune",
+   "url": "https://gamebanana.com/mods/752837",
+   "category": "Textures and Models",
+   "handle": "TriforceVenom",
+   "added": "2026-12-07",
+   "updated": "2026-12-07",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 752905,
+   "name": "Sages' Blessing - Medallion Powers for Link",
+   "url": "https://gamebanana.com/mods/752905",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-08",
+   "updated": "2026-12-14",
+   "touches": [
+    "actor-pack",
+    "byml",
+    "event-flow",
+    "gamedata-list",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 753111,
+   "name": "Black and Gold Hero's Gear",
+   "url": "https://gamebanana.com/mods/753111",
+   "category": "Textures and Models",
+   "handle": "Aster",
+   "added": "2026-12-08",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 753116,
+   "name": "Weather and Time",
+   "url": "https://gamebanana.com/mods/753116",
+   "category": "UI",
+   "handle": "chilichocolate",
+   "added": "2026-12-08",
+   "updated": "2026-12-16",
+   "touches": [
+    "exefs-ips",
+    "exefs-subsdk/main"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 753326,
+   "name": "Christmas hats",
+   "url": "https://gamebanana.com/mods/753326",
+   "category": "Textures and Models",
+   "handle": "TriforceVenom",
+   "added": "2026-12-08",
+   "updated": "2026-12-08",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 753343,
+   "name": "Cow Print Malon",
+   "url": "https://gamebanana.com/mods/753343",
+   "category": "Textures and Models",
+   "handle": "Adverrr",
+   "added": "2026-12-08",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 753490,
+   "name": "Raise BGM Volume",
+   "url": "https://gamebanana.com/mods/753490",
+   "category": "Audio",
+   "handle": "Resoami",
+   "added": "2026-12-09",
+   "updated": "2026-12-09",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 753969,
+   "name": "Hugga's Classicish Dialogue Edits",
+   "url": "https://gamebanana.com/mods/753969",
+   "category": "Overhaul",
+   "handle": "HugAMuffin",
+   "added": "2026-12-10",
+   "updated": "2026-12-12",
+   "touches": [
+    "text-archives"
+   ],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 753970,
+   "name": "Play as Shrek (Epona is Donkey)",
+   "url": "https://gamebanana.com/mods/753970",
+   "category": "Textures and Models",
+   "handle": "TheTechGame",
+   "added": "2026-12-10",
+   "updated": "2026-12-10",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 754474,
+   "name": "Ganondorf Yellow Eyes N64 Restoration",
+   "url": "https://gamebanana.com/mods/754474",
+   "category": "Textures and Models",
+   "handle": "Zelding37",
+   "added": "2026-12-10",
+   "updated": "2026-12-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 754575,
+   "name": "Unawakened Master Sword",
+   "url": "https://gamebanana.com/mods/754575",
+   "category": "Textures and Models",
+   "handle": "Kadelicious",
+   "added": "2026-12-11",
+   "updated": "2026-12-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 754900,
+   "name": "Don't Bug Me",
+   "url": "https://gamebanana.com/mods/754900",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-11",
+   "updated": "2026-12-11",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 755300,
+   "name": "1998 - Mario Easter Egg Restoration",
+   "url": "https://gamebanana.com/mods/755300",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-12",
+   "updated": "2026-12-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 755415,
+   "name": "Michonne's Katana",
+   "url": "https://gamebanana.com/mods/755415",
+   "category": "Textures and Models",
+   "handle": "enzonahuy",
+   "added": "2026-12-12",
+   "updated": "2026-12-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 755772,
+   "name": "Young Epona Saddle and Riding v1.1.0",
+   "url": "https://gamebanana.com/mods/755772",
+   "category": "Gameplay",
+   "handle": "a_cow_says",
+   "added": "2026-12-12",
+   "updated": "2026-12-12",
+   "touches": [
+    "actor-pack",
+    "bgyml-params",
+    "model-tex",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 755930,
+   "name": "Dark Future",
+   "url": "https://gamebanana.com/mods/755930",
+   "category": "Gameplay",
+   "handle": "Blubbi",
+   "added": "2026-12-12",
+   "updated": "2026-12-12",
+   "touches": [
+    "actor-pack",
+    "bgyml-params",
+    "byml",
+    "model-tex",
+    "pouch-table",
+    "rsdb/size-table"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 755973,
+   "name": "Playable Revali",
+   "url": "https://gamebanana.com/mods/755973",
+   "category": "Textures and Models",
+   "handle": "EdgemasterFR",
+   "added": "2026-12-12",
+   "updated": "2026-12-12",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 756053,
+   "name": "Armed Kokiri - Wooden Swords",
+   "url": "https://gamebanana.com/mods/756053",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-12",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 756154,
+   "name": "jeremysolo’s Castle Town/Kakariko Bank",
+   "url": "https://gamebanana.com/mods/756154",
+   "category": "Gameplay",
+   "handle": "a_cow_says",
+   "added": "2026-12-12",
+   "updated": "2026-12-14",
+   "touches": [
+    "byml",
+    "event-flow",
+    "exefs-ips",
+    "exefs-subsdk/main",
+    "gamedata-list",
+    "rsdb/size-table",
+    "text-archives"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 756222,
+   "name": "No Hit Flash (No Flash on Sword Hits)",
+   "url": "https://gamebanana.com/mods/756222",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-13",
+   "updated": "2026-12-15",
+   "touches": [
+    "byml"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 756525,
+   "name": "Mr. No Fairy",
+   "url": "https://gamebanana.com/mods/756525",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-13",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 756953,
+   "name": "1998 - Hookshot Targets",
+   "url": "https://gamebanana.com/mods/756953",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-14",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 756984,
+   "name": "Odachi for Biggoron Sword",
+   "url": "https://gamebanana.com/mods/756984",
+   "category": "Textures and Models",
+   "handle": "enzonahuy",
+   "added": "2026-12-14",
+   "updated": "2026-12-14",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757204,
+   "name": "Water Temple - No Glow.",
+   "url": "https://gamebanana.com/mods/757204",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-14",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757324,
+   "name": "Underwater Sword",
+   "url": "https://gamebanana.com/mods/757324",
+   "category": "Gameplay",
+   "handle": "kuledawg",
+   "added": "2026-12-14",
+   "updated": "2026-12-14",
+   "touches": [
+    "exefs-ips"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [
+    "E0F3CCFA (1.1.1)"
+   ],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 757375,
+   "name": "Boots Restoration",
+   "url": "https://gamebanana.com/mods/757375",
+   "category": "Textures and Models",
+   "handle": "De_Jonas",
+   "added": "2026-12-15",
+   "updated": "2026-12-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757382,
+   "name": "Stamina Mod",
+   "url": "https://gamebanana.com/mods/757382",
+   "category": "Gameplay",
+   "handle": "Brandt1522",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 757634,
+   "name": "1998 - Magic Bean Plants",
+   "url": "https://gamebanana.com/mods/757634",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-15",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757874,
+   "name": "Realistic Hits (Blood FX)",
+   "url": "https://gamebanana.com/mods/757874",
+   "category": "Gameplay",
+   "handle": "TheTechGame",
+   "added": "2026-12-15",
+   "updated": "2026-12-15",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757906,
+   "name": "Such a cute Chinese font",
+   "url": "https://gamebanana.com/mods/757906",
+   "category": "Audio",
+   "handle": "vickyyang1982",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 757951,
+   "name": "Legacy Glitches 1.0 (HSS, ISG, HSL)",
+   "url": "https://gamebanana.com/mods/757951",
+   "category": "Data and Parameters",
+   "handle": "HeyLayz",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [
+    "exefs-pchtxt"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 757960,
+   "name": "Swap Ice-Arrows and Iron Boots",
+   "url": "https://gamebanana.com/mods/757960",
+   "category": "Gameplay",
+   "handle": "RoeeDX",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 757974,
+   "name": "1998 - Great Fairy",
+   "url": "https://gamebanana.com/mods/757974",
+   "category": "Textures and Models",
+   "handle": "HugAMuffin",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  },
+  {
+   "id": 758150,
+   "name": "N64 Dive",
+   "url": "https://gamebanana.com/mods/758150",
+   "category": "Gameplay",
+   "handle": "CrisDomo",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [
+    "exefs-pchtxt",
+    "external-tool"
+   ],
+   "classification": "MEDIUM",
+   "buildIds": [],
+   "inspected": true,
+   "note": ""
+  },
+  {
+   "id": 758153,
+   "name": "Fierce Deity Link/Child Deity + Swords + Epona",
+   "url": "https://gamebanana.com/mods/758153",
+   "category": "Overhaul",
+   "handle": "diegolix29",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "touches": [],
+   "classification": "LOW",
+   "buildIds": [],
+   "inspected": false,
+   "note": ""
+  }
+ ],
+ "nameLeads": [
+  {
+   "hash": "0x0187aaa2",
+   "candidateName": "PlayerStatus.IsActiveGlassTruth",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0x0b570ab2",
+   "candidateName": "Sequence_ReservedNextStartPosName",
+   "type": "String64",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0x1662143e",
+   "candidateName": "Sequence_ReservedNextCancelSleepRot",
+   "type": "Vector3",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0x2fd0bc6c",
+   "candidateName": "IsGameOverTrig",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0x52046b85",
+   "candidateName": "Sequence_ReservedNextPosition",
+   "type": "Vector3",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0x706d2e88",
+   "candidateName": "ShadowTemple_RoomB3FB4FJ_Departure",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xa14867ac",
+   "candidateName": "Sequence_IsAlternative_KakarikoAdult",
+   "type": "BoolExp",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xa242ccc2",
+   "candidateName": "Sequence_ReservedBootEventName",
+   "type": "String64",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xc7efcd7a",
+   "candidateName": "Goto_HyruleCastle_IsAfter_Step03_02_Exp",
+   "type": "BoolExp",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xee27bf71",
+   "candidateName": "Sequence_ReservedNextBanc",
+   "type": "String64",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xef2b60c2",
+   "candidateName": "Sequence_IsLoadingBanc",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743877,
+    743269
+   ]
+  },
+  {
+   "hash": "0xf5deef0a",
+   "candidateName": "System_IsSaveLoading",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  },
+  {
+   "hash": "0xf96989b6",
+   "candidateName": "Sequence_IsEventBancChangePause",
+   "type": "Bool",
+   "confidence": "confirmed-by-reproduction",
+   "evidence": "Name appears in a mod's scripts or docs; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type agrees; our table has no name for the hash.",
+   "modIds": [
+    743269
+   ]
+  }
+ ],
+ "offsets": [
+  {
+   "what": "GameDataMgr holder slot",
+   "mainOffset": "0x4C7E180",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Used as save-table base by mods 747391 and 743877."
+  },
+  {
+   "what": "Record table layout from cheat GUI config: array ptr +0x18, table ptr +0x20, capacity +0x2C, stride 24, value +0x16; second table array +0x258, table +0x260, capacity +0x26C, stride 56, value +0x1C",
+   "mainOffset": "0x4C7E180",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 747391 config."
+  },
+  {
+   "what": "Second save-data object: array +0xD8, table +0xE0, capacity +0xEC, stride 40, value +0x1C",
+   "mainOffset": "0x4E842A8",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 747391 config top-level save_data."
+  },
+  {
+   "what": "Player health record vtable; current hp at record+0, max hp at +16, quarter hearts",
+   "mainOffset": "0x4B63438",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 747391 reports a live watchpoint session."
+  },
+  {
+   "what": "Player global pointer (Link actor at obj+0x480)",
+   "mainOffset": "0x4E371D0",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "guess",
+   "evidence": "Mod 747391 moon-jump resolver."
+  },
+  {
+   "what": "Physics world pointer chain base (pose pages 42 x 0xC0, rigid-body chunks 64 x 0x80)",
+   "mainOffset": "0x4C7DF00",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "guess",
+   "evidence": "Mod 747391 moon-jump resolver."
+  },
+  {
+   "what": "GameData bool getter (mgr, out, hash)",
+   "mainOffset": "0x20D9C0",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 743877 research notes."
+  },
+  {
+   "what": "Pouch count by name / capacity of current pouch / add",
+   "mainOffset": "0x5963E0 / 0x595CF0 / 0x110D570",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 743877 research notes."
+  },
+  {
+   "what": "Event request / make-event-arg",
+   "mainOffset": "0xD7A820 / 0xD79F10",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 743877 notes: warp builds an event named Dm_SY_BancChangeGo with args NextBanc, NextStartPos, BootEventName, IsCheckAir."
+  },
+  {
+   "what": "Pouch manager slot",
+   "mainOffset": "0x4E78E28",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "likely",
+   "evidence": "Mod 743877 notes."
+  },
+  {
+   "what": "IPS offsets are NSO offsets + 0x100; pchtxt uses offset_shift 0x100",
+   "mainOffset": "n/a",
+   "buildId": "E0F3CCFA (1.1.1)",
+   "confidence": "confirmed",
+   "evidence": "Mods 743877 and 737882."
+  }
+ ],
+ "crossReferences": [
+  {
+   "name": "KeroJester/HookshotMods",
+   "kind": "repo",
+   "licence": "GPL-3.0 (per mod 743877 notes)",
+   "why": "Teleport destination table and NX2 patches."
+  },
+  {
+   "name": "Kabosune/oot-remake-modding",
+   "kind": "repo",
+   "licence": "MIT",
+   "why": "byml/zs/sarc utilities reused by mod 743269."
+  },
+  {
+   "name": "AbyssDragonModding/Goggles-of-Truth, ootrando/ootrr, Mozencaz/OotrR",
+   "kind": "repo",
+   "licence": "see repos",
+   "why": "Randomizer logic and placement."
+  },
+  {
+   "name": "shadowninja108/exlaunch",
+   "kind": "repo",
+   "licence": "see repo",
+   "why": "Switch module injection framework linked by mods."
+  },
+  {
+   "name": "pixel-sage-mods (hyrule-magic, armory, masquerade, hud-of-time, always-on-rupee-counter)",
+   "kind": "repo",
+   "licence": "see repos",
+   "why": "Source for IPS/module mods."
+  },
+  {
+   "name": "sonofsilvanus/OoTNS2-Classic-Item-Slots; afiaka87/oots2-release; ClaudioSchmidt/oot-immersive-camera; pophip8/easy-fishing-oot-switch2; hiKareeem/Clawshot",
+   "kind": "repo",
+   "licence": "see repos",
+   "why": "Source for IPS/module, camera, fishing and tool mods."
+  }
+ ]
+}
