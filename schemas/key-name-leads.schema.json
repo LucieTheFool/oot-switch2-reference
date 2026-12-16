@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "key-name-leads",
+  "description": "Name candidates for keys we have not named, from Murmur3 hash matches against another project's name list.",
+  "type": "object",
+  "required": ["gameVersion", "source", "method", "stats", "leads"],
+  "properties": {
+    "gameVersion": {"type": "string"},
+    "source": {"type": "string"},
+    "method": {"type": "string"},
+    "stats": {"type": "object"},
+    "gapFamilies": {"type": "array"},
+    "ourNamedFamilies": {"type": "array"},
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "referenceFile", "candidateName", "confidence", "evidence"],
+        "properties": {
+          "hash": {"type": "string"},
+          "referenceFile": {"type": "string"},
+          "candidateName": {"type": "string"},
+          "type": {"type": "string"},
+          "ourType": {"type": ["string", "null"]},
+          "confidence": {"enum": ["likely", "guess"]},
+          "evidence": {"type": "string"}
+        }
+      }
+    }
+  }
+}
