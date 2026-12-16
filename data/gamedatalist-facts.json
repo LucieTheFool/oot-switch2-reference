@@ -1,0 +1,405 @@
+{
+  "doc": "docs/gamedatalist-facts.md",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "fileVersion": "1.1.1",
+  "source": "GameData/GameDataList.Product.110.byml.zs",
+  "bymlVersion": 7,
+  "bymlByteOrder": "big-endian",
+  "total": 26654,
+  "keys32": 14997,
+  "keys64": 11657,
+  "duplicateHashes32": 0,
+  "typeCounts": {
+    "Binary": 11,
+    "BinaryArray": 2,
+    "Bool": 11292,
+    "Bool64bitKey": 11657,
+    "BoolArray": 13,
+    "BoolExp": 884,
+    "Enum": 130,
+    "EnumArray": 14,
+    "Float": 89,
+    "FloatArray": 4,
+    "Int": 1259,
+    "Int64": 33,
+    "Int64Array": 4,
+    "IntArray": 156,
+    "String16": 1,
+    "String32": 2,
+    "String64": 54,
+    "String64Array": 5,
+    "Struct": 874,
+    "UInt": 97,
+    "UInt64": 6,
+    "UInt64Array": 4,
+    "UIntArray": 33,
+    "Vector3": 26,
+    "WString16": 2,
+    "WString16Array": 2
+  },
+  "perType": {
+    "Binary": {
+      "resetTypes": {
+        "0": 1,
+        "8": 10
+      },
+      "saveFiles": {
+        "2": 1,
+        "0": 3,
+        "1": 6,
+        "-1": 1
+      }
+    },
+    "BinaryArray": {
+      "resetTypes": {
+        "8": 2
+      },
+      "saveFiles": {
+        "0": 2
+      }
+    },
+    "Bool": {
+      "resetTypes": {
+        "8": 9784,
+        "32": 39,
+        "0": 72,
+        "1": 174,
+        "9": 473,
+        "16": 1,
+        "24": 342,
+        "264": 53,
+        "40": 2,
+        "2": 1,
+        "11": 18,
+        "288": 102,
+        "25": 101,
+        "10": 7,
+        "33": 114,
+        "4": 9
+      },
+      "saveFiles": {
+        "0": 10212,
+        "-1": 1037,
+        "1": 14,
+        "2": 27,
+        "3": 2
+      }
+    },
+    "Bool64bitKey": {
+      "resetTypes": {
+        "24": 6727,
+        "88": 2444,
+        "280": 1911,
+        "25": 575
+      },
+      "saveFiles": {
+        "0": 11657
+      }
+    },
+    "BoolArray": {
+      "resetTypes": {
+        "8": 9,
+        "9": 1,
+        "1": 3
+      },
+      "saveFiles": {
+        "-1": 7,
+        "0": 6
+      }
+    },
+    "BoolExp": {
+      "resetTypes": {
+        "0": 480,
+        "8": 404
+      },
+      "saveFiles": {
+        "-1": 884
+      }
+    },
+    "Enum": {
+      "resetTypes": {
+        "8": 96,
+        "1": 1,
+        "9": 20,
+        "4": 8,
+        "0": 5
+      },
+      "saveFiles": {
+        "-1": 21,
+        "0": 101,
+        "1": 8
+      }
+    },
+    "EnumArray": {
+      "resetTypes": {
+        "8": 14
+      },
+      "saveFiles": {
+        "0": 14
+      }
+    },
+    "Float": {
+      "resetTypes": {
+        "0": 1,
+        "8": 37,
+        "32": 50,
+        "9": 1
+      },
+      "saveFiles": {
+        "2": 1,
+        "-1": 12,
+        "0": 76
+      }
+    },
+    "FloatArray": {
+      "resetTypes": {
+        "8": 4
+      },
+      "saveFiles": {
+        "0": 3,
+        "-1": 1
+      }
+    },
+    "Int": {
+      "resetTypes": {
+        "8": 837,
+        "0": 17,
+        "24": 134,
+        "32": 118,
+        "160": 16,
+        "33": 11,
+        "1": 4,
+        "9": 17,
+        "11": 1,
+        "2": 104
+      },
+      "saveFiles": {
+        "0": 1144,
+        "2": 12,
+        "-1": 95,
+        "1": 8
+      }
+    },
+    "Int64": {
+      "resetTypes": {
+        "0": 5,
+        "8": 28
+      },
+      "saveFiles": {
+        "1": 5,
+        "0": 28
+      }
+    },
+    "Int64Array": {
+      "resetTypes": {
+        "0": 4
+      },
+      "saveFiles": {
+        "1": 4
+      }
+    },
+    "IntArray": {
+      "resetTypes": {
+        "8": 25,
+        "32": 130,
+        "0": 1
+      },
+      "saveFiles": {
+        "0": 155,
+        "1": 1
+      }
+    },
+    "String16": {
+      "resetTypes": {
+        "0": 1
+      },
+      "saveFiles": {
+        "-1": 1
+      }
+    },
+    "String32": {
+      "resetTypes": {
+        "8": 2
+      },
+      "saveFiles": {
+        "0": 1,
+        "-1": 1
+      }
+    },
+    "String64": {
+      "resetTypes": {
+        "0": 7,
+        "8": 46,
+        "9": 1
+      },
+      "saveFiles": {
+        "2": 2,
+        "0": 30,
+        "-1": 22
+      }
+    },
+    "String64Array": {
+      "resetTypes": {
+        "0": 1,
+        "8": 4
+      },
+      "saveFiles": {
+        "2": 1,
+        "0": 3,
+        "-1": 1
+      }
+    },
+    "Struct": {
+      "resetTypes": {
+        "0": 874
+      },
+      "saveFiles": {
+        "-1": 874
+      }
+    },
+    "UInt": {
+      "resetTypes": {
+        "8": 89,
+        "0": 1,
+        "9": 7
+      },
+      "saveFiles": {
+        "0": 87,
+        "2": 1,
+        "-1": 9
+      }
+    },
+    "UInt64": {
+      "resetTypes": {
+        "9": 1,
+        "8": 5
+      },
+      "saveFiles": {
+        "-1": 1,
+        "0": 5
+      }
+    },
+    "UInt64Array": {
+      "resetTypes": {
+        "8": 4
+      },
+      "saveFiles": {
+        "0": 4
+      }
+    },
+    "UIntArray": {
+      "resetTypes": {
+        "8": 33
+      },
+      "saveFiles": {
+        "0": 33
+      }
+    },
+    "Vector3": {
+      "resetTypes": {
+        "0": 4,
+        "8": 17,
+        "9": 4,
+        "1": 1
+      },
+      "saveFiles": {
+        "2": 1,
+        "-1": 9,
+        "0": 16
+      }
+    },
+    "WString16": {
+      "resetTypes": {
+        "8": 2
+      },
+      "saveFiles": {
+        "-1": 2
+      }
+    },
+    "WString16Array": {
+      "resetTypes": {
+        "8": 2
+      },
+      "saveFiles": {
+        "0": 2
+      }
+    }
+  },
+  "resetTypeTotals": {
+    "0": 1474,
+    "1": 183,
+    "2": 105,
+    "4": 17,
+    "8": 11454,
+    "9": 525,
+    "10": 7,
+    "11": 19,
+    "16": 1,
+    "24": 7203,
+    "25": 676,
+    "32": 337,
+    "33": 125,
+    "40": 2,
+    "88": 2444,
+    "160": 16,
+    "264": 53,
+    "280": 1911,
+    "288": 102
+  },
+  "saveFileTotals": {
+    "-1": 2978,
+    "0": 23582,
+    "1": 46,
+    "2": 46,
+    "3": 2
+  },
+  "metaData": {
+    "formatVersion": 1,
+    "saveDirectory": [
+      "slot_%02d/progress.sav",
+      "option.sav",
+      "slot_%02d/caption.sav",
+      "account.sav"
+    ],
+    "saveDataSize": [
+      703884,
+      44660,
+      42356,
+      320
+    ],
+    "saveDataOffsetPos": [
+      95704,
+      672,
+      672,
+      320
+    ],
+    "allDataSaveSize": 842876,
+    "allDataSaveOffset": 106216,
+    "saveTypeHash": [
+      "0xA3DB7114",
+      "0xA60BA395",
+      "0x26F3523B",
+      "0xBE9F04BD"
+    ]
+  },
+  "comparison": {
+    "referenceEntries": 967,
+    "referenceDistinctHashes": 966,
+    "referenceHashesInFile": 966,
+    "referenceHashesMissingFromFile": 0,
+    "fileKeys32NotInReference": 14031,
+    "typeDiffs": 0,
+    "defaultDiffs": 0,
+    "resetDiffs": 0,
+    "saveFileDiffs": 0,
+    "referenceTypeUnknownNowKnown": 11,
+    "referenceSaveFileUnknownNowKnown": 86,
+    "keys64InReference": 122,
+    "keys64InReferenceAlsoInFile": 122,
+    "keys64NotInReference": 11535,
+    "referenceNamesHashVerified": 881,
+    "referenceNameHashMismatches": 0,
+    "namesRecoveredForKeysNotInReference": 3998
+  },
+  "fileCarriesKeyNames": false
+}

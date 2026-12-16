@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Facts about the game's own GameData key list (summary counts only, no per-key table)",
+  "type": "object",
+  "required": [
+    "doc",
+    "buildId",
+    "fileVersion",
+    "source",
+    "bymlVersion",
+    "bymlByteOrder",
+    "total",
+    "keys32",
+    "keys64",
+    "duplicateHashes32",
+    "typeCounts",
+    "perType",
+    "resetTypeTotals",
+    "saveFileTotals",
+    "metaData",
+    "comparison",
+    "fileCarriesKeyNames"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "fileVersion": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "bymlVersion": {
+      "type": "integer"
+    },
+    "bymlByteOrder": {
+      "type": "string",
+      "enum": [
+        "big-endian",
+        "little-endian"
+      ]
+    },
+    "total": {
+      "type": "integer"
+    },
+    "keys32": {
+      "type": "integer"
+    },
+    "keys64": {
+      "type": "integer"
+    },
+    "duplicateHashes32": {
+      "type": "integer"
+    },
+    "typeCounts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "perType": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "resetTypes",
+          "saveFiles"
+        ],
+        "properties": {
+          "resetTypes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "saveFiles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "resetTypeTotals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "saveFileTotals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "metaData": {
+      "type": "object",
+      "required": [
+        "formatVersion",
+        "saveDirectory",
+        "saveDataSize",
+        "saveDataOffsetPos",
+        "allDataSaveSize",
+        "allDataSaveOffset",
+        "saveTypeHash"
+      ],
+      "properties": {
+        "formatVersion": {
+          "type": "integer"
+        },
+        "saveDirectory": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "saveDataSize": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "saveDataOffsetPos": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "allDataSaveSize": {
+          "type": "integer"
+        },
+        "allDataSaveOffset": {
+          "type": "integer"
+        },
+        "saveTypeHash": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "referenceEntries",
+        "referenceDistinctHashes",
+        "referenceHashesInFile",
+        "referenceHashesMissingFromFile",
+        "fileKeys32NotInReference",
+        "typeDiffs",
+        "defaultDiffs",
+        "resetDiffs",
+        "saveFileDiffs",
+        "referenceTypeUnknownNowKnown",
+        "referenceSaveFileUnknownNowKnown",
+        "keys64InReference",
+        "keys64InReferenceAlsoInFile",
+        "keys64NotInReference",
+        "referenceNamesHashVerified",
+        "referenceNameHashMismatches",
+        "namesRecoveredForKeysNotInReference"
+      ],
+      "properties": {
+        "referenceEntries": {
+          "type": "integer"
+        },
+        "referenceDistinctHashes": {
+          "type": "integer"
+        },
+        "referenceHashesInFile": {
+          "type": "integer"
+        },
+        "referenceHashesMissingFromFile": {
+          "type": "integer"
+        },
+        "fileKeys32NotInReference": {
+          "type": "integer"
+        },
+        "typeDiffs": {
+          "type": "integer"
+        },
+        "defaultDiffs": {
+          "type": "integer"
+        },
+        "resetDiffs": {
+          "type": "integer"
+        },
+        "saveFileDiffs": {
+          "type": "integer"
+        },
+        "referenceTypeUnknownNowKnown": {
+          "type": "integer"
+        },
+        "referenceSaveFileUnknownNowKnown": {
+          "type": "integer"
+        },
+        "keys64InReference": {
+          "type": "integer"
+        },
+        "keys64InReferenceAlsoInFile": {
+          "type": "integer"
+        },
+        "keys64NotInReference": {
+          "type": "integer"
+        },
+        "referenceNamesHashVerified": {
+          "type": "integer"
+        },
+        "referenceNameHashMismatches": {
+          "type": "integer"
+        },
+        "namesRecoveredForKeysNotInReference": {
+          "type": "integer"
+        }
+      }
+    },
+    "fileCarriesKeyNames": {
+      "type": "boolean"
+    }
+  }
+}
