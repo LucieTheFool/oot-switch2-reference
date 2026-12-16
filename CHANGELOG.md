@@ -4,6 +4,10 @@ Dated entries, newest first. Every entry applies to game version 1.1.1 (Switch 2
 unless stated. Format: what changed in the facts, not in the tooling, unless marked *(tooling)*.
 Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning)).
 
+## 2026-12-16
+
+- Save-editor coverage: compared three pinned catalogs with the reference and indexed 11,890 u32 and 4,872 u64 IDs not in the structured key lists. Recorded 66 editor leads on existing keys without promoting them to confirmed.
+
 ## 2026-12-12
 
 - Keys: `IsAfterSell_Mask_Bunny` (0x7D3ACD77) — new "Masks" category; Bunny Hood sold flag from game-file name + 2026-11-23 save evidence.

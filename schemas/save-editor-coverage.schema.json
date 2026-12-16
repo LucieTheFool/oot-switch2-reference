@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "save-editor-coverage",
+  "description": "Per-editor save field facts and hash coverage relative to a pinned reference revision.",
+  "type": "object",
+  "required": ["gameVersion", "comparisonBase", "referenceCounts", "distinctMissingCounts", "editors", "keyLeads", "crossEditorTypeNotes"],
+  "properties": {
+    "gameVersion": {"type": "string"},
+    "comparisonBase": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "referenceCounts": {"type": "object", "required": ["u32", "u64"], "additionalProperties": {"type": "integer"}},
+    "distinctMissingCounts": {"type": "object", "required": ["u32", "u64"], "additionalProperties": {"type": "integer"}},
+    "keyLeads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "referenceFile", "kind", "sources", "confidence", "evidence"],
+        "properties": {
+          "hash": {"type": "string"},
+          "referenceFile": {"type": "string"},
+          "kind": {"enum": ["name", "meaning"]},
+          "candidateName": {"type": "string"},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"enum": ["likely", "guess"]},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "crossEditorTypeNotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "reportedTypes", "confidence", "evidence"],
+        "properties": {
+          "hash": {"type": "string"},
+          "reportedTypes": {"type": "object", "additionalProperties": {"type": "string"}},
+          "confidence": {"enum": ["likely", "guess"]},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "editors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository", "commit", "license", "excludedNonSave", "counts", "matched", "missing", "referenceConflicts"],
+        "properties": {
+          "repository": {"type": "string", "format": "uri"},
+          "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "license": {"type": ["string", "null"]},
+          "excludedNonSave": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "counts": {
+            "type": "object",
+            "required": ["editorFields", "matched", "missingFromReference", "referenceFieldsAbsentFromEditor", "matchedByWidth", "missingByScope", "missing64Bit", "unverifiedNames"],
+            "properties": {
+              "editorFields": {"type": "integer"},
+              "matched": {"type": "integer"},
+              "missingFromReference": {"type": "integer"},
+              "referenceFieldsAbsentFromEditor": {"type": "integer"},
+              "matchedByWidth": {"type": "object", "required": ["u32", "u64"], "additionalProperties": {"type": "integer"}},
+              "missingByScope": {"type": "object", "additionalProperties": {"type": "integer"}},
+              "missing64Bit": {"type": "integer"},
+              "unverifiedNames": {"type": "integer"}
+            }
+          },
+          "matched": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hash", "name", "type", "file", "confidence", "evidence", "editorMeaning", "referenceFiles"],
+              "properties": {
+                "hash": {"type": "string", "pattern": "^0x([0-9A-F]{8}|[0-9A-F]{16})$"},
+                "name": {"type": ["string", "null"]},
+                "type": {"type": ["string", "null"]},
+                "file": {"enum": ["progress.sav", "caption.sav", "option.sav", "account.sav", null]},
+                "confidence": {"enum": ["likely", "guess"]},
+                "evidence": {"type": "string"},
+                "editorMeaning": {"type": ["string", "null"]},
+                "referenceFiles": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hash", "name", "type", "file", "confidence", "evidence", "editorMeaning"],
+              "properties": {
+                "hash": {"type": "string", "pattern": "^0x([0-9A-F]{8}|[0-9A-F]{16})$"},
+                "name": {"type": ["string", "null"]},
+                "type": {"type": ["string", "null"]},
+                "file": {"enum": ["progress.sav", "caption.sav", "option.sav", "account.sav", null]},
+                "confidence": {"enum": ["likely", "guess"]},
+                "evidence": {"type": "string"},
+                "editorMeaning": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "referenceConflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hash", "confidence", "evidence"],
+              "properties": {
+                "hash": {"type": "string"},
+                "confidence": {"enum": ["likely", "guess"]},
+                "evidence": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

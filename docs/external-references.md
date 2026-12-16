@@ -88,7 +88,7 @@ Public projects and tools that have researched the Ocarina of Time Switch 2 rema
 **Repository:** https://github.com/ZhaowTao/oot-sw2-save  
 **Focus:** Command-line save editor; read and write save fields by name
 
-**Cross-validation value:** These implementations may document fields we haven't mapped yet (especially option.sav settings, account.sav bools, caption.sav metadata)
+See the [pinned save-editor comparison](save-editor-coverage.md) and its [per-field data](../data/save-editor-coverage.json) for names, hashes, type and default checks, and the option/account/caption findings.
 
 ## Trackers
 

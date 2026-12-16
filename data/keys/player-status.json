@@ -1,6 +1,7 @@
 [
   {
     "hash": "0x12D63A97",
+    "editorLead": {"kind": "meaning", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The editor uses 240 raw units for single magic and 480 for double magic. Double magic still needs a reference save diff."},
     "name": "PlayerStatus.MPMax",
     "category": "Player status",
     "type": "Int",

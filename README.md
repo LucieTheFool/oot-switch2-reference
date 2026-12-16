@@ -32,6 +32,7 @@ recipes are specific to one project and live in
 | What each check needs (region, age, items, songs; tricks off), the region graph and warp songs, bean patches, quest-chain turn-ins, dungeon maps and compasses, and where the remake differs from N64 | [docs/logic.md](docs/logic.md) · [data/logic.json](data/logic.json) |
 | Day/night flags across saves, sunrise and sunset per world, lighting hours, fishing windows, the unsaved clock keys, and what is still unknown about the clock | [docs/time-of-day.md](docs/time-of-day.md) · [data/time-of-day.json](data/time-of-day.json) |
 | Every 100% item and location (hearts, Skulltulas, songs, equipment, masks, Great Fairies, bosses, side quests, Big Poes, beans, trade turn-ins) with the save key(s) that mark it done, confidence and saves check | [docs/checklist.md](docs/checklist.md) · [data/checklist.json](data/checklist.json) |
+| What public save editors know that our key lists lack, and which mappings disagree | [docs/save-editor-coverage.md](docs/save-editor-coverage.md) · [data/save-editor-coverage.json](data/save-editor-coverage.json) |
 | Public projects that researched the same format (save editors, randomizers, live-memory trackers, recompiles) and how they cross-validate our facts | [docs/external-references.md](docs/external-references.md) |
 
 Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.

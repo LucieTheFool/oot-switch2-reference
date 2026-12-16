@@ -73,6 +73,17 @@
           "type": "string"
         }
       },
+      "editorLead": {
+        "type": "object",
+        "required": ["kind", "sources", "confidence", "evidence"],
+        "properties": {
+          "kind": {"enum": ["name", "meaning"]},
+          "candidateName": {"type": "string"},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"enum": ["likely", "guess"]},
+          "evidence": {"type": "string"}
+        }
+      },
       "usedBy": {
         "type": "array",
         "items": {
