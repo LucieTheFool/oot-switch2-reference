@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameData container read/write path (static analysis, build 1.1.1)",
+  "type": "object",
+  "required": [
+    "doc",
+    "build",
+    "method",
+    "addressRule",
+    "files",
+    "container",
+    "metadata",
+    "writePath",
+    "readPath",
+    "autosave",
+    "txDirectory",
+    "integrity",
+    "functions",
+    "crossChecks",
+    "unknowns"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "addressRule": {
+      "type": "string"
+    },
+    "readmeRow": {
+      "type": "string"
+    },
+    "changelogLine": {
+      "type": "string"
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "version",
+        "buildId"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "buildId": {
+          "type": "string"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "kindName",
+          "kindHash",
+          "confidence"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "kindName": {
+            "type": "string"
+          },
+          "kindHash": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          }
+        }
+      }
+    },
+    "container": {
+      "type": "object",
+      "required": [
+        "header",
+        "sections",
+        "bool64",
+        "checksum",
+        "compression",
+        "encryption"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "bool64Definition": {
+      "type": "object"
+    },
+    "writePath": {
+      "type": "object",
+      "required": [
+        "steps",
+        "confidence"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "readPath": {
+      "type": "object",
+      "required": [
+        "steps",
+        "confidence"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "autosave": {
+      "type": "object",
+      "required": [
+        "confidence"
+      ],
+      "properties": {
+        "singleton": {
+          "type": "string"
+        },
+        "intervalSeconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "slotSelection": {
+      "type": "object"
+    },
+    "txDirectory": {
+      "type": "object",
+      "required": [
+        "finding",
+        "confidence"
+      ],
+      "properties": {
+        "finding": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "checksumCovers",
+        "loadFailsOn",
+        "ignoredOrTolerated",
+        "confidence"
+      ],
+      "properties": {
+        "checksumCovers": {
+          "type": "string"
+        },
+        "loadFailsOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ignoredOrTolerated": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveat": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ghidraAddress",
+          "mainOffset",
+          "label",
+          "role",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "ghidraAddress": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          }
+        }
+      }
+    },
+    "crossChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "against",
+          "result"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "against": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

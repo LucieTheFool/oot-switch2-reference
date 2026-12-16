@@ -1,0 +1,392 @@
+{
+  "doc": "docs/gamedata-container-path.md",
+  "build": {
+    "version": "1.1.1",
+    "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348"
+  },
+  "method": "static analysis of the maintainer's own install with Ghidra; every row is at most 'likely' until a save diff or live read confirms it. Layout facts are cross-checked against real save files and gamedatalib.",
+  "addressRule": "main offset = Ghidra address - 0x7100000000 = pack address - 0x80020000",
+  "files": [
+    {
+      "file": "progress.sav / p00.sav..",
+      "kindName": "Game",
+      "kindHash": "0xA3DB7114",
+      "confidence": "confirmed"
+    },
+    {
+      "file": "option.sav",
+      "kindName": "Option",
+      "kindHash": "0xA60BA395",
+      "confidence": "confirmed"
+    },
+    {
+      "file": "caption.sav",
+      "kindName": "Caption",
+      "kindHash": "0x26F3523B",
+      "confidence": "confirmed"
+    },
+    {
+      "file": "account.sav",
+      "kindName": "Account",
+      "kindHash": "0xBE9F04BD",
+      "confidence": "confirmed"
+    }
+  ],
+  "container": {
+    "header": [
+      {
+        "offset": "0x00",
+        "type": "u32",
+        "field": "magic 0x01020304",
+        "confidence": "confirmed",
+        "evidence": "serialiser writes it, parser compares it; all saves carry it"
+      },
+      {
+        "offset": "0x04",
+        "type": "u32",
+        "field": "version word (0x002D80EB in saves); written from the manager's FormatVersion slot, which the init parameter overrides when non-zero",
+        "confidence": "likely",
+        "evidence": "serialiser stores manager field at +0xCB0; init function 7100dff010 overwrites it from a parameter; the parser keeps the file's word in +0xCB4 and does not compare it"
+      },
+      {
+        "offset": "0x08",
+        "type": "u32",
+        "field": "data area start; per-file value SaveDataOffsetPos from the data list metadata",
+        "confidence": "likely",
+        "evidence": "serialiser reads it from the file entry (+0x54); real files match 0x28 + 8*(records+32)"
+      },
+      {
+        "offset": "0x0C",
+        "type": "0x14 bytes",
+        "field": "zero",
+        "confidence": "confirmed",
+        "evidence": "real files"
+      },
+      {
+        "offset": "0x20",
+        "type": "u64",
+        "field": "zero; parsed as the section-0 (Bool) separator {hash 0, type 0}",
+        "confidence": "likely",
+        "evidence": "parser starts its record walk at 0x20 and requires hash 0 there; serialiser clears 8 bytes at 0x20 and starts records at 0x28"
+      }
+    ],
+    "sections": "33 sections in type-id order 0..32; each ends where the next {0, id} separator begins. Section 0 has its implicit separator at 0x20 (see header). Record = {u32 hash, u32 value}. Bool: value byte inline. Other inline and offset-stored types as in docs/save-format.md.",
+    "bool64": {
+      "separator": "{0, 32}",
+      "record": "one record after the separator: {u32 kind hash of the file, u32 absolute offset of the u64 list or 0}",
+      "listWritten": "all 64-bit entries whose file index equals this file and whose set bit is on, then a u64 0; offset is 0 when the file kind has no 64-bit keys (mask at manager +0xC98)",
+      "readerRequiresAscending": true,
+      "readerNote": "the reader walks the stored list and the sorted key table together (merge join); an unsorted list can miss keys. The reader accepts a record whose kind hash equals one of the SaveTypeHash entries enabled for that file, or the special value 0x0179EC2D (applies to all file indexes; meaning unknown).",
+      "confidence": "likely",
+      "evidence": "decompiled 7100ba8100 and 7100ba5a70; layout matches 12 real files (kind hash in record, ascending list, trailing 0)"
+    },
+    "checksum": {
+      "present": false,
+      "algorithm": null,
+      "confidence": "likely",
+      "evidence": "serialiser ends by storing the byte count and a ready flag; no hash/CRC loop found in the write path or parser; no known CRC/murmur constants in either; real files have no room for one (docs/save-format.md)"
+    },
+    "compression": {
+      "present": false,
+      "confidence": "likely",
+      "evidence": "serialiser memcpy's raw values; no compressor/crypto imports referenced from the save path"
+    },
+    "encryption": {
+      "present": false,
+      "confidence": "likely",
+      "evidence": "same; real files are plain little-endian"
+    }
+  },
+  "metadata": {
+    "fields": [
+      "FormatVersion",
+      "SaveDirectory[]",
+      "SaveDataSize[]",
+      "SaveTypeHash[]",
+      "SaveDataOffsetPos[]"
+    ],
+    "fileEntryStride": "0x80 at manager +0xCC8, count at +0xCC0",
+    "fileEntryFields": [
+      {
+        "offset": "0x00",
+        "field": "path string pointer (capacity at +0x08)"
+      },
+      {
+        "offset": "0x50",
+        "field": "SaveDataSize (buffer capacity)"
+      },
+      {
+        "offset": "0x54",
+        "field": "SaveDataOffsetPos"
+      },
+      {
+        "offset": "0x58",
+        "field": "bytes produced by the last serialise"
+      },
+      {
+        "offset": "0x60",
+        "field": "serialise output buffer"
+      },
+      {
+        "offset": "0x68",
+        "field": "loaded buffer awaiting parse"
+      },
+      {
+        "offset": "0x78",
+        "field": "flags: bit0 write pending, bit1 parse pending"
+      },
+      {
+        "offset": "0x79",
+        "field": "serialised-ready byte"
+      },
+      {
+        "offset": "0x7A",
+        "field": "last parse result (magic ok)"
+      }
+    ],
+    "confidence": "likely",
+    "evidence": "decompiled 7100c9f5e0, 7100ba8100, 7100ba26c0, 7100b99980"
+  },
+  "bool64Definition": {
+    "fields": [
+      "Hash (u64)",
+      "ResetTypeValue (u32)",
+      "SaveFileIndex (s32, file selector 0..)",
+      "ExtraByte"
+    ],
+    "runtimeStride": "0x10 per entry (u64 hash, u32 reset mask, byte file index at +0xD, byte flags at +0xE with bit1 = set)",
+    "tableCap": "0x400 entries per file index group",
+    "confidence": "likely",
+    "evidence": "decompiled 71005ae6b0"
+  },
+  "writePath": {
+    "steps": [
+      "an AutoSaveMgr/save request sets the file entry's write-pending bit (names seen in the program: OneShotAutoSaveMgrRequestAutoSave, TriggerRequestAutoSave, SeqExecuteRequestSaveGameData, SeqExecuteCommitSave, OneShotAutoSaveMgrRequestTemporarySave)",
+      "serialiser 0xBA8100 fills the file entry's output buffer and records the byte count",
+      "write-begin 0x3032580 queues the I/O command 'writ' (path from SaveDirectory[file] or TemporaryGame.sav) and then 'cmit'",
+      "I/O worker 0xDE0260 runs nn::fs::Commit on the mounted save data (the only Commit call sites in the program)"
+    ],
+    "confidence": "likely",
+    "evidence": "decompiled 7103032330, 7103032580, 7100de0260"
+  },
+  "readPath": {
+    "steps": [
+      "size query command 'size'",
+      "read-begin 0x3032910 allocates SaveDataSize bytes and issues 'read'",
+      "7103761820 stores the buffer in the file entry and sets parse-pending",
+      "post-load apply 0xB99980 calls parser 0xBA26C0 and stores the magic result"
+    ],
+    "confidence": "likely",
+    "evidence": "decompiled"
+  },
+  "autosave": {
+    "singleton": "AutoSaveMgr, vtable at main offset 0x4BA0848 (update = slot 6, 0x32762B0)",
+    "intervalSeconds": null,
+    "confidence": "guess",
+    "evidence": "singleton and request names located; the ~50 s interval constant was not found (not resolved statically)"
+  },
+  "slotSelection": {
+    "mechanism": "file kind 0 = TemporaryGame.sav, otherwise a file index into SaveDirectory[] from the data list; the request object carries a slot/index value (strings SaveSlotIndex, SaveIndex, SaveReason, SaveFileIndex); mapping from player slot to folder name (slot_NN) is done by path strings in the list, not hard-coded in the serialiser",
+    "confidence": "guess",
+    "evidence": "decompiled 7103032330; folder naming comes from the save folder seen on disk"
+  },
+  "txDirectory": {
+    "finding": "save-tx work/new/ready-N is not in the game: the program has no such strings and only calls nn::fs::MountSaveData and nn::fs::Commit; the journal belongs to the Rekarina runtime that implements nn::fs. The game's contract is: write file(s) then Commit.",
+    "confidence": "likely",
+    "evidence": "string search found no save-tx/work/ready strings in the save code; fs import list contains Commit and MountSaveData"
+  },
+  "integrity": {
+    "checksumCovers": "nothing: no checksum exists in the write path or parser",
+    "loadFailsOn": [
+      "first word != 0x01020304 (parse result byte false; caller behaviour not traced)",
+      "a section separator whose hash word is not 0 (parser aborts, returns false)",
+      "file larger than the allocated SaveDataSize buffer (guess: read would be truncated or rejected)"
+    ],
+    "ignoredOrTolerated": [
+      "version word (stored, not compared in the parser)",
+      "unknown key hashes (kept in side tables)",
+      "keys missing from the file (stay at defaults)"
+    ],
+    "caveat": "not tested by loading a hand-edited file in game; repair routines exist (strings SeqOneShotRepairSaveData, SeqOneShotRepairOptionSaveData, SeqOneShotSyncOptionData) and their trigger conditions were not traced",
+    "confidence": "likely"
+  },
+  "functions": [
+    {
+      "ghidraAddress": "0x7100ba8100",
+      "mainOffset": "0xBA8100",
+      "label": "GameDataMgr serialise-file callback",
+      "role": "Builds the save buffer for one file index: writes the 0x20-byte header, the 33 sections and the Bool64bitKey list; stores the byte count and a ready flag in the per-file entry. Stored as a function pointer in the job object built by 71011fd010.",
+      "confidence": "likely",
+      "evidence": "decompiled; writes 0x01020304 as first word, separator {0,n} for n=1..32, per-type walks over the manager's tables filtered by file index"
+    },
+    {
+      "ghidraAddress": "0x7100ba26c0",
+      "mainOffset": "0xBA26C0",
+      "label": "GameDataMgr parse-file function",
+      "role": "Parses a loaded buffer: magic test, stores header word 1, walks sections, routes unknown hashes to side tables; returns the magic test result.",
+      "confidence": "likely",
+      "evidence": "decompiled; result bool = (word0 == 0x01020304)"
+    },
+    {
+      "ghidraAddress": "0x7100ba5a70",
+      "mainOffset": "0xBA5A70",
+      "label": "Bool64bitKey section reader",
+      "role": "Reads the section-32 record (kind hash, list offset) and merge-joins the u64 list against the sorted 64-bit key table.",
+      "confidence": "likely",
+      "evidence": "decompiled"
+    },
+    {
+      "ghidraAddress": "0x7100b99980",
+      "mainOffset": "0xB99980",
+      "label": "GameDataMgr post-load apply",
+      "role": "Per file index: when the file entry's pending-parse bit is set, calls the parser and stores the result byte in the entry; also resets/refreshes keys by reset-type.",
+      "confidence": "likely",
+      "evidence": "decompiled; sole caller of 7100ba26c0"
+    },
+    {
+      "ghidraAddress": "0x7100c9f5e0",
+      "mainOffset": "0xC9F5E0",
+      "label": "GameDataList metadata reader",
+      "role": "Reads FormatVersion, SaveDirectory[], SaveDataSize[], SaveTypeHash[], SaveDataOffsetPos[] from the data-list MetaData block into the manager.",
+      "confidence": "likely",
+      "evidence": "decompiled; field-name strings referenced"
+    },
+    {
+      "ghidraAddress": "0x71005ae6b0",
+      "mainOffset": "0x5AE6B0",
+      "label": "Bool64bitKey definition reader",
+      "role": "Reads the data list's Bool64bitKey array: per entry Hash (u64), ResetTypeValue, SaveFileIndex, ExtraByte.",
+      "confidence": "likely",
+      "evidence": "decompiled; string 'Bool64bitKey' referenced"
+    },
+    {
+      "ghidraAddress": "0x7100dff010",
+      "mainOffset": "0xDFF010",
+      "label": "GameDataMgr init from data list",
+      "role": "Loads the data list (MetaData + Data), creates the 'gmd::GameDataMgr' heap, overrides FormatVersion with the init-parameter version word when non-zero.",
+      "confidence": "likely",
+      "evidence": "decompiled; strings 'MetaData','Data','gmd::GameDataMgr'"
+    },
+    {
+      "ghidraAddress": "0x7103b4f570",
+      "mainOffset": "0x3B4F570",
+      "label": "Save mount and manager creation",
+      "role": "Mounts save data (nn::fs::MountSaveData wrapper caller) and creates the GameDataMgr and SaveDataMgr.",
+      "confidence": "likely",
+      "evidence": "only caller of the MountSaveData import stub; calls 7100dff010 and 7100eb87d0"
+    },
+    {
+      "ghidraAddress": "0x7100eb87d0",
+      "mainOffset": "0xEB87D0",
+      "label": "SaveDataMgr heap create",
+      "role": "Creates the 'gmd::SaveDataMgr' heap (size 0x8000 arg).",
+      "confidence": "likely",
+      "evidence": "decompiled; string"
+    },
+    {
+      "ghidraAddress": "0x7100de0260",
+      "mainOffset": "0xDE0260",
+      "label": "Save file I/O worker",
+      "role": "Command dispatcher on the I/O thread for four-character commands 'read','writ','size','cmit' (commit),'copy','delt'; 'cmit' calls nn::fs::Commit on the mount name.",
+      "confidence": "likely",
+      "evidence": "decompiled; command constants 0x72656164 0x77726974 0x73697a65 0x636d6974 0x636f7079 0x64656c74; only nn::fs::Commit call sites in the program"
+    },
+    {
+      "ghidraAddress": "0x7103032330",
+      "mainOffset": "0x3032330",
+      "label": "Save state machine (read/write/temporary)",
+      "role": "State machine on the per-save request: state 0 idle, 1 size query, 2 read, 3 write; kind 0 = TemporaryGame.sav, kind 1 = file from the manager's SaveDirectory table.",
+      "confidence": "likely",
+      "evidence": "decompiled; string 'TemporaryGame.sav' only referenced here"
+    },
+    {
+      "ghidraAddress": "0x7103032910",
+      "mainOffset": "0x3032910",
+      "label": "Begin read",
+      "role": "Allocates SaveDataSize bytes, issues the 'read' command, then hands the buffer to the manager (7103761820) and marks it for parsing.",
+      "confidence": "likely",
+      "evidence": "decompiled"
+    },
+    {
+      "ghidraAddress": "0x7103032580",
+      "mainOffset": "0x3032580",
+      "label": "Begin write",
+      "role": "Issues 'writ' then 'cmit' for a serialised file entry.",
+      "confidence": "likely",
+      "evidence": "decompiled; both command constants present"
+    },
+    {
+      "ghidraAddress": "0x7103761820",
+      "mainOffset": "0x3761820",
+      "label": "Mark file buffer ready for parse",
+      "role": "Stores the read buffer pointer in the file entry and sets its pending-parse bit.",
+      "confidence": "likely",
+      "evidence": "decompiled"
+    },
+    {
+      "ghidraAddress": "0x71032762b0",
+      "mainOffset": "0x32762B0",
+      "label": "AutoSaveMgr update (vtable slot 6)",
+      "role": "Per-frame update of the AutoSaveMgr singleton; drives 7103032330 and the save request flow.",
+      "confidence": "guess",
+      "evidence": "reached via the AutoSaveMgr vtable 7104ba0848; body not decoded further"
+    }
+  ],
+  "crossChecks": [
+    {
+      "item": "magic 0x01020304 at 0",
+      "against": "save-format.md, gamedatalib",
+      "result": "agree"
+    },
+    {
+      "item": "header size",
+      "against": "save-format.md says 0x28; gamedatalib says 0x20",
+      "result": "both consistent: 0x20 header words + 8 zero bytes at 0x20 that act as section-0 separator; records from 0x28. gamedatalib starts its record loop at 0x20 and reads {0,0} there as separator type 0, same as the game parser"
+    },
+    {
+      "item": "data start at 0x08",
+      "against": "both",
+      "result": "agree; game takes it from SaveDataOffsetPos"
+    },
+    {
+      "item": "version word",
+      "against": "save-format.md (0x002D80EB, meaning unknown)",
+      "result": "adds: serialiser writes the manager's FormatVersion slot, overridden by init parameter; parser stores but does not compare"
+    },
+    {
+      "item": "Bool section has no separator",
+      "against": "save-format.md",
+      "result": "refinement: separator {0,0} sits at 0x20 and the parser expects it"
+    },
+    {
+      "item": "Bool64 list ascending, trailing 0",
+      "against": "save-format.md, gamedatalib (reads until 0)",
+      "result": "agree; game's reader additionally relies on ascending order (merge join)"
+    },
+    {
+      "item": "Bool64 record hash = kind hash",
+      "against": "save-format.md",
+      "result": "agree; game also accepts 0x0179EC2D"
+    },
+    {
+      "item": "no checksum",
+      "against": "save-format.md",
+      "result": "agree (now also from code)"
+    },
+    {
+      "item": "unknown section types",
+      "against": "gamedatalib skips them",
+      "result": "game parser has a default branch that skips to the next separator"
+    }
+  ],
+  "unknowns": [
+    "what 0x0179EC2D names",
+    "autosave interval constant",
+    "how a rejected parse (false) is handled by callers and when the Repair routines run",
+    "whether the 0x002D80EB word is checked anywhere else",
+    "max accepted file size",
+    "slot-to-folder mapping code"
+  ],
+  "readmeRow": "| [GameData container path](docs/gamedata-container-path.md) | Where the game builds, parses and commits its save files (build 1.1.1): header, sections, Bool64, no checksum | likely |",
+  "changelogLine": "Added docs/gamedata-container-path.md: container read/write path from static analysis of build 1.1.1 (serialiser/parser, no checksum, Bool64 reader needs ascending order, commit via nn::fs::Commit)."
+}
