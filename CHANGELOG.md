@@ -29,6 +29,8 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - ImHex pattern for the GameData saves and fasttravel.sav (tools/imhex), verified against our parser on nine saves.
 - GameDataList record formats from 17 modded lists: layouts, BoolExp opcodes, reset types as a bit mask, ExtraByte; Fast Travel destination table added to the grant-and-warp doc. Build ids 8E213F22 and B0110087 are the 1.1.1 rtld and subsdk0 modules.
 - 100% save gap: the 87 extra 64-bit flags are world-object states (rupees, rocks, walls, hearts), not collectibles; fasttravel.sav is FTVR v1 and is not written by 1.1.1; the Giant's Knife is a Medigoron purchase.
+- Mod offsets verified against our module: GameData chain and table layouts confirmed; the Wayfarer "magic" getters are rupee getters; Atlas's GameDataMgr offset is likely not the GameDataMgr in 1.1.1; 17 hook sites classified (likely).
+- Key-name recovery pass 2: 249 new 32-bit names (131 BoolExp step comparisons, 118 HavePlayedEvent); 1,569 still unnamed.
 
 ## 2026-12-12
 
