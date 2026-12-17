@@ -31,6 +31,8 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - 100% save gap: the 87 extra 64-bit flags are world-object states (rupees, rocks, walls, hearts), not collectibles; fasttravel.sav is FTVR v1 and is not written by 1.1.1; the Giant's Knife is a Medigoron purchase.
 - Mod offsets verified against our module: GameData chain and table layouts confirmed; the Wayfarer "magic" getters are rupee getters; Atlas's GameDataMgr offset is likely not the GameDataMgr in 1.1.1; 17 hook sites classified (likely).
 - Key-name recovery pass 2: 249 new 32-bit names (131 BoolExp step comparisons, 118 HavePlayedEvent); 1,569 still unnamed.
+- Placement key coverage: 407 of the unexplained 64-bit keys proven to be Master Quest dungeon placements (files absent from the install), 4,948 more inferred (likely); categories by actor class for tracker use.
+- Zelda Notes static pass: Quest Challenger (20 Step_<Challenge> enums at Complete) and Traveler (36 IsVisitLocation bools) derived as likely; Hall keys for Dodongo, Flying Tile, Tailpasaran and Iron Knuckle; guesses for Hero of Historic Battles and Explorer; Stalfos and Lizalfos rows flagged for correction.
 
 ## 2026-12-12
 
