@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "key-name-recovery-3",
+  "description": "Third pass of 32-bit GameData key-name recovery (build 1.1.1): further hash/name leads reproduced by tools/key_name_recovery3.py, with counts. HavePlayedEvent leads carry the full key name 'HavePlayedEvent.<member>'.",
+  "type": "object",
+  "required": ["build", "generator", "builtOn", "keyCount32", "namedBefore", "newlyNamed", "named32", "unnamed32", "byMethod", "byFamily", "byConfidence", "unnamedByFamily", "leads"],
+  "properties": {
+    "build": {"type": "string"},
+    "generator": {"type": "string"},
+    "builtOn": {"type": "string"},
+    "keyCount32": {"type": "integer"},
+    "namedBefore": {"type": "integer"},
+    "newlyNamed": {"type": "integer"},
+    "named32": {"type": "integer"},
+    "unnamed32": {"type": "integer"},
+    "byMethod": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "byFamily": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "byConfidence": {
+      "type": "object",
+      "properties": {"confirmed-by-reproduction": {"type": "integer"}, "likely": {"type": "integer"}},
+      "additionalProperties": false
+    },
+    "unnamedByFamily": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+          {"type": "string"},
+          {"type": "string"},
+          {"type": "string"},
+          {"enum": ["confirmed-by-reproduction", "likely"]}
+        ],
+        "minItems": 5,
+        "maxItems": 5
+      }
+    }
+  },
+  "additionalProperties": false
+}
