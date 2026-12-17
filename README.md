@@ -18,7 +18,7 @@ Looking for something to verify in game? See [open questions](docs/open-question
 
 | I want to know… | Read |
 |---|---|
-| How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed; includes cross-validation against Bomb Flower's independent BYML-dump schema | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
+| How save files are laid out (header, sections, type ids, Int64 area, checksum = none, account/option/caption, port differences, round-trip test vector) and how key hashes are computed; includes cross-validation against Bomb Flower's independent BYML-dump schema ; also the option ring buffers (event log, position trail), UInt64 key meanings and the autosave cooldown | [docs/save-format.md](docs/save-format.md) · [data/save-format.json](data/save-format.json) |
 | How to attach to a port and read the tables from the running game (process names, guest-to-host mapping, strides, value copies, per-port changes, re-derive guide) | [docs/live-memory.md](docs/live-memory.md) · [data/live-memory.json](data/live-memory.json) |
 | How Ocarina Atlas reaches each backend, locates GameData, and reads live collectibles and player position | [docs/live-memory-emulators.md](docs/live-memory-emulators.md) · [data/live-memory-emulators.json](data/live-memory-emulators.json) |
 | What a specific save key means | [docs/keys/](docs/keys/index.md) by category, or [data/keys/index.json](data/keys/index.json) (all 967) |
@@ -38,6 +38,18 @@ Looking for something to verify in game? See [open questions](docs/open-question
 | Every 100% item and location (hearts, Skulltulas, songs, equipment, masks, Great Fairies, bosses, side quests, Big Poes, beans, trade turn-ins) with the save key(s) that mark it done, confidence and saves check | [docs/checklist.md](docs/checklist.md) · [data/checklist.json](data/checklist.json) |
 | What public save editors know that our key lists lack, and which mappings disagree | [docs/save-editor-coverage.md](docs/save-editor-coverage.md) · [data/save-editor-coverage.json](data/save-editor-coverage.json) |
 | How OOTRR and Clawshot locations map to reference save keys and logic, and how ordinary chest-open flags differ from placement IDs | [docs/randomizer-crossref.md](docs/randomizer-crossref.md) · [data/randomizer-crossref.json](data/randomizer-crossref.json) |
+| Name candidates for unnamed keys from Murmur3 matches against OOTRR's list, and why the named overlap is small | [docs/key-name-leads.md](docs/key-name-leads.md) · [data/key-name-leads.json](data/key-name-leads.json) |
+| Published GameData, BoolExp, pouch and dungeon-item function offsets and the GameDataMgr pointer chain, per build (likely, not verified by us) | [docs/gamedata-functions.md](docs/gamedata-functions.md) · [data/gamedata-functions.json](data/gamedata-functions.json) |
+| Original N64 flag names and bit positions linked to our keys by meaning (53 of 364 matched; likely/guess only) | [docs/oot-original-flag-crosswalk.md](docs/oot-original-flag-crosswalk.md) · [data/oot-original-flag-crosswalk.json](data/oot-original-flag-crosswalk.json) |
+| GameData key tables and hash lookup layout (build 1.1.1): hash-table slots, per-type entry layouts and counts, the `Struct.Member` Murmur3 name rule, key handle; no key-name table in the module | [docs/gamedata-key-tables.md](docs/gamedata-key-tables.md) · [data/gamedata-key-tables.json](data/gamedata-key-tables.json) |
+| Where the game builds, parses and commits its save files (build 1.1.1): header, sections, Bool64 ordering, no checksum, commit calls | [docs/gamedata-container-path.md](docs/gamedata-container-path.md) · [data/gamedata-container-path.json](data/gamedata-container-path.json) |
+| Item grant, dungeon-item, event-flow and warp call paths (build 1.1.1; static, likely): argument layouts, categories, threading | [docs/grant-and-warp-paths.md](docs/grant-and-warp-paths.md) · [data/grant-and-warp-paths.json](data/grant-and-warp-paths.json) |
+| Static locations and read recipes for player, scene, event, dialogue, clock and medal state (build 1.1.1; likely) | [docs/runtime-state-locations.md](docs/runtime-state-locations.md) · [data/runtime-state-locations.json](data/runtime-state-locations.json) |
+| How placements load and how a placement id becomes its save flag key (Murmur3 of `<Struct>.<decimal id>`; 64-bit id and id xor 2 pairs; build 1.1.1) | [docs/placement-flag-derivation.md](docs/placement-flag-derivation.md) · [data/placement-flag-derivation.json](data/placement-flag-derivation.json) |
+| The game's own key list: format, counts per type, how our keys compare (26,654 entries; no names inside) | [docs/gamedatalist-facts.md](docs/gamedatalist-facts.md) · [data/gamedatalist-facts.json](data/gamedatalist-facts.json) |
+| Save diff tool: diff two saves and print proposed evidence blocks | [docs/save-diff-tool.md](docs/save-diff-tool.md) (`tools/save_diff.py`) |
+| The GameBanana mods for this game (284) classified by how much game data they touch, with build 1.1.1 offsets from mod notes and hash-confirmed key names | [docs/gamebanana-mods-survey.md](docs/gamebanana-mods-survey.md) · [data/gamebanana-mods-survey.json](data/gamebanana-mods-survey.json) |
+| Mass key-name recovery: 13,179 of 14,997 32-bit keys named by hash-exact rules, and why the 64-bit keys are placement ids rather than name hashes | [docs/key-name-recovery.md](docs/key-name-recovery.md) · [data/key-name-recovery.json](data/key-name-recovery.json) |
 | Public projects that researched the same format (save editors, randomizers, live-memory trackers, recompiles) and how they cross-validate our facts | [docs/external-references.md](docs/external-references.md) |
 
 Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.
@@ -72,7 +84,7 @@ Code and our own prose and data: [MIT](LICENSE). Third-party sources and their l
 
 1. Pick the doc/data pair the finding belongs to (see the table above); for a new topic, add a `docs/<topic>.md` and `data/<topic>.json` pair and link it from this README.
 2. Give each fact a confidence (confirmed / likely / guess) and one line of evidence (a save diff, a live read, a data table, the game version).
-3. Black-box only: saves, read-only live memory and data tables. No disassembly or decompilation, and no copied game text; write in your own words.
+3. Any method is fine (saves, live memory, data tables, static analysis), but publish facts only: names, hashes, offsets, types, counts, each with the game build. No game files, keys, firmware, decompiled code, disassembly listings or copied game text; write in your own words.
 4. Edit the JSON, then run `python3 tools/validate.py`; update the doc to match and add a dated line to the [CHANGELOG](CHANGELOG.md).
 5. Open an issue or pull request. Keep local paths, real names and private notes out.
 

@@ -11,6 +11,19 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Live-memory audit: documented Ocarina Atlas v3.0.0's RPC and process-bridge backends, GameDataMgr and SaveBuf lookups, and live player telemetry. All 100 Skulltula pairs join to the reference; 25 u32 hashes are leads outside the structured key lists.
 - Randomizer cross-reference: compared pinned OOTRR and Clawshot locations, flag evidence and reachability; 132 of 138 room-tagged chest placement IDs join to named open-state candidates.
 - Save-editor coverage: compared three pinned catalogs with the reference and indexed 11,890 u32 and 4,872 u64 IDs not in the structured key lists. Recorded 66 editor leads on existing keys without promoting them to confirmed.
+- Key-name leads: 53 Murmur3-matched name candidates (likely) for unnamed keys from OOTRR's flag list, with a gap analysis of why only 10 named keys overlap by name (tools/key_name_leads.py).
+- GameData functions: published get/set, BoolExp, pouch and dungeon-item function offsets plus the GameDataMgr/PouchMgr/EventMgr pointer chain for builds 1.1.1 and 1.0.0, from Kabosune/oot-remake-modding (MIT); all likely, unverified by us. Its GameDataMgr offset differs from Ocarina Atlas's, unresolved.
+- Original flag crosswalk: 364 zeldaret/oot flag and quest-item names with bit positions, 53 linked to our keys (49 likely, 4 guess), 311 unmatched.
+- Key tables (build 1.1.1): open-addressed hash lookup, typed table layouts and counts (26,654 entries), member hash = Murmur3 of "Struct.Member" (confirmed for 4,805 of 4,805 named members), no key-name table in the module.
+- Container path (build 1.1.1): serialiser/parser, no checksum, Bool64 list must be ascending, commit via the platform commit call; refines save-format.md (Bool section has a zero separator). Static, likely.
+- Grant and warp paths (build 1.1.1): pouch-add arguments and categories, dungeon-item calls, event-action table, warp request arguments, threading notes. Static, likely.
+- Runtime state locations (build 1.1.1, static, likely): world/event/scene/game-data manager pointer variables, clock, event and dialogue state, medal table, with read recipes.
+- Placement flag derivation (build 1.1.1): per-placement Bool key = Murmur3 of `<Struct>.<decimal id>` (reproduces three known keys); 64-bit table holds id and id xor 2.
+- GameDataList facts: the game's key list has 26,654 entries (14,997 32-bit, 11,657 64-bit), no names inside; our 966 distinct hashes are a consistent subset (0 type/default/reset/file differences).
+- *(tooling)* tools/save_diff.py and tools/gamedatalist_gap.py.
+- Save format: decoded the option.sav event-log and position-trail ring buffers, five progress UInt64 keys, the Int64 keys, the header word, the Bool64 wildcard kind and the autosave cooldown (static analysis, likely).
+- GameBanana survey: 284 mods classified (8 high, 88 medium, 188 low value for data mining); build 1.1.1 offsets from mod notes (likely); 13 key names confirmed by hash reproduction.
+- Key-name recovery: 12,298 new key names (9,234 confirmed by hash reproduction, 3,945 likely) from derivation rules and game data strings; all 881 names already in the repo agree. The 64-bit keys are the placement ids themselves (or id xor 2), not name hashes.
 
 ## 2026-12-12
 
