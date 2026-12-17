@@ -1,0 +1,986 @@
+{
+  "doc": "docs/equipment-and-dpad.md",
+  "build": {
+    "version": "1.1.1",
+    "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348"
+  },
+  "method": "Static analysis of the maintainer's own 1.1.1 main module (decompiler, no execution) plus a comparison of 19 progress.sav files and 3 option.sav files. Key names come from Murmur3 matches against the game data list. Nothing was tried in game; every recipe is likely at most.",
+  "offsetRule": "mainOffset = offset into main (pack address - 0x80020000). Valid for build 1.1.1 only.",
+  "keys": [
+    {
+      "name": "PlayerStatus.EquipWeapon",
+      "hash": "0xA95A3521",
+      "type": "String64",
+      "meaning": "Row name of the equipped sword (B button). Plain text, not a hash.",
+      "confidence": "confirmed",
+      "evidence": "Saves hold Weapon_Sword_Kokiri / _Master / _Biggoron; 19 saves compared; slot index 0 in the equip-name query.",
+      "slot": "sword",
+      "values": [
+        "Weapon_Sword_Kokiri",
+        "Weapon_Sword_Master",
+        "Weapon_Sword_Giant",
+        "Weapon_Sword_Biggoron",
+        "Weapon_Sword_BrokenGiant"
+      ],
+      "emptyMeans": "nothing equipped (new game: empty string)"
+    },
+    {
+      "name": "PlayerStatus.EquipShield",
+      "hash": "0xEE463235",
+      "type": "String64",
+      "meaning": "Row name of the equipped shield.",
+      "confidence": "confirmed",
+      "evidence": "Saves hold Weapon_Shield_Deku / _Hylian / _Mirror; p03 to p04 diff changed Hylian to Deku with nothing else equipment-related.",
+      "slot": "shield",
+      "values": [
+        "Weapon_Shield_Deku",
+        "Weapon_Shield_Hylian",
+        "Weapon_Shield_Mirror"
+      ],
+      "emptyMeans": "nothing equipped"
+    },
+    {
+      "name": "PlayerStatus.AnotherEraEquipWeapon",
+      "hash": "0xA1F7EE2B",
+      "type": "String64",
+      "meaning": "The sword remembered for the other age. A child save holds the adult sword here and the reverse.",
+      "confidence": "likely",
+      "evidence": "Every child save holds Weapon_Sword_Master here, every adult save holds Weapon_Sword_Kokiri; the PouchEquip code switches between two name fields on a mode flag.",
+      "slot": "sword-other-age"
+    },
+    {
+      "name": "PlayerStatus.AnotherEraEquipShield",
+      "hash": "0x2342B619",
+      "type": "String64",
+      "meaning": "The shield remembered for the other age.",
+      "confidence": "likely",
+      "evidence": "Adult hundo saves hold Weapon_Shield_Deku, child saves Weapon_Shield_Hylian.",
+      "slot": "shield-other-age"
+    },
+    {
+      "name": "PlayerStatus.EquipArmor",
+      "hash": "0x008D7F0C",
+      "type": "String64",
+      "meaning": "Row name of the worn tunic.",
+      "confidence": "confirmed",
+      "evidence": "Saves hold Armor_Adult_Normal and Armor_Adult_Goron; child saves keep Armor_Adult_Normal.",
+      "slot": "tunic",
+      "values": [
+        "Armor_Adult_Normal",
+        "Armor_Adult_Goron",
+        "Armor_Adult_Zora"
+      ],
+      "emptyMeans": "new game"
+    },
+    {
+      "name": "PlayerStatus.EquipBoot",
+      "hash": "0xD107A85D",
+      "type": "String64",
+      "meaning": "Row name of the selected boots.",
+      "confidence": "confirmed",
+      "evidence": "Saves hold Armor_Adult_HoverBoot and Armor_Adult_HeavyBoot.",
+      "slot": "boots",
+      "values": [
+        "Armor_Adult_HeavyBoot",
+        "Armor_Adult_HoverBoot"
+      ]
+    },
+    {
+      "name": "PlayerStatus.EquipHeadArmor",
+      "hash": "0x59D9C7B3",
+      "type": "String64",
+      "meaning": "Row name of the selected head item (mask). Worn only while IsActiveHeadArmor is true.",
+      "confidence": "confirmed",
+      "evidence": "Saves hold Armor_Child_Mask_Amiibo0/1, Armor_Child_Mask_Bunny, Armor_GlassTruth; live p03 to p04 turned IsActiveHeadArmor off and left this string unchanged.",
+      "slot": "mask",
+      "values": [
+        "Armor_Child_Mask_Keaton",
+        "Armor_Child_Mask_Skull",
+        "Armor_Child_Mask_Spooky",
+        "Armor_Child_Mask_Bunny",
+        "Armor_Child_Mask_Truth",
+        "Armor_Child_Mask_Goron",
+        "Armor_Child_Mask_Zora",
+        "Armor_Child_Mask_Gerudo",
+        "Armor_Child_Mask_Amiibo0",
+        "Armor_Child_Mask_Amiibo1",
+        "Armor_GlassTruth"
+      ]
+    },
+    {
+      "name": "PlayerStatus.EquipHandArmor",
+      "hash": "0x7CE1CB81",
+      "type": "String64",
+      "meaning": "Row name of the gauntlets.",
+      "confidence": "confirmed",
+      "evidence": "All late saves hold Armor_Adult_Gauntlet_Gold (empty in new-game saves).",
+      "slot": "gauntlets",
+      "values": [
+        "Armor_Adult_Gauntlet_Silver",
+        "Armor_Adult_Gauntlet_Gold",
+        "Armor_Child_Gauntlet_Goron"
+      ]
+    },
+    {
+      "name": "PlayerStatus.EquipOcarina",
+      "hash": "0xB72CD3FC",
+      "type": "String64",
+      "meaning": "The ocarina row shown on the D-pad ocarina slot.",
+      "confidence": "likely",
+      "evidence": "Empty in the five saves taken before the ocarina, Item_Ocarina_Time in all 14 later saves; the equip function writes it for a row whose equip type is Ocarina.",
+      "slot": "ocarina",
+      "values": [
+        "Item_Ocarina_Fairy",
+        "Item_Ocarina_Time"
+      ],
+      "emptyMeans": "no ocarina bound"
+    },
+    {
+      "name": "PlayerStatus.EquipArrow",
+      "hash": "0x3615E379",
+      "type": "String64",
+      "meaning": "Equip slot index 2 of the equipment table (named by hash match only). Empty in all 19 saves.",
+      "confidence": "guess",
+      "evidence": "Name matched by Murmur3; slot 2 of the 9-slot table; never seen non-empty.",
+      "slot": "arrow"
+    },
+    {
+      "name": "PlayerStatus.IsActiveHeadArmor",
+      "hash": "0xC27C80FB",
+      "type": "Bool",
+      "meaning": "True while the selected head item is worn.",
+      "confidence": "confirmed",
+      "evidence": "Flips with wearing in live p00..p05; set true by the equip step for category HeadArmor, set false by the unequip step.",
+      "slot": "mask-worn"
+    },
+    {
+      "name": "PlayerStatus.IsActiveBoot",
+      "hash": "0xA6719419",
+      "type": "Bool",
+      "meaning": "True while the selected boots are worn.",
+      "confidence": "likely",
+      "evidence": "Set by the equip step for category Boot and cleared by unequip; false in all 19 saves (no save with boots worn).",
+      "slot": "boots-worn"
+    },
+    {
+      "name": "PlayerStatus.IsActiveGlassTruth",
+      "hash": "0x0187AAA2",
+      "type": "Bool",
+      "meaning": "Lens of Truth glass worn state.",
+      "confidence": "guess",
+      "evidence": "Name only; read by two functions not traced.",
+      "slot": "lens"
+    },
+    {
+      "name": "PlayerStatus.IsEquipAgonyStone",
+      "hash": "0x58BDA396",
+      "type": "Bool",
+      "meaning": "Stone of Agony equipped.",
+      "confidence": "likely",
+      "evidence": "True in the six hundo saves, false in the others; the equip step sets it for equip type AgonyStone.",
+      "slot": "agony"
+    },
+    {
+      "name": "PlayerStatus.AssignableItem.Child",
+      "hash": "0xA0029837",
+      "type": "Enum",
+      "meaning": "The one assignable item of the child age (item shortcut). Item enum, 55 values.",
+      "confidence": "likely",
+      "evidence": "Hundo: BottleA, maintainer's saves: Boomerang, new game: Empty; PouchMgr mirrors it at +0x830 as an index into the 55-name table.",
+      "slot": "assignable-child",
+      "enumTable": "AssignableItemValue",
+      "default": "Empty"
+    },
+    {
+      "name": "PlayerStatus.AssignableItem.Adult",
+      "hash": "0xBC32CE24",
+      "type": "Enum",
+      "meaning": "The one assignable item of the adult age.",
+      "confidence": "likely",
+      "evidence": "Hundo: Bow, maintainer's saves: Longshot, new game: Empty; mirrored at +0x834.",
+      "slot": "assignable-adult",
+      "enumTable": "AssignableItemValue",
+      "default": "Empty"
+    },
+    {
+      "name": "OptionData.OcarinaKeyAssign",
+      "hash": "0xE2BA0C02",
+      "type": "Enum",
+      "meaning": "Ocarina key layout setting in option.sav: Game or Performance.",
+      "confidence": "likely",
+      "evidence": "All three option.sav copies hold Game; the settings sync maps Game to 0, Performance to 1, anything else to -1.",
+      "slot": "ocarina-layout",
+      "values": [
+        {
+          "name": "Game",
+          "hash": "0xA3DB7114"
+        },
+        {
+          "name": "Performance",
+          "hash": "0xDB209AAF"
+        }
+      ],
+      "default": "Game",
+      "saveFile": "option.sav"
+    },
+    {
+      "name": null,
+      "hash": "0xFB117672",
+      "type": "String64",
+      "meaning": "Row name of the most recently equipped or changed piece of equipment.",
+      "confidence": "guess",
+      "evidence": "Holds Weapon_Sword_Biggoron, Armor_Adult_Goron, Weapon_Shield_Deku, Armor_Child_Mask_Amiibo0 or Item_AgonyStone, always the last thing changed between two saves."
+    },
+    {
+      "name": null,
+      "hash": "0x6BEE602D",
+      "type": "Enum",
+      "meaning": "Quick-selected item of the item shortcut (item enum). Set to Empty when an item is added to the pouch.",
+      "confidence": "guess",
+      "evidence": "DekuStick in two hundo saves, Empty elsewhere; the pouch add and the sync path write Empty or the item name hash to it.",
+      "enumTable": "AssignableItemValue",
+      "default": "Empty"
+    },
+    {
+      "name": "PlayerStatus.OverwriteItem",
+      "hash": "0x76F85E6D",
+      "type": "Enum",
+      "meaning": "Minigame override item (ammo override); uses the same 55-value table.",
+      "confidence": "likely",
+      "evidence": "named in the key table; same table as Child/Adult",
+      "enumTable": "AssignableItemValue",
+      "default": "Empty"
+    },
+    {
+      "name": null,
+      "hash": "0x543E7CB4",
+      "type": "Bool",
+      "meaning": "Bool written by hash by the head-armor equip step; purpose unknown.",
+      "confidence": "guess",
+      "evidence": "Written once in the equip step for category HeadArmor; no save correlation checked."
+    }
+  ],
+  "enumTables": [
+    {
+      "id": "AssignableItemValue",
+      "description": "55-value item enum used by PlayerStatus.AssignableItem.Child/Adult, OverwriteItem and 0x6BEE602D. Order is the game's own table order (index 0 Empty); each stored value is Murmur3 of the name.",
+      "values": [
+        {
+          "name": "Empty",
+          "hash": "0xBE69DE49"
+        },
+        {
+          "name": "DekuStick",
+          "hash": "0xF9E54315"
+        },
+        {
+          "name": "DekuNut",
+          "hash": "0x83D2E406"
+        },
+        {
+          "name": "Bomb",
+          "hash": "0xC0F40041"
+        },
+        {
+          "name": "Boomerang",
+          "hash": "0xD1B7E25F"
+        },
+        {
+          "name": "SlingShot",
+          "hash": "0xE59D9053"
+        },
+        {
+          "name": "Hookshot",
+          "hash": "0xB369259B"
+        },
+        {
+          "name": "Longshot",
+          "hash": "0xDE6256FB"
+        },
+        {
+          "name": "Hammer",
+          "hash": "0x051677D4"
+        },
+        {
+          "name": "GlassTruth",
+          "hash": "0xE283DE79"
+        },
+        {
+          "name": "Bombchu",
+          "hash": "0x98EECBDF"
+        },
+        {
+          "name": "DinFire",
+          "hash": "0x16870EA0"
+        },
+        {
+          "name": "FaroreWind",
+          "hash": "0xCD4FC0E3"
+        },
+        {
+          "name": "NayruLove",
+          "hash": "0x33D5D675"
+        },
+        {
+          "name": "MagicBean",
+          "hash": "0xC51A84D9"
+        },
+        {
+          "name": "BottleA",
+          "hash": "0x22C7238C"
+        },
+        {
+          "name": "BottleB",
+          "hash": "0xAC889FD5"
+        },
+        {
+          "name": "BottleC",
+          "hash": "0xA7D94611"
+        },
+        {
+          "name": "BottleD",
+          "hash": "0xB55EE4E3"
+        },
+        {
+          "name": "FishingRod",
+          "hash": "0x9607A5AD"
+        },
+        {
+          "name": "Lure",
+          "hash": "0x88FF029A"
+        },
+        {
+          "name": "KeatonMask",
+          "hash": "0xA0D31259"
+        },
+        {
+          "name": "SkullMask",
+          "hash": "0xF7469FCE"
+        },
+        {
+          "name": "SpookyMask",
+          "hash": "0x04427794"
+        },
+        {
+          "name": "BunnyMask",
+          "hash": "0x6ADF66BF"
+        },
+        {
+          "name": "TruthMask",
+          "hash": "0x5A4F9388"
+        },
+        {
+          "name": "GoronMask",
+          "hash": "0x27A5B0B4"
+        },
+        {
+          "name": "ZoraMask",
+          "hash": "0x081F0856"
+        },
+        {
+          "name": "GerudoMask",
+          "hash": "0x271EEF30"
+        },
+        {
+          "name": "HeavyBoot",
+          "hash": "0xFFAD4BB9"
+        },
+        {
+          "name": "HoverBoot",
+          "hash": "0x3118CF3D"
+        },
+        {
+          "name": "Bow",
+          "hash": "0x53711589"
+        },
+        {
+          "name": "WeirdEgg",
+          "hash": "0xBF9564DA"
+        },
+        {
+          "name": "AlarmCucco",
+          "hash": "0x6B20E6DE"
+        },
+        {
+          "name": "ZeldaLetter",
+          "hash": "0xB1CAEEE1"
+        },
+        {
+          "name": "PocketEgg",
+          "hash": "0x27F82799"
+        },
+        {
+          "name": "PocketCucco",
+          "hash": "0xB239AE0E"
+        },
+        {
+          "name": "CojiroCucco",
+          "hash": "0x06015CCF"
+        },
+        {
+          "name": "OddMushroom",
+          "hash": "0x7AA43B67"
+        },
+        {
+          "name": "OddPowder",
+          "hash": "0xB386C0E6"
+        },
+        {
+          "name": "PoacherSaw",
+          "hash": "0x275EBFFE"
+        },
+        {
+          "name": "BrokenSword",
+          "hash": "0x544CA520"
+        },
+        {
+          "name": "Prescription",
+          "hash": "0x4C922EA3"
+        },
+        {
+          "name": "EyeballFrog",
+          "hash": "0xFCAE10B1"
+        },
+        {
+          "name": "EyeDrop",
+          "hash": "0x5D91CD98"
+        },
+        {
+          "name": "ClaimCheck",
+          "hash": "0xF992F8EE"
+        },
+        {
+          "name": "SheikahWarp",
+          "hash": "0x17ED7E4E"
+        },
+        {
+          "name": "FireArrow",
+          "hash": "0x85EB6E5A"
+        },
+        {
+          "name": "IceArrow",
+          "hash": "0xDEEEE4BA"
+        },
+        {
+          "name": "LightArrow",
+          "hash": "0x864A10FD"
+        },
+        {
+          "name": "ScrubBusinessSeed",
+          "hash": "0x93BC91EA"
+        },
+        {
+          "name": "BottleE",
+          "hash": "0xD8CC3008"
+        },
+        {
+          "name": "Amiibo",
+          "hash": "0xFCA5A851"
+        },
+        {
+          "name": "SinkLure",
+          "hash": "0x80C8163D"
+        },
+        {
+          "name": "NormalLure",
+          "hash": "0xED604064"
+        }
+      ]
+    }
+  ],
+  "stringRows": [
+    {
+      "row": "Weapon_Sword_Kokiri",
+      "slot": "sword",
+      "rowHash": "0x67805FDC",
+      "stockKey": "0xEEB495B9",
+      "isGetKey": "0x405D8A0F"
+    },
+    {
+      "row": "Weapon_Sword_Master",
+      "slot": "sword",
+      "rowHash": "0x788667A1",
+      "stockKey": "0xF1C45294",
+      "isGetKey": "0x7AE38E5B"
+    },
+    {
+      "row": "Weapon_Sword_Giant",
+      "slot": "sword",
+      "rowHash": "0xD8BF1A86",
+      "stockKey": "0x396A5C02",
+      "isGetKey": "0x1E824EFA"
+    },
+    {
+      "row": "Weapon_Sword_Biggoron",
+      "slot": "sword",
+      "rowHash": "0xA135A65C",
+      "stockKey": "0xB0B3E399",
+      "isGetKey": "0x33466812"
+    },
+    {
+      "row": "Weapon_Sword_BrokenGiant",
+      "slot": "sword",
+      "rowHash": "0x1E8BA898",
+      "stockKey": "0x8D02F5EA",
+      "isGetKey": "0x720DF203"
+    },
+    {
+      "row": "Weapon_Shield_Deku",
+      "slot": "shield",
+      "rowHash": "0x63F5AAFB",
+      "stockKey": "0x7CA64F23",
+      "isGetKey": "0x5217DA1E"
+    },
+    {
+      "row": "Weapon_Shield_Hylian",
+      "slot": "shield",
+      "rowHash": "0x9C540F59",
+      "stockKey": "0x08BEFD3A",
+      "isGetKey": "0x2F817D54"
+    },
+    {
+      "row": "Weapon_Shield_Mirror",
+      "slot": "shield",
+      "rowHash": "0x7463009D",
+      "stockKey": "0xF58E0E2F",
+      "isGetKey": "0x75E94E42"
+    },
+    {
+      "row": "Armor_Adult_Normal",
+      "slot": "tunic",
+      "rowHash": "0xEE123AF9",
+      "stockKey": "0x6F631388",
+      "isGetKey": "0xDE513ABD"
+    },
+    {
+      "row": "Armor_Adult_Goron",
+      "slot": "tunic",
+      "rowHash": "0x50B5CA70",
+      "stockKey": "0x21ECBD19",
+      "isGetKey": "0xAE5611AF"
+    },
+    {
+      "row": "Armor_Adult_Zora",
+      "slot": "tunic",
+      "rowHash": "0xD140FE79",
+      "stockKey": "0xB816AF94",
+      "isGetKey": "0x4F5A929C"
+    },
+    {
+      "row": "Armor_Adult_HoverBoot",
+      "slot": "boots",
+      "rowHash": "0x79D961B0",
+      "stockKey": "0xC9220366",
+      "isGetKey": "0x1109C920"
+    },
+    {
+      "row": "Armor_Adult_HeavyBoot",
+      "slot": "boots",
+      "rowHash": "0xE8CD8170",
+      "stockKey": "0x2BAD189A",
+      "isGetKey": "0x5FA190E6"
+    },
+    {
+      "row": "Armor_Child_Mask_Keaton",
+      "slot": "mask",
+      "rowHash": "0xB4EDEDDF",
+      "stockKey": "0xB5C10899",
+      "isGetKey": "0x35C60E1D"
+    },
+    {
+      "row": "Armor_Child_Mask_Skull",
+      "slot": "mask",
+      "rowHash": "0x25DEC978",
+      "stockKey": "0x47B2D775",
+      "isGetKey": "0xD097482A"
+    },
+    {
+      "row": "Armor_Child_Mask_Spooky",
+      "slot": "mask",
+      "rowHash": "0xA620B286",
+      "stockKey": "0xF046629E",
+      "isGetKey": "0xC0CF68A7"
+    },
+    {
+      "row": "Armor_Child_Mask_Bunny",
+      "slot": "mask",
+      "rowHash": "0x938423B7",
+      "stockKey": "0x7E607033",
+      "isGetKey": "0x65AEBE17"
+    },
+    {
+      "row": "Armor_Child_Mask_Truth",
+      "slot": "mask",
+      "rowHash": "0x4A4171C9",
+      "stockKey": "0x96459CD3",
+      "isGetKey": "0xF7D5BD9C"
+    },
+    {
+      "row": "Armor_Child_Mask_Goron",
+      "slot": "mask",
+      "rowHash": "0xBFB786D0",
+      "stockKey": "0xFC508DA7",
+      "isGetKey": "0xADFCCD91"
+    },
+    {
+      "row": "Armor_Child_Mask_Zora",
+      "slot": "mask",
+      "rowHash": "0x168B40D4",
+      "stockKey": "0x924E9A46",
+      "isGetKey": "0x280EB00E"
+    },
+    {
+      "row": "Armor_Child_Mask_Gerudo",
+      "slot": "mask",
+      "rowHash": "0x01BA2992",
+      "stockKey": "0x0E94A8DF",
+      "isGetKey": "0xB1FC4C1D"
+    },
+    {
+      "row": "Armor_Child_Mask_Amiibo0",
+      "slot": "mask",
+      "rowHash": "0x7405E423",
+      "stockKey": "0xF5E647DA",
+      "isGetKey": "0x06F13BB2"
+    },
+    {
+      "row": "Armor_Child_Mask_Amiibo1",
+      "slot": "mask",
+      "rowHash": "0xB4B87B0E",
+      "stockKey": "0x486C59A4",
+      "isGetKey": "0x09DF9D25"
+    },
+    {
+      "row": "Armor_GlassTruth",
+      "slot": "mask",
+      "rowHash": "0x52B6A71E",
+      "stockKey": "0x49D1C374",
+      "isGetKey": "0x7FE2A5B2"
+    },
+    {
+      "row": "Armor_Adult_Gauntlet_Silver",
+      "slot": "gauntlets",
+      "rowHash": "0x348480E7",
+      "stockKey": "0x0012B8C0",
+      "isGetKey": "0x87E58DE3"
+    },
+    {
+      "row": "Armor_Adult_Gauntlet_Gold",
+      "slot": "gauntlets",
+      "rowHash": "0x165720D4",
+      "stockKey": "0x40AE1183",
+      "isGetKey": "0x3EF15EC4"
+    },
+    {
+      "row": "Armor_Child_Gauntlet_Goron",
+      "slot": "gauntlets",
+      "rowHash": "0x23745682",
+      "stockKey": "0xD1317941",
+      "isGetKey": "0x9880707E"
+    },
+    {
+      "row": "Item_AgonyStone",
+      "slot": "agony",
+      "rowHash": "0x8D69BAA7",
+      "stockKey": "0xF3B14CE2",
+      "isGetKey": "0xDD587ED8"
+    },
+    {
+      "row": "Item_Ocarina_Fairy",
+      "slot": "ocarina",
+      "rowHash": "0xD8166666",
+      "stockKey": "0xB7DF60F1",
+      "isGetKey": "0x42BD296F"
+    },
+    {
+      "row": "Item_Ocarina_Time",
+      "slot": "ocarina",
+      "rowHash": "0x51E81571",
+      "stockKey": "0x54E2A3D1",
+      "isGetKey": "0x1DA2C511"
+    }
+  ],
+  "stringFormat": {
+    "type": "String64",
+    "encoding": "ASCII text, NUL padded, max 63 characters",
+    "value": "the pouch table row name exactly as in PouchData.<row> keys, no prefix",
+    "empty": "empty string (all bytes zero)",
+    "evidence": "all 19 saves; the equip code compares them with strcmp-style loops against row names"
+  },
+  "equipSlotTable": {
+    "address": "0x3F0C320",
+    "note": "A 9-entry table of PlayerStatus key hashes read by a logging routine in slot order.",
+    "slots": [
+      {
+        "index": 0,
+        "key": "PlayerStatus.EquipWeapon",
+        "hash": "0xA95A3521"
+      },
+      {
+        "index": 1,
+        "key": "PlayerStatus.EquipShield",
+        "hash": "0xEE463235"
+      },
+      {
+        "index": 2,
+        "key": "PlayerStatus.EquipArrow",
+        "hash": "0x3615E379"
+      },
+      {
+        "index": 3,
+        "key": "PlayerStatus.EquipHeadArmor",
+        "hash": "0x59D9C7B3"
+      },
+      {
+        "index": 4,
+        "key": "PlayerStatus.EquipArmor",
+        "hash": "0x008D7F0C"
+      },
+      {
+        "index": 5,
+        "key": "PlayerStatus.EquipBoot",
+        "hash": "0xD107A85D"
+      },
+      {
+        "index": 6,
+        "key": "PlayerStatus.EquipOcarina",
+        "hash": "0xB72CD3FC"
+      },
+      {
+        "index": 7,
+        "key": "PlayerStatus.EquipHandArmor",
+        "hash": "0x7CE1CB81"
+      },
+      {
+        "index": 8,
+        "key": "PlayerStatus.AssignableItem.Adult (Child is substituted by an age test)",
+        "hash": "0xBC32CE24"
+      }
+    ],
+    "confidence": "likely"
+  },
+  "functions": [
+    {
+      "name": "PouchEquip",
+      "address": "0xA7ACD0",
+      "role": "Equips a row by name. Finds the row, maps its category (0 Weapon, 3 Shield, 4 Armor, 6 KeyItem, 9 HeadArmor, 10 Boot) to a PlayerStatus member (EquipWeapon, EquipShield, EquipArmor, EquipHandArmor, EquipHeadArmor, EquipBoot), writes the row name as String64; for HeadArmor and Boot it also sets IsActiveHeadArmor / IsActiveBoot to true; equip type Ocarina writes EquipOcarina; equip type AgonyStone sets IsEquipAgonyStone. Returns without writing when the same row is already in a non-head, non-boot slot.",
+      "confidence": "likely"
+    },
+    {
+      "name": "PouchUnequip",
+      "address": "0x33A6A40",
+      "role": "Clears the IsActive bool for head armor or boots and writes the empty string into the slot's member.",
+      "confidence": "likely"
+    },
+    {
+      "name": "PouchIsEquipped",
+      "address": "0xA71080",
+      "role": "Compares a row name with the slot's current string.",
+      "confidence": "likely"
+    },
+    {
+      "name": "Pouch load from GameData",
+      "address": "0x33A9620",
+      "role": "Reads the equip strings and IsActive bools into the pouch manager (weapon name at +0x838, head armor at +0x928), reads Child/Adult item names into +0x830/+0x834, then unequips the five old slots and rebuilds hand armor and ocarina by calling the equip step for owned rows (via 0x33AA980).",
+      "confidence": "likely"
+    },
+    {
+      "name": "Pouch sync to GameData",
+      "address": "0x33AB1A0",
+      "role": "Writes the pouch mirror back: IsActive bools and Child/Adult enum hashes (Murmur3 of the 55-table name at index+1).",
+      "confidence": "likely"
+    },
+    {
+      "name": "Ocarina key layout sync",
+      "address": "0x32DEDB0",
+      "role": "Reads OptionData.OcarinaKeyAssign and passes 0 (Game), 1 (Performance) or -1 on to the UI.",
+      "confidence": "likely"
+    }
+  ],
+  "recipes": [
+    {
+      "slot": "sword",
+      "title": "Equip a sword",
+      "steps": [
+        "Make sure PouchData.<row>.StockNum is at least 1 and IsGet.<row> is true for the sword (hundo saves hold 1 for Kokiri, Master and Biggoron).",
+        "Write PlayerStatus.EquipWeapon (0xA95A3521, String64) = the row name, for example Weapon_Sword_Master."
+      ],
+      "confidence": "likely",
+      "notes": "Adult sword in an adult save, Kokiri in a child save. Also set AnotherEraEquipWeapon to the other age's sword so the age swap finds one. Master Sword forced equip keeps a copy in PlayerWeaponBeforeForceEquipMasterSword (0x5F670179, String64, empty in all saves)."
+    },
+    {
+      "slot": "sword-off",
+      "title": "Take the sword off",
+      "steps": [
+        "Write PlayerStatus.EquipWeapon = empty string (the pause-menu unequip writes the empty string)."
+      ],
+      "confidence": "likely",
+      "notes": "New-game saves hold an empty string here. Not tried in game."
+    },
+    {
+      "slot": "shield",
+      "title": "Equip or remove a shield",
+      "steps": [
+        "Own the row (StockNum 1, IsGet true).",
+        "Write PlayerStatus.EquipShield (0xEE463235) = Weapon_Shield_Deku, Weapon_Shield_Hylian or Weapon_Shield_Mirror; empty string removes it."
+      ],
+      "confidence": "likely",
+      "notes": "Weapon_Shield_Mirror only appears in adult saves, Deku and Hylian in child saves; the age rule is not checked by the code we read."
+    },
+    {
+      "slot": "tunic",
+      "title": "Change the tunic",
+      "steps": [
+        "Write PlayerStatus.EquipArmor (0x008D7F0C) = Armor_Adult_Normal, Armor_Adult_Goron or Armor_Adult_Zora."
+      ],
+      "confidence": "likely",
+      "notes": "No IsActive flag for tunics. Owned rows have StockNum 1 and IsGet true. Child saves keep Armor_Adult_Normal here."
+    },
+    {
+      "slot": "boots",
+      "title": "Put on / take off boots",
+      "steps": [
+        "Write PlayerStatus.EquipBoot (0xD107A85D) = Armor_Adult_HoverBoot or Armor_Adult_HeavyBoot.",
+        "Write PlayerStatus.IsActiveBoot (0xA6719419) = true to wear them, false for the normal boots."
+      ],
+      "confidence": "likely",
+      "notes": "No saved file has IsActiveBoot true, so the true value is from the equip code only. The equip step sets it, the unequip step clears it and clears EquipBoot."
+    },
+    {
+      "slot": "mask",
+      "title": "Put on a mask",
+      "steps": [
+        "Own the mask: IsGet.<row> true.",
+        "Write PlayerStatus.EquipHeadArmor (0x59D9C7B3) = row name, for example Armor_Child_Mask_Keaton.",
+        "Write PlayerStatus.IsActiveHeadArmor (0xC27C80FB) = true.",
+        "Optionally set PouchData.<row>.StockNum to 0: three live saves with a mask worn hold 0 for it, hundo saves with Bunny worn hold 1."
+      ],
+      "confidence": "likely",
+      "notes": "granted masks do not auto-equip, so the pair of writes is needed. Child age only is a guess."
+    },
+    {
+      "slot": "mask-off",
+      "title": "Take a mask off",
+      "steps": [
+        "Write PlayerStatus.IsActiveHeadArmor (0xC27C80FB) = false; leave EquipHeadArmor as it is.",
+        "If StockNum of the mask is 0, set it back to 1."
+      ],
+      "confidence": "confirmed",
+      "notes": "live p03 to p04: IsActiveHeadArmor went true to false, EquipHeadArmor unchanged, nothing else equipment-related changed."
+    },
+    {
+      "slot": "gauntlets",
+      "title": "Gauntlets",
+      "steps": [
+        "Write PlayerStatus.EquipHandArmor (0x7CE1CB81) = Armor_Adult_Gauntlet_Silver or Armor_Adult_Gauntlet_Gold."
+      ],
+      "confidence": "likely",
+      "notes": "The game clears this and EquipOcarina and rebuilds them from owned rows at load, so the row must be owned."
+    },
+    {
+      "slot": "ocarina",
+      "title": "Bind the ocarina",
+      "steps": [
+        "Own the ocarina: IsGet.Item_Ocarina_Time true and PouchData.Item_Ocarina_Time.StockNum 1.",
+        "Write PlayerStatus.EquipOcarina (0xB72CD3FC) = Item_Ocarina_Time (or Item_Ocarina_Fairy)."
+      ],
+      "confidence": "likely",
+      "notes": "Every save after the ocarina holds Item_Ocarina_Time here, even hundo saves whose last pickup was the Fairy Ocarina."
+    },
+    {
+      "slot": "assignable",
+      "title": "Assign the shortcut item",
+      "steps": [
+        "Own the item.",
+        "Write PlayerStatus.AssignableItem.Child (0xA0029837) or .Adult (0xBC32CE24), Enum, = the Murmur3 of a name from the 55-value table, for example Boomerang 0xD1B7E25F or Longshot 0xDE6256FB.",
+        "Leave 0x6BEE602D at Empty (0xBE69DE49)."
+      ],
+      "confidence": "likely",
+      "notes": "Unknown hashes are mapped to 'none' (index -1) at load, so a wrong value should not crash but will blank the slot. The key stores one item per age, not three."
+    }
+  ],
+  "dpad": {
+    "summary": "No key holds a D-pad direction. The save holds four things that match the four D-pad shortcut categories, but which direction shows which is not determined.",
+    "saveHolds": [
+      {
+        "slot": "ocarina",
+        "key": "PlayerStatus.EquipOcarina",
+        "hash": "0xB72CD3FC",
+        "confidence": "likely"
+      },
+      {
+        "slot": "mask",
+        "key": "PlayerStatus.EquipHeadArmor + IsActiveHeadArmor",
+        "hash": "0x59D9C7B3 / 0xC27C80FB",
+        "confidence": "likely"
+      },
+      {
+        "slot": "boots",
+        "key": "PlayerStatus.EquipBoot + IsActiveBoot",
+        "hash": "0xD107A85D / 0xA6719419",
+        "confidence": "likely"
+      },
+      {
+        "slot": "item",
+        "key": "PlayerStatus.AssignableItem.Child / .Adult",
+        "hash": "0xA0029837 / 0xBC32CE24",
+        "confidence": "likely"
+      }
+    ],
+    "bindingWrites": "The ocarina binding is one write: the equip step puts the ocarina row name into EquipOcarina when the ocarina row is added to the pouch (the add function calls the equip step at seven sites). No separate binding step was found.",
+    "shortcutMenu": {
+      "categoryKey": "UI_CurrentShortCutCategory",
+      "hash": "0x2852C25C",
+      "values": [
+        {
+          "name": "AssignableItem",
+          "hash": "0xD6AAB7A5"
+        },
+        {
+          "name": "HeadArmor",
+          "hash": "0xF1360E06"
+        },
+        {
+          "name": "Boot",
+          "hash": "0x7741490F"
+        }
+      ],
+      "confidence": "likely"
+    },
+    "hudWidgets": [
+      "N_CrossKeyUp_00",
+      "N_CrossKeyLeft_00",
+      "N_CrossKeyDown_00",
+      "OnOff_CrossKey",
+      "OnOff_CrossKeyL",
+      "OnOff_CrossKeyUp",
+      "OnOff_CrossKeyDown"
+    ],
+    "ocarinaLayoutOption": {
+      "key": "OptionData.OcarinaKeyAssign",
+      "hash": "0xE2BA0C02",
+      "file": "option.sav",
+      "values": [
+        "Game 0xA3DB7114",
+        "Performance 0xDB209AAF"
+      ],
+      "confidence": "likely"
+    },
+    "saveDiff": "maintainer's saves (live p00..p05, mine01, mine04) against the 100% save (hundo slots): EquipOcarina, EquipBoot value set and Gauntlets are identical (Item_Ocarina_Time, Hover vs Heavy, Gold); AssignableItem differs (Boomerang/Longshot vs BottleA/Bow); OcarinaKeyAssign is Game in every option.sav."
+  },
+  "validation": [
+    "Equip strings are plain text row names; a name that is not a pouch row is the case the load code drops (the equip step needs the row to be found by name and to have a known category).",
+    "At load the pouch unequips every old slot and re-equips by walking owned pouch rows, so a row that is not owned is likely to be dropped.",
+    "Head armor and boots stay equipped as strings even when not worn; the IsActive bool decides whether they are worn.",
+    "Enum values must be one of the 55 table hashes; an unknown hash is read as none.",
+    "Sequence_IsDisablePouchSyncEquipment (0x5DA9B3B5, Bool) exists; it differs between hundo slot_00 (false) and slot_01 (true), purpose not traced."
+  ],
+  "notDetermined": [
+    "Which D-pad direction shows which slot.",
+    "Whether the game accepts an equip string for a row that is not owned (static reading says it is dropped; not tried).",
+    "What 0x6BEE602D really is, 0xFB117672, 0x543E7CB4 and the member behind +0x82F (0x11C90470).",
+    "Whether a worn mask must have StockNum 0.",
+    "The in-game flow that writes Child/Adult (item shortcut menu); only the save-sync side was read.",
+    "Any save with IsActiveBoot true or a Zora tunic worn."
+  ]
+}

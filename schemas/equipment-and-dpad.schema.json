@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Equipment save keys, edit recipes and D-pad slots (build 1.1.1)",
+  "type": "object",
+  "required": ["doc", "build", "method", "offsetRule", "keys", "enumTables", "stringRows", "stringFormat", "equipSlotTable", "functions", "recipes", "dpad", "validation", "notDetermined"],
+  "properties": {
+    "doc": {"type": "string"},
+    "method": {"type": "string"},
+    "offsetRule": {"type": "string"},
+    "build": {
+      "type": "object",
+      "required": ["version", "buildId"],
+      "properties": {"version": {"type": "string"}, "buildId": {"type": "string"}}
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "hash", "type", "meaning", "confidence", "evidence"],
+        "properties": {
+          "name": {"type": ["string", "null"]},
+          "hash": {"type": "string"},
+          "type": {"type": "string", "enum": ["String64", "Bool", "Enum"]},
+          "meaning": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["confirmed", "likely", "guess"]},
+          "evidence": {"type": "string"},
+          "slot": {"type": "string"},
+          "values": {"type": "array"},
+          "emptyMeans": {"type": "string"},
+          "enumTable": {"type": "string"},
+          "default": {"type": "string"},
+          "saveFile": {"type": "string"}
+        }
+      }
+    },
+    "enumTables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "values"],
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "hash"],
+              "properties": {"name": {"type": "string"}, "hash": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "stringRows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["row", "slot", "rowHash", "stockKey", "isGetKey"],
+        "properties": {
+          "row": {"type": "string"},
+          "slot": {"type": "string"},
+          "rowHash": {"type": "string"},
+          "stockKey": {"type": "string"},
+          "isGetKey": {"type": "string"}
+        }
+      }
+    },
+    "stringFormat": {
+      "type": "object",
+      "required": ["type", "encoding", "value", "empty", "evidence"],
+      "properties": {
+        "type": {"type": "string"},
+        "encoding": {"type": "string"},
+        "value": {"type": "string"},
+        "empty": {"type": "string"},
+        "evidence": {"type": "string"}
+      }
+    },
+    "equipSlotTable": {
+      "type": "object",
+      "required": ["address", "note", "slots", "confidence"],
+      "properties": {
+        "address": {"type": "string"},
+        "note": {"type": "string"},
+        "confidence": {"type": "string"},
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "key", "hash"],
+            "properties": {"index": {"type": "integer"}, "key": {"type": "string"}, "hash": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "address", "role", "confidence"],
+        "properties": {"name": {"type": "string"}, "address": {"type": "string"}, "role": {"type": "string"}, "confidence": {"type": "string"}}
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slot", "title", "steps", "confidence", "notes"],
+        "properties": {
+          "slot": {"type": "string"},
+          "title": {"type": "string"},
+          "steps": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "string", "enum": ["confirmed", "likely", "guess"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "dpad": {
+      "type": "object",
+      "required": ["summary", "saveHolds", "bindingWrites", "shortcutMenu", "hudWidgets", "ocarinaLayoutOption", "saveDiff"],
+      "properties": {
+        "summary": {"type": "string"},
+        "bindingWrites": {"type": "string"},
+        "saveDiff": {"type": "string"},
+        "hudWidgets": {"type": "array", "items": {"type": "string"}},
+        "saveHolds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot", "key", "hash", "confidence"],
+            "properties": {"slot": {"type": "string"}, "key": {"type": "string"}, "hash": {"type": "string"}, "confidence": {"type": "string"}}
+          }
+        },
+        "shortcutMenu": {
+          "type": "object",
+          "required": ["categoryKey", "hash", "values", "confidence"],
+          "properties": {
+            "categoryKey": {"type": "string"},
+            "hash": {"type": "string"},
+            "confidence": {"type": "string"},
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "hash"],
+                "properties": {"name": {"type": "string"}, "hash": {"type": "string"}}
+              }
+            }
+          }
+        },
+        "ocarinaLayoutOption": {
+          "type": "object",
+          "required": ["key", "hash", "file", "values", "confidence"],
+          "properties": {
+            "key": {"type": "string"},
+            "hash": {"type": "string"},
+            "file": {"type": "string"},
+            "confidence": {"type": "string"},
+            "values": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "validation": {"type": "array", "items": {"type": "string"}},
+    "notDetermined": {"type": "array", "items": {"type": "string"}}
+  }
+}
