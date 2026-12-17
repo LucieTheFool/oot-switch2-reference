@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hundo-gap-analysis",
+  "description": "Analysis of a save claiming 100% against our checklist (build 1.1.1): 64-bit placement flags by category, completion evidence, checklist additions, Giant's Knife and the fasttravel save file.",
+  "type": "object",
+  "required": [
+    "gameVersion",
+    "buildId",
+    "method",
+    "confidenceNote",
+    "bool64",
+    "checklist",
+    "giantsKnife",
+    "completionEvidence",
+    "checklistAdditions",
+    "fasttravel",
+    "openQuestions"
+  ],
+  "properties": {
+    "gameVersion": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "confidenceNote": {
+      "type": "string"
+    },
+    "saves": {
+      "type": "object"
+    },
+    "bool64": {
+      "type": "object",
+      "properties": {
+        "hundoOnlyCount": {
+          "type": "integer"
+        },
+        "hersOnlyCount": {
+          "type": "integer"
+        },
+        "derivation": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "categoryCounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "areaCounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "actorTypeCounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "side": {
+                "type": "string"
+              },
+              "actorType": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "side",
+              "actorType",
+              "count"
+            ]
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "hundoOnly",
+                  "hersOnly"
+                ]
+              },
+              "category": {
+                "type": "string"
+              },
+              "area": {
+                "type": "string"
+              },
+              "derivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "side",
+              "category",
+              "area",
+              "derivation"
+            ]
+          }
+        }
+      },
+      "required": [
+        "hundoOnlyCount",
+        "hersOnlyCount",
+        "confidence",
+        "flags",
+        "categoryCounts",
+        "areaCounts",
+        "actorTypeCounts"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "countedEntries": {
+          "type": "integer"
+        },
+        "hundoDone": {
+          "type": "integer"
+        },
+        "mineDone": {
+          "type": "integer"
+        },
+        "onlyMissing": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "entries": {
+                "type": "integer"
+              },
+              "hundo": {
+                "type": "integer"
+              },
+              "mine": {
+                "type": "integer"
+              },
+              "countsToward100": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "entries",
+              "hundo",
+              "mine"
+            ]
+          }
+        }
+      },
+      "required": [
+        "countedEntries",
+        "hundoDone",
+        "mineDone",
+        "categories"
+      ]
+    },
+    "giantsKnife": {
+      "type": "object",
+      "properties": {
+        "checklistKey": {
+          "type": "string"
+        },
+        "keyHash": {
+          "type": "string"
+        },
+        "keyIsRightForTheItem": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "finding": {
+          "type": "string"
+        },
+        "consequence": {
+          "type": "string"
+        },
+        "proposal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "checklistKey",
+        "keyIsRightForTheItem",
+        "confidence",
+        "finding",
+        "proposal"
+      ]
+    },
+    "completionEvidence": {
+      "type": "object",
+      "properties": {
+        "medals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "medal": {
+                "type": "string"
+              },
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hundo": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "mine": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "masterThreshold": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hundoReachesMaster": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "medal"
+            ]
+          }
+        },
+        "medalsSummary": {
+          "type": "string"
+        },
+        "hallOfTheFallenFoes": {
+          "type": "object"
+        },
+        "defeatedEnemyNum": {
+          "type": "object"
+        },
+        "treasureChests": {
+          "type": "object"
+        },
+        "threadsOfTime": {
+          "type": "object"
+        },
+        "minigamesAndRecords": {
+          "type": "object"
+        },
+        "familyTotals": {
+          "type": "object"
+        },
+        "verdict": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "medals",
+        "verdict"
+      ]
+    },
+    "checklistAdditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "proposedCategory": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "hundoDone": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "mineDone": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "proposedCategory",
+          "count",
+          "rule",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "fasttravel": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            },
+            "required": [
+              "offset",
+              "type",
+              "value",
+              "meaning",
+              "confidence"
+            ]
+          }
+        },
+        "sizeNote": {
+          "type": "string"
+        },
+        "hashResolution": {
+          "type": "string"
+        },
+        "codeSearch": {
+          "type": "string"
+        },
+        "conclusion": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        }
+      },
+      "required": [
+        "file",
+        "layout",
+        "hashResolution",
+        "codeSearch",
+        "conclusion",
+        "confidence"
+      ]
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

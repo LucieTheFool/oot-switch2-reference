@@ -1,0 +1,1557 @@
+{
+  "gameVersion": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "method": "Save diff of one save claiming 100% against the maintainer's own progress files, with the Banc area placement files of the maintainer's own install read locally (placement data stays private; only counts, key hashes, categories and area names are stored). Ghidra string, constant and byte searches of every 1.1.1 module for the fasttravel file. Everything is static or save-diff evidence from one foreign save: likely at most.",
+  "confidenceNote": "likely = derived from one 100%-claiming save compared with our saves plus install data; confirmed would need a reproduction (a controlled in-game action).",
+  "saves": {
+    "hundoSlotsIdentical": true,
+    "hundoSlotsWithFasttravel": 2,
+    "mineSaveUsedForComparison": "one late-game progress file of the maintainer"
+  },
+  "bool64": {
+    "hundoOnlyCount": 87,
+    "hersOnlyCount": 20,
+    "derivation": "All 107 keys equal a placement id of an actor in a Banc area file (none needed the id xor 2 partner form); every key resolved to exactly one placed actor.",
+    "confidence": "likely",
+    "summary": "None of the 87 is a Gold Skulltula, heart piece, scrub or other checklist collectible. They are world-object state flags: 25 rupee pickups, 21 liftable rocks, 15 bombable rocks or cracked walls, 7 recovery hearts, 6 grotto covers, 4 hammer pillars, 3 chests (Spirit Temple, Gerudo Training Ground, Ganon's Castle), 3 red-ice blocks, 2 spider-web parts, 1 enemy counter (Shadow Temple room). The 20 flags only the maintainer has are 9 rupees, 6 spider-web parts, 3 pots, 1 heart and 1 respawn-supply actor; these are respawning world objects.",
+    "categoryCounts": {
+      "hundoOnly": {
+        "liftable_rock": 21,
+        "bombable_rock": 15,
+        "grotto_cover": 6,
+        "rupee_pickup": 25,
+        "chest": 3,
+        "recovery_heart_pickup": 7,
+        "hammer_pillar": 4,
+        "red_ice": 3,
+        "spider_web": 2,
+        "enemy_counter": 1
+      },
+      "hersOnly": {
+        "spider_web": 6,
+        "pot": 3,
+        "rupee_pickup": 9,
+        "supply_reset": 1,
+        "recovery_heart_pickup": 1
+      }
+    },
+    "areaCounts": {
+      "hundoOnly": {
+        "GoronCity": 24,
+        "GerudoValley": 9,
+        "KokiriForest": 6,
+        "HyruleField": 13,
+        "SpiritTemple": 1,
+        "DeathMountainCrater": 3,
+        "InsideTheDekuTree": 4,
+        "InsideGanonCastle": 1,
+        "ZoraFountain": 13,
+        "GerudoTrainingGround": 5,
+        "IceCavern": 3,
+        "SacredForestMeadow": 1,
+        "Graveyard": 1,
+        "KakarikoVillage": 1,
+        "ZoraRiver": 1,
+        "ShadowTemple": 1
+      },
+      "hersOnly": {
+        "HyruleField": 7,
+        "Market": 4,
+        "DeathMountainTrail": 2,
+        "ZoraRiver": 1,
+        "KokiriForest": 1,
+        "ZoraDomain": 3,
+        "InsideTheDekuTree": 2
+      }
+    },
+    "actorTypeCounts": [
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_Rupee_Blue",
+        "count": 5
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_InsideTheDekuTree_InteractiveSpiderWebParts_A_02",
+        "count": 3
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_Pot_A_01",
+        "count": 3
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_InsideTheDekuTree_SpiderWeb_A_02",
+        "count": 3
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_Rupee_Red",
+        "count": 2
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_Rupee_Green",
+        "count": 2
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "SupplyItemResetSystemActor",
+        "count": 1
+      },
+      {
+        "side": "hersOnly",
+        "actorType": "Obj_Heart_InWater",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_LiftRock_B_01",
+        "count": 21
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_Rupee_Green",
+        "count": 20
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_BrokenRock_A_02",
+        "count": 14
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_Heart",
+        "count": 6
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_Rupee_Blue",
+        "count": 4
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Land_Kokiri_HidingHoleCover_A_01",
+        "count": 3
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_TBox_A_04",
+        "count": 3
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_RedIce_A_01",
+        "count": 3
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_FireTemple_HammerSlipPillar_A_02",
+        "count": 2
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_FireTemple_HammerSlipPillar_A_01",
+        "count": 2
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_InsideTheDekuTree_InteractiveSpiderWebParts_A_01",
+        "count": 2
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_Heart_InWater",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Land_HrlField_HidingHoleCover_A_02",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Land_HrlField_HidingHoleCover_A_01",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "WallCrack",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Land_Kakariko_HidingHoleCover_A_01",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_Rupee_Red",
+        "count": 1
+      },
+      {
+        "side": "hundoOnly",
+        "actorType": "Obj_EnemyCounter_A_01",
+        "count": 1
+      }
+    ],
+    "flags": [
+      {
+        "key": "0x00283696ACC3DD10",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x0342FEC297885622",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x05687269AFF9ADFA",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x0805BE098608A766",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x0C2890660B2DCE2A",
+        "side": "hundoOnly",
+        "category": "chest",
+        "area": "SpiritTemple",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x0FC3675BADFF8FF3",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x117F8938A60FE4A4",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x11A1E3D49563FB64",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x1DA8CADA5A5C9AA4",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "DeathMountainCrater",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x1EBAE2B45A56E408",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x1ED8A80A034D06AD",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x201ECEA5F8CB95D5",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x24B315F1B45DDBF2",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2623441FAB194C5A",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2797A4187CA1F6AF",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x27D0BDE84A3A97B3",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2C02E3C611573E3E",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2D25A878403879E9",
+        "side": "hundoOnly",
+        "category": "chest",
+        "area": "InsideGanonCastle",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2E16955B5F7E9B63",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x3164B8D55B7E27F4",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x3894A10B9FA33DBB",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x39F320261CF2E51D",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x40A3AAC50D551A7D",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x40ABFA11D5C8675D",
+        "side": "hundoOnly",
+        "category": "hammer_pillar",
+        "area": "GerudoTrainingGround",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x41EFFCC13FB0F60C",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x4B62CC6B0208590A",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x4D47C2F99737014D",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x4E01655E2EE747BA",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x4EC59E1C0030A996",
+        "side": "hundoOnly",
+        "category": "hammer_pillar",
+        "area": "GerudoTrainingGround",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x522AA4C7B71BE491",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x5A5E444CD5C6E40E",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x5DF0068F80843480",
+        "side": "hundoOnly",
+        "category": "red_ice",
+        "area": "IceCavern",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x60376D201EE75FB5",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x609289A0DE3D337B",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x64DF7E8E5EDAB232",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x6644B1E6350EE027",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x671E9474603480E9",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x694DEBA57DAC574B",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x69CC6EE132EFE507",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x6C101162004359E9",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x6D60B2F312E38B28",
+        "side": "hundoOnly",
+        "category": "chest",
+        "area": "GerudoTrainingGround",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x70CCCFD5C72C8B32",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x755D1AB3B56FAE71",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "SacredForestMeadow",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x7DB66BB6283F7A57",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x7E24E213821A9747",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "DeathMountainCrater",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x81FDA69C6B788B5B",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "Graveyard",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x8823E8ECB800DF34",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x8AA0B3A452355DAA",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x8E35DCB38AA4619E",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x8FC5B8AA1AD19F88",
+        "side": "hundoOnly",
+        "category": "spider_web",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x91F7F82DF2396691",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x968E87160909BA6C",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x9A10C220B92B780A",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x9F9F127DF7959281",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xA1EB4D1370B8A187",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xA28B846C6EB5E50A",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xA43DBF0FCDF0D18C",
+        "side": "hundoOnly",
+        "category": "red_ice",
+        "area": "IceCavern",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xAAF69438F90CE144",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xAB64A08D7481387F",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xAF05DB5628AB40EB",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "KakarikoVillage",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xAFBE8B47EE359C52",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xB1E30E33710F4AD3",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraRiver",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xB7789B349CD86585",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xBEDA7468EF1680B8",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xBF5131CD3FD8DDEF",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xC1C2DC594DE6E3CE",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xC7D04D867685C290",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xC8C10DDBA8523234",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xCFA43BD5EC05C4C8",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "DeathMountainCrater",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD1166BEB8568CFA7",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD20B9635FB836818",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD4207FA24ADA9951",
+        "side": "hundoOnly",
+        "category": "enemy_counter",
+        "area": "ShadowTemple",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD4A7DD88678E00B4",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD7BFD6493BEBD938",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "ZoraFountain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xDDABD3E497D6B18D",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE29C7A3838CAF250",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE2C41C8CE5CE64B1",
+        "side": "hundoOnly",
+        "category": "bombable_rock",
+        "area": "GerudoValley",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE3E8C0193F9F543D",
+        "side": "hundoOnly",
+        "category": "hammer_pillar",
+        "area": "GerudoTrainingGround",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE41E7EC4486B4656",
+        "side": "hundoOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE8976104161F70B2",
+        "side": "hundoOnly",
+        "category": "hammer_pillar",
+        "area": "GerudoTrainingGround",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE9DE5662C06C1BC6",
+        "side": "hundoOnly",
+        "category": "spider_web",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xEA663B3A0A8769DA",
+        "side": "hundoOnly",
+        "category": "recovery_heart_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xEACFBCAD0D84DD32",
+        "side": "hundoOnly",
+        "category": "red_ice",
+        "area": "IceCavern",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xF394C8E067E267D7",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xF668F60C96ACD420",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xFA016609A907EB66",
+        "side": "hundoOnly",
+        "category": "liftable_rock",
+        "area": "GoronCity",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xFECA60CE030FB4D8",
+        "side": "hundoOnly",
+        "category": "grotto_cover",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x012C2C12F10CA88B",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x04EFC99DD7F688A0",
+        "side": "hersOnly",
+        "category": "pot",
+        "area": "Market",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x05A4EAF7563AF857",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x0DC4342FE88C0EAB",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "DeathMountainTrail",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x135128151B10CBAD",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraRiver",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2016A1AD3261AF2A",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x2A38563132FB5F13",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x38E243800EF76280",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x3E4FB463E9948383",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "KokiriForest",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x3E9F5083AA85A20F",
+        "side": "hersOnly",
+        "category": "supply_reset",
+        "area": "Market",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x5992E9DC5A19E4AF",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraDomain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x8A659071683D1196",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "DeathMountainTrail",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x909B7BE639B75BC2",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0x9407B15F1193D1F1",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraDomain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xA9DA149A762B9F9B",
+        "side": "hersOnly",
+        "category": "pot",
+        "area": "Market",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xB60A68734B265C23",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "ZoraDomain",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xC327DFAB7952293F",
+        "side": "hersOnly",
+        "category": "rupee_pickup",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xD9F1CDC0734ED964",
+        "side": "hersOnly",
+        "category": "spider_web",
+        "area": "HyruleField",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE10DF4B566FEE37D",
+        "side": "hersOnly",
+        "category": "pot",
+        "area": "Market",
+        "derivation": "equals placement id"
+      },
+      {
+        "key": "0xE655899773D77324",
+        "side": "hersOnly",
+        "category": "recovery_heart_pickup",
+        "area": "InsideTheDekuTree",
+        "derivation": "equals placement id"
+      }
+    ]
+  },
+  "checklist": {
+    "countedEntries": 305,
+    "hundoDone": 304,
+    "mineDone": 305,
+    "onlyMissing": "equipment.giants_knife",
+    "categories": [
+      {
+        "id": "heart_pieces",
+        "entries": 36,
+        "hundo": 36,
+        "mine": 36,
+        "countsToward100": true
+      },
+      {
+        "id": "heart_containers",
+        "entries": 8,
+        "hundo": 8,
+        "mine": 8,
+        "countsToward100": true
+      },
+      {
+        "id": "gold_skulltulas",
+        "entries": 100,
+        "hundo": 100,
+        "mine": 100,
+        "countsToward100": true
+      },
+      {
+        "id": "songs",
+        "entries": 13,
+        "hundo": 13,
+        "mine": 13,
+        "countsToward100": true
+      },
+      {
+        "id": "equipment",
+        "entries": 12,
+        "hundo": 11,
+        "mine": 12,
+        "countsToward100": true
+      },
+      {
+        "id": "items",
+        "entries": 27,
+        "hundo": 27,
+        "mine": 27,
+        "countsToward100": true
+      },
+      {
+        "id": "key_items",
+        "entries": 1,
+        "hundo": 1,
+        "mine": 1,
+        "countsToward100": true
+      },
+      {
+        "id": "masks",
+        "entries": 13,
+        "hundo": 13,
+        "mine": 13,
+        "countsToward100": true
+      },
+      {
+        "id": "bottles",
+        "entries": 8,
+        "hundo": 8,
+        "mine": 8,
+        "countsToward100": true
+      },
+      {
+        "id": "great_fairies",
+        "entries": 6,
+        "hundo": 6,
+        "mine": 6,
+        "countsToward100": true
+      },
+      {
+        "id": "capacity",
+        "entries": 14,
+        "hundo": 14,
+        "mine": 14,
+        "countsToward100": true
+      },
+      {
+        "id": "stones_medallions",
+        "entries": 9,
+        "hundo": 9,
+        "mine": 9,
+        "countsToward100": true
+      },
+      {
+        "id": "dungeons",
+        "entries": 12,
+        "hundo": 12,
+        "mine": 12,
+        "countsToward100": true
+      },
+      {
+        "id": "bosses",
+        "entries": 10,
+        "hundo": 10,
+        "mine": 10,
+        "countsToward100": true
+      },
+      {
+        "id": "mini_bosses",
+        "entries": 10,
+        "hundo": 10,
+        "mine": 10,
+        "countsToward100": true
+      },
+      {
+        "id": "side_quests",
+        "entries": 6,
+        "hundo": 6,
+        "mine": 6,
+        "countsToward100": true
+      },
+      {
+        "id": "big_poes",
+        "entries": 10,
+        "hundo": 10,
+        "mine": 10,
+        "countsToward100": true
+      },
+      {
+        "id": "skulltula_rewards",
+        "entries": 6,
+        "hundo": 6,
+        "mine": 6,
+        "countsToward100": false
+      },
+      {
+        "id": "child_trade",
+        "entries": 6,
+        "hundo": 6,
+        "mine": 6,
+        "countsToward100": false
+      },
+      {
+        "id": "adult_trade",
+        "entries": 22,
+        "hundo": 22,
+        "mine": 22,
+        "countsToward100": false
+      },
+      {
+        "id": "magic_beans_planted",
+        "entries": 10,
+        "hundo": 10,
+        "mine": 10,
+        "countsToward100": true
+      }
+    ]
+  },
+  "giantsKnife": {
+    "checklistKey": "IsGet.Weapon_Sword_Giant",
+    "keyHash": "0x1E824EFA",
+    "keyIsRightForTheItem": true,
+    "confidence": "likely",
+    "finding": "The key names the Giant's Knife actor (Weapon_Sword_Giant). The Medigoron adult event flow references the knife shop item, the knife, Biggoron's Sword and the broken knife, so the knife is bought at Medigoron and is separate from Biggoron's Sword (IsGet.Weapon_Sword_Biggoron, a trade-sequence reward). The 100% save holds Biggoron's Sword but never bought the knife: IsGet.Weapon_Sword_Giant, HavePlayedGetEvent.Weapon_Sword_Giant and IsGet.Weapon_Sword_BrokenGiant are all false. The maintainer's saves have the knife flag and the broken-knife flag true and a knife stock of 0, so the knife was bought and then broke.",
+    "consequence": "The knife is either not needed for the game's own 100% or the claim is not a full 100%; one save cannot tell. A used-up knife still leaves IsGet.Weapon_Sword_Giant true, so the key is stable.",
+    "proposal": "Keep the key; change the entry to countsToward100 false until the in-game completion count is read with and without the knife, and add IsGet.Weapon_Sword_BrokenGiant as an any-of alternative."
+  },
+  "completionEvidence": {
+    "medals": [
+      {
+        "medal": "Citizen of Hyrule",
+        "key": "0xE573F564",
+        "hundo": 97880,
+        "mine": 87693,
+        "masterThreshold": 216000,
+        "hundoReachesMaster": false
+      },
+      {
+        "medal": "Monster's Bane",
+        "key": "0xF7CB0EE2",
+        "hundo": 808,
+        "mine": 600,
+        "masterThreshold": 1000,
+        "hundoReachesMaster": false
+      },
+      {
+        "medal": "Wealthy One",
+        "key": "0x0B7F5726",
+        "hundo": 7263,
+        "mine": 4918,
+        "masterThreshold": 3000,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Distance Trekker",
+        "key": "0x3EEAFADD",
+        "hundo": 204940,
+        "mine": 150051,
+        "masterThreshold": 150000,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Lover of Luxury",
+        "key": "0x1957B8C5",
+        "hundo": 945,
+        "mine": 814,
+        "masterThreshold": 700,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Economizer",
+        "key": "0x55EEF6BB",
+        "hundo": 1684,
+        "mine": 1396,
+        "masterThreshold": 1000,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Magic User",
+        "key": "0xF5F1954D",
+        "hundo": 8906,
+        "mine": 6320,
+        "masterThreshold": 100,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Treasure Hunter",
+        "key": "0x4766A777",
+        "hundo": 175,
+        "mine": 164,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "Quest Challenger",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "Token Collector",
+        "key": "0x04735978",
+        "hundo": 100,
+        "mine": 100,
+        "masterThreshold": 100,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Traveler",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "Social Butterfly",
+        "key": "0x64B98A4E",
+        "hundo": 128,
+        "mine": 86,
+        "masterThreshold": 150,
+        "hundoReachesMaster": false
+      },
+      {
+        "medal": "Hero of Historic Battles",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "Game Player",
+        "key": "0x3F31AD53",
+        "hundo": 35,
+        "mine": 36,
+        "masterThreshold": 50,
+        "hundoReachesMaster": false
+      },
+      {
+        "medal": "Angler",
+        "key": "0xCAA00E60",
+        "hundo": 3,
+        "mine": 6,
+        "masterThreshold": 50,
+        "hundoReachesMaster": false
+      },
+      {
+        "medal": "Grass Slasher",
+        "key": "0x2A24450A",
+        "hundo": 2973,
+        "mine": 2743,
+        "masterThreshold": 1000,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Crusher",
+        "key": "0xCB183657",
+        "hundo": 399,
+        "mine": 366,
+        "masterThreshold": 300,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Musician",
+        "key": "0xD457EE3A",
+        "hundo": 226,
+        "mine": 203,
+        "masterThreshold": 100,
+        "hundoReachesMaster": true
+      },
+      {
+        "medal": "Explorer",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "amiibo Enthusiast",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      },
+      {
+        "medal": "Hall Conqueror",
+        "key": null,
+        "hundo": null,
+        "mine": null,
+        "masterThreshold": null,
+        "hundoReachesMaster": null
+      }
+    ],
+    "medalsSummary": "Of the 15 medals with a known key the 100% save reaches master on 9 (Wealthy One, Distance Trekker, Lover of Luxury, Economizer, Magic User, Token Collector, Grass Slasher, Crusher, Musician). It does not on Citizen of Hyrule (97880 of 216000 s), Monster's Bane (808 of 1000), Social Butterfly (128 of 150), Game Player (35 of 50), Angler (3 of 50, below bronze) and Treasure Hunter (175 chests; the complete threshold is unknown). Six medals have no known key.",
+    "hallOfTheFallenFoes": {
+      "statues": 82,
+      "statuesWithKey": 77,
+      "hundoUnlocked": 77,
+      "mineUnlocked": 68
+    },
+    "defeatedEnemyNum": {
+      "keys": 134,
+      "hundoKilled": 93,
+      "mineKilled": 83,
+      "neverKilledInHundo": [
+        "Dm_Enemy_DungeonBoss_Volvagia",
+        "Enemy_Amos_AlwaysRespawn",
+        "Enemy_Beamos_For_High_Place",
+        "Enemy_DungeonBoss_Dodongo_SpawnBabyDodongo",
+        "Enemy_DungeonBoss_Ganon_SecondHalfBattle",
+        "Enemy_DungeonBoss_Gohma_Egg",
+        "Enemy_Floormaster_Truth",
+        "Enemy_FlyingPot_IceCavern",
+        "Enemy_FlyingPot_ShadowTemple",
+        "Enemy_FlyingPot_SpiritTemple",
+        "Enemy_Freezard_Fixed",
+        "Enemy_Guay_Boss",
+        "Enemy_Guay_Fixed",
+        "Enemy_Guay_Flock",
+        "Enemy_Keese_Truth",
+        "Enemy_Leever_Fixed",
+        "Enemy_MiddleBoss_GerudoThief_02",
+        "Enemy_MiddleBoss_GerudoThief_03",
+        "Enemy_MiddleBoss_GerudoThief_04",
+        "Enemy_Peahat_AircraftCarrier",
+        "Enemy_Peahat_Larva_Independent",
+        "Enemy_Poe_Base",
+        "Enemy_Poe_SistersBase",
+        "Enemy_ReDead_AlwaysRespawn",
+        "Enemy_ReDead_ClimaxOnly",
+        "Enemy_Scrub_Business_Seed",
+        "Enemy_Scrub_Deku_Brothers",
+        "Enemy_Shabom_AlwaysRespawn",
+        "Enemy_Shabom_BigOctoChild",
+        "Enemy_Skulltula_Truth",
+        "Enemy_Stalchild_Big",
+        "Enemy_Stalfos_AlwaysRespawn",
+        "Enemy_Stalfos_ForChild",
+        "Enemy_Stinger_UnderWater",
+        "Npc_Hylia_MSP_Default",
+        "Npc_SkullChild_001",
+        "Npc_SkullChild_002",
+        "Npc_SkullChild_003",
+        "Npc_SkullChild_004",
+        "Npc_SkullChild_005",
+        "Npc_SkullDad"
+      ]
+    },
+    "treasureChests": {
+      "chestKeys": 184,
+      "hundoOpen": 176,
+      "mineOpen": 164,
+      "excludedFamilies": {
+        "shopChestGame": 12,
+        "dreamWorld": 10
+      },
+      "hundoUnopened": [
+        {
+          "key": "0x8DBE7CF1",
+          "area": "KakarikoVillage",
+          "openInMine": false
+        },
+        {
+          "key": "0x1B07478F",
+          "area": "KakarikoVillage",
+          "openInMine": false
+        },
+        {
+          "key": "0xE5AA28A1",
+          "area": "GerudoFortress",
+          "openInMine": true
+        },
+        {
+          "key": "0xF549F813",
+          "area": "HyruleField",
+          "openInMine": true
+        },
+        {
+          "key": "0xCD9DA287",
+          "area": "Graveyard",
+          "openInMine": false
+        },
+        {
+          "key": "0xE51565C5",
+          "area": "KokiriForest",
+          "openInMine": false
+        },
+        {
+          "key": "0x6A8C1BDF",
+          "area": "GerudoValley",
+          "openInMine": false
+        },
+        {
+          "key": "0x9ECB3ABC",
+          "area": "GoronCity",
+          "openInMine": false
+        }
+      ],
+      "treasureHunterMedalHundo": 175,
+      "treasureHunterMedalMine": 164
+    },
+    "threadsOfTime": {
+      "entries": 20,
+      "hundoComplete": 19,
+      "mineComplete": 19,
+      "notComplete": [
+        "Defeat_Ganon"
+      ],
+      "note": "Defeat_Ganon is not at its Complete value in either save, so the 100% save has not finished the story step the pause menu tracks for the final boss."
+    },
+    "minigamesAndRecords": {
+      "hundoAhead": [
+        "DreamBossStage_HaveRecordedTime_BossRush (+_01, _02)",
+        "Npc_Dream_BossRush_Cleared (+_01, _02)",
+        "MiniGame_HorseRace_IsNewRecord",
+        "MiniGame_Unlock_HorseRace",
+        "MiniGame_HorsebackArchery_NewScore",
+        "MiniGame_FrogTenors_Navi_Success"
+      ],
+      "hundoBehind": [
+        "IsGet.Item_Bottle_Poe (bottle not held at the moment)",
+        "fishing tutorial flags (hundo has not played the fishing tutorial to its end: MiniGame_Fishing_Tutorial_IsCleared false)"
+      ],
+      "note": "Boss rush best times and horse race best time are set in the 100% save and unset in ours; the fishing medal (3 fish) shows fishing was barely done."
+    },
+    "familyTotals": {
+      "HavePlayedEvent": {
+        "keys": 2611,
+        "hundoTrue": 1404,
+        "mineTrue": 1182
+      },
+      "IsGoBackHome": {
+        "keys": 49,
+        "hundoTrue": 21,
+        "mineTrue": 28,
+        "note": "not uniformly ahead: the sets differ in both directions"
+      },
+      "DungeonRoomStepBool": {
+        "keys": 1725,
+        "hundoTrue": 594,
+        "mineTrue": 595
+      },
+      "ChallengeMenu_State": {
+        "note": "all 20 keys hold None in the 100% save; the maintainer's hold New or an older step"
+      }
+    },
+    "verdict": "The 100% save completes 304 of our 305 counted checklist entries but is not a full completion by other measures: unfinished final step, 6 unreached master medals, 8 unopened real chests, no knife purchase, fishing barely started. Treat it as an item-complete save, not a verified 100%."
+  },
+  "checklistAdditions": [
+    {
+      "id": "treasure_chests",
+      "proposedCategory": "Treasure chests (key family IsTreasureBoxOpen.<placement id>, real chests only)",
+      "count": 184,
+      "rule": "one entry per key; exclude the 12 Market chest-game and 10 Dream World chests",
+      "hundoDone": 176,
+      "mineDone": 164,
+      "confidence": "likely",
+      "evidence": "Keys are named in the game data, flip with the Treasure Hunter medal (175 vs 164) and are true in the 100% save for 176 of 184."
+    },
+    {
+      "id": "hall_of_the_fallen_foes",
+      "proposedCategory": "Hall of the Fallen Foes statues",
+      "count": 77,
+      "rule": "DefeatedEnemyNum.<enemy> >= 1 for each statue in the achievements table",
+      "hundoDone": 77,
+      "mineDone": 68,
+      "confidence": "likely",
+      "evidence": "Statue unlock rule is already documented as count >= 1; five statues have no known key."
+    },
+    {
+      "id": "threads_of_time",
+      "proposedCategory": "Threads of Time log",
+      "count": 20,
+      "rule": "step key equals its Complete value",
+      "hundoDone": 19,
+      "mineDone": 19,
+      "confidence": "likely",
+      "evidence": "Both saves reach 19 of 20; Defeat_Ganon open in both."
+    },
+    {
+      "id": "medals_master",
+      "proposedCategory": "Zelda Notes medals at master",
+      "count": 15,
+      "rule": "Int64 counter >= master threshold (Treasure Hunter: complete threshold unknown)",
+      "hundoDone": 9,
+      "mineDone": "see doc",
+      "confidence": "likely",
+      "evidence": "Counters and thresholds are in the achievements table; verified in game earlier."
+    },
+    {
+      "id": "minigame_records",
+      "proposedCategory": "Minigame records",
+      "count": 6,
+      "rule": "boss rush cleared x3, horse race record, horseback archery score, fishing tutorial cleared",
+      "hundoDone": 5,
+      "mineDone": 0,
+      "confidence": "likely",
+      "evidence": "Flags differ between the saves in the direction the activity implies."
+    },
+    {
+      "id": "giants_knife_alt",
+      "proposedCategory": "Equipment",
+      "count": 1,
+      "rule": "IsGet.Weapon_Sword_Giant or IsGet.Weapon_Sword_BrokenGiant; mark not counted",
+      "hundoDone": 0,
+      "mineDone": 1,
+      "confidence": "likely",
+      "evidence": "See giantsKnife."
+    },
+    {
+      "id": "not_proposed_bool64",
+      "proposedCategory": "World-object placement flags (the 87)",
+      "count": 0,
+      "rule": "not proposed",
+      "hundoDone": 0,
+      "mineDone": 0,
+      "confidence": "likely",
+      "evidence": "They are rocks, rupees, hearts and covers that respawn or are consumed; they are progress traces, not completion items."
+    }
+  ],
+  "fasttravel": {
+    "file": "fasttravel.sav in the slot folder (two of the six 100% slots, identical to each other; none in the maintainer's slots)",
+    "layout": [
+      {
+        "offset": "0x00",
+        "type": "u32",
+        "value": "0x52565446 (ASCII FTVR)",
+        "meaning": "magic",
+        "confidence": "confirmed"
+      },
+      {
+        "offset": "0x04",
+        "type": "u32",
+        "value": "1",
+        "meaning": "format version",
+        "confidence": "confirmed"
+      },
+      {
+        "offset": "0x08",
+        "type": "u32",
+        "value": "2",
+        "meaning": "count of destination hashes in use",
+        "confidence": "likely"
+      },
+      {
+        "offset": "0x0C",
+        "type": "u32[]",
+        "value": "0xFE7A4B10, 0x89C8217D, then zeros to the end of the 1024-byte file",
+        "meaning": "destination hashes (unlocked fast-travel points)",
+        "confidence": "guess"
+      }
+    ],
+    "sizeNote": "1024 bytes; the 12-byte header leaves room for at most 253 hashes. No checksum field was found (not the 0x01020304 container used by the other save files).",
+    "hashResolution": "Neither hash is a key in the game data list, a murmur3 x86_32 seed 0 of any string tried (about 8 million candidates from the area files, game data names, file names and our key tables), a low or high half of any placement id, or a numeric id in the area files. Unresolved.",
+    "codeSearch": "The 1.1.1 main, sdk, subsdk0 and rtld modules contain no FTVR or RVTF bytes, no fasttravel or FastTravel string (ASCII or UTF-16), no move-immediate pair building the magic, and neither hash as a constant. The save file names progress, caption, option and account also exist only as the format strings in the game data list metadata, so a fifth file name would have to come from another source. The Rekarina 2.0.0-rc.24 executable and tools do not contain the strings either.",
+    "conclusion": "The reader or writer of fasttravel.sav is not in build 1.1.1. The 100% save very likely comes from a newer game build or a different port that has a fast-travel feature; the container version number is the same (0x002D80EB), so the other files did not change. When it is written is unknown.",
+    "confidence": "likely"
+  },
+  "openQuestions": [
+    "Which build or port wrote the 100% save (a version string in its caption or account file would settle it).",
+    "What the two destination hashes are; a capture of the file before and after unlocking one more point would resolve the hash to a place.",
+    "Whether the game's own completion counter excludes the Giant's Knife.",
+    "Whether Defeat_Ganon Complete is written only after the credits."
+  ]
+}
