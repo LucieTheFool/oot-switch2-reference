@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ingame-results-template",
+  "description": "Results sheet for the in-game confirmation session (docs/ingame-runbook.md): one object per step with before/during/after fields to fill.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "runbook": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "howToFill": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "purpose",
+        "build",
+        "runbook",
+        "status"
+      ]
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "port": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "port_version": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "game_version": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "probe_command": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "main_base_used": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "guest_base_used": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "process_exe": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "tables_found": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "slot_description": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "save_copy_taken": {
+          "type": [
+            "null",
+            "boolean"
+          ]
+        },
+        "notes": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "port",
+        "tables_found"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "skipped",
+              "failed"
+            ]
+          },
+          "verdict": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              null,
+              "confirmed",
+              "refuted",
+              "inconclusive"
+            ]
+          },
+          "pending": {
+            "type": "boolean"
+          },
+          "do": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "watch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_from_docs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "before": {
+            "type": "object"
+          },
+          "during": {
+            "type": "object"
+          },
+          "after": {
+            "type": "object"
+          },
+          "confirms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "probe_log": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "do",
+          "watch",
+          "expected_from_docs",
+          "before",
+          "after",
+          "verdict"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "session",
+    "steps"
+  ]
+}

@@ -1,0 +1,632 @@
+{
+ "meta": {
+  "purpose": "Results template for the in-game confirmation session; copy it, fill it, keep the copy outside the repo until reviewed.",
+  "build": "1.1.1",
+  "runbook": "docs/ingame-runbook.md",
+  "status": "template: nothing in this file is a measurement",
+  "howToFill": "Set status to done, skipped or failed per step. Put only numbers read from the probe log or the screen in before/during/after (null = not recorded). verdict is confirmed, refuted or inconclusive against expected_from_docs. Never put names of people or private projects here."
+ },
+ "session": {
+  "date": null,
+  "port": null,
+  "port_version": null,
+  "game_version": null,
+  "probe_command": null,
+  "main_base_used": null,
+  "guest_base_used": null,
+  "process_exe": null,
+  "tables_found": {
+   "Bool": null,
+   "Int": null,
+   "Enum": null,
+   "String64": null,
+   "Int64": null
+  },
+  "slot_description": null,
+  "save_copy_taken": null,
+  "notes": null
+ },
+ "steps": [
+  {
+   "id": "S0",
+   "title": "Attach and sanity check",
+   "ports": [
+    "all"
+   ],
+   "do": [
+    "Load the slot you will use, stand in a field in daylight, no menu open.",
+    "Run the probe once with --save pointing at a copy of that slot's progress.sav."
+   ],
+   "watch": [
+    "Life/MaxLife/CurrentRupee equal the HUD (Life is in quarter hearts)",
+    "CurrentStage string",
+    "clock candidates: which one matches the HUD hour",
+    "Npc_TimeSignal.Hour / .Minute, SimpleHourForMessage"
+   ],
+   "before": {
+    "tables_found": null,
+    "life_quarter_hearts": null,
+    "max_life": null,
+    "rupee_store_value": null,
+    "rupee_hud": null,
+    "current_stage": null,
+    "clock_candidate_matching_hud": null,
+    "gamedata_hour": null,
+    "gamedata_minute": null,
+    "hud_time_if_shown": null
+   },
+   "after": {},
+   "confirms": [
+    "docs/runtime-state-locations.md: WorldMgr +0x578 clock chain, EventMgr, SceneMgr chain valid for this port",
+    "docs/live-memory.md: tables and value offsets"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "Life = 4 x hearts shown; MaxLife = 4 x heart containers (12 = 3 hearts)",
+    "CurrentRupee equals the wallet on screen, both copies equal when idle",
+    "one clock candidate is a value in 0..86399 whose hour is the HUD/GameData hour (hour*3600 within one frame of the key)",
+    "tables found: Bool, Int, Enum, String64, Int64 (probe prints 'table X: ...' on stderr)"
+   ]
+  },
+  {
+   "id": "S1",
+   "title": "Rooms and floors in one dungeon",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Pick one multi-floor dungeon (for example Inside the Deku Tree or the Forest Temple).",
+    "Start the probe in watch mode with --raw --mark --changes-only.",
+    "Walk room to room and floor to floor; at each doorway type a label (room name, floor) + Enter just after the transition."
+   ],
+   "watch": [
+    "CurrentStage and area Int 0x73736CDE",
+    "scene pointer, scene vtable, raw scene words (which offset changes per room/floor)",
+    "raw EventMgr words around the door/load",
+    "room/door GameData keys (DungeonRoomStep.*, *_GetSmallKey) via --key"
+   ],
+   "during": {
+    "dungeon": null,
+    "rooms_visited_with_labels": null,
+    "stage_changes_per_room": null,
+    "scene_pointer_changes": null,
+    "scene_offsets_that_follow_room": null,
+    "scene_offsets_that_follow_floor": null,
+    "component31_member_0x1AF87831_candidate_seen": null
+   },
+   "after": {},
+   "confirms": [
+    "docs/runtime-state-locations.md scene-room-floor (room/floor: not found)"
+   ],
+   "pending": false,
+   "before": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "CurrentStage changes only when a loading zone is passed; inside one dungeon it may stay constant",
+    "room and floor have no confirmed live location: this step searches for a raw scene/clock-free word that follows room and floor"
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Cutscene start and end",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Choose a cutscene you can trigger. Prefer one whose HavePlayedEvent.<name> key is still false (pass it with --key HavePlayedEvent.<name>:Bool).",
+    "Take a sample before triggering, one mid-cutscene, one right after control returns."
+   ],
+   "watch": [
+    "EventMgr flags@+0xB8 (bit 11, bit 14)",
+    "EventMgr index@+0x3C and +0x40",
+    "HavePlayedEvent.<name>",
+    "raw EventMgr words"
+   ],
+   "before": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null,
+    "have_played_key": null,
+    "have_played_value": null
+   },
+   "during": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null
+   },
+   "after": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null,
+    "have_played_value": null,
+    "bit14_cleared_after_end": null
+   },
+   "confirms": [
+    "docs/runtime-state-locations.md cutscene-event-running (no confirmed 'is running' boolean)"
+   ],
+   "pending": false,
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "bit 14 of +0xB8 set once an event request succeeded (marks 'an event was started'), not shown to clear at the end",
+    "bit 11 set = new requests refused",
+    "+0x3C is -1 or a flowchart index below the table size; +0x3C/+0x40 change while a cutscene runs",
+    "HavePlayedEvent.<name> becomes true after the cutscene finishes"
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Open and close a dialogue",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Talk to an NPC with a few lines. Samples: idle next to NPC, text box open, last line, box closed, control back."
+   ],
+   "watch": [
+    "EventMgr flags/indices",
+    "raw EventMgr and scene words",
+    "anything in GameData Int/Bool that changes (use --dump Int,Bool once before/after)"
+   ],
+   "before": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null
+   },
+   "during": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null,
+    "fields_changed": null
+   },
+   "after": {
+    "flags_0xB8": null,
+    "index_0x3C": null,
+    "index_0x40": null
+   },
+   "confirms": [
+    "docs/runtime-state-locations.md dialogue-talk-window (open/closed flag not found)"
+   ],
+   "pending": false,
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "no dialogue-open flag is known and the window object has no global path (needs a hook): 'no change' in every watched field is a valid result",
+    "a talk driven by an event flow may move +0xB8 / +0x3C like a cutscene"
+   ]
+  },
+  {
+   "id": "S4a",
+   "title": "Game clock rate (real seconds per day, speed scale)",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Stand in a field, outside menus, no cutscene, ocarina not out.",
+    "Run --measure-clock 120 (twice), then once in a different area kind (a dungeon or a fixed-time area)."
+   ],
+   "watch": [
+    "game seconds per real second for every candidate",
+    "monotonic=True candidate",
+    "the candidate matches the GameData hour"
+   ],
+   "during": {
+    "field_run1_game_s_per_real_s": null,
+    "field_run2_game_s_per_real_s": null,
+    "other_area": null,
+    "other_area_game_s_per_real_s": null,
+    "winning_candidate": null,
+    "real_seconds_per_game_day": null,
+    "speed_scale_vs_1_game_s_per_real_s": null,
+    "identical_across_areas": null
+   },
+   "after": {},
+   "confirms": [
+    "docs/runtime-state-locations.md game-day-length (real seconds per day: open)",
+    "docs/time-of-day.md running clock"
+   ],
+   "pending": false,
+   "before": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "the true clock candidate is a u32 in 0..86399 that wraps at 86400 (0x15180)",
+    "real seconds per game day = 86400 / rate; no value is known statically",
+    "the clock must not be stopped (IsWorldTimeStop / IsDisableTimeProgress false)"
+   ]
+  },
+  {
+   "id": "S4b",
+   "title": "Day boundary and Sun's Song",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Run --watch 5 --changes-only --mark through one dawn or dusk (leave it running; mark the moment the HUD changes).",
+    "Play Sun's Song once and take a sample before and after."
+   ],
+   "watch": [
+    "winning clock candidate across dusk/dawn",
+    "day-count word (clock +0x0C)",
+    "day/night GameData flags",
+    "Musician Int64 0xD457EE3A"
+   ],
+   "before": {
+    "clock": null,
+    "day_count_0x0C": null,
+    "musician_0xD457EE3A": null
+   },
+   "after": {
+    "clock": null,
+    "day_count_0x0C": null,
+    "musician_0xD457EE3A": null,
+    "clock_jump_on_sun_song": null
+   },
+   "confirms": [
+    "docs/live-memory.md Int64 Musician; docs/keys/time-of-day.md"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "Musician counter +1 per Sun's Song, not when the clock reaches dusk or dawn by itself (seen live on Hookshot v2.1.0)",
+    "clock wraps at 86400; +0x0C day count rises by 1 per wrap"
+   ]
+  },
+  {
+   "id": "S5a",
+   "title": "Medal pass: one Hall of the Fallen Foes battle",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Photograph the Zelda Notes medal screen, then take a --dump Int64 sample.",
+    "Start one Hall fight and abandon it; sample. Start the same fight and win it; sample. Repeat the same win once more; sample.",
+    "Pass the fought enemy's key: --key DefeatedEnemyNum.<Enemy>:Int (for example Enemy_Dodongo)."
+   ],
+   "watch": [
+    "DefeatedEnemyNum.<Enemy>",
+    "Int64 0x9004BD5A (guess: Hero of Historic Battles)",
+    "Int64 0xC0BE46BC and 0xFD680ADA (Hall pattern, unmapped)",
+    "every Int64 that changes (--dump Int64)",
+    "Zelda Notes screen values"
+   ],
+   "before": {
+    "enemy": null,
+    "defeated_num": null,
+    "int64_9004BD5A": null,
+    "int64_C0BE46BC": null,
+    "int64_FD680ADA": null,
+    "medal_screen_hero_of_historic_battles": null,
+    "medal_screen_hall_conqueror": null
+   },
+   "after": {
+    "after_abandon": null,
+    "after_win": null,
+    "after_repeat_win": null,
+    "changed_int64_keys": null
+   },
+   "confirms": [
+    "docs/zelda-notes-medals.md Hero of Historic Battles 0x9004BD5A (guess)",
+    "docs/open-questions.md Hall Conqueror"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "DefeatedEnemyNum.<Enemy> rises with each kill; the statue unlocks at >= 1",
+    "0x9004BD5A is a guess: 2 in the 100% save, 0 in the other saves; a monotonic change after a win would support it",
+    "an abandoned fight changing nothing is the baseline"
+   ]
+  },
+  {
+   "id": "S5b",
+   "title": "Medal pass: one new location (IsVisitLocation)",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Take a sample and list the IsVisitLocation.* that are false.",
+    "Walk to one place not yet visited; sample on arrival; photograph the Zelda Notes Traveler and Explorer medals."
+   ],
+   "watch": [
+    "IsVisitLocation.<Place> false->true",
+    "derived Traveler count (true of 36)",
+    "Int64 0x15EA6AA2 (guess: Explorer)",
+    "area Int 0x73736CDE and previous area 0x37C3F735"
+   ],
+   "before": {
+    "place": null,
+    "visit_flag": null,
+    "traveler_count": null,
+    "int64_15EA6AA2": null,
+    "medal_screen_traveler": null,
+    "medal_screen_explorer": null
+   },
+   "after": {
+    "visit_flag": null,
+    "traveler_count": null,
+    "int64_15EA6AA2": null,
+    "medal_screen_traveler": null,
+    "medal_screen_explorer": null,
+    "changed_int64_keys": null
+   },
+   "confirms": [
+    "docs/zelda-notes-medals.md Traveler (derived), Explorer 0x15EA6AA2 (guess)"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "exactly one IsVisitLocation.<Place> flips to true",
+    "derived Traveler count +1 (36 flags; tiers 10/20/30/complete)",
+    "0x15EA6AA2 is a guess; record whether it moves",
+    "area Int is the current area, not a visited count"
+   ]
+  },
+  {
+   "id": "S5c",
+   "title": "Medal pass: one amiibo scan",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Only if the port can scan or emulate an amiibo; otherwise mark skipped.",
+    "Take a --dump Int64,Int sample, scan once, sample, photograph the amiibo Enthusiast medal."
+   ],
+   "watch": [
+    "any Int/Int64 that changes",
+    "IsGet.Armor_Child_Mask_Amiibo0 / Amiibo1 (likely) if the scanned figure gives a mask",
+    "amiibo Enthusiast on screen"
+   ],
+   "before": {
+    "scanned_figure": null,
+    "medal_screen_amiibo_enthusiast": null
+   },
+   "after": {
+    "medal_screen_amiibo_enthusiast": null,
+    "changed_keys": null,
+    "mask_flag_changes": null
+   },
+   "confirms": [
+    "docs/zelda-notes-medals.md amiibo Enthusiast (not found)"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "no key is known for amiibo Enthusiast (tiers 5/10/20/50): the changed key list is the result"
+   ]
+  },
+  {
+   "id": "S5d",
+   "title": "Medal pass: one challenge completed",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Pick one challenge that is close to done (for example a Get_Stone* or Meet_GreatFairy step).",
+    "Sample before, complete it, sample after, photograph Quest Challenger."
+   ],
+   "watch": [
+    "Step_<Challenge> Enum value",
+    "derived Quest Challenger count (Step_ == Complete of 20)",
+    "Hero of Historic Battles / Explorer guesses",
+    "Zelda Notes Quest Challenger"
+   ],
+   "before": {
+    "challenge": null,
+    "step_value": null,
+    "quest_challenger_count": null,
+    "medal_screen_quest_challenger": null
+   },
+   "after": {
+    "step_value": null,
+    "quest_challenger_count": null,
+    "medal_screen_quest_challenger": null,
+    "changed_keys": null
+   },
+   "confirms": [
+    "docs/zelda-notes-medals.md Quest Challenger (derived, likely)"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "Step_<Challenge> becomes 0x4C0A63F4 (Complete)",
+    "derived Quest Challenger count +1; master threshold 20 (likely)",
+    "the screen count equals the derived count; if not, the app counts a different set"
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "fasttravel.sav capture around one unlock",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Close nothing: copy the port's save folder to before/ (progress, caption, option, account and fasttravel.sav if present).",
+    "Unlock one fast-travel point if this build has the feature; let the game save; copy to after/.",
+    "Print magic/version/count/hashes of each fasttravel.sav (command in the runbook) and diff progress.sav with tools/save_diff.py."
+   ],
+   "watch": [
+    "does fasttravel.sav exist before/after",
+    "count at 0x08 and the u32 hashes from 0x0C",
+    "progress.sav keys that changed"
+   ],
+   "before": {
+    "fasttravel_present": null,
+    "count": null,
+    "hashes": null,
+    "size": null,
+    "mtime": null
+   },
+   "after": {
+    "fasttravel_present": null,
+    "count": null,
+    "hashes": null,
+    "size": null,
+    "mtime": null,
+    "new_hash": null,
+    "save_diff_changed_keys": null
+   },
+   "confirms": [
+    "docs/hundo-gap-analysis.md fasttravel.sav (hash meaning unresolved)",
+    "docs/imhex-pattern.md fasttravel layout"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "if written: magic 'FTVR' (0x52565446), version 1, count n, then n u32 hashes, zero to byte 1024 (the two known samples hold 0xFE7A4B10 and 0x89C8217D)",
+    "the code that writes it is not in build 1.1.1: 'not written' is a valid result"
+   ]
+  },
+  {
+   "id": "S7a",
+   "title": "Trainer grant test: hearts by keys (pending the trainer grant module)",
+   "ports": [
+    "primary"
+   ],
+   "pending": true,
+   "do": [
+    "Run only when the trainer's grant module exists.",
+    "Read Life/MaxLife with --engine-hearts, grant one heart container by keys (MaxLife +4, Life = MaxLife), read again, then take damage."
+   ],
+   "watch": [
+    "engine Life/MaxLife pair",
+    "store Life/MaxLife records (per-frame copies)",
+    "HUD hearts"
+   ],
+   "before": {
+    "life": null,
+    "max_life": null,
+    "hud_hearts": null,
+    "heart_pieces_stock": null,
+    "pieces_lifetime_0x0E34C167": null
+   },
+   "after": {
+    "life": null,
+    "max_life": null,
+    "hud_hearts": null,
+    "held_after_10s": null,
+    "held_after_damage": null,
+    "snapped_back": null
+   },
+   "confirms": [
+    "docs/editing.md Hearts; docs/live-memory.md section 7"
+   ],
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "the engine object is the write target; store writes snap back within one 0.5 s tick",
+    "MaxLife +4 quarter hearts = one heart; Life = MaxLife",
+    "heart piece recipe (likely): PouchData.Obj_Heart_Piece.StockNum +1 (3 wraps to 0), 0x0E34C167 +1, MaxLife +4 on the completing piece"
+   ]
+  },
+  {
+   "id": "S7b",
+   "title": "Trainer grant test: rupees (pending the trainer grant module)",
+   "ports": [
+    "primary"
+   ],
+   "pending": true,
+   "do": [
+    "Run only when the trainer's grant module exists.",
+    "Note wallet size; grant a rupee amount that stays under capacity by keys (write both copies of PlayerStatus.CurrentRupee); read back; pick up one rupee."
+   ],
+   "watch": [
+    "PlayerStatus.CurrentRupee both copies",
+    "HUD wallet",
+    "IsGet.Obj_Rupee_* flags"
+   ],
+   "before": {
+    "wallet_capacity": null,
+    "rupee_value": null,
+    "rupee_copy": null,
+    "hud": null
+   },
+   "after": {
+    "rupee_value": null,
+    "rupee_copy": null,
+    "hud": null,
+    "after_pickup": null,
+    "held_after_10s": null
+   },
+   "confirms": [
+    "docs/live-memory.md section 5 (rupee copies)",
+    "docs/grant-and-warp-paths.md rupee clamp"
+   ],
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "both copies written and read back equal; HUD shows the value (37 written showed 99 on one port; pickup then gave 100)",
+    "never exceed the wallet capacity"
+   ]
+  }
+ ]
+}
