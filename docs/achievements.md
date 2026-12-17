@@ -18,9 +18,9 @@ memory watcher running and seeing the value rise by exactly one step. All only e
 | Economizer | `0x55EEF6BB` | Int64 | special item uses, +1 per Boomerang throw or Slingshot shot | 100 / 200 / 500 / 1000 |
 | Magic User | `0xF5F1954D` | Int64 | magic power used, +1 per magic point spent (Lens of Truth: +2 per second) | 20 / 40 / 60 / 100 |
 | Treasure Hunter | `0x4766A777` | Int64 | chests opened, +1 per chest (0 -> 1 on a new save's first chest) | 50 / 100 / 150 / complete |
-| Quest Challenger | not found yet |  |  | 5 / 10 / 15 / complete |
+| Quest Challenger | derived, no Int64 (likely: 20 `Step_<Challenge>` Enums at Complete) |  | see [zelda-notes-medals.md](zelda-notes-medals.md) | 5 / 10 / 15 / complete |
 | Token Collector | `0x04735978` | Int | Gold Skulltula tokens held (Int) | 20 / 40 / 50 / 100 |
-| Traveler | not found yet |  |  | 10 / 20 / 30 / complete |
+| Traveler | derived, no Int64 (likely: 36 `IsVisitLocation.*` Bools true) |  | see [zelda-notes-medals.md](zelda-notes-medals.md) | 10 / 20 / 30 / complete |
 | Social Butterfly | `0x64B98A4E` | Int64 | people spoken to, +1 the first time you talk to a new NPC (every conversation is counted separately in 0x578AD591) | 20 / 50 / 100 / 150 |
 | Hero of Historic Battles | not found yet |  |  | 10 / 30 / 50 / 100 |
 | Game Player | `0x3F31AD53` | Int64 | minigames played, +1 when a minigame starts (paid) | 5 / 10 / 20 / 50 |
@@ -60,7 +60,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Octorok | `DefeatedEnemyNum.Enemy_Octorok` | `0xA6CE17F2` |
 | Tektite (Red) | `DefeatedEnemyNum.Enemy_Tektite_Red` | `0xAD0C0B76` |
 | Baby Dodongo | `DefeatedEnemyNum.Enemy_BabyDodongo` | `0x2BF40C25` |
-| Dodongo | not found yet |  |
+| Dodongo | `DefeatedEnemyNum.Enemy_Dodongo` (likely) | `0x5E838E7D` |
 | Beamos | `DefeatedEnemyNum.Enemy_Beamos` | `0xF7CEFBF2` |
 | Armos | `DefeatedEnemyNum.Enemy_Amos` | `0xFE25DFF2` |
 | Fire Keese | `DefeatedEnemyNum.Enemy_Keese_Fire` | `0xEE50ECB3` |
@@ -69,11 +69,11 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Torch Slug | `DefeatedEnemyNum.Enemy_TorchSlug` | `0xA839C6A9` |
 | Red Bubble | `DefeatedEnemyNum.Enemy_Bubble_Red` | `0x098213C6` |
 | False Door (Fire Temple) | `DefeatedEnemyNum.Enemy_TrickyDoor` | `0xDCB9F374` |
-| Flying Tile | not found yet |  |
+| Flying Tile | `DefeatedEnemyNum.Enemy_CrazyFloorTile` (likely) | `0x7C087199` |
 | King Dodongo | `DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo` | `0x1DA458D0` |
 | Volvagia | `DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia` | `0xF6BBB871` |
 | Tektite (Blue) | `DefeatedEnemyNum.Enemy_Tektite_Blue` | `0x40E20D5F` |
-| Tailpasaran | not found yet |  |
+| Tailpasaran | `DefeatedEnemyNum.Enemy_Tailpasaran` (likely) | `0x122414F6` |
 | Biri | `DefeatedEnemyNum.Enemy_Biri` | `0x3874FCC4` |
 | Bari | `DefeatedEnemyNum.Enemy_Bari` | `0xAC49EDDF` |
 | Bigocto | `DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto` | `0x4F344BA7` |
@@ -96,7 +96,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Anubis | `DefeatedEnemyNum.Enemy_Anubis` | `0x1F6CC8EC` |
 | False Door (Spirit Temple) | `DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple` | `0xA6CB460A` |
 | Gerudo Thief | `DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief` | `0x9C1A3136` |
-| Iron Knuckle | not found yet |  |
+| Iron Knuckle | `DefeatedEnemyNum.Enemy_IronKnuckle_Silver` (likely) | `0xBABAA2D1` |
 | Iron Knuckle (Nabooru) | `DefeatedEnemyNum.Enemy_MiddleBoss_IronKnuckle_Nabooru` | `0xA3490368` |
 | Twinrova | `DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova` | `0x76EB9D9E` |
 | ReDead | `DefeatedEnemyNum.Enemy_ReDead` | `0x5E40B3FB` |
@@ -121,7 +121,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Skulltula | `DefeatedEnemyNum.Enemy_Skulltula` | `0xDCCA4695` |
 | Gold Skulltula | `DefeatedEnemyNum.Enemy_Skulltula_Gold` | `0x080C4764` |
 | Stalchild | `DefeatedEnemyNum.Enemy_Stalchild` | `0x361B83AD` |
-| Iron Knuckle (Castle) | not found yet |  |
+| Iron Knuckle (Castle) | White `0x7E07F076` or Black `0x41670C47` (candidates, see [zelda-notes-medals.md](zelda-notes-medals.md)) |  |
 | Ganondorf | `DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf` | `0xE349F29F` |
 | Ganon | `DefeatedEnemyNum.Enemy_DungeonBoss_Ganon` | `0x6D834709` |
 

@@ -5,7 +5,7 @@
     "saveContainer": "progress.sav: header 0x28 bytes, then 8-byte records {u32 hash, u32 value} grouped by type (a record with hash 0 starts a section; its value is the type id). Inline types keep the value in the record; Int64/UInt64 records hold an offset to 8 bytes in the data area. Record offsets differ between saves only if the key set changes; look keys up by hash.",
     "memory": "Same GameData store live: one typed record array per type (every record starts with the type's vtable pointer), preceded by a hash map {u32 key hash, u32 record index}. Value offsets per type are given on each entry. Rekarina maps guest = host (code at 0x70_0000_0000); the tables are found by scanning, not at a fixed address.",
     "gameVersion": "1.1.1 (Rekarina 2.0.2 install; same keys and layout seen on Hookshot/Longshot saves of this game)",
-    "notFound": "Quest Challenger, Traveler, Hero of Historic Battles, Explorer, amiibo Enthusiast, Hall Conqueror: no key found yet. 0x73736CDE looked like Traveler but is the current area number; 0x37C3F735 is the previous area.",
+    "notFound": "Quest Challenger, Traveler, Hero of Historic Battles, Explorer, amiibo Enthusiast, Hall Conqueror: no key found yet. 0x73736CDE looked like Traveler but is the current area number; 0x37C3F735 is the previous area. Static analysis (docs/zelda-notes-medals.md): Quest Challenger is likely the count of Step_<Challenge> Enums at Complete over 20 main challenges and Traveler the count of the 36 IsVisitLocation Bools (both derived, no Int64); Hero of Historic Battles and Explorer have one guessed Int64 each; Hall Conqueror and amiibo Enthusiast have no candidate. Four of the five statues without a key now have a likely key; Iron Knuckle (Castle) has two candidates (White or Black).",
     "hallOfTheFallenFoes": "One s32 Int key per enemy type, DefeatedEnemyNum.Enemy_<Name>, counting kills (it rises on every kill). A statue counts as unlocked once its key is >= 1. Five statues have no key in our list yet (keyName null).",
     "exampleValues": "exampleValue comes from one ~24 h save of this game version.",
     "checkedHow": "Each medal key was found with a read-only watcher on the running game: doing the action once raised the value by exactly one step, and nothing else moved with it. Zelda Notes itself was not readable on the PC ports, so the shown totals were not compared."
@@ -1002,10 +1002,19 @@
     },
     {
       "statue": "Dodongo",
-      "keyName": null,
-      "key": null,
-      "unlockedWhen": null,
-      "status": "unmapped"
+      "keyName": "DefeatedEnemyNum.Enemy_Dodongo",
+      "key": "0x5E838E7D",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 1,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
     },
     {
       "statue": "Beamos",
@@ -1137,10 +1146,19 @@
     },
     {
       "statue": "Flying Tile",
-      "keyName": null,
-      "key": null,
-      "unlockedWhen": null,
-      "status": "unmapped"
+      "keyName": "DefeatedEnemyNum.Enemy_CrazyFloorTile",
+      "key": "0x7C087199",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 13,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
     },
     {
       "statue": "King Dodongo",
@@ -1192,10 +1210,19 @@
     },
     {
       "statue": "Tailpasaran",
-      "keyName": null,
-      "key": null,
-      "unlockedWhen": null,
-      "status": "unmapped"
+      "keyName": "DefeatedEnemyNum.Enemy_Tailpasaran",
+      "key": "0x122414F6",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 0,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
     },
     {
       "statue": "Biri",
@@ -1551,10 +1578,19 @@
     },
     {
       "statue": "Iron Knuckle",
-      "keyName": null,
-      "key": null,
-      "unlockedWhen": null,
-      "status": "unmapped"
+      "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
+      "key": "0xBABAA2D1",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "inSave": true,
+      "type": "Int",
+      "typeId": 2,
+      "size": "s32",
+      "exampleValue": 2,
+      "memory": {
+        "stride": "0x28",
+        "value": "s32 at +0x1C"
+      }
     },
     {
       "statue": "Iron Knuckle (Nabooru)",

@@ -1,0 +1,1270 @@
+{
+  "meta": {
+    "build": "1.1.1",
+    "status": "static analysis of the maintainer's own install plus comparison with two private saves; nothing here was reproduced live",
+    "hashing": "Murmur3 x86_32 seed 0 of the key name; a hash match to a name in the key list is confirmed-by-reproduction for the NAME, but the role of a key is at most likely",
+    "summary": "Of the 6 unmapped medals: Quest Challenger and Traveler are derived from existing keys (likely); Hero of Historic Battles has one guess; Explorer, amiibo Enthusiast and Hall Conqueror have only guesses or nothing. 3 of the 5 missing Hall statues are keyed by name (likely), 1 more is likely, 1 has two candidates. The medal threshold tables are not in the game files (no tier table found); they stay as listed in achievements.json.",
+    "medalHashesInCode": "No Zelda Notes medal key hash except the play-time key (UInt 0xE573F564, used by the play-report builder) occurs as an immediate or data constant anywhere in main (searched mov/movk pairs and raw 4-byte data); the Int64 medal table is therefore reached by index or by runtime-built names, not by hash constants, and the update code could not be located statically.",
+    "zeldaNotesTextInGame": "The medal names, tiers and thresholds are not in the game's message archive (no 'Monster's Bane', 'Citizen of Hyrule' etc. in the US English message archive); they live in the Zelda Notes app. The game only has the sequence module ZeldaNotes (menu/amiibo window flow), the recorder and the stat keys."
+  },
+  "medals": [
+    {
+      "medal": "Quest Challenger",
+      "confidence": "likely",
+      "key": null,
+      "derivedFrom": "count of the 20 main challenge steps whose Step_<Challenge> Enum equals Complete",
+      "rule": "For each Challenge row with IsCompleteTarget=true in the challenge table (RSDB Challenge), the Enum key Step_<RowName> holds the step; the value Complete is Murmur3('Complete') = 0x4C0A63F4. The 20 rows are the same 20 as the ChallengeMenu_State keys (AllSage, Defeat_Ganon, DoorOfTime, Get_Epona, Get_StoneOfFire/Forest/Water, Goto_HyruleCastle, Meet_DekuTree, Meet_GreatFairy, SageOfFire/Forest/Shadow/Spirit/Water, SubEvent_GetMelodySun/GetScarecrow/GetStormSong/GetSwordBigGoron/MaskSalesman).",
+      "masterThreshold": 20,
+      "masterThresholdConfidence": "likely",
+      "evidence": "tiers 5/10/15/complete fit a maximum of 20; the 100% save has 19 of the 20 steps at Complete and Defeat_Ganon open, consistent with a gold-not-master medal; the game has no Int64 whose name or shape matches. The ChallengeMenu_State Enum (values None/New/Update) is only the menu badge state, not the count.",
+      "stepKeys": [
+        {
+          "challenge": "AllSage",
+          "key": "0x003694B5"
+        },
+        {
+          "challenge": "Defeat_Ganon",
+          "key": "0x746F47C0"
+        },
+        {
+          "challenge": "DoorOfTime",
+          "key": "0x378913CA"
+        },
+        {
+          "challenge": "Get_Epona",
+          "key": "0x92431C55"
+        },
+        {
+          "challenge": "Get_StoneOfFire",
+          "key": "0x1002B466"
+        },
+        {
+          "challenge": "Get_StoneOfForest",
+          "key": "0x7D776B61"
+        },
+        {
+          "challenge": "Get_StoneOfWater",
+          "key": "0x5BCA02A6"
+        },
+        {
+          "challenge": "Goto_HyruleCastle",
+          "key": "0xDB89C1A9"
+        },
+        {
+          "challenge": "Meet_DekuTree",
+          "key": "0x3372689B"
+        },
+        {
+          "challenge": "Meet_GreatFairy",
+          "key": "0x682D1169"
+        },
+        {
+          "challenge": "SageOfFire",
+          "key": "0xEEA87AEC"
+        },
+        {
+          "challenge": "SageOfForest",
+          "key": "0xA9632CCA"
+        },
+        {
+          "challenge": "SageOfShadow",
+          "key": "0x7A91DBD5"
+        },
+        {
+          "challenge": "SageOfSpirit",
+          "key": "0x19189E9D"
+        },
+        {
+          "challenge": "SageOfWater",
+          "key": "0x560A64AF"
+        },
+        {
+          "challenge": "SubEvent_GetMelodySun",
+          "key": "0x44063C4E"
+        },
+        {
+          "challenge": "SubEvent_GetScarecrow",
+          "key": "0x9472302B"
+        },
+        {
+          "challenge": "SubEvent_GetStormSong",
+          "key": "0x7A5B9537"
+        },
+        {
+          "challenge": "SubEvent_GetSwordBigGoron",
+          "key": "0x26A2E01C"
+        },
+        {
+          "challenge": "SubEvent_MaskSalesman",
+          "key": "0xEA010310"
+        }
+      ],
+      "caveat": "Step_SubEvent_GetMelodySun (0x44063C4E) is unnamed in the earlier key table; its name is hash-exact. Whether the app counts these 20, or a different set that includes the 'IsCompleteTarget'-less challenges, is not verified."
+    },
+    {
+      "medal": "Traveler",
+      "confidence": "likely",
+      "key": null,
+      "derivedFrom": "count of the 36 IsVisitLocation.<Location> Bool keys that are true",
+      "rule": "IsVisitLocation.* is a Bool family of 36 location names (BottleOfTheWell... ZoraRiver, including DreamWorld and TimeTemple).",
+      "masterThreshold": 36,
+      "masterThresholdConfidence": "guess",
+      "evidence": "tiers 10/20/30/complete fit a maximum of 36; all 36 are true in the 100% save and in the maintainer's saves (consistent with a master Traveler medal in both); a fresh save has them false. The earlier candidates 0x73736CDE / 0x37C3F735 stay the current/previous area numbers."
+    },
+    {
+      "medal": "Hero of Historic Battles",
+      "confidence": "guess",
+      "key": "0x9004BD5A",
+      "keyName": null,
+      "type": "Int64",
+      "derivedFrom": null,
+      "evidence": "Int64 0x9004BD5A is 0 in the maintainer's saves (no Hall boss rush done), 3 in the 100% save, and 2 in the one 100%-save copy in which the full Boss Rush best time is unset while both partial runs are set; it rises by one with the full-run result. Shape fits 'Hall battles/boss rush runs completed' but a count of 3 is far from the 10/30/50/100 tiers and nothing else was tested; two other small Int64s (0xC0BE46BC, 0xFD680ADA, both 2 in the 100% save and 0 in hers) have the same Hall-only pattern and cannot be told apart.",
+      "masterThreshold": 100,
+      "masterThresholdConfidence": "likely"
+    },
+    {
+      "medal": "Explorer",
+      "confidence": "guess",
+      "key": "0x15EA6AA2",
+      "keyName": null,
+      "type": "Int64",
+      "evidence": "Int64 0x15EA6AA2 is 0 on fresh/early saves and exactly 100 in every advanced save seen (100% save copies, maintainer's saves); it never moved across six maintainer snapshots. That fits a percentage capped at 100 (tiers 25/50/75/100) but could not distinguish a stored percent from a constant; no static code reference found.",
+      "masterThreshold": 100,
+      "masterThresholdConfidence": "likely"
+    },
+    {
+      "medal": "amiibo Enthusiast",
+      "confidence": "not found",
+      "key": null,
+      "evidence": "The only amiibo state in the key list is the AmiiboData.TouchLog struct (arrays: character/numbering ids, UIDHash, Count, date/time; 100%-save arrays hold two touched entries, maintainer's none) plus ActionGuide_IsEnd.Amiibo flags and the IsUseAmiibo_%02d / ZeldaNote_%02d menu messages. The number of scans may be computed by the app from TouchLog or the recorder; no Int64 candidate separated from the unexplained ones.",
+      "masterThreshold": 50,
+      "masterThresholdConfidence": "likely"
+    },
+    {
+      "medal": "Hall Conqueror",
+      "confidence": "not found",
+      "key": null,
+      "evidence": "The Hall has 27 battle rows (EnemyMuseumTable StatusArray) and 25 DreamWorld_TimeTrial structs (HaveRecordedTime Bool, BestTimeFrame, TimeLimitFrame); all 25 are false/unset in the 100% save and in hers, so they cannot be what the medal counts there. No candidate Int64 identified.",
+      "masterThreshold": null,
+      "masterThresholdConfidence": "unknown"
+    }
+  ],
+  "treasureHunterComplete": {
+    "confidence": "guess",
+    "value": null,
+    "evidence": "The key list has 206 IsTreasureBoxOpen.<placement id> keys (the repo checklist counts 184 real chests after excluding 12 Market chest-game and 10 Dream World keys). The 100% save has the Int64 at 175 with 176 real chests open, so the counter is not exactly the open-chest total (+1 on the first chest of a new save, per earlier live checks). The 'complete' value is not in any game file read; 184 is the natural guess."
+  },
+  "thresholdTable": {
+    "confidence": "unchanged",
+    "note": "No bronze/silver/gold/master table exists in the game files read (no Zelda Notes data table among the RSDB tables, GameData and the US English message archive; strings IgnoreDefeatTotalInZeldaNotes, IgnoreNPCTalkCountInZeldaNotes, NeedOtherNPCTalkFlagForZeldaNotes, OnlyUseNPCTalkFlagForZeldaNotes and ZeldaNotesEnemyPhase are actor/AI parameter names and show that enemy kills (Monster's Bane) and NPC talks (Social Butterfly) are counted by actor parameters). Tier values in achievements.json come from the app and stay as is."
+  },
+  "recorder": {
+    "confidence": "likely",
+    "entryKindsSeenInWriters": [
+      "0x0c",
+      "0x17",
+      "0x18",
+      "0x19",
+      "0x1a",
+      "0x1c",
+      "0x1d",
+      "0x1e",
+      "0x21",
+      "0x22",
+      "0x23",
+      "0x24",
+      "0x25",
+      "0x26",
+      "0x03"
+    ],
+    "note": "23 functions call the ring-buffer adder (main+0xE46590); each builds a 24-byte entry with a fixed kind code and string-hash fields (kind 0x1c takes two name strings, 0x1e is built with the string Item_Melody_<name>). Kinds are not mapped to medals. The recorder feeds the Zelda Notes app, which suggests that the medals without a game-side counter may be computed by the app from this log; this is a guess."
+  },
+  "unmappedInt64": [
+    {
+      "key": "0xE8C057BC",
+      "note": "small thousands in advanced saves, constant over six maintainer snapshots; unidentified"
+    },
+    {
+      "key": "0x8BC1257A",
+      "note": "0 in the 100% save, 2 in hers; unidentified"
+    },
+    {
+      "key": "0x70D7014B",
+      "note": "single digits, higher in the 100% save; unidentified"
+    },
+    {
+      "key": "0x824B47B1",
+      "note": "thousands, rises in steps; unidentified"
+    },
+    {
+      "key": "0xA6454431",
+      "note": "thousands, rises with play; unidentified"
+    },
+    {
+      "key": "0xC0BE46BC",
+      "note": "2 in the 100% save, 0 in hers (Hall pattern, see Hero of Historic Battles)"
+    },
+    {
+      "key": "0x9004BD5A",
+      "note": "Hall boss-rush pattern, see Hero of Historic Battles"
+    },
+    {
+      "key": "0xCE97845E",
+      "note": "tracks play time in seconds minus a few hundred; unidentified"
+    },
+    {
+      "key": "0x4AC3FF5D",
+      "note": "thousands, rises with play; unidentified"
+    },
+    {
+      "key": "0x30BBE1D8",
+      "note": "tens; constant over snapshots; unidentified"
+    },
+    {
+      "key": "0x392C7B86",
+      "note": "about 1,500; nearly constant; unidentified"
+    },
+    {
+      "key": "0xFD680ADA",
+      "note": "2 in the 100% save, 0 in hers (Hall pattern)"
+    },
+    {
+      "key": "0x578AD591",
+      "note": "hundreds, rises slowly; unidentified"
+    }
+  ],
+  "hallStatues": {
+    "confidence": "likely",
+    "method": "The Hall of the Fallen Foes scene file (EnemyMuseum placement, DreamWorld) places one 'Dictionary' actor per statue. Each carries a presence flag HaveDefeatedEnemy_<Enemy>; in the key list that flag is a BoolExp of DefeatedEnemyNum.<Enemy> > 0 (the Shadow Temple Stalfos flag is the Bool DreamWorld_DefeatStalfos OR the Stalfos count). Statue positions group by dungeon wing.",
+    "resolved": [
+      {
+        "statue": "Dodongo",
+        "keyName": "DefeatedEnemyNum.Enemy_Dodongo",
+        "key": "0x5E838E7D",
+        "confidence": "likely",
+        "evidence": "Hall actor Enemy_Dodongo_Dictionary (with an _Undefeated twin) in the Dodongo's Cavern wing; the key exists in the list; seven in the 100% save, one in hers"
+      },
+      {
+        "statue": "Flying Tile",
+        "keyName": "DefeatedEnemyNum.Enemy_CrazyFloorTile",
+        "key": "0x7C087199",
+        "confidence": "likely",
+        "evidence": "Hall actor Enemy_CrazyFloorTile_Dictionary (the game's name for the Flying Tile); count 13 in all advanced saves"
+      },
+      {
+        "statue": "Tailpasaran",
+        "keyName": "DefeatedEnemyNum.Enemy_Tailpasaran",
+        "key": "0x122414F6",
+        "confidence": "likely",
+        "evidence": "Hall actor Enemy_Tailpasaran_Dictionary; count 3 in the 100% save, 0 in hers"
+      },
+      {
+        "statue": "Iron Knuckle",
+        "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
+        "key": "0xBABAA2D1",
+        "confidence": "likely",
+        "evidence": "Hall actor Enemy_IronKnuckle_Silver_Dictionary stands next to the Iron Knuckle (Nabooru) statue in the Spirit Temple wing; only the non-Nabooru, non-castle Iron Knuckle left in the list"
+      }
+    ],
+    "unresolved": [
+      {
+        "statue": "Iron Knuckle (Castle)",
+        "candidates": [
+          {
+            "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_White",
+            "key": "0x7E07F076"
+          },
+          {
+            "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_Black",
+            "key": "0x41670C47"
+          }
+        ],
+        "confidence": "guess",
+        "evidence": "The Hall has two separate statues side by side in the Ganon's Castle wing (White and Black Iron Knuckle, each with its own flag), the list has one 'castle' row. Both counts are 1 in the 100% save and in hers, so saves cannot separate them."
+      }
+    ],
+    "listCorrections": [
+      {
+        "row": "Stalfos (Warrior) / Stalfos (Knight)",
+        "finding": "both rows use DefeatedEnemyNum.Enemy_Stalfos; the Hall has two Stalfos statues with different flags: Enemy_Stalfos_Weak (DefeatedEnemyNum.Enemy_Stalfos_Weak, 0x8B5B9983) and the Shadow Temple one (Bool DreamWorld_DefeatStalfos OR Enemy_Stalfos count).",
+        "confidence": "likely"
+      },
+      {
+        "row": "Lizalfos",
+        "finding": "the Hall has no statue flag on DefeatedEnemyNum.Enemy_Lizalfos; its Lizalfos-type statues use Enemy_MiddleBoss_Lizalfos (0x8B842556) and Enemy_Dinolfos (0xFE8353AF). The list has no Dinolfos row.",
+        "confidence": "likely"
+      },
+      {
+        "row": "missing rows",
+        "finding": "Hall flags with no row in achievements.json: Enemy_Shabom, Enemy_Dinolfos, Enemy_MiddleBoss_Lizalfos, Enemy_Stalfos_Weak, DreamWorld_DefeatStalfos (Stalfos Shadow Temple) plus the six resolved/unresolved ones above; the list has 82 rows, the Hall has 85 distinct unlock flags (114 statue actors, several enemies share a flag).",
+        "confidence": "likely"
+      }
+    ],
+    "allFlags": [
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Amos",
+        "key": "0xFE25DFF2",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Amos",
+        "dictionaryActors": [
+          "Enemy_Amos"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Anubis",
+        "key": "0x1F6CC8EC",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Anubis",
+        "dictionaryActors": [
+          "Enemy_Anubis"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_BabyDodongo",
+        "key": "0x2BF40C25",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_BabyDodongo",
+        "dictionaryActors": [
+          "Enemy_BabyDodongo"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bari",
+        "key": "0xAC49EDDF",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bari",
+        "dictionaryActors": [
+          "Enemy_Bari"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Beamos",
+        "key": "0xF7CEFBF2",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Beamos",
+        "dictionaryActors": [
+          "Enemy_Beamos"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Biri",
+        "key": "0x3874FCC4",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Biri",
+        "dictionaryActors": [
+          "Enemy_Biri"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bubble_Blue",
+        "key": "0xC08A0BD6",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bubble_Blue",
+        "dictionaryActors": [
+          "Enemy_Bubble_Blue"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bubble_Green",
+        "key": "0x0882BFEE",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bubble_Green",
+        "dictionaryActors": [
+          "Enemy_Bubble_Green"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bubble_Green_Big",
+        "key": "0xBB6515FD",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bubble_Green_Big",
+        "dictionaryActors": [
+          "Enemy_Bubble_Green_Big"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bubble_Red",
+        "key": "0x098213C6",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bubble_Red",
+        "dictionaryActors": [
+          "Enemy_Bubble_Red"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Bubble_White",
+        "key": "0x2F78F392",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Bubble_White",
+        "dictionaryActors": [
+          "Enemy_Bubble_White"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_CrazyFloorTile",
+        "key": "0x7C087199",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_CrazyFloorTile",
+        "dictionaryActors": [
+          "Enemy_CrazyFloorTile"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DeadHand",
+        "key": "0x5E1801C3",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DeadHand",
+        "dictionaryActors": [
+          "Enemy_DeadHand",
+          "Enemy_DeadHand_Hand",
+          "Enemy_DeadHand_Hand_Sub"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Dekubaba",
+        "key": "0x4A37FB5D",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Dekubaba",
+        "dictionaryActors": [
+          "Enemy_Dekubaba",
+          "Enemy_Dekubaba_Withered"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Dinolfos",
+        "key": "0xFE8353AF",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Dinolfos",
+        "dictionaryActors": [
+          "Enemy_Dinolfos"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Dodongo",
+        "key": "0x5E838E7D",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Dodongo",
+        "dictionaryActors": [
+          "Enemy_Dodongo"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Barinade",
+        "key": "0x725379E3",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Barinade",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Barinade",
+          "Enemy_DungeonBoss_Barinade_Jellyfish",
+          "Enemy_DungeonBoss_Barinade_Jellyfish"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo",
+        "key": "0xB4396BB4",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_BongoBongo",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_BongoBongo_RightHand",
+          "Enemy_DungeonBoss_BongoBongo_LeftHand",
+          "Enemy_DungeonBoss_BongoBongo"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo",
+        "key": "0x1DA458D0",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Dodongo",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Dodongo"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganon",
+        "key": "0x6D834709",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Ganon",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Ganon"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf",
+        "key": "0xE349F29F",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Ganondorf",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Ganondorf"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Gohma",
+        "key": "0xEE850AD3",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Gohma",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Gohma"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Morpha",
+        "key": "0x88461890",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Morpha",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Morpha",
+          "Enemy_DungeonBoss_Morpha_Tentacle"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon",
+        "key": "0xC9175B2A",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_PhantomGanon",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_PhantomGanon",
+          "Enemy_PhantomGanonHorse"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova",
+        "key": "0x76EB9D9E",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Twinrova",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Koume",
+          "Enemy_DungeonBoss_Twinrova",
+          "Enemy_DungeonBoss_Kotake"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_DungeonBoss_Volvagia",
+        "key": "0xF6BBB871",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_DungeonBoss_Volvagia",
+        "dictionaryActors": [
+          "Enemy_DungeonBoss_Volvagia"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Floormaster",
+        "key": "0x49B2B9DB",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Floormaster",
+        "dictionaryActors": [
+          "Enemy_Floormaster",
+          "Enemy_Floormaster_Little"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_FlyingPot",
+        "key": "0xE62BE826",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_FlyingPot",
+        "dictionaryActors": [
+          "Enemy_FlyingPot"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Freezard",
+        "key": "0x04BF3D6D",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Freezard",
+        "dictionaryActors": [
+          "Enemy_Freezard"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Gibdo",
+        "key": "0x5DC62B78",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Gibdo",
+        "dictionaryActors": [
+          "Enemy_Gibdo"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Gohma_Larva",
+        "key": "0xC9FDD347",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Gohma_Larva",
+        "dictionaryActors": [
+          "Enemy_Gohma_Egg",
+          "Enemy_Gohma_Larva"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Guay",
+        "key": "0x2D66B94D",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Guay",
+        "dictionaryActors": [
+          "Enemy_Guay",
+          "Enemy_Guay_Boss"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_Black",
+        "key": "0x41670C47",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_IronKnuckle_Black",
+        "dictionaryActors": [
+          "Enemy_IronKnuckle_Black"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_Silver",
+        "key": "0xBABAA2D1",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_IronKnuckle_Silver",
+        "dictionaryActors": [
+          "Enemy_IronKnuckle_Silver"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_IronKnuckle_White",
+        "key": "0x7E07F076",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_IronKnuckle_White",
+        "dictionaryActors": [
+          "Enemy_IronKnuckle_White"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Keese",
+        "key": "0xBC42404C",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Keese",
+        "dictionaryActors": [
+          "Enemy_Keese"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Keese_Fire",
+        "key": "0xEE50ECB3",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Keese_Fire",
+        "dictionaryActors": [
+          "Enemy_Keese_Fire"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Keese_Ice",
+        "key": "0xB39575EE",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Keese_Ice",
+        "dictionaryActors": [
+          "Enemy_Keese_Ice"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Leever",
+        "key": "0x5ED9D3A0",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Leever",
+        "dictionaryActors": [
+          "Enemy_Leever"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Leever_Big",
+        "key": "0xF21B25E2",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Leever_Big",
+        "dictionaryActors": [
+          "Enemy_Leever_Big"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_LikeLike",
+        "key": "0x3FC1CE29",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_LikeLike",
+        "dictionaryActors": [
+          "Enemy_LikeLike"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_BigOcto",
+        "key": "0x4F344BA7",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_BigOcto",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_BigOcto"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_DarkLink",
+        "key": "0x892D68DE",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_DarkLink",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_DarkLink"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer",
+        "key": "0x8829B312",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_FlareDancer",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_FlareDancer_FireBody",
+          "Enemy_MiddleBoss_FlareDancer"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_GerudoThief",
+        "key": "0x9C1A3136",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_GerudoThief",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_GerudoThief"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_IronKnuckle_Nabooru",
+        "key": "0xA3490368",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_IronKnuckle_Nabooru",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_IronKnuckle_Nabooru"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_Lizalfos",
+        "key": "0x8B842556",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_Lizalfos",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_Lizalfos"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg",
+        "key": "0x1381A973",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_MiddleBoss_Poe_Meg",
+        "dictionaryActors": [
+          "Enemy_MiddleBoss_Poe_Meg",
+          "Weapon_PoeSisters_Meg_Torch"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Moblin",
+        "key": "0xDEF6E001",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Moblin",
+        "dictionaryActors": [
+          "Enemy_Moblin"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Moblin_Club",
+        "key": "0x7FA0D226",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Moblin_Club",
+        "dictionaryActors": [
+          "Enemy_Moblin_Club"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Octorok",
+        "key": "0xA6CE17F2",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Octorok",
+        "dictionaryActors": [
+          "Enemy_Octorok"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Peahat",
+        "key": "0x95276133",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Peahat",
+        "dictionaryActors": [
+          "Enemy_Peahat"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Peahat_Larva",
+        "key": "0x6A7C6C29",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Peahat_Larva",
+        "dictionaryActors": [
+          "Enemy_Peahat_Larva"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe",
+        "key": "0xB14626BF",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe",
+        "dictionaryActors": [
+          "Enemy_Poe",
+          "Weapon_PoeCantera"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Amy",
+        "key": "0xF0AD6EBF",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Amy",
+        "dictionaryActors": [
+          "Enemy_Poe_Amy",
+          "Weapon_PoeSisters_Amy_Torch"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Beth",
+        "key": "0xE4E1E1A1",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Beth",
+        "dictionaryActors": [
+          "Enemy_Poe_Beth",
+          "Weapon_PoeSisters_Beth_Torch"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Big",
+        "key": "0x55D0A7A2",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Big",
+        "dictionaryActors": [
+          "Enemy_Poe_Big",
+          "Weapon_PoeBigCantera"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Flat",
+        "key": "0x4675978D",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Flat",
+        "dictionaryActors": [
+          "Enemy_Poe_Flat",
+          "Weapon_PoeFlatCantera"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Hyrule",
+        "key": "0x4735EF69",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Hyrule",
+        "dictionaryActors": [
+          "Enemy_Poe_Hyrule",
+          "Weapon_PoeHyrule"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Joelle",
+        "key": "0xD6A7672B",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Joelle",
+        "dictionaryActors": [
+          "Enemy_Poe_Joelle",
+          "Weapon_PoeSisters_Joelle_Torch"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Poe_Sharp",
+        "key": "0xC263500C",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Poe_Sharp",
+        "dictionaryActors": [
+          "Enemy_Poe_Sharp",
+          "Weapon_PoeSharpCantera"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_ReDead",
+        "key": "0x5E40B3FB",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_ReDead",
+        "dictionaryActors": [
+          "Enemy_ReDead"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Scrub_Business",
+        "key": "0x16FA66F9",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Scrub_Business",
+        "dictionaryActors": [
+          "Enemy_Scrub_Business",
+          "Enemy_Scrub_Business_Leaf"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Scrub_Deku",
+        "key": "0xAE3DDB40",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Scrub_Deku",
+        "dictionaryActors": [
+          "Enemy_Scrub_Deku",
+          "Enemy_Scrub_Deku_Leaf"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+        "key": "0xD1B8C5CD",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Scrub_Mad",
+        "dictionaryActors": [
+          "Enemy_Scrub_Mad",
+          "Enemy_Scrub_Mad_Leaf"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Shabom",
+        "key": "0xE489EB00",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Shabom",
+        "dictionaryActors": [
+          "Enemy_Shabom"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_ShellBlade",
+        "key": "0xD48AE7E8",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_ShellBlade",
+        "dictionaryActors": [
+          "Enemy_ShellBlade"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_SkullKid",
+        "key": "0x56AA5977",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_SkullKid",
+        "dictionaryActors": [
+          "Enemy_SkullKid"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Skulltula",
+        "key": "0xDCCA4695",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Skulltula",
+        "dictionaryActors": [
+          "Enemy_Skulltula"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Skulltula_Gold",
+        "key": "0x080C4764",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Skulltula_Gold",
+        "dictionaryActors": [
+          "Enemy_Skulltula_Gold"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Skullwalltula",
+        "key": "0xF061F15C",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Skullwalltula",
+        "dictionaryActors": [
+          "Enemy_Skullwalltula"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Spike",
+        "key": "0xC8660894",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Spike",
+        "dictionaryActors": [
+          "Enemy_Spike",
+          "Enemy_Spike_Stone"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Stalchild",
+        "key": "0x361B83AD",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Stalchild",
+        "dictionaryActors": [
+          "Enemy_Stalchild",
+          "Enemy_Stalchild_Big"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Stalfos_Weak",
+        "key": "0x8B5B9983",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Stalfos_Weak",
+        "dictionaryActors": [
+          "Enemy_Stalfos_Weak"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Stinger",
+        "key": "0xADC31692",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Stinger",
+        "dictionaryActors": [
+          "Enemy_Stinger"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Tailpasaran",
+        "key": "0x122414F6",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Tailpasaran",
+        "dictionaryActors": [
+          "Enemy_Tailpasaran"
+        ],
+        "inAchievementsJson": false,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Tektite_Blue",
+        "key": "0x40E20D5F",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Tektite_Blue",
+        "dictionaryActors": [
+          "Enemy_Tektite_Blue"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Tektite_Red",
+        "key": "0xAD0C0B76",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Tektite_Red",
+        "dictionaryActors": [
+          "Enemy_Tektite_Red"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_TorchSlug",
+        "key": "0xA839C6A9",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_TorchSlug",
+        "dictionaryActors": [
+          "Enemy_TorchSlug"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_TrickyDoor",
+        "key": "0xDCB9F374",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_TrickyDoor",
+        "dictionaryActors": [
+          "Enemy_TrickyDoor"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_TrickyDoor_SpiritTemple",
+        "key": "0xA6CB460A",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_TrickyDoor_SpiritTemple",
+        "dictionaryActors": [
+          "Enemy_TrickyDoor_SpiritTemple"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Wallmaster",
+        "key": "0xC5FBBDAA",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Wallmaster",
+        "dictionaryActors": [
+          "Enemy_Wallmaster"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Wolfos",
+        "key": "0x8E7FA890",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Wolfos",
+        "dictionaryActors": [
+          "Enemy_Wolfos"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DefeatedEnemyNum.Enemy_Wolfos_White",
+        "key": "0x38B6203F",
+        "type": "Int",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Wolfos_White",
+        "dictionaryActors": [
+          "Enemy_Wolfos_White"
+        ],
+        "inAchievementsJson": true,
+        "rule": "DefeatedEnemyNum > 0"
+      },
+      {
+        "keyName": "DreamWorld_DefeatStalfos",
+        "key": "0xE3A931BD",
+        "type": "Bool",
+        "presenceFlag": "HaveDefeatedEnemy_Enemy_Stalfos_ShadowTemple",
+        "dictionaryActors": [
+          "Enemy_Stalfos"
+        ],
+        "inAchievementsJson": false,
+        "rule": "Bool DreamWorld_DefeatStalfos OR HaveDefeatedEnemy_Enemy_Stalfos"
+      }
+    ]
+  }
+}
