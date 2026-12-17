@@ -1854,7 +1854,7 @@
    "classification": "MEDIUM",
    "buildIds": [
     "E0F3CCFA (1.1.1)",
-    "B0110087 (unknown build)"
+    "B0110087 (1.1.1 subsdk0 module)"
    ],
    "inspected": true,
    "note": ""
@@ -2284,7 +2284,7 @@
    "classification": "MEDIUM",
    "buildIds": [
     "E0F3CCFA (1.1.1)",
-    "8E213F22 (unknown build)"
+    "8E213F22 (1.1.1 rtld module)"
    ],
    "inspected": true,
    "note": ""
@@ -2374,7 +2374,7 @@
    "classification": "MEDIUM",
    "buildIds": [
     "E0F3CCFA (1.1.1)",
-    "8E213F22 (unknown build)"
+    "8E213F22 (1.1.1 rtld module)"
    ],
    "inspected": true,
    "note": ""

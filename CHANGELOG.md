@@ -25,6 +25,10 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - GameBanana survey: 284 mods classified (8 high, 88 medium, 188 low value for data mining); build 1.1.1 offsets from mod notes (likely); 13 key names confirmed by hash reproduction.
 - Key-name recovery: 12,298 new key names (9,234 confirmed by hash reproduction, 3,945 likely) from derivation rules and game data strings; all 881 names already in the repo agree. The 64-bit keys are the placement ids themselves (or id xor 2), not name hashes.
 - Keys: named 54 previously unnamed keys (12 per-instance flags, 42 time-of-day keys) whose names are reproduced exactly by Murmur3 of a derivation rule; 4 further candidates stay as leads.
+- Key names from mod notes: MP, MPMax and CurrentRupee member hashes resolved, six PouchContentMaxNum.* keys named (all hash-reproduced).
+- ImHex pattern for the GameData saves and fasttravel.sav (tools/imhex), verified against our parser on nine saves.
+- GameDataList record formats from 17 modded lists: layouts, BoolExp opcodes, reset types as a bit mask, ExtraByte; Fast Travel destination table added to the grant-and-warp doc. Build ids 8E213F22 and B0110087 are the 1.1.1 rtld and subsdk0 modules.
+- 100% save gap: the 87 extra 64-bit flags are world-object states (rupees, rocks, walls, hearts), not collectibles; fasttravel.sav is FTVR v1 and is not written by 1.1.1; the Giant's Knife is a Medigoron purchase.
 
 ## 2026-12-12
 

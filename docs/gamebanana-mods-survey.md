@@ -96,7 +96,7 @@ Listed by id; open the public page for details. 'IPS' mods ship an exefs patch n
 | [742514](https://gamebanana.com/mods/742514) | Easy Fishing | actor-pack | - |
 | [742561](https://gamebanana.com/mods/742561) | Fog Remover (for Emulator) | actor-pack | - |
 | [742810](https://gamebanana.com/mods/742810) | Farores Wind Anywhere | event-flow | - |
-| [743105](https://gamebanana.com/mods/743105) | Classic Projectile Targeting | exefs-ips | E0F3CCFA (1.1.1), B0110087 (unknown build) |
+| [743105](https://gamebanana.com/mods/743105) | Classic Projectile Targeting | exefs-ips | E0F3CCFA (1.1.1), B0110087 (1.1.1 subsdk0 module) |
 | [743141](https://gamebanana.com/mods/743141) | BigPoe Hint Remover | actor-pack | - |
 | [743296](https://gamebanana.com/mods/743296) | Zelda+ (Male+Female) | actor-pack, byml, external-tool, gamedata-list, text-archives | - |
 | [743396](https://gamebanana.com/mods/743396) | Young Link Mirror Shield | actor-pack | - |
@@ -107,9 +107,9 @@ Listed by id; open the public page for details. 'IPS' mods ship an exefs patch n
 | [743650](https://gamebanana.com/mods/743650) | HS & LS: Double Reach and Any Surface | actor-pack, exefs-ips, external-tool | E0F3CCFA (1.1.1) |
 | [743801](https://gamebanana.com/mods/743801) | Charged Spin N64 Restoration. | audio, byml, rsdb/size-table | - |
 | [744088](https://gamebanana.com/mods/744088) | Hyrule Masquerade | exefs-ips, exefs-subsdk/main, external-tool | E0F3CCFA (1.1.1) |
-| [744530](https://gamebanana.com/mods/744530) | 9,999 Giant's Wallet | exefs-ips, external-tool | E0F3CCFA (1.1.1), 8E213F22 (unknown build) |
+| [744530](https://gamebanana.com/mods/744530) | 9,999 Giant's Wallet | exefs-ips, external-tool | E0F3CCFA (1.1.1), 8E213F22 (1.1.1 rtld module) |
 | [744541](https://gamebanana.com/mods/744541) | Hyrule After Dark | actor-pack, ainb-logic, byml, event-flow, rsdb/size-table | - |
-| [744578](https://gamebanana.com/mods/744578) | Song of Time Age Swap | bgyml-params, byml, event-flow, exefs-ips, external-tool, rsdb/size-table | E0F3CCFA (1.1.1), 8E213F22 (unknown build) |
+| [744578](https://gamebanana.com/mods/744578) | Song of Time Age Swap | bgyml-params, byml, event-flow, exefs-ips, external-tool, rsdb/size-table | E0F3CCFA (1.1.1), 8E213F22 (1.1.1 rtld module) |
 | [744587](https://gamebanana.com/mods/744587) | Lens of Truth – No Magic Drain | actor-pack | - |
 | [744796](https://gamebanana.com/mods/744796) | No More Wallmaster Disco Lights | actor-pack, byml, model-tex | - |
 | [744858](https://gamebanana.com/mods/744858) | No Hand Holding - Enemies | actor-pack, audio, byml, model-tex | - |
@@ -151,7 +151,7 @@ Listed by id; open the public page for details. 'IPS' mods ship an exefs patch n
 
 - E0F3CCFA... (1.1.1): the target of almost every exefs patch.
 - 33FA6C2C... (1.0.0): shipped alongside E0F3CCFA by the cheat GUI (747391).
-- 8E213F22... and B0110087...: build ids seen as IPS file names in a few mods (744530, 744578, 743105); not matching 1.0.0 or 1.1.1, so likely other updates or a typo. Unverified.
+- 8E213F22 and B0110087 are not game builds: they are the build ids of the 1.1.1 `rtld` and `subsdk0` modules (matched against an install's exefs), used as IPS file names by a few mods (744530, 744578, 743105).
 - IPS offsets in these mods are NSO file offsets, i.e. `main` offset + 0x100; pchtxt files use `@flag offset_shift 0x100`.
 
 ## Name leads (hash match)
