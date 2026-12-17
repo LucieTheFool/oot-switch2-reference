@@ -1,0 +1,628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameDataList record formats, BoolExp opcodes and reset-type bits (build 1.1.1), derived from mods and the stock list",
+  "type": "object",
+  "required": [
+    "doc",
+    "build",
+    "mainBuildId",
+    "container",
+    "recordLayouts",
+    "appendRules",
+    "boolExp",
+    "resetTypes",
+    "bool64ExtraByte",
+    "modsExamined",
+    "moduleBuildIds",
+    "fastTravel",
+    "rsdbPouchActorInfo"
+  ],
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string"
+    },
+    "mainBuildId": {
+      "type": "string"
+    },
+    "container": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string"
+        },
+        "keyTable": {
+          "type": "string"
+        },
+        "stringTable": {
+          "type": "string"
+        },
+        "dataTables": {
+          "type": "string"
+        },
+        "nodeTypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "header",
+        "keyTable",
+        "stringTable",
+        "dataTables",
+        "nodeTypes",
+        "confidence",
+        "evidence"
+      ]
+    },
+    "recordLayouts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "presentIn": {
+                  "type": "integer"
+                },
+                "nodeType": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "presentIn",
+                "nodeType",
+                "meaning"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entries",
+          "fields"
+        ]
+      }
+    },
+    "appendRules": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "string"
+        },
+        "saveSizeRule": {
+          "type": "string"
+        },
+        "saveSizeVerified": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mod": {
+                "type": "integer"
+              },
+              "growthBytes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "mod",
+              "growthBytes"
+            ]
+          }
+        },
+        "newItemPattern": {
+          "type": "string"
+        },
+        "structLayout": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order",
+        "saveSizeRule",
+        "saveSizeVerified",
+        "newItemPattern",
+        "structLayout",
+        "confidence"
+      ]
+    },
+    "boolExp": {
+      "type": "object",
+      "properties": {
+        "recordLayout": {
+          "type": "string"
+        },
+        "evaluation": {
+          "type": "string"
+        },
+        "opcodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "opcode": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "terms": {
+                "type": "integer"
+              },
+              "operand": {
+                "type": "string"
+              },
+              "effect": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "stockUses": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "opcode",
+              "name",
+              "terms",
+              "operand",
+              "effect",
+              "confidence",
+              "evidence",
+              "stockUses"
+            ]
+          }
+        },
+        "stockStats": {
+          "type": "object",
+          "properties": {
+            "expressions": {
+              "type": "integer"
+            },
+            "termLengthCounts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "maxTermsPerExpression": {
+              "type": "integer"
+            },
+            "cycles": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "expressions",
+            "termLengthCounts",
+            "maxTermsPerExpression",
+            "cycles"
+          ]
+        },
+        "unusedOpcodes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recordLayout",
+        "evaluation",
+        "opcodes",
+        "stockStats",
+        "unusedOpcodes",
+        "confidence"
+      ]
+    },
+    "resetTypes": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "bits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bit": {
+                "type": "integer"
+              },
+              "mask": {
+                "type": "integer"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "bit",
+              "mask",
+              "meaning",
+              "confidence",
+              "evidence"
+            ]
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "integer"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "bits": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "saveFileIndexCounts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "examples": {
+                "type": "string"
+              },
+              "matchesResetTypesDocCount": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "value",
+              "count",
+              "bits",
+              "saveFileIndexCounts",
+              "examples",
+              "matchesResetTypesDocCount"
+            ]
+          }
+        },
+        "crossCheckResetTypesDoc": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "bits",
+        "values",
+        "crossCheckResetTypesDoc"
+      ]
+    },
+    "bool64ExtraByte": {
+      "type": "object",
+      "properties": {
+        "presentOn": {
+          "type": "integer"
+        },
+        "resetValue": {
+          "type": "integer"
+        },
+        "valuesSeen": {
+          "type": "string"
+        },
+        "modsWriteIt": {
+          "type": "boolean"
+        },
+        "finding": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "presentOn",
+        "resetValue",
+        "valuesSeen",
+        "modsWriteIt",
+        "finding",
+        "confidence"
+      ]
+    },
+    "modsExamined": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mod",
+          "edits",
+          "addedByType",
+          "changedByType",
+          "saveSizeGrowthBytes"
+        ],
+        "properties": {
+          "mod": {
+            "type": "integer"
+          },
+          "edits": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "addedByType": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "changedByType": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "saveSizeGrowthBytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "moduleBuildIds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "buildId",
+          "module",
+          "game",
+          "mods",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "buildId": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mods": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fastTravel": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "pchtxt": {
+          "type": "object",
+          "properties": {
+            "buildId": {
+              "type": "string"
+            },
+            "offsetShift": {
+              "type": "string"
+            },
+            "patchLinesAllPlaces": {
+              "type": "integer"
+            },
+            "patchLinesVisited": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "buildId",
+            "offsetShift",
+            "patchLinesAllPlaces",
+            "patchLinesVisited"
+          ]
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bancName": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "age": {
+                "type": "string"
+              },
+              "firstSpot": {
+                "type": "integer"
+              },
+              "spotCount": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "bancName",
+              "title",
+              "age",
+              "firstSpot",
+              "spotCount"
+            ]
+          }
+        },
+        "spots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "area": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              },
+              "spawn": {
+                "type": "string"
+              },
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "place": {
+                "type": "string"
+              },
+              "recordKey": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "area",
+              "label",
+              "spawn",
+              "position",
+              "place",
+              "recordKey"
+            ]
+          }
+        },
+        "visitedPlaceFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "doorwayCount": {
+          "type": "integer"
+        },
+        "recordKeyRule": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "pchtxt",
+        "areas",
+        "spots",
+        "visitedPlaceFlags",
+        "doorwayCount",
+        "recordKeyRule"
+      ]
+    },
+    "rsdbPouchActorInfo": {
+      "type": "object",
+      "required": [
+        "file",
+        "format",
+        "fieldPresence",
+        "modRows",
+        "confidence"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "fieldPresence": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "modRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mod",
+              "row",
+              "fields",
+              "insertedAt"
+            ],
+            "properties": {
+              "mod": {
+                "type": "integer"
+              },
+              "row": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "string"
+              },
+              "insertedAt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

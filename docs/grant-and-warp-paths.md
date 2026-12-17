@@ -118,3 +118,71 @@ Other `EVENT_REQUEST` callers: `0xBD1670` (kind-indexed dispatcher, kinds < 8), 
 - Which struct stores `SmallKeyNum`, `SmallKeyTotalNum`, `IsGetSmallKeyOnce`.
 - Whether setters defer writes (consumer of the ring not traced); struct hash `0x543E7CB4` looked up in the content add body.
 - Nothing was run in a live game.
+
+## 8. Fast Travel mod destinations (mod 737882, facts table)
+
+Source: the mod's MIT-licensed destination table (generated from the game's map files), release v1.4.0 era; the two shipped `.pchtxt` files target build `E0F3CCFA...` with `@flag offset_shift 0x100` (15,717 and 17,183 patch lines) and contain compiled code only, so the table is not readable from them (2 of 190 spawn names occur in the patch bytes as plain text). Full table with positions: [data/gamedatalist-record-formats.json](../data/gamedatalist-record-formats.json) key `fastTravel`. Coordinates are the arrival points the game itself uses. confirmed (table), likely (that every row works on 1.1.1: the mod is built for it).
+
+How the mod requests a warp (from the table's own comments): it writes the **GameBancParam area name** into the reserved next-area slot and the **spawn point name** (`StartPos`) as the arrival; when the spawn name is empty (24 of 214 spots) it arrives by writing the position instead. Ages: Young areas first, then Adult; an age change goes through the Temple of Time. likely
+
+| # | Area (GameBancParam name) | Menu name | Age | Spots | Spawn points (empty = by position) |
+|---|---|---|---|---|---|
+| 0 | `KokiriForest_Child` | Kokiri Forest | young | 6 | `FrontDekuTree`, `KokiriForest_FrontOfLostWood`, `LostWoodBridge_FrontOfHyruleField`, `WarpFromDekuTree`, `After_DekuWither`, `ReturnFromDreamWorld` |
+| 1 | `InsideTheDekuTree` | Inside the Deku Tree | young | 2 | `Entrance`, `StartPos_Get_StoneOfForest` |
+| 2 | `LostWood_Child` | Lost Woods | young | 8 | `LostWood_Entrance`, `LostWood_FrontOfSacredForestMeadow`, `LostWood_ZoraRiverSide`, `LostWood_GoronCitySide_before`, position, position, position, position |
+| 3 | `SacredForestMeadow_Child` | Sacred Forest Meadow | young | 3 | `OutsideOfForestTemple`, `SacredForestMeadow_FrontOfLostWood`, `ForestMinuet` |
+| 4 | `HyruleField_Child` | Hyrule Field, Lake Hylia | young | 13 | `HyruleField_FrontOfMarket`, `HyruleField_FrontOfZoraRiver`, `HyruleField_FrontOfKakarikoVillage`, `HyruleField_FrontOfGerudoValley`, `HyruleField_FrontOfLostWoodBridge`, `LakeHylia_FromGerudoValley`, `ZoraLakeHylia_FromZoraDomain`, `HyruleField_FromLakeHylia`, `MiniGame_Fishing_PlayerStart`, `WaterSerenade`, `FindCuccoStartPos`, `DoorOfTime_MeetImpa_EndPos`, position |
+| 5 | `Market_Child` | Market, Temple of Time | young | 8 | `Market_Entrance`, `Market_FrontOfHyruleCastle`, `LightPrelude`, `HitTargetStartPos`, `StartPos_Market_Item_Bottle_TutorialEvent`, `BombchuBowlingStartPos`, `MiniGameChoiceTreasureRestartPos`, `ReturnFromDreamWorld` |
+| 6 | `HyruleCastle` | Hyrule Castle | young | 1 | `HyruleCastle_Entrance` |
+| 7 | `KakarikoVillage_Child` | Kakariko Village | young | 6 | `KakarikoVillage_Entrance`, `Kakariko_MountainTrailSide`, `Kakariko_GraveYardSide`, `Kakariko_WellSide`, `FromMountainTrail`, position |
+| 8 | `Graveyard_Child` | Graveyard | young | 4 | `GraveYard_KakarikoSide`, `GraveYard_ShadowTempleSide`, `Lear`, `Front` |
+| 9 | `BottomOfTheWell` | Bottom of the Well | young | 2 | `Well_KakarikoSide`, `StartPos_SubEvent_GetStormSong` |
+| 10 | `DeathMountainTrail_Child` | Death Mountain Trail | young | 5 | `MountainTrail_CraterSide`, `MountainTrail_DodongoCavernSide`, `MountainTrail_GoronCitySide`, `MountainTrail_KakarikoSide`, `DodongoCavernFront` |
+| 11 | `DodongoCavern` | Dodongo's Cavern | young | 2 | `DodongoCavern_MountainTrailSide`, `StartPos_Get_StoneOfFire` |
+| 12 | `GoronCity_Child` | Goron City | young | 4 | `GoronCity_CraterSide`, `GoronCity_MountainTrailSide`, `GoronCity_LostWoodSide_before`, `ReturnFromDreamWorld` |
+| 13 | `DeathMountainCrater_Child` | Death Mountain Crater | young | 4 | `Crater_MountainTrailSide`, `Crater_GoronCitySide`, `OutsideOfFireTemple`, `FireBolero` |
+| 14 | `ZoraRiver_Child` | Zora's River | young | 4 | `ZoraRiver_LostWoodSide`, `ZoraRiver_FromZoraDomain`, `ZoraRiver_Entrance`, position |
+| 15 | `ZoraDomain_Child` | Zora's Domain | young | 4 | `ZoraDomain_FromZoraRiver`, `ZoraDomain_FromZoraFountain`, `ZoraDomain_FromLakeHylia`, `MiniGame_Diving_PlayerStart` |
+| 16 | `ZoraFountain_Child` | Zora's Fountain | young | 3 | `ZoraFountain_FromZoraDomain`, `ZoraFountain_FromInsideJabuJabuBelly`, `ClearJabuJabu` |
+| 17 | `InsideJabuJabuBelly` | Jabu-Jabu's Belly | young | 3 | `InsideJabuJabuBelly_FromZoraFountain`, `StartPos_Get_StoneOfWater_MiddleBoss`, `StartPos_StoneOfWater` |
+| 18 | `GerudoValley_Child` | Gerudo Valley | young | 3 | `GerudoValley_Entrance`, `GerudoValley_FromLakeHylia`, `ReturnFromDreamWorld` |
+| 19 | `HountedWasteland_Child` | Haunted Wasteland | young | 2 | `HountedWasteland_FromDesertColossus`, position |
+| 20 | `DesertColossus_Child` | Desert Colossus | young | 6 | `DesertColossus_FromSpiritTempleEntrance`, `DesertColossus_FromSpiritTempleRightHand`, `DesertColossus_FromSpiritTempleLeftHand`, `DesertColossus_FromHountedWasteland`, `SpiritRequiem`, position |
+| 21 | `SpiritTemple` | Spirit Temple | young | 4 | `SpiritTemple_Entrance`, `SpiritTemple_FromRightHand`, `SpiritTemple_FromLeftHand`, `StartPos_SageOfSpirit` |
+| 22 | `KokiriForest_Adult` | Kokiri Forest | adult | 4 | `KokiriForest_FrontOfLostWood`, `LostWoodBridge_FrontOfHyruleField`, `LinkBed`, `WarpFromForestTemple` |
+| 23 | `InsideTheDekuTree` | Inside the Deku Tree | adult | 2 | `Entrance`, `StartPos_Get_StoneOfForest` |
+| 24 | `LostWood_Adult` | Lost Woods | adult | 8 | `LostWood_Entrance`, `LostWood_FrontOfSacredForestMeadow`, `LostWood_ZoraRiverSide`, `LostWood_GoronCitySide_before`, position, position, position, position |
+| 25 | `SacredForestMeadow_Adult` | Sacred Forest Meadow | adult | 3 | `OutsideOfForestTemple`, `SacredForestMeadow_FrontOfLostWood`, `ForestMinuet` |
+| 26 | `ForestTemple` | Forest Temple | adult | 3 | `ForestTemple`, `StartPos_SageOfForest_Step06`, `StartPos_SageOfForest` |
+| 27 | `HyruleField_Adult` | Hyrule Field, Lake Hylia | adult | 14 | `HyruleField_FrontOfMarket`, `HyruleField_FrontOfZoraRiver`, `HyruleField_FrontOfKakarikoVillage`, `HyruleField_FrontOfGerudoValley`, `HyruleField_FrontOfLostWoodBridge`, `LakeHylia_FromGerudoValley`, `OutsideOfWaterTemple`, `ZoraLakeHylia_FromZoraDomain`, `HyruleField_FromLakeHylia`, `MiniGame_Fishing_PlayerStart`, `WaterSerenade`, `StartPos_Get_Epona_Race`, position, position |
+| 28 | `WaterTemple` | Water Temple | adult | 4 | `WaterTemple_FromLakeHylia`, `StartPos_SageOfWater_MiddleBoss`, `StartPos_SageOfWater`, position |
+| 29 | `Market_Adult` | Market, Temple of Time | adult | 3 | `Market_Entrance`, `Market_Entrance_FromCastle`, `LightPrelude` |
+| 30 | `GanonCastle` | Ganon's Castle (outside) | adult | 3 | `GanonCastleEntrance_FromInside`, `GanonCastleEntrance`, position |
+| 31 | `InsideGanonCastle` | Inside Ganon's Castle | adult | 3 | `Entrance`, `StartPos_Defeat_Ganon`, position |
+| 32 | `KakarikoVillage_Adult` | Kakariko Village | adult | 8 | `KakarikoVillage_Entrance`, `Kakariko_MountainTrailSide`, `Kakariko_GraveYardSide`, `Kakariko_WellSide`, `KakarikoWindmill_GraveYardSide`, `HitTargetStartPos`, `ReturnFromDreamWorld`, position |
+| 33 | `Graveyard_Adult` | Graveyard | adult | 4 | `GraveYard_KakarikoSide`, `GraveYard_ShadowTempleSide`, `GraveYard_KakarikoWindmillSide`, `4` |
+| 34 | `ShadowTemple` | Shadow Temple | adult | 5 | `Entrance`, `StartPos_SageOfShadow_BattleOnShip`, `StartPos_SageOfShadow_BeforeBossRoom`, `StartPos_SageOfShadow`, position |
+| 35 | `BottomOfTheWell` | Bottom of the Well | adult | 2 | `Well_KakarikoSide`, `StartPos_SubEvent_GetStormSong` |
+| 36 | `DeathMountainTrail_Adult` | Death Mountain Trail | adult | 5 | `MountainTrail_CraterSide`, `MountainTrail_DodongoCavernSide`, `MountainTrail_GoronCitySide`, `MountainTrail_KakarikoSide`, `DodongoCavernFront` |
+| 37 | `DodongoCavern` | Dodongo's Cavern | adult | 2 | `DodongoCavern_MountainTrailSide`, `StartPos_Get_StoneOfFire` |
+| 38 | `GoronCity_Adult` | Goron City | adult | 4 | `GoronCity_CraterSide`, `GoronCity_MountainTrailSide`, `GoronCity_LostWoodSide_before`, `ReturnFromDreamWorld` |
+| 39 | `DeathMountainCrater_Adult` | Death Mountain Crater | adult | 4 | `Crater_MountainTrailSide`, `Crater_GoronCitySide`, `OutsideOfFireTemple`, `FireBolero` |
+| 40 | `FireTemple` | Fire Temple | adult | 2 | `FireTemple`, `StartPos_SageOfFire` |
+| 41 | `ZoraRiver_Adult` | Zora's River | adult | 4 | `ZoraRiver_LostWoodSide`, `ZoraRiver_FromZoraDomain`, `ZoraRiver_Entrance`, position |
+| 42 | `ZoraDomain_Adult` | Zora's Domain | adult | 3 | `ZoraDomain_FromZoraRiver`, `ZoraDomain_FromZoraFountain`, `ZoraDomain_FromLakeHylia` |
+| 43 | `ZoraFountain_Adult` | Zora's Fountain | adult | 3 | `ZoraFountain_FromIceCavern`, `ZoraFountain_FromIceCavern_Backdoor`, `ZoraFountain_FromZoraDomain` |
+| 44 | `IceCavern` | Ice Cavern | adult | 2 | `IceCavern_FromZoraFountain_Backdoor`, `IceCavern_FromZoraFountain` |
+| 45 | `GerudoValley_Adult` | Gerudo Valley | adult | 4 | `GerudoValley_FromGerudoFortress`, `GerudoValley_Entrance`, `GerudoValley_FromLakeHylia`, `RunningRace_pos` |
+| 46 | `GerudoFortress_Adult` | Gerudo's Fortress | adult | 3 | `GerudoFortress_FromGerudoValley`, `GerudoFortress_FromHountedWasteland`, `GerudoFortress_FromGerudoTrainingGround` |
+| 47 | `GerudoTrainingGround` | Gerudo Training Ground | adult | 2 | `GerudoTrainingGround_FromGerudoFortress`, position |
+| 48 | `HountedWasteland_Adult` | Haunted Wasteland | adult | 3 | `HountedWasteland_FromGerudoFortress`, `HountedWasteland_FromDesertColossus`, position |
+| 49 | `DesertColossus_Adult` | Desert Colossus | adult | 6 | `DesertColossus_FromSpiritTempleEntrance`, `DesertColossus_FromSpiritTempleRightHand`, `DesertColossus_FromSpiritTempleLeftHand`, `DesertColossus_FromHountedWasteland`, `SpiritRequiem`, position |
+| 50 | `SpiritTemple` | Spirit Temple | adult | 4 | `SpiritTemple_Entrance`, `SpiritTemple_FromRightHand`, `SpiritTemple_FromLeftHand`, `StartPos_SageOfSpirit` |
+
+Counts: 51 areas (22 young, 29 adult), 214 spots (190 named spawn points, 24 by position, the position ones are the Lost Woods clearings and similar), 138 loading-zone doorways.
+
+**Visited-places flags.** The visited-places build tags each spot with one of 34 `IsVisitLocation.<place>` flags. All 34 hash (murmur3 seed 0) to Bool keys in the stock GameDataList with reset 8, save file 0, so they are real game flags (name leads confirmed by reproduction): KokiriForest, InsideTheDekuTree, LostWood, SacredForestMeadow, HyruleField, LakeHylia, LonLonRanch, Market, TimeTemple, HyruleCastle, KakarikoVillage, Graveyard, BottomOfTheWell, DeathMountainTrail, DodongoCavern, GoronCity, DeathMountainCrater, ZoraRiver, ZoraDomain, ZoraFountain, InsideJabuJabuBelly, GerudoValley, HountedWasteland, DesertColossus, SpiritTemple, ForestTemple, WaterTemple, GanonCastle, InsideGanonCastle, ShadowTemple, FireTemple, IceCavern, GerudoFortress, GerudoTrainingGround.
+
+**Record key rule.** The mod's per-save visit record names a spot by `murmur3 (seed 0) of "<area banc name>/<spawn point>" or "<area banc name>/@x,y,z" (positions rounded to integers)`; 214 of 214 reproduce.
+
+The spawn names are the game's own `StartPos` names; how they reach the scene request (section 5) is not shown by this table.

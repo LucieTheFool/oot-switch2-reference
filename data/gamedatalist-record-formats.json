@@ -1,0 +1,4689 @@
+{
+ "doc": "docs/gamedatalist-record-formats.md",
+ "build": "1.1.1",
+ "mainBuildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+ "container": {
+  "format": "BYML version 7, big-endian (magic BY), root dict {Data, MetaData}",
+  "header": "u16 magic, u16 version 7, u32 key-table offset, u32 string-table offset, u32 root offset",
+  "keyTable": "50 key names, sorted; dict keys are indices into it",
+  "stringTable": "positional value strings (Enum RawValues, String defaults); mods replace it wholesale and keep stock indices fixed",
+  "dataTables": "Data is a dict of 26 type names (sorted), each an array of record dicts (type 0xC1) with no global ordering",
+  "nodeTypes": {
+   "0xD0": "bool",
+   "0xD1": "s32",
+   "0xD2": "f32",
+   "0xD3": "u32",
+   "0xD5": "u64",
+   "0xD4": "s64",
+   "0xA0": "string",
+   "0xC0": "array",
+   "0xC1": "dict"
+  },
+  "confidence": "confirmed",
+  "evidence": "parsed from the maintainer's install; mod installers patch the same structure byte-wise"
+ },
+ "recordLayouts": {
+  "Binary": {
+   "entries": 11,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 11,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 11,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 11,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 11,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "BinaryArray": {
+   "entries": 2,
+   "fields": [
+    {
+     "name": "ArraySize",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "BinaryArray only (value 10 on both records)"
+    },
+    {
+     "name": "DefaultValue",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "Bool": {
+   "entries": 11292,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 11292,
+     "nodeType": "bool",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 11292,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 11292,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 11292,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "Bool64bitKey": {
+   "entries": 11657,
+   "fields": [
+    {
+     "name": "ExtraByte",
+     "presentIn": 2424,
+     "nodeType": "s32",
+     "meaning": "present on 2,424 Bool64bitKey records, all with reset 88; mods omit it; meaning unknown"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 11657,
+     "nodeType": "u64",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 11657,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 11657,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "BoolArray": {
+   "entries": 13,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 13,
+     "nodeType": "bool",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 13,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 13,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 13,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 13,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 13,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "BoolExp": {
+   "entries": 884,
+   "fields": [
+    {
+     "name": "Hash",
+     "presentIn": 884,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 884,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 884,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "Values",
+     "presentIn": 884,
+     "nodeType": "array<array>",
+     "meaning": "Enum/EnumArray: u64 member-name hashes; BoolExp: term list [[opcode, operand...], ...]"
+    }
+   ]
+  },
+  "Enum": {
+   "entries": 130,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 130,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 130,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "RawValues",
+     "presentIn": 130,
+     "nodeType": "array<string>",
+     "meaning": "Enum/EnumArray: member names, index-parallel with Values"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 130,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 130,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "Values",
+     "presentIn": 130,
+     "nodeType": "array<u64>",
+     "meaning": "Enum/EnumArray: u64 member-name hashes; BoolExp: term list [[opcode, operand...], ...]"
+    }
+   ]
+  },
+  "EnumArray": {
+   "entries": 14,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 14,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 14,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 14,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "RawValues",
+     "presentIn": 14,
+     "nodeType": "array<string>",
+     "meaning": "Enum/EnumArray: member names, index-parallel with Values"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 14,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 14,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "Size",
+     "presentIn": 14,
+     "nodeType": "u32",
+     "meaning": "Struct (8 records) and EnumArray: capacity"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 14,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    },
+    {
+     "name": "Values",
+     "presentIn": 14,
+     "nodeType": "array<u64>",
+     "meaning": "Enum/EnumArray: u64 member-name hashes; BoolExp: term list [[opcode, operand...], ...]"
+    }
+   ]
+  },
+  "Float": {
+   "entries": 89,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 89,
+     "nodeType": "f32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 89,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 89,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 89,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "FloatArray": {
+   "entries": 4,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 4,
+     "nodeType": "f32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "Int": {
+   "entries": 1259,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 1259,
+     "nodeType": "s32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 1259,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 1259,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 1259,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "Int64": {
+   "entries": 33,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 33,
+     "nodeType": "s64",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 33,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 33,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 33,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "Int64Array": {
+   "entries": 4,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 4,
+     "nodeType": "s64",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "IntArray": {
+   "entries": 156,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 156,
+     "nodeType": "s32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 156,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 156,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 156,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 156,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 156,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "String16": {
+   "entries": 1,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 1,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 1,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 1,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 1,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "String32": {
+   "entries": 2,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 2,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "String64": {
+   "entries": 54,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 54,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 54,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 54,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 54,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "String64Array": {
+   "entries": 5,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 5,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 5,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 5,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 5,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 5,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 5,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "Struct": {
+   "entries": 874,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 874,
+     "nodeType": "array<dict>",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 874,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 874,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 874,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "Size",
+     "presentIn": 8,
+     "nodeType": "u32",
+     "meaning": "Struct (8 records) and EnumArray: capacity"
+    }
+   ]
+  },
+  "UInt": {
+   "entries": 97,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 97,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 97,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 97,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 97,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "UInt64": {
+   "entries": 6,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 6,
+     "nodeType": "u64",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 6,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 6,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 6,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "UInt64Array": {
+   "entries": 4,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 4,
+     "nodeType": "u64",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 4,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 4,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "UIntArray": {
+   "entries": 33,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 33,
+     "nodeType": "u32",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 33,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 33,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 33,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 33,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 33,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  },
+  "Vector3": {
+   "entries": 26,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 26,
+     "nodeType": "dict{x:f32,y:f32,z:f32}",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 26,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 26,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 26,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "WString16": {
+   "entries": 2,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 2,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    }
+   ]
+  },
+  "WString16Array": {
+   "entries": 2,
+   "fields": [
+    {
+     "name": "DefaultValue",
+     "presentIn": 2,
+     "nodeType": "string",
+     "meaning": "value of the type (Struct: array of {Hash: member-name hash, Value: key hash}; Vector3: {x,y,z} f32)"
+    },
+    {
+     "name": "Hash",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "u32 murmur3 seed 0 of the key name (u64 placement id for Bool64bitKey)"
+    },
+    {
+     "name": "OriginalSize",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "array types: element count of the original declaration"
+    },
+    {
+     "name": "ResetTypeValue",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "reset-trigger bit mask (see resetTypes)"
+    },
+    {
+     "name": "SaveFileIndex",
+     "presentIn": 2,
+     "nodeType": "s32",
+     "meaning": "save file index: 0 progress.sav, 1 option.sav, 2 caption.sav, 3 account.sav, -1 not saved (s32; mods write 0xFFFFFFFF)"
+    },
+    {
+     "name": "TotalSize",
+     "presentIn": 2,
+     "nodeType": "u32",
+     "meaning": "array types: element capacity"
+    }
+   ]
+  }
+ },
+ "appendRules": {
+  "order": "14 of the 17 modded 1.1.1 lists append new records at the end of each type array with the stock order unchanged; the Paraglider list (742285) inserts its Bool, Int and Struct records in the middle (stock order kept) and its Bool64bitKey record, like the 743296 ones, at the sorted position; stock Bool64bitKey is one ascending run while the other types are unsorted (Bool has 5,666 ascending runs), so record order is not required for the 32-bit types",
+  "saveSizeRule": "+8 bytes in MetaData.AllDataSaveOffset, AllDataSaveSize, SaveDataOffsetPos[0] and SaveDataSize[0] for every added record with SaveFileIndex 0 (Bool, Bool64bitKey, Int, Enum counted alike); 0 for SaveFileIndex -1",
+  "saveSizeVerified": [
+   {
+    "mod": 742264,
+    "growthBytes": 48
+   },
+   {
+    "mod": 742285,
+    "growthBytes": 40
+   },
+   {
+    "mod": 743296,
+    "growthBytes": 568
+   },
+   {
+    "mod": 745622,
+    "growthBytes": 0
+   },
+   {
+    "mod": 746031,
+    "growthBytes": 112
+   },
+   {
+    "mod": 746032,
+    "growthBytes": 16
+   },
+   {
+    "mod": 752905,
+    "growthBytes": 48
+   },
+   {
+    "mod": 756154,
+    "growthBytes": 32
+   },
+   {
+    "mod": 745121,
+    "growthBytes": 0
+   }
+  ],
+  "newItemPattern": "a new item adds Bool IsGet.<item> + Bool HavePlayedGetEvent.<item> + Int PouchData.<item>.StockNum (reset 32, file 0) and one Struct member per family struct (IsGet, HavePlayedGetEvent, PouchData) pointing at the new key; PouchData's member points at a one-member Struct whose member key hash is murmur3 \"StockNum\" (0x22344481)",
+  "structLayout": "Struct record: Hash, DefaultValue = array of {Hash: member-name hash, Value: key hash or nested Struct hash}, ResetTypeValue 0, SaveFileIndex -1; the 874 stock Structs hold 8,239 Bool, 1,027 Int and 805 Struct member targets",
+  "confidence": "confirmed"
+ },
+ "boolExp": {
+  "recordLayout": "BoolExp record: Hash, ResetTypeValue (0 or 8), SaveFileIndex -1, Values = array of terms; each term is an array of u64 elements [opcode] or [opcode, operand] ([opcode, key, index] for opcode 8); opcode-16 constants are s32",
+  "evaluation": "postfix (RPN) over a boolean stack; opcodes 2 and 16 attach a constant to the preceding comparison; every one of the 884 stock expressions leaves exactly one value",
+  "opcodes": [
+   {
+    "opcode": 0,
+    "name": "Bool",
+    "terms": 2,
+    "operand": "Bool key hash",
+    "effect": "push the Bool value",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 documents 0 = Boolean flag and builds flag terms with it; all 362 stock uses name a Bool",
+    "stockUses": 362
+   },
+   {
+    "opcode": 1,
+    "name": "EnumEquals",
+    "terms": 2,
+    "operand": "Enum key hash, followed by an opcode-2 term",
+    "effect": "push (enum value == the next term's member)",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 builds quest-step completion as (1, step enum), (2, Complete); of 91 stock uses 37 compare with the last member (named Complete, the <X>_IsCompleted_Exp family) and the rest with an intermediate state (for example AfterWonGambleRace, HorseRidingPlaying)",
+    "stockUses": 91
+   },
+   {
+    "opcode": 2,
+    "name": "EnumMember",
+    "terms": 2,
+    "operand": "member-name hash (an entry of the preceding enum's Values)",
+    "effect": "operand constant of the preceding opcode 1/11/12; pushes nothing",
+    "confidence": "confirmed",
+    "evidence": "all 367 stock opcode-2 terms directly follow an opcode 1, 11 or 12 term and the hash is in that enum's Values list",
+    "stockUses": 367
+   },
+   {
+    "opcode": 3,
+    "name": "And",
+    "terms": 1,
+    "operand": "none",
+    "effect": "pop 2, push logical AND",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 documents 3 = AND; its expressions (A, B, 3) match the stock names",
+    "stockUses": 305
+   },
+   {
+    "opcode": 4,
+    "name": "Or",
+    "terms": 1,
+    "operand": "none",
+    "effect": "pop 2, push logical OR",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 emits 4 where a stage requires any of two flags (3 for all); stock DreamWorldPlate_* = Undefeated OR Defeated",
+    "stockUses": 213
+   },
+   {
+    "opcode": 5,
+    "name": "Not",
+    "terms": 1,
+    "operand": "none",
+    "effect": "pop 1, push logical NOT",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 documents 5 = NOT; Moon Mask and Hyrule Survivors expressions use (flag, NOT, AND)",
+    "stockUses": 131
+   },
+   {
+    "opcode": 8,
+    "name": "BoolArrayElement",
+    "terms": 3,
+    "operand": "BoolArray key hash, element index",
+    "effect": "push element [index] of the BoolArray",
+    "confidence": "likely",
+    "evidence": "the 7 stock uses are one BoolArray of size 7 (MiniGame_CatchCucco_PutsInFence) indexed 0..6, matching the 7 named per-element expressions",
+    "stockUses": 7
+   },
+   {
+    "opcode": 10,
+    "name": "Expression",
+    "terms": 2,
+    "operand": "BoolExp key hash",
+    "effect": "push the value of another BoolExp (evaluated by hash; the target may be defined later in the list)",
+    "confidence": "confirmed",
+    "evidence": "mod 743269 documents 10 = nested expression and references stock expressions by hash; 327 of 356 stock references point to a later record; no cycles, no dangling target",
+    "stockUses": 356
+   },
+   {
+    "opcode": 11,
+    "name": "EnumBefore",
+    "terms": 2,
+    "operand": "Enum key hash, followed by an opcode-2 term",
+    "effect": "push (enum member index < the next term's member index)",
+    "confidence": "likely",
+    "evidence": "only 5 uses, all as NOT(11 Step03) AND NOT(12 Step04) of one step enum, which reads as Step03 <= step < Step04 for the item-swap NPC rows",
+    "stockUses": 5
+   },
+   {
+    "opcode": 12,
+    "name": "EnumAtLeast",
+    "terms": 2,
+    "operand": "Enum key hash, followed by an opcode-2 term",
+    "effect": "push (enum member index >= the next term's member index); whether it is >= or > is not separable",
+    "confidence": "likely",
+    "evidence": "271 uses, 264 against middle members, named <Quest>_IsAfter_<Step>_Exp; the five-row item-swap pattern above pairs it with opcode 11",
+    "stockUses": 271
+   },
+   {
+    "opcode": 15,
+    "name": "IntEquals",
+    "terms": 2,
+    "operand": "Int key hash, followed by an opcode-16 term",
+    "effect": "push (value == constant)",
+    "confidence": "likely",
+    "evidence": "UndefeatedEnemyAfterGameClear_* = (15 DefeatedEnemyNum, 0) AND flag; DreamWorld_CompleteStatue = (15 UnopendEnemyNum, 0); the pair with opcode 19 (> 0) gives HaveDefeatedEnemy_*; strict ==/<= not separable for n=0",
+    "stockUses": 167
+   },
+   {
+    "opcode": 16,
+    "name": "IntConstant",
+    "terms": 2,
+    "operand": "s32 constant (stock 0..100)",
+    "effect": "operand constant of the preceding opcode 15/18/19; pushes nothing; stored as s32 where other term elements are u64",
+    "confidence": "confirmed",
+    "evidence": "all 310 stock opcode-16 terms follow an opcode 15, 18 or 19 term; node type is s32",
+    "stockUses": 310
+   },
+   {
+    "opcode": 18,
+    "name": "IntLess",
+    "terms": 2,
+    "operand": "Int key hash, followed by an opcode-16 term",
+    "effect": "push (value < constant)",
+    "confidence": "likely",
+    "evidence": "LonLonRanch_WonFirstRoundGambleRace and MiniGame_DampeRace_IsClearLeastOnce are (18 count, 1) NOT = count >= 1; ScrubBusinessSeed_IsSellingDekuShield = child AND (18 StockNum, 1) AND IsGet",
+    "stockUses": 6
+   },
+   {
+    "opcode": 19,
+    "name": "IntGreater",
+    "terms": 2,
+    "operand": "Int key hash, followed by an opcode-16 term",
+    "effect": "push (value > constant)",
+    "confidence": "likely",
+    "evidence": "137 uses, 136 with constant 0, all HaveDefeated* on DefeatedEnemyNum.<actor> (the complement of opcode 15 with 0)",
+    "stockUses": 137
+   }
+  ],
+  "stockStats": {
+   "expressions": 884,
+   "termLengthCounts": {
+    "1": 649,
+    "2": 2072,
+    "3": 7
+   },
+   "maxTermsPerExpression": 26,
+   "cycles": false
+  },
+  "unusedOpcodes": [
+   6,
+   7,
+   9,
+   13,
+   14,
+   17
+  ],
+  "confidence": "see per opcode"
+ },
+ "resetTypes": {
+  "model": "ResetTypeValue is a bit mask of reset triggers (runtime entry stores it as a mask); all 19 stock values decompose into bits 0-8",
+  "bits": [
+   {
+    "bit": 0,
+    "mask": 1,
+    "meaning": "unknown",
+    "confidence": "guess",
+    "evidence": "set on 183+525+19+676+125 keys, mostly SaveFileIndex -1 and NPC/hint/dialogue flags; no mod toggles it"
+   },
+   {
+    "bit": 1,
+    "mask": 2,
+    "meaning": "unknown (shop sold-count counters)",
+    "confidence": "guess",
+    "evidence": "104 of its 105 keys are Shop_SoldNum.<shop>.<n>"
+   },
+   {
+    "bit": 2,
+    "mask": 4,
+    "meaning": "options reset (all 17 keys are OptionData.* in option.sav)",
+    "confidence": "guess",
+    "evidence": "only users are OptionData.* with SaveFileIndex 1"
+   },
+   {
+    "bit": 3,
+    "mask": 8,
+    "meaning": "cleared by a new game / save-slot reset; the normal persistent saved flag",
+    "confidence": "likely",
+    "evidence": "set on 10,468 keys stored in progress.sav and on the 2,611 HavePlayedEvent.* flags; the quest mod 743269 clones a stock reset-8 saved Bool as the template for every saved flag it adds"
+   },
+   {
+    "bit": 4,
+    "mask": 16,
+    "meaning": "cleared when the scene is destroyed (per-scene / per-room state)",
+    "confidence": "likely",
+    "evidence": "stock key DebugParam.IsGameDataAllResetOnSceneDestroy carries 24; all 206 IsTreasureBoxOpen.* carry 24; the Hyrule Survivors mod gives its Temple-of-Light chests reset 8 with the comment that they survive ordinary departures and room resets, unlike the native chest value (24)"
+   },
+   {
+    "bit": 5,
+    "mask": 32,
+    "meaning": "unknown (item stock counts and time-trial records)",
+    "confidence": "guess",
+    "evidence": "all 110 PouchData.*.StockNum keys and the DreamWorld time-trial keys; mods adding an item copy reset 32 for its StockNum"
+   },
+   {
+    "bit": 6,
+    "mask": 64,
+    "meaning": "respawning placement (64-bit entries); only seen as 88 = 8+16+64",
+    "confidence": "guess",
+    "evidence": "only on 2,444 Bool64bitKey records; stock 24-valued 64-bit keys include the named gold skulltulas and heart pieces/containers that never respawn"
+   },
+   {
+    "bit": 7,
+    "mask": 128,
+    "meaning": "unknown (boss retry counters, 160 = 128+32)",
+    "confidence": "guess",
+    "evidence": "DungeonInfo.*.BossRetryNum only"
+   },
+   {
+    "bit": 8,
+    "mask": 256,
+    "meaning": "unknown (per-instance scrub-business and 64-bit entries, 264/280/288)",
+    "confidence": "guess",
+    "evidence": "HaveTalked_/IsAttacked_ScrubBusiness.<id> and 1,911 Bool64bitKey records"
+   }
+  ],
+  "values": [
+   {
+    "value": 0,
+    "count": 1474,
+    "bits": [],
+    "saveFileIndexCounts": {
+     "-1": 1408,
+     "0": 5,
+     "1": 15,
+     "2": 44,
+     "3": 2
+    },
+    "examples": "DungeonRoomStep.* (613 named), PouchData.* counters, CaptionData.*",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 1,
+    "count": 183,
+    "bits": [
+     1
+    ],
+    "saveFileIndexCounts": {
+     "-1": 137,
+     "0": 46
+    },
+    "examples": "BlewOcarinaByGossipStone.*, Npc balloon/hint flags",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 2,
+    "count": 105,
+    "bits": [
+     2
+    ],
+    "saveFileIndexCounts": {
+     "-1": 1,
+     "0": 104
+    },
+    "examples": "Shop_SoldNum.<shop>.<n> (104 of 105)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 4,
+    "count": 17,
+    "bits": [
+     4
+    ],
+    "saveFileIndexCounts": {
+     "1": 17
+    },
+    "examples": "OptionData.* (all 17, SaveFileIndex 1)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 8,
+    "count": 11454,
+    "bits": [
+     8
+    ],
+    "saveFileIndexCounts": {
+     "-1": 970,
+     "0": 10468,
+     "1": 14,
+     "2": 2
+    },
+    "examples": "HavePlayedEvent.*, HaveTalked.*, IsGet.*, DungeonRoomStep.*; mod-added quest flags",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 9,
+    "count": 525,
+    "bits": [
+     1,
+     8
+    ],
+    "saveFileIndexCounts": {
+     "-1": 201,
+     "0": 324
+    },
+    "examples": "NaviHint.*, Npc_* temporary flags; mod-added transient counters (SaveFileIndex -1)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 10,
+    "count": 7,
+    "bits": [
+     2,
+     8
+    ],
+    "saveFileIndexCounts": {
+     "-1": 2,
+     "0": 5
+    },
+    "examples": "MiniGame_*_Dead, KakarikoVillage_CarpentersTalk01/02",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 11,
+    "count": 19,
+    "bits": [
+     1,
+     2,
+     8
+    ],
+    "saveFileIndexCounts": {
+     "-1": 10,
+     "0": 9
+    },
+    "examples": "GraveYard_Hylia_030_Anger*, KakarikoVillage_Npc_*_Action1",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 16,
+    "count": 1,
+    "bits": [
+     16
+    ],
+    "saveFileIndexCounts": {
+     "-1": 1
+    },
+    "examples": "1 unnamed Bool (SaveFileIndex -1)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 24,
+    "count": 7203,
+    "bits": [
+     8,
+     16
+    ],
+    "saveFileIndexCounts": {
+     "-1": 1,
+     "0": 7202
+    },
+    "examples": "IsTreasureBoxOpen.* (206/206), DefeatedEnemyNum.* (134), IsChainLockDoorOpen.*, DebugParam.IsGameDataAllResetOnSceneDestroy; stock 64-bit gold skulltula/heart keys",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 25,
+    "count": 676,
+    "bits": [
+     1,
+     8,
+     16
+    ],
+    "saveFileIndexCounts": {
+     "-1": 100,
+     "0": 576
+    },
+    "examples": "IsGoldSkullDead.* (100, SaveFileIndex -1), 64-bit entries",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 32,
+    "count": 337,
+    "bits": [
+     32
+    ],
+    "saveFileIndexCounts": {
+     "-1": 15,
+     "0": 322
+    },
+    "examples": "PouchData.*.StockNum (110/110), DreamWorld_TimeTrial.*, AutoPlacementFixedSpawnAreaSpawnNum.*",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 33,
+    "count": 125,
+    "bits": [
+     1,
+     32
+    ],
+    "saveFileIndexCounts": {
+     "-1": 114,
+     "0": 11
+    },
+    "examples": "Npc_*_GlassTruth, Npc_*_Choice* (114)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 40,
+    "count": 2,
+    "bits": [
+     8,
+     32
+    ],
+    "saveFileIndexCounts": {
+     "-1": 1,
+     "0": 1
+    },
+    "examples": "ForestTemple_Room17_Switch_On_02, KakarikoVillage_Npc_Hylia_005_Adult_IsInHouse_2F",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 88,
+    "count": 2444,
+    "bits": [
+     8,
+     16,
+     64
+    ],
+    "saveFileIndexCounts": {
+     "0": 2444
+    },
+    "examples": "2,444 Bool64bitKey entries (respawning placements), 2,424 with ExtraByte",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 160,
+    "count": 16,
+    "bits": [
+     32,
+     128
+    ],
+    "saveFileIndexCounts": {
+     "-1": 16
+    },
+    "examples": "DungeonInfo.*.BossRetryNum (all 16 SaveFileIndex -1)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 264,
+    "count": 53,
+    "bits": [
+     8,
+     256
+    ],
+    "saveFileIndexCounts": {
+     "-1": 1,
+     "0": 52
+    },
+    "examples": "HaveTalked_ScrubBusiness.<id> (51)",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 280,
+    "count": 1911,
+    "bits": [
+     8,
+     16,
+     256
+    ],
+    "saveFileIndexCounts": {
+     "0": 1911
+    },
+    "examples": "1,911 Bool64bitKey entries",
+    "matchesResetTypesDocCount": true
+   },
+   {
+    "value": 288,
+    "count": 102,
+    "bits": [
+     32,
+     256
+    ],
+    "saveFileIndexCounts": {
+     "0": 102
+    },
+    "examples": "IsAttacked_ScrubBusiness.<id>, IsNPC_* (102)",
+    "matchesResetTypesDocCount": true
+   }
+  ],
+  "crossCheckResetTypesDoc": "counts of all 19 values equal docs/reset-types.md (26,654 keys); doc guesses 8 = new game and 24 = per scene are consistent with the bit model (24 = 8+16)"
+ },
+ "bool64ExtraByte": {
+  "presentOn": 2424,
+  "resetValue": 88,
+  "valuesSeen": "1..30 and 129..157 (158 records have bit 7 set)",
+  "modsWriteIt": false,
+  "finding": "optional field; absent on all 9,233 other Bool64bitKey records and on the 56 records added by mods 742285 and 743296 (reset 24, SaveFileIndex 0); the list stays ascending by hash; meaning not determinable from data or mods",
+  "confidence": "confirmed (presence), unknown (meaning)"
+ },
+ "modsExamined": [
+  {
+   "mod": 742264,
+   "edits": "GameDataList.Product.110: +6 Bool",
+   "file": "romfs/GameData",
+   "addedByType": {
+    "Bool": 6
+   },
+   "changedByType": {},
+   "saveSizeGrowthBytes": 48
+  },
+  {
+   "mod": 742285,
+   "edits": "+3 Bool, +1 Bool64bitKey, +1 Int, +1 Struct; 4 Structs gain a member",
+   "addedByType": {
+    "Bool": 3,
+    "Bool64bitKey": 1,
+    "Int": 1,
+    "Struct": 1
+   },
+   "changedByType": {
+    "Struct": 4
+   },
+   "saveSizeGrowthBytes": 40
+  },
+  {
+   "mod": 743296,
+   "edits": "Zelda+ male variant: +39 Bool, +25 Bool64bitKey, +14 Int, +14 Struct; 40 Bool and 18 Int defaults flipped, 6 Structs extended",
+   "addedByType": {
+    "Bool": 39,
+    "Bool64bitKey": 25,
+    "Int": 14,
+    "Struct": 14
+   },
+   "changedByType": {
+    "Bool": 40,
+    "Int": 18,
+    "Struct": 6
+   },
+   "saveSizeGrowthBytes": 568
+  },
+  {
+   "mod": 745622,
+   "edits": "+14 Bool, +4 Int (all SaveFileIndex -1), +8 BoolExp",
+   "addedByType": {
+    "Bool": 14,
+    "BoolExp": 8,
+    "Int": 4
+   },
+   "changedByType": {},
+   "saveSizeGrowthBytes": 0
+  },
+  {
+   "mod": 746031,
+   "edits": "+13 Bool, +1 Int, +1 Struct, +11 BoolExp; the 1.0.0 list in the same archive is a separate file",
+   "addedByType": {
+    "Bool": 13,
+    "BoolExp": 11,
+    "Int": 1,
+    "Struct": 1
+   },
+   "changedByType": {
+    "Struct": 3
+   },
+   "saveSizeGrowthBytes": 112
+  },
+  {
+   "mod": 746032,
+   "edits": "+2 Bool (reset 24), 2 Structs extended",
+   "addedByType": {
+    "Bool": 2
+   },
+   "changedByType": {
+    "Struct": 2
+   },
+   "saveSizeGrowthBytes": 16
+  },
+  {
+   "mod": 752905,
+   "edits": "+6 Bool",
+   "addedByType": {
+    "Bool": 6
+   },
+   "changedByType": {},
+   "saveSizeGrowthBytes": 48
+  },
+  {
+   "mod": 756154,
+   "edits": "+10 Int (4 saved, 6 transient)",
+   "addedByType": {
+    "Int": 10
+   },
+   "changedByType": {},
+   "saveSizeGrowthBytes": 32
+  },
+  {
+   "mod": 743269,
+   "edits": "installer patches the stock list at install time (no list shipped): appends records and BoolExp term lists, grows string table and MetaData",
+   "addedByType": {},
+   "changedByType": {},
+   "saveSizeGrowthBytes": null
+  },
+  {
+   "mod": 745121,
+   "edits": "no GameDataList in the archive (actor-pack enemy stats plus a code module); no record format derived",
+   "addedByType": {},
+   "changedByType": {},
+   "saveSizeGrowthBytes": 0
+  }
+ ],
+ "moduleBuildIds": [
+  {
+   "buildId": "8E213F228D12C7B0F8C21C3CE81B95E214417369",
+   "module": "rtld",
+   "game": "1.1.1",
+   "mods": [
+    744530,
+    744578
+   ],
+   "confidence": "confirmed",
+   "evidence": "NSO build id at header 0x40 of the maintainer's exefs/rtld; the IPS patches sit at file offsets 0x3000 and 0x2840-0x2FC8"
+  },
+  {
+   "buildId": "B0110087A7B339EF74588D3BD0B4DD5D5C7ABD0F",
+   "module": "subsdk0",
+   "game": "1.1.1",
+   "mods": [
+    743105
+   ],
+   "confidence": "confirmed",
+   "evidence": "same read on exefs/subsdk0; IPS patch at 0x84870-0x85050"
+  },
+  {
+   "buildId": "1643A838814F9C10C696F930ED681E7FA3FB9AF8",
+   "module": "sdk",
+   "game": "1.1.1",
+   "mods": [],
+   "confidence": "confirmed",
+   "evidence": "not used by any examined mod; listed for completeness"
+  },
+  {
+   "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+   "module": "main",
+   "game": "1.1.1",
+   "mods": [
+    738810,
+    737963,
+    740835
+   ],
+   "confidence": "confirmed",
+   "evidence": "740835 (all 15 profiles) ships an E0F3CCFA IPS32 patch of 50 four-byte records; 737963 ships an E0F3CCFA .ips.off of two records (984 B and 4 B); 738810 ships a 81,022,672-byte main whose NSO build-id field is E0F3CCFA (stock main is 81,022,676 bytes, so the field was not updated); 737963 ships an E0F3CCFA .ips.off"
+  },
+  {
+   "buildId": "5D0EC51BC6A3ACE5673E0741BD5FD08698F3A1FB",
+   "module": "subsdk9 (mod code, 740835)",
+   "game": null,
+   "mods": [
+    740835
+   ],
+   "confidence": "confirmed",
+   "evidence": "build id field of the shipped 132,864-byte subsdk9 NSO; a mod module, not a game module"
+  },
+  {
+   "buildId": "5C40A09272C01AB7CDF730AD475656B8B9E2591F",
+   "module": "subsdk1 (mod code, 738810)",
+   "game": null,
+   "mods": [
+    738810
+   ],
+   "confidence": "confirmed",
+   "evidence": "build id field of the shipped subsdk1; a mod module, not a game module"
+  }
+ ],
+ "fastTravel": {
+  "source": "MIT-licensed source of the Fast Travel mod (destinations table, release v1.4.0 era); the shipped pchtxt carries compiled code and the same build id",
+  "pchtxt": {
+   "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+   "offsetShift": "0x100",
+   "patchLinesAllPlaces": 15717,
+   "patchLinesVisited": 17183
+  },
+  "areas": [
+   {
+    "bancName": "KokiriForest_Child",
+    "title": "Kokiri Forest",
+    "age": "young",
+    "firstSpot": 0,
+    "spotCount": 6
+   },
+   {
+    "bancName": "InsideTheDekuTree",
+    "title": "Inside the Deku Tree",
+    "age": "young",
+    "firstSpot": 6,
+    "spotCount": 2
+   },
+   {
+    "bancName": "LostWood_Child",
+    "title": "Lost Woods",
+    "age": "young",
+    "firstSpot": 8,
+    "spotCount": 8
+   },
+   {
+    "bancName": "SacredForestMeadow_Child",
+    "title": "Sacred Forest Meadow",
+    "age": "young",
+    "firstSpot": 16,
+    "spotCount": 3
+   },
+   {
+    "bancName": "HyruleField_Child",
+    "title": "Hyrule Field, Lake Hylia",
+    "age": "young",
+    "firstSpot": 19,
+    "spotCount": 13
+   },
+   {
+    "bancName": "Market_Child",
+    "title": "Market, Temple of Time",
+    "age": "young",
+    "firstSpot": 32,
+    "spotCount": 8
+   },
+   {
+    "bancName": "HyruleCastle",
+    "title": "Hyrule Castle",
+    "age": "young",
+    "firstSpot": 40,
+    "spotCount": 1
+   },
+   {
+    "bancName": "KakarikoVillage_Child",
+    "title": "Kakariko Village",
+    "age": "young",
+    "firstSpot": 41,
+    "spotCount": 6
+   },
+   {
+    "bancName": "Graveyard_Child",
+    "title": "Graveyard",
+    "age": "young",
+    "firstSpot": 47,
+    "spotCount": 4
+   },
+   {
+    "bancName": "BottomOfTheWell",
+    "title": "Bottom of the Well",
+    "age": "young",
+    "firstSpot": 51,
+    "spotCount": 2
+   },
+   {
+    "bancName": "DeathMountainTrail_Child",
+    "title": "Death Mountain Trail",
+    "age": "young",
+    "firstSpot": 53,
+    "spotCount": 5
+   },
+   {
+    "bancName": "DodongoCavern",
+    "title": "Dodongo's Cavern",
+    "age": "young",
+    "firstSpot": 58,
+    "spotCount": 2
+   },
+   {
+    "bancName": "GoronCity_Child",
+    "title": "Goron City",
+    "age": "young",
+    "firstSpot": 60,
+    "spotCount": 4
+   },
+   {
+    "bancName": "DeathMountainCrater_Child",
+    "title": "Death Mountain Crater",
+    "age": "young",
+    "firstSpot": 64,
+    "spotCount": 4
+   },
+   {
+    "bancName": "ZoraRiver_Child",
+    "title": "Zora's River",
+    "age": "young",
+    "firstSpot": 68,
+    "spotCount": 4
+   },
+   {
+    "bancName": "ZoraDomain_Child",
+    "title": "Zora's Domain",
+    "age": "young",
+    "firstSpot": 72,
+    "spotCount": 4
+   },
+   {
+    "bancName": "ZoraFountain_Child",
+    "title": "Zora's Fountain",
+    "age": "young",
+    "firstSpot": 76,
+    "spotCount": 3
+   },
+   {
+    "bancName": "InsideJabuJabuBelly",
+    "title": "Jabu-Jabu's Belly",
+    "age": "young",
+    "firstSpot": 79,
+    "spotCount": 3
+   },
+   {
+    "bancName": "GerudoValley_Child",
+    "title": "Gerudo Valley",
+    "age": "young",
+    "firstSpot": 82,
+    "spotCount": 3
+   },
+   {
+    "bancName": "HountedWasteland_Child",
+    "title": "Haunted Wasteland",
+    "age": "young",
+    "firstSpot": 85,
+    "spotCount": 2
+   },
+   {
+    "bancName": "DesertColossus_Child",
+    "title": "Desert Colossus",
+    "age": "young",
+    "firstSpot": 87,
+    "spotCount": 6
+   },
+   {
+    "bancName": "SpiritTemple",
+    "title": "Spirit Temple",
+    "age": "young",
+    "firstSpot": 93,
+    "spotCount": 4
+   },
+   {
+    "bancName": "KokiriForest_Adult",
+    "title": "Kokiri Forest",
+    "age": "adult",
+    "firstSpot": 97,
+    "spotCount": 4
+   },
+   {
+    "bancName": "InsideTheDekuTree",
+    "title": "Inside the Deku Tree",
+    "age": "adult",
+    "firstSpot": 101,
+    "spotCount": 2
+   },
+   {
+    "bancName": "LostWood_Adult",
+    "title": "Lost Woods",
+    "age": "adult",
+    "firstSpot": 103,
+    "spotCount": 8
+   },
+   {
+    "bancName": "SacredForestMeadow_Adult",
+    "title": "Sacred Forest Meadow",
+    "age": "adult",
+    "firstSpot": 111,
+    "spotCount": 3
+   },
+   {
+    "bancName": "ForestTemple",
+    "title": "Forest Temple",
+    "age": "adult",
+    "firstSpot": 114,
+    "spotCount": 3
+   },
+   {
+    "bancName": "HyruleField_Adult",
+    "title": "Hyrule Field, Lake Hylia",
+    "age": "adult",
+    "firstSpot": 117,
+    "spotCount": 14
+   },
+   {
+    "bancName": "WaterTemple",
+    "title": "Water Temple",
+    "age": "adult",
+    "firstSpot": 131,
+    "spotCount": 4
+   },
+   {
+    "bancName": "Market_Adult",
+    "title": "Market, Temple of Time",
+    "age": "adult",
+    "firstSpot": 135,
+    "spotCount": 3
+   },
+   {
+    "bancName": "GanonCastle",
+    "title": "Ganon's Castle (outside)",
+    "age": "adult",
+    "firstSpot": 138,
+    "spotCount": 3
+   },
+   {
+    "bancName": "InsideGanonCastle",
+    "title": "Inside Ganon's Castle",
+    "age": "adult",
+    "firstSpot": 141,
+    "spotCount": 3
+   },
+   {
+    "bancName": "KakarikoVillage_Adult",
+    "title": "Kakariko Village",
+    "age": "adult",
+    "firstSpot": 144,
+    "spotCount": 8
+   },
+   {
+    "bancName": "Graveyard_Adult",
+    "title": "Graveyard",
+    "age": "adult",
+    "firstSpot": 152,
+    "spotCount": 4
+   },
+   {
+    "bancName": "ShadowTemple",
+    "title": "Shadow Temple",
+    "age": "adult",
+    "firstSpot": 156,
+    "spotCount": 5
+   },
+   {
+    "bancName": "BottomOfTheWell",
+    "title": "Bottom of the Well",
+    "age": "adult",
+    "firstSpot": 161,
+    "spotCount": 2
+   },
+   {
+    "bancName": "DeathMountainTrail_Adult",
+    "title": "Death Mountain Trail",
+    "age": "adult",
+    "firstSpot": 163,
+    "spotCount": 5
+   },
+   {
+    "bancName": "DodongoCavern",
+    "title": "Dodongo's Cavern",
+    "age": "adult",
+    "firstSpot": 168,
+    "spotCount": 2
+   },
+   {
+    "bancName": "GoronCity_Adult",
+    "title": "Goron City",
+    "age": "adult",
+    "firstSpot": 170,
+    "spotCount": 4
+   },
+   {
+    "bancName": "DeathMountainCrater_Adult",
+    "title": "Death Mountain Crater",
+    "age": "adult",
+    "firstSpot": 174,
+    "spotCount": 4
+   },
+   {
+    "bancName": "FireTemple",
+    "title": "Fire Temple",
+    "age": "adult",
+    "firstSpot": 178,
+    "spotCount": 2
+   },
+   {
+    "bancName": "ZoraRiver_Adult",
+    "title": "Zora's River",
+    "age": "adult",
+    "firstSpot": 180,
+    "spotCount": 4
+   },
+   {
+    "bancName": "ZoraDomain_Adult",
+    "title": "Zora's Domain",
+    "age": "adult",
+    "firstSpot": 184,
+    "spotCount": 3
+   },
+   {
+    "bancName": "ZoraFountain_Adult",
+    "title": "Zora's Fountain",
+    "age": "adult",
+    "firstSpot": 187,
+    "spotCount": 3
+   },
+   {
+    "bancName": "IceCavern",
+    "title": "Ice Cavern",
+    "age": "adult",
+    "firstSpot": 190,
+    "spotCount": 2
+   },
+   {
+    "bancName": "GerudoValley_Adult",
+    "title": "Gerudo Valley",
+    "age": "adult",
+    "firstSpot": 192,
+    "spotCount": 4
+   },
+   {
+    "bancName": "GerudoFortress_Adult",
+    "title": "Gerudo's Fortress",
+    "age": "adult",
+    "firstSpot": 196,
+    "spotCount": 3
+   },
+   {
+    "bancName": "GerudoTrainingGround",
+    "title": "Gerudo Training Ground",
+    "age": "adult",
+    "firstSpot": 199,
+    "spotCount": 2
+   },
+   {
+    "bancName": "HountedWasteland_Adult",
+    "title": "Haunted Wasteland",
+    "age": "adult",
+    "firstSpot": 201,
+    "spotCount": 3
+   },
+   {
+    "bancName": "DesertColossus_Adult",
+    "title": "Desert Colossus",
+    "age": "adult",
+    "firstSpot": 204,
+    "spotCount": 6
+   },
+   {
+    "bancName": "SpiritTemple",
+    "title": "Spirit Temple",
+    "age": "adult",
+    "firstSpot": 210,
+    "spotCount": 4
+   }
+  ],
+  "spots": [
+   {
+    "area": 0,
+    "label": "From the Deku Tree",
+    "spawn": "FrontDekuTree",
+    "position": [
+     90.035,
+     115.482,
+     -27.901
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xC627617B"
+   },
+   {
+    "area": 0,
+    "label": "From the Lost Woods",
+    "spawn": "KokiriForest_FrontOfLostWood",
+    "position": [
+     -32.272,
+     121.071,
+     -65.773
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0x2850216E"
+   },
+   {
+    "area": 0,
+    "label": "From Hyrule Field",
+    "spawn": "LostWoodBridge_FrontOfHyruleField",
+    "position": [
+     -126.476,
+     114.697,
+     -38.359
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xA52BBC88"
+   },
+   {
+    "area": 0,
+    "label": "Blue warp arrival",
+    "spawn": "WarpFromDekuTree",
+    "position": [
+     72.209,
+     113.908,
+     -25.499
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xA60E2992"
+   },
+   {
+    "area": 0,
+    "label": "Deku Tree path (story spot)",
+    "spawn": "After_DekuWither",
+    "position": [
+     39.641,
+     113.334,
+     -0.013
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xA085AAD7"
+   },
+   {
+    "area": 0,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     -46.549,
+     118.456,
+     15.353
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0x2684A2AC"
+   },
+   {
+    "area": 1,
+    "label": "Entrance",
+    "spawn": "Entrance",
+    "position": [
+     0.219,
+     101.0,
+     14.711
+    ],
+    "place": "InsideTheDekuTree",
+    "recordKey": "0xEC7E9C19"
+   },
+   {
+    "area": 1,
+    "label": "Boss room (Kokiri Emerald)",
+    "spawn": "StartPos_Get_StoneOfForest",
+    "position": [
+     6.669,
+     47.0,
+     67.634
+    ],
+    "place": "InsideTheDekuTree",
+    "recordKey": "0x9DB945D7"
+   },
+   {
+    "area": 2,
+    "label": "From Kokiri Forest",
+    "spawn": "LostWood_Entrance",
+    "position": [
+     -0.0,
+     100.038,
+     4.968
+    ],
+    "place": "LostWood",
+    "recordKey": "0x454BB4E7"
+   },
+   {
+    "area": 2,
+    "label": "From the Sacred Meadow",
+    "spawn": "LostWood_FrontOfSacredForestMeadow",
+    "position": [
+     24.0,
+     100.039,
+     -77.133
+    ],
+    "place": "LostWood",
+    "recordKey": "0x9FAF49EC"
+   },
+   {
+    "area": 2,
+    "label": "From Zora's River",
+    "spawn": "LostWood_ZoraRiverSide",
+    "position": [
+     64.5,
+     93.0,
+     -25.6
+    ],
+    "place": "LostWood",
+    "recordKey": "0xFA9FED60"
+   },
+   {
+    "area": 2,
+    "label": "From Goron City",
+    "spawn": "LostWood_GoronCitySide_before",
+    "position": [
+     24.0,
+     100.077,
+     -29.151
+    ],
+    "place": "LostWood",
+    "recordKey": "0x1557B0EC"
+   },
+   {
+    "area": 2,
+    "label": "Clearing 1",
+    "spawn": "",
+    "position": [
+     24.0,
+     100.03,
+     -2.5
+    ],
+    "place": "LostWood",
+    "recordKey": "0x44D71405"
+   },
+   {
+    "area": 2,
+    "label": "Clearing 2",
+    "spawn": "",
+    "position": [
+     47.9,
+     100.03,
+     -26.5
+    ],
+    "place": "LostWood",
+    "recordKey": "0xBF1E5E40"
+   },
+   {
+    "area": 2,
+    "label": "Clearing 3",
+    "spawn": "",
+    "position": [
+     45.5,
+     100.03,
+     -48.1
+    ],
+    "place": "LostWood",
+    "recordKey": "0xD35679BA"
+   },
+   {
+    "area": 2,
+    "label": "Clearing 4",
+    "spawn": "",
+    "position": [
+     45.5,
+     100.03,
+     -72.0
+    ],
+    "place": "LostWood",
+    "recordKey": "0xB98FABD3"
+   },
+   {
+    "area": 3,
+    "label": "From the Forest Temple",
+    "spawn": "OutsideOfForestTemple",
+    "position": [
+     -6.977,
+     119.187,
+     -116.944
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0x418DB387"
+   },
+   {
+    "area": 3,
+    "label": "From the Lost Woods",
+    "spawn": "SacredForestMeadow_FrontOfLostWood",
+    "position": [
+     -6.978,
+     100.0,
+     73.967
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0x74DBD14A"
+   },
+   {
+    "area": 3,
+    "label": "Minuet of Forest warp",
+    "spawn": "ForestMinuet",
+    "position": [
+     -6.946,
+     114.887,
+     -95.99
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0x6E261F9B"
+   },
+   {
+    "area": 4,
+    "label": "From the Market",
+    "spawn": "HyruleField_FrontOfMarket",
+    "position": [
+     -0.045,
+     150.661,
+     32.164
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x31F2912F"
+   },
+   {
+    "area": 4,
+    "label": "From Zora's River",
+    "spawn": "HyruleField_FrontOfZoraRiver",
+    "position": [
+     213.354,
+     158.955,
+     137.24
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xE5BD4C79"
+   },
+   {
+    "area": 4,
+    "label": "From Kakariko",
+    "spawn": "HyruleField_FrontOfKakarikoVillage",
+    "position": [
+     200.44,
+     159.442,
+     19.291
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xCEF830F1"
+   },
+   {
+    "area": 4,
+    "label": "From Gerudo Valley",
+    "spawn": "HyruleField_FrontOfGerudoValley",
+    "position": [
+     -306.875,
+     137.411,
+     166.409
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x89F04CF2"
+   },
+   {
+    "area": 4,
+    "label": "From Kokiri Forest",
+    "spawn": "HyruleField_FrontOfLostWoodBridge",
+    "position": [
+     198.179,
+     163.383,
+     309.635
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x34D7634C"
+   },
+   {
+    "area": 4,
+    "label": "Lake Hylia: from Gerudo river",
+    "spawn": "LakeHylia_FromGerudoValley",
+    "position": [
+     -253.503,
+     134.011,
+     402.237
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0xF58612F9"
+   },
+   {
+    "area": 4,
+    "label": "Lake Hylia: from Zora's Domain",
+    "spawn": "ZoraLakeHylia_FromZoraDomain",
+    "position": [
+     -141.739,
+     124.244,
+     449.985
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x53D4BEE9"
+   },
+   {
+    "area": 4,
+    "label": "Field: lake path",
+    "spawn": "HyruleField_FromLakeHylia",
+    "position": [
+     0.106,
+     149.651,
+     98.594
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x59AB3C2C"
+   },
+   {
+    "area": 4,
+    "label": "Lake Hylia: fishing pond",
+    "spawn": "MiniGame_Fishing_PlayerStart",
+    "position": [
+     -97.605,
+     134.064,
+     489.674
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x612499F2"
+   },
+   {
+    "area": 4,
+    "label": "Lake Hylia: Serenade warp",
+    "spawn": "WaterSerenade",
+    "position": [
+     -202.29,
+     131.721,
+     509.78
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0xB2B007C2"
+   },
+   {
+    "area": 4,
+    "label": "Lon Lon Ranch",
+    "spawn": "FindCuccoStartPos",
+    "position": [
+     -54.907,
+     150.695,
+     199.008
+    ],
+    "place": "LonLonRanch",
+    "recordKey": "0xD6660D0D"
+   },
+   {
+    "area": 4,
+    "label": "Outside the drawbridge",
+    "spawn": "DoorOfTime_MeetImpa_EndPos",
+    "position": [
+     2.622,
+     150.315,
+     60.239
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xF2A58AD2"
+   },
+   {
+    "area": 4,
+    "label": "Lake Hylia: dream return",
+    "spawn": "",
+    "position": [
+     -171.431,
+     137.729,
+     409.285
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x82038DBD"
+   },
+   {
+    "area": 5,
+    "label": "From Hyrule Field",
+    "spawn": "Market_Entrance",
+    "position": [
+     -1.712,
+     102.24,
+     65.773
+    ],
+    "place": "Market",
+    "recordKey": "0xD562B579"
+   },
+   {
+    "area": 5,
+    "label": "From Hyrule Castle",
+    "spawn": "Market_FrontOfHyruleCastle",
+    "position": [
+     -2.041,
+     100.089,
+     -16.097
+    ],
+    "place": "Market",
+    "recordKey": "0xC79E292B"
+   },
+   {
+    "area": 5,
+    "label": "Temple of Time",
+    "spawn": "LightPrelude",
+    "position": [
+     84.751,
+     104.232,
+     -34.0
+    ],
+    "place": "TimeTemple",
+    "recordKey": "0xD7EDDB86"
+   },
+   {
+    "area": 5,
+    "label": "Shooting gallery",
+    "spawn": "HitTargetStartPos",
+    "position": [
+     -14.248,
+     100.117,
+     -12.433
+    ],
+    "place": "Market",
+    "recordKey": "0x8239FE45"
+   },
+   {
+    "area": 5,
+    "label": "Market square",
+    "spawn": "StartPos_Market_Item_Bottle_TutorialEvent",
+    "position": [
+     17.633,
+     100.127,
+     5.82
+    ],
+    "place": "Market",
+    "recordKey": "0x6BA3433B"
+   },
+   {
+    "area": 5,
+    "label": "Bombchu bowling alley",
+    "spawn": "BombchuBowlingStartPos",
+    "position": [
+     -25.133,
+     100.029,
+     9.509
+    ],
+    "place": "Market",
+    "recordKey": "0xEEC15B3D"
+   },
+   {
+    "area": 5,
+    "label": "Treasure chest game",
+    "spawn": "MiniGameChoiceTreasureRestartPos",
+    "position": [
+     -64.693,
+     97.398,
+     8.916
+    ],
+    "place": "Market",
+    "recordKey": "0xC2AFD71F"
+   },
+   {
+    "area": 5,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     -45.402,
+     98.286,
+     -18.312
+    ],
+    "place": "Market",
+    "recordKey": "0x85523093"
+   },
+   {
+    "area": 6,
+    "label": "From the Market",
+    "spawn": "HyruleCastle_Entrance",
+    "position": [
+     13.349,
+     105.239,
+     -13.18
+    ],
+    "place": "HyruleCastle",
+    "recordKey": "0x6AC8E7F6"
+   },
+   {
+    "area": 7,
+    "label": "From Hyrule Field",
+    "spawn": "KakarikoVillage_Entrance",
+    "position": [
+     -119.773,
+     96.631,
+     58.696
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x3307081F"
+   },
+   {
+    "area": 7,
+    "label": "From Death Mountain Trail",
+    "spawn": "Kakariko_MountainTrailSide",
+    "position": [
+     -41.199,
+     109.986,
+     -16.002
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x481A3FC4"
+   },
+   {
+    "area": 7,
+    "label": "From the Graveyard",
+    "spawn": "Kakariko_GraveYardSide",
+    "position": [
+     -1.73,
+     101.544,
+     68.802
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x7D9C23A3"
+   },
+   {
+    "area": 7,
+    "label": "From the Bottom of the Well",
+    "spawn": "Kakariko_WellSide",
+    "position": [
+     -5.782,
+     85.194,
+     44.205
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x6C22EC13"
+   },
+   {
+    "area": 7,
+    "label": "Trail return spot",
+    "spawn": "FromMountainTrail",
+    "position": [
+     -48.0,
+     115.365,
+     95.25
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0xC0AC9C21"
+   },
+   {
+    "area": 7,
+    "label": "Near the entrance",
+    "spawn": "",
+    "position": [
+     -94.541,
+     97.35,
+     49.642
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x1C56D3F9"
+   },
+   {
+    "area": 8,
+    "label": "From Kakariko",
+    "spawn": "GraveYard_KakarikoSide",
+    "position": [
+     -36.499,
+     98.014,
+     8.485
+    ],
+    "place": "Graveyard",
+    "recordKey": "0x7B0CD5AA"
+   },
+   {
+    "area": 8,
+    "label": "From the Shadow Temple",
+    "spawn": "GraveYard_ShadowTempleSide",
+    "position": [
+     72.785,
+     108.5,
+     2.562
+    ],
+    "place": "Graveyard",
+    "recordKey": "0xEB5418DF"
+   },
+   {
+    "area": 8,
+    "label": "Back of the graveyard",
+    "spawn": "Lear",
+    "position": [
+     25.994,
+     103.024,
+     2.59
+    ],
+    "place": "Graveyard",
+    "recordKey": "0xD55A8962"
+   },
+   {
+    "area": 8,
+    "label": "Front of the graveyard",
+    "spawn": "Front",
+    "position": [
+     -17.273,
+     100.026,
+     8.382
+    ],
+    "place": "Graveyard",
+    "recordKey": "0xA58C0225"
+   },
+   {
+    "area": 9,
+    "label": "Entrance",
+    "spawn": "Well_KakarikoSide",
+    "position": [
+     -0.0,
+     106.0,
+     45.511
+    ],
+    "place": "BottomOfTheWell",
+    "recordKey": "0xFFC4119F"
+   },
+   {
+    "area": 9,
+    "label": "Deep inside (Dead Hand's room)",
+    "spawn": "StartPos_SubEvent_GetStormSong",
+    "position": [
+     3.605,
+     92.366,
+     -97.194
+    ],
+    "place": "BottomOfTheWell",
+    "recordKey": "0xEB53E454"
+   },
+   {
+    "area": 10,
+    "label": "From the crater",
+    "spawn": "MountainTrail_CraterSide",
+    "position": [
+     -0.063,
+     206.387,
+     -154.544
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0x11720211"
+   },
+   {
+    "area": 10,
+    "label": "From Dodongo's Cavern",
+    "spawn": "MountainTrail_DodongoCavernSide",
+    "position": [
+     -44.299,
+     109.724,
+     -17.633
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xF8453239"
+   },
+   {
+    "area": 10,
+    "label": "From Goron City",
+    "spawn": "MountainTrail_GoronCitySide",
+    "position": [
+     -10.625,
+     118.09,
+     -53.25
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xB0CD4191"
+   },
+   {
+    "area": 10,
+    "label": "From Kakariko",
+    "spawn": "MountainTrail_KakarikoSide",
+    "position": [
+     -31.418,
+     90.477,
+     65.305
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xDF7E7FFE"
+   },
+   {
+    "area": 10,
+    "label": "Dodongo's Cavern door",
+    "spawn": "DodongoCavernFront",
+    "position": [
+     -42.246,
+     110.77,
+     -3.878
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xD96B364E"
+   },
+   {
+    "area": 11,
+    "label": "Entrance",
+    "spawn": "DodongoCavern_MountainTrailSide",
+    "position": [
+     0.0,
+     102.438,
+     41.0
+    ],
+    "place": "DodongoCavern",
+    "recordKey": "0xC729D937"
+   },
+   {
+    "area": 11,
+    "label": "Boss room (Goron Ruby)",
+    "spawn": "StartPos_Get_StoneOfFire",
+    "position": [
+     24.0,
+     73.41,
+     -77.6
+    ],
+    "place": "DodongoCavern",
+    "recordKey": "0x41795C40"
+   },
+   {
+    "area": 12,
+    "label": "From the crater",
+    "spawn": "GoronCity_CraterSide",
+    "position": [
+     -0.15,
+     98.5,
+     -47.35
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x2116614E"
+   },
+   {
+    "area": 12,
+    "label": "From Death Mountain Trail",
+    "spawn": "GoronCity_MountainTrailSide",
+    "position": [
+     1.65,
+     116.002,
+     35.217
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x9E10ACBF"
+   },
+   {
+    "area": 12,
+    "label": "From the Lost Woods",
+    "spawn": "GoronCity_LostWoodSide_before",
+    "position": [
+     21.696,
+     104.945,
+     -2.539
+    ],
+    "place": "GoronCity",
+    "recordKey": "0xC2B12EFC"
+   },
+   {
+    "area": 12,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     2.981,
+     103.367,
+     24.579
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x0D952E28"
+   },
+   {
+    "area": 13,
+    "label": "From Death Mountain Trail",
+    "spawn": "Crater_MountainTrailSide",
+    "position": [
+     16.539,
+     131.891,
+     59.394
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0xBDA32DCB"
+   },
+   {
+    "area": 13,
+    "label": "From Goron City",
+    "spawn": "Crater_GoronCitySide",
+    "position": [
+     -55.519,
+     120.445,
+     -19.774
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0x4E072299"
+   },
+   {
+    "area": 13,
+    "label": "From the Fire Temple",
+    "spawn": "OutsideOfFireTemple",
+    "position": [
+     0.6,
+     113.027,
+     -30.75
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0xCD854748"
+   },
+   {
+    "area": 13,
+    "label": "Bolero of Fire warp",
+    "spawn": "FireBolero",
+    "position": [
+     0.388,
+     111.839,
+     -8.632
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0x05252262"
+   },
+   {
+    "area": 14,
+    "label": "From the Lost Woods",
+    "spawn": "ZoraRiver_LostWoodSide",
+    "position": [
+     122.567,
+     117.981,
+     -14.087
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0x479601FF"
+   },
+   {
+    "area": 14,
+    "label": "From Zora's Domain",
+    "spawn": "ZoraRiver_FromZoraDomain",
+    "position": [
+     142.04,
+     130.535,
+     -40.737
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0xFBA0BFEF"
+   },
+   {
+    "area": 14,
+    "label": "From Hyrule Field",
+    "spawn": "ZoraRiver_Entrance",
+    "position": [
+     -90.389,
+     96.095,
+     25.166
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0x6FAF2B58"
+   },
+   {
+    "area": 14,
+    "label": "Lower river",
+    "spawn": "",
+    "position": [
+     -77.014,
+     97.469,
+     14.005
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0x0354B66C"
+   },
+   {
+    "area": 15,
+    "label": "From Zora's River",
+    "spawn": "ZoraDomain_FromZoraRiver",
+    "position": [
+     4.503,
+     103.933,
+     -37.029
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0xB57F4978"
+   },
+   {
+    "area": 15,
+    "label": "From Zora's Fountain",
+    "spawn": "ZoraDomain_FromZoraFountain",
+    "position": [
+     89.0,
+     119.436,
+     15.574
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0xF2E5F5D8"
+   },
+   {
+    "area": 15,
+    "label": "From Lake Hylia",
+    "spawn": "ZoraDomain_FromLakeHylia",
+    "position": [
+     3.277,
+     93.63,
+     -3.717
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0x7C85B90F"
+   },
+   {
+    "area": 15,
+    "label": "Diving game",
+    "spawn": "MiniGame_Diving_PlayerStart",
+    "position": [
+     25.442,
+     113.232,
+     -5.304
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0xA59D9DD6"
+   },
+   {
+    "area": 16,
+    "label": "From Zora's Domain",
+    "spawn": "ZoraFountain_FromZoraDomain",
+    "position": [
+     -11.0,
+     101.631,
+     -24.531
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0xFF3E9CE6"
+   },
+   {
+    "area": 16,
+    "label": "From Jabu-Jabu",
+    "spawn": "ZoraFountain_FromInsideJabuJabuBelly",
+    "position": [
+     11.036,
+     102.985,
+     -24.478
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0xCBFFB5C3"
+   },
+   {
+    "area": 16,
+    "label": "Fountain (story spot)",
+    "spawn": "ClearJabuJabu",
+    "position": [
+     53.5,
+     104.533,
+     -6.266
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0x182DF4C0"
+   },
+   {
+    "area": 17,
+    "label": "From Zora's Fountain",
+    "spawn": "InsideJabuJabuBelly_FromZoraFountain",
+    "position": [
+     -0.157,
+     91.668,
+     -0.781
+    ],
+    "place": "InsideJabuJabuBelly",
+    "recordKey": "0xE2A5DC83"
+   },
+   {
+    "area": 17,
+    "label": "Mid-boss room",
+    "spawn": "StartPos_Get_StoneOfWater_MiddleBoss",
+    "position": [
+     -26.406,
+     84.847,
+     -89.125
+    ],
+    "place": "InsideJabuJabuBelly",
+    "recordKey": "0x93396210"
+   },
+   {
+    "area": 17,
+    "label": "Boss room (Zora's Sapphire)",
+    "spawn": "StartPos_StoneOfWater",
+    "position": [
+     42.392,
+     102.01,
+     -98.129
+    ],
+    "place": "InsideJabuJabuBelly",
+    "recordKey": "0xB0394F4E"
+   },
+   {
+    "area": 18,
+    "label": "From Hyrule Field",
+    "spawn": "GerudoValley_Entrance",
+    "position": [
+     72.649,
+     94.339,
+     16.581
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0x18EC7EFC"
+   },
+   {
+    "area": 18,
+    "label": "Valley river (from the lake)",
+    "spawn": "GerudoValley_FromLakeHylia",
+    "position": [
+     8.227,
+     10.3,
+     64.29
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0x9340DC76"
+   },
+   {
+    "area": 18,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     -39.946,
+     101.2,
+     -24.715
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0x73A8A817"
+   },
+   {
+    "area": 19,
+    "label": "From Desert Colossus",
+    "spawn": "HountedWasteland_FromDesertColossus",
+    "position": [
+     -103.155,
+     99.225,
+     -55.814
+    ],
+    "place": "HountedWasteland",
+    "recordKey": "0x06CBC700"
+   },
+   {
+    "area": 19,
+    "label": "Fortress side",
+    "spawn": "",
+    "position": [
+     77.159,
+     93.83,
+     31.288
+    ],
+    "place": "HountedWasteland",
+    "recordKey": "0x25D191A9"
+   },
+   {
+    "area": 20,
+    "label": "Spirit Temple door",
+    "spawn": "DesertColossus_FromSpiritTempleEntrance",
+    "position": [
+     -159.282,
+     96.181,
+     10.282
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x7B189A1F"
+   },
+   {
+    "area": 20,
+    "label": "Statue's right hand",
+    "spawn": "DesertColossus_FromSpiritTempleRightHand",
+    "position": [
+     -164.52,
+     112.669,
+     32.5
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x6BB7C060"
+   },
+   {
+    "area": 20,
+    "label": "Statue's left hand",
+    "spawn": "DesertColossus_FromSpiritTempleLeftHand",
+    "position": [
+     -164.533,
+     112.668,
+     -11.826
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0xFD6C24F7"
+   },
+   {
+    "area": 20,
+    "label": "From the Wasteland",
+    "spawn": "DesertColossus_FromHountedWasteland",
+    "position": [
+     -2.969,
+     100.1,
+     -0.003
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x5EBF45E5"
+   },
+   {
+    "area": 20,
+    "label": "Requiem of Spirit warp",
+    "spawn": "SpiritRequiem",
+    "position": [
+     -125.955,
+     94.36,
+     10.471
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x7F79B39B"
+   },
+   {
+    "area": 20,
+    "label": "Wasteland edge",
+    "spawn": "",
+    "position": [
+     19.259,
+     100.0,
+     -0.114
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0xCF18E9E2"
+   },
+   {
+    "area": 21,
+    "label": "Entrance",
+    "spawn": "SpiritTemple_Entrance",
+    "position": [
+     -0.0,
+     100.25,
+     7.661
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0xCFF3CE08"
+   },
+   {
+    "area": 21,
+    "label": "Right hand door (upper floor)",
+    "spawn": "SpiritTemple_FromRightHand",
+    "position": [
+     -55.75,
+     132.122,
+     39.254
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x7D07BFC3"
+   },
+   {
+    "area": 21,
+    "label": "Left hand door (upper floor)",
+    "spawn": "SpiritTemple_FromLeftHand",
+    "position": [
+     55.75,
+     132.122,
+     39.254
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x1A813BAB"
+   },
+   {
+    "area": 21,
+    "label": "Statue room (story spot)",
+    "spawn": "StartPos_SageOfSpirit",
+    "position": [
+     0.461,
+     136.167,
+     -75.916
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x593848FF"
+   },
+   {
+    "area": 22,
+    "label": "From the Lost Woods",
+    "spawn": "KokiriForest_FrontOfLostWood",
+    "position": [
+     -32.272,
+     121.071,
+     -65.773
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xBC5FC5DA"
+   },
+   {
+    "area": 22,
+    "label": "From Hyrule Field",
+    "spawn": "LostWoodBridge_FrontOfHyruleField",
+    "position": [
+     -126.476,
+     114.697,
+     -38.359
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0x3389F998"
+   },
+   {
+    "area": 22,
+    "label": "Link's house",
+    "spawn": "LinkBed",
+    "position": [
+     -46.52,
+     118.609,
+     15.327
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0xC55DB9D6"
+   },
+   {
+    "area": 22,
+    "label": "Deku Tree Sprout (temple warp)",
+    "spawn": "WarpFromForestTemple",
+    "position": [
+     78.33,
+     114.77,
+     -25.65
+    ],
+    "place": "KokiriForest",
+    "recordKey": "0x505D75D7"
+   },
+   {
+    "area": 23,
+    "label": "Entrance",
+    "spawn": "Entrance",
+    "position": [
+     0.219,
+     101.0,
+     14.711
+    ],
+    "place": "InsideTheDekuTree",
+    "recordKey": "0xEC7E9C19"
+   },
+   {
+    "area": 23,
+    "label": "Boss room (Kokiri Emerald)",
+    "spawn": "StartPos_Get_StoneOfForest",
+    "position": [
+     6.669,
+     47.0,
+     67.634
+    ],
+    "place": "InsideTheDekuTree",
+    "recordKey": "0x9DB945D7"
+   },
+   {
+    "area": 24,
+    "label": "From Kokiri Forest",
+    "spawn": "LostWood_Entrance",
+    "position": [
+     -0.0,
+     100.038,
+     4.968
+    ],
+    "place": "LostWood",
+    "recordKey": "0xDD6AB1D5"
+   },
+   {
+    "area": 24,
+    "label": "From the Sacred Meadow",
+    "spawn": "LostWood_FrontOfSacredForestMeadow",
+    "position": [
+     24.0,
+     100.039,
+     -77.133
+    ],
+    "place": "LostWood",
+    "recordKey": "0x61D7B4F7"
+   },
+   {
+    "area": 24,
+    "label": "From Zora's River",
+    "spawn": "LostWood_ZoraRiverSide",
+    "position": [
+     64.5,
+     93.0,
+     -25.6
+    ],
+    "place": "LostWood",
+    "recordKey": "0xF565B078"
+   },
+   {
+    "area": 24,
+    "label": "From Goron City",
+    "spawn": "LostWood_GoronCitySide_before",
+    "position": [
+     24.0,
+     100.077,
+     -29.151
+    ],
+    "place": "LostWood",
+    "recordKey": "0x17C63132"
+   },
+   {
+    "area": 24,
+    "label": "Clearing 1",
+    "spawn": "",
+    "position": [
+     24.0,
+     100.03,
+     -2.5
+    ],
+    "place": "LostWood",
+    "recordKey": "0xFB7A9197"
+   },
+   {
+    "area": 24,
+    "label": "Clearing 2",
+    "spawn": "",
+    "position": [
+     47.9,
+     100.03,
+     -26.5
+    ],
+    "place": "LostWood",
+    "recordKey": "0x432B6CCB"
+   },
+   {
+    "area": 24,
+    "label": "Clearing 3",
+    "spawn": "",
+    "position": [
+     45.5,
+     100.03,
+     -48.1
+    ],
+    "place": "LostWood",
+    "recordKey": "0x065F198D"
+   },
+   {
+    "area": 24,
+    "label": "Clearing 4",
+    "spawn": "",
+    "position": [
+     45.5,
+     100.03,
+     -72.0
+    ],
+    "place": "LostWood",
+    "recordKey": "0x12FE4377"
+   },
+   {
+    "area": 25,
+    "label": "From the Forest Temple",
+    "spawn": "OutsideOfForestTemple",
+    "position": [
+     -6.977,
+     119.187,
+     -116.944
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0x7E17B824"
+   },
+   {
+    "area": 25,
+    "label": "From the Lost Woods",
+    "spawn": "SacredForestMeadow_FrontOfLostWood",
+    "position": [
+     -6.978,
+     100.0,
+     73.967
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0xEFF9E913"
+   },
+   {
+    "area": 25,
+    "label": "Minuet of Forest warp",
+    "spawn": "ForestMinuet",
+    "position": [
+     -6.946,
+     114.887,
+     -95.99
+    ],
+    "place": "SacredForestMeadow",
+    "recordKey": "0x9C75A608"
+   },
+   {
+    "area": 26,
+    "label": "From the Sacred Meadow",
+    "spawn": "ForestTemple",
+    "position": [
+     0.035,
+     101.541,
+     78.418
+    ],
+    "place": "ForestTemple",
+    "recordKey": "0x715F3E8B"
+   },
+   {
+    "area": 26,
+    "label": "Main hall (story spot)",
+    "spawn": "StartPos_SageOfForest_Step06",
+    "position": [
+     -0.114,
+     103.535,
+     17.932
+    ],
+    "place": "ForestTemple",
+    "recordKey": "0x9AC17617"
+   },
+   {
+    "area": 26,
+    "label": "Boss room (Forest Medallion)",
+    "spawn": "StartPos_SageOfForest",
+    "position": [
+     -5.993,
+     74.693,
+     -66.016
+    ],
+    "place": "ForestTemple",
+    "recordKey": "0x3CBB6A9C"
+   },
+   {
+    "area": 27,
+    "label": "From the Market",
+    "spawn": "HyruleField_FrontOfMarket",
+    "position": [
+     -0.045,
+     150.661,
+     32.164
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xFE7A4B10"
+   },
+   {
+    "area": 27,
+    "label": "From Zora's River",
+    "spawn": "HyruleField_FrontOfZoraRiver",
+    "position": [
+     213.354,
+     158.955,
+     137.24
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xF9714140"
+   },
+   {
+    "area": 27,
+    "label": "From Kakariko",
+    "spawn": "HyruleField_FrontOfKakarikoVillage",
+    "position": [
+     200.44,
+     159.442,
+     19.291
+    ],
+    "place": "HyruleField",
+    "recordKey": "0xD8BE2195"
+   },
+   {
+    "area": 27,
+    "label": "From Gerudo Valley",
+    "spawn": "HyruleField_FrontOfGerudoValley",
+    "position": [
+     -306.875,
+     137.411,
+     166.409
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x22D3A1BA"
+   },
+   {
+    "area": 27,
+    "label": "From Kokiri Forest",
+    "spawn": "HyruleField_FrontOfLostWoodBridge",
+    "position": [
+     198.179,
+     163.383,
+     309.635
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x92BE92AE"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: from Gerudo river",
+    "spawn": "LakeHylia_FromGerudoValley",
+    "position": [
+     -253.503,
+     134.011,
+     402.237
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x36560EC0"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: Water Temple door",
+    "spawn": "OutsideOfWaterTemple",
+    "position": [
+     -183.1,
+     103.5,
+     496.214
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0xE543E342"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: from Zora's Domain",
+    "spawn": "ZoraLakeHylia_FromZoraDomain",
+    "position": [
+     -141.739,
+     124.244,
+     449.985
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0xD4E947C7"
+   },
+   {
+    "area": 27,
+    "label": "Field: lake path",
+    "spawn": "HyruleField_FromLakeHylia",
+    "position": [
+     0.106,
+     149.651,
+     98.594
+    ],
+    "place": "HyruleField",
+    "recordKey": "0x2F2BCF27"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: fishing pond",
+    "spawn": "MiniGame_Fishing_PlayerStart",
+    "position": [
+     -97.605,
+     134.064,
+     489.674
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0xEFF26A5F"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: Serenade warp",
+    "spawn": "WaterSerenade",
+    "position": [
+     -202.29,
+     131.721,
+     509.78
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x3C570056"
+   },
+   {
+    "area": 27,
+    "label": "Lon Lon Ranch (Epona race)",
+    "spawn": "StartPos_Get_Epona_Race",
+    "position": [
+     -83.952,
+     150.637,
+     227.373
+    ],
+    "place": "LonLonRanch",
+    "recordKey": "0x77DCEE5E"
+   },
+   {
+    "area": 27,
+    "label": "Lon Lon Ranch: house",
+    "spawn": "",
+    "position": [
+     -53.234,
+     150.644,
+     208.589
+    ],
+    "place": "LonLonRanch",
+    "recordKey": "0xFD00BD8D"
+   },
+   {
+    "area": 27,
+    "label": "Lake Hylia: lakeside lab",
+    "spawn": "",
+    "position": [
+     -171.431,
+     137.729,
+     409.285
+    ],
+    "place": "LakeHylia",
+    "recordKey": "0x37267030"
+   },
+   {
+    "area": 28,
+    "label": "Entrance",
+    "spawn": "WaterTemple_FromLakeHylia",
+    "position": [
+     -4.5,
+     118.6,
+     43.61
+    ],
+    "place": "WaterTemple",
+    "recordKey": "0x2C8AF39F"
+   },
+   {
+    "area": 28,
+    "label": "Mid-boss room",
+    "spawn": "StartPos_SageOfWater_MiddleBoss",
+    "position": [
+     -78.048,
+     125.441,
+     -42.034
+    ],
+    "place": "WaterTemple",
+    "recordKey": "0x75A75E1D"
+   },
+   {
+    "area": 28,
+    "label": "Boss room (Water Medallion)",
+    "spawn": "StartPos_SageOfWater",
+    "position": [
+     -4.5,
+     131.36,
+     -75.3
+    ],
+    "place": "WaterTemple",
+    "recordKey": "0x4F97CC40"
+   },
+   {
+    "area": 28,
+    "label": "Entrance stairs",
+    "spawn": "",
+    "position": [
+     -4.5,
+     124.246,
+     31.36
+    ],
+    "place": "WaterTemple",
+    "recordKey": "0xB823AF79"
+   },
+   {
+    "area": 29,
+    "label": "From Hyrule Field",
+    "spawn": "Market_Entrance",
+    "position": [
+     -1.712,
+     102.24,
+     65.773
+    ],
+    "place": "Market",
+    "recordKey": "0x89C8217D"
+   },
+   {
+    "area": 29,
+    "label": "From Ganon's Castle",
+    "spawn": "Market_Entrance_FromCastle",
+    "position": [
+     -1.841,
+     99.994,
+     -16.097
+    ],
+    "place": "Market",
+    "recordKey": "0x3286303D"
+   },
+   {
+    "area": 29,
+    "label": "Temple of Time",
+    "spawn": "LightPrelude",
+    "position": [
+     84.751,
+     104.232,
+     -34.0
+    ],
+    "place": "TimeTemple",
+    "recordKey": "0xCAE76D3F"
+   },
+   {
+    "area": 30,
+    "label": "From inside the castle",
+    "spawn": "GanonCastleEntrance_FromInside",
+    "position": [
+     42.286,
+     98.656,
+     228.625
+    ],
+    "place": "GanonCastle",
+    "recordKey": "0x67176F57"
+   },
+   {
+    "area": 30,
+    "label": "From the Market",
+    "spawn": "GanonCastleEntrance",
+    "position": [
+     61.232,
+     82.504,
+     367.323
+    ],
+    "place": "GanonCastle",
+    "recordKey": "0x8422C180"
+   },
+   {
+    "area": 30,
+    "label": "Castle door",
+    "spawn": "",
+    "position": [
+     38.353,
+     98.635,
+     208.12
+    ],
+    "place": "GanonCastle",
+    "recordKey": "0xD7E89834"
+   },
+   {
+    "area": 31,
+    "label": "Entrance",
+    "spawn": "Entrance",
+    "position": [
+     0.038,
+     110.25,
+     91.588
+    ],
+    "place": "InsideGanonCastle",
+    "recordKey": "0x3E60BF2F"
+   },
+   {
+    "area": 31,
+    "label": "Tower top (Ganondorf's room)",
+    "spawn": "StartPos_Defeat_Ganon",
+    "position": [
+     0.02,
+     171.053,
+     -11.313
+    ],
+    "place": "InsideGanonCastle",
+    "recordKey": "0xA13F8779"
+   },
+   {
+    "area": 31,
+    "label": "Central hall (barriers)",
+    "spawn": "",
+    "position": [
+     0.209,
+     103.75,
+     5.439
+    ],
+    "place": "InsideGanonCastle",
+    "recordKey": "0x201426B6"
+   },
+   {
+    "area": 32,
+    "label": "From Hyrule Field",
+    "spawn": "KakarikoVillage_Entrance",
+    "position": [
+     -119.773,
+     96.631,
+     58.696
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x87173CE5"
+   },
+   {
+    "area": 32,
+    "label": "From Death Mountain Trail",
+    "spawn": "Kakariko_MountainTrailSide",
+    "position": [
+     -41.199,
+     109.986,
+     -16.002
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x33C948D0"
+   },
+   {
+    "area": 32,
+    "label": "From the Graveyard",
+    "spawn": "Kakariko_GraveYardSide",
+    "position": [
+     -1.73,
+     101.544,
+     68.802
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x51CE978C"
+   },
+   {
+    "area": 32,
+    "label": "From the Bottom of the Well",
+    "spawn": "Kakariko_WellSide",
+    "position": [
+     -5.782,
+     85.194,
+     44.205
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x24A5F12C"
+   },
+   {
+    "area": 32,
+    "label": "Windmill (from the Graveyard)",
+    "spawn": "KakarikoWindmill_GraveYardSide",
+    "position": [
+     12.765,
+     107.989,
+     44.297
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0xD8833FAB"
+   },
+   {
+    "area": 32,
+    "label": "Shooting gallery",
+    "spawn": "HitTargetStartPos",
+    "position": [
+     -58.463,
+     91.387,
+     62.641
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x92D44B00"
+   },
+   {
+    "area": 32,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     -45.217,
+     108.318,
+     103.501
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x67C7EE0E"
+   },
+   {
+    "area": 32,
+    "label": "Near the entrance",
+    "spawn": "",
+    "position": [
+     -94.541,
+     97.35,
+     49.642
+    ],
+    "place": "KakarikoVillage",
+    "recordKey": "0x4E124FFE"
+   },
+   {
+    "area": 33,
+    "label": "From Kakariko",
+    "spawn": "GraveYard_KakarikoSide",
+    "position": [
+     -36.499,
+     98.014,
+     8.485
+    ],
+    "place": "Graveyard",
+    "recordKey": "0x81304360"
+   },
+   {
+    "area": 33,
+    "label": "From the Shadow Temple",
+    "spawn": "GraveYard_ShadowTempleSide",
+    "position": [
+     72.785,
+     108.5,
+     2.562
+    ],
+    "place": "Graveyard",
+    "recordKey": "0x5EDB3C69"
+   },
+   {
+    "area": 33,
+    "label": "Windmill tunnel end",
+    "spawn": "GraveYard_KakarikoWindmillSide",
+    "position": [
+     -28.507,
+     87.691,
+     77.64
+    ],
+    "place": "Graveyard",
+    "recordKey": "0x49EF4526"
+   },
+   {
+    "area": 33,
+    "label": "Dampe's grave (inside)",
+    "spawn": "4",
+    "position": [
+     22.232,
+     78.606,
+     -10.872
+    ],
+    "place": "Graveyard",
+    "recordKey": "0x6A89C252"
+   },
+   {
+    "area": 34,
+    "label": "Entrance",
+    "spawn": "Entrance",
+    "position": [
+     13.811,
+     91.143,
+     63.476
+    ],
+    "place": "ShadowTemple",
+    "recordKey": "0x4D5273DA"
+   },
+   {
+    "area": 34,
+    "label": "Boat room (story spot)",
+    "spawn": "StartPos_SageOfShadow_BattleOnShip",
+    "position": [
+     131.191,
+     46.017,
+     -47.679
+    ],
+    "place": "ShadowTemple",
+    "recordKey": "0x4F3933D7"
+   },
+   {
+    "area": 34,
+    "label": "Before the boss room",
+    "spawn": "StartPos_SageOfShadow_BeforeBossRoom",
+    "position": [
+     -138.507,
+     41.989,
+     21.247
+    ],
+    "place": "ShadowTemple",
+    "recordKey": "0xB5703D06"
+   },
+   {
+    "area": 34,
+    "label": "Boss room (Shadow Medallion)",
+    "spawn": "StartPos_SageOfShadow",
+    "position": [
+     -138.332,
+     -11.453,
+     21.999
+    ],
+    "place": "ShadowTemple",
+    "recordKey": "0x26BCD188"
+   },
+   {
+    "area": 34,
+    "label": "Entrance hall",
+    "spawn": "",
+    "position": [
+     13.828,
+     90.312,
+     27.999
+    ],
+    "place": "ShadowTemple",
+    "recordKey": "0xA461AC01"
+   },
+   {
+    "area": 35,
+    "label": "Entrance",
+    "spawn": "Well_KakarikoSide",
+    "position": [
+     -0.0,
+     106.0,
+     45.511
+    ],
+    "place": "BottomOfTheWell",
+    "recordKey": "0xFFC4119F"
+   },
+   {
+    "area": 35,
+    "label": "Deep inside (Dead Hand's room)",
+    "spawn": "StartPos_SubEvent_GetStormSong",
+    "position": [
+     3.605,
+     92.366,
+     -97.194
+    ],
+    "place": "BottomOfTheWell",
+    "recordKey": "0xEB53E454"
+   },
+   {
+    "area": 36,
+    "label": "From the crater",
+    "spawn": "MountainTrail_CraterSide",
+    "position": [
+     -0.063,
+     206.387,
+     -154.544
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xC702A04A"
+   },
+   {
+    "area": 36,
+    "label": "From Dodongo's Cavern",
+    "spawn": "MountainTrail_DodongoCavernSide",
+    "position": [
+     -44.299,
+     109.724,
+     -17.633
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0x80638666"
+   },
+   {
+    "area": 36,
+    "label": "From Goron City",
+    "spawn": "MountainTrail_GoronCitySide",
+    "position": [
+     -10.625,
+     118.09,
+     -53.25
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0xC3DAE3A2"
+   },
+   {
+    "area": 36,
+    "label": "From Kakariko",
+    "spawn": "MountainTrail_KakarikoSide",
+    "position": [
+     -31.418,
+     90.477,
+     65.305
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0x9F9A0FFE"
+   },
+   {
+    "area": 36,
+    "label": "Dodongo's Cavern door",
+    "spawn": "DodongoCavernFront",
+    "position": [
+     -42.246,
+     110.77,
+     -3.878
+    ],
+    "place": "DeathMountainTrail",
+    "recordKey": "0x3106FE5D"
+   },
+   {
+    "area": 37,
+    "label": "Entrance",
+    "spawn": "DodongoCavern_MountainTrailSide",
+    "position": [
+     0.0,
+     102.438,
+     41.0
+    ],
+    "place": "DodongoCavern",
+    "recordKey": "0xC729D937"
+   },
+   {
+    "area": 37,
+    "label": "Boss room (Goron Ruby)",
+    "spawn": "StartPos_Get_StoneOfFire",
+    "position": [
+     24.0,
+     73.41,
+     -77.6
+    ],
+    "place": "DodongoCavern",
+    "recordKey": "0x41795C40"
+   },
+   {
+    "area": 38,
+    "label": "From the crater",
+    "spawn": "GoronCity_CraterSide",
+    "position": [
+     -0.15,
+     98.5,
+     -47.35
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x497D1963"
+   },
+   {
+    "area": 38,
+    "label": "From Death Mountain Trail",
+    "spawn": "GoronCity_MountainTrailSide",
+    "position": [
+     1.65,
+     116.002,
+     35.217
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x260510D4"
+   },
+   {
+    "area": 38,
+    "label": "From the Lost Woods",
+    "spawn": "GoronCity_LostWoodSide_before",
+    "position": [
+     21.696,
+     104.945,
+     -2.539
+    ],
+    "place": "GoronCity",
+    "recordKey": "0x6347D4E4"
+   },
+   {
+    "area": 38,
+    "label": "Dream return spot",
+    "spawn": "ReturnFromDreamWorld",
+    "position": [
+     2.981,
+     103.367,
+     24.579
+    ],
+    "place": "GoronCity",
+    "recordKey": "0xA1C2EFF1"
+   },
+   {
+    "area": 39,
+    "label": "From Death Mountain Trail",
+    "spawn": "Crater_MountainTrailSide",
+    "position": [
+     16.539,
+     131.891,
+     59.394
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0x62F3D95B"
+   },
+   {
+    "area": 39,
+    "label": "From Goron City",
+    "spawn": "Crater_GoronCitySide",
+    "position": [
+     -55.519,
+     120.445,
+     -19.774
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0x5347D59B"
+   },
+   {
+    "area": 39,
+    "label": "From the Fire Temple",
+    "spawn": "OutsideOfFireTemple",
+    "position": [
+     0.6,
+     113.027,
+     -30.75
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0xEA8F82F0"
+   },
+   {
+    "area": 39,
+    "label": "Bolero of Fire warp",
+    "spawn": "FireBolero",
+    "position": [
+     0.388,
+     111.839,
+     -8.632
+    ],
+    "place": "DeathMountainCrater",
+    "recordKey": "0xFD087269"
+   },
+   {
+    "area": 40,
+    "label": "Entrance",
+    "spawn": "FireTemple",
+    "position": [
+     0.046,
+     100.0,
+     24.678
+    ],
+    "place": "FireTemple",
+    "recordKey": "0x9802DB36"
+   },
+   {
+    "area": 40,
+    "label": "Boss room (Fire Medallion)",
+    "spawn": "StartPos_SageOfFire",
+    "position": [
+     -64.5,
+     102.502,
+     0.0
+    ],
+    "place": "FireTemple",
+    "recordKey": "0xF78E59D2"
+   },
+   {
+    "area": 41,
+    "label": "From the Lost Woods",
+    "spawn": "ZoraRiver_LostWoodSide",
+    "position": [
+     122.567,
+     117.981,
+     -14.087
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0x25471422"
+   },
+   {
+    "area": 41,
+    "label": "From Zora's Domain",
+    "spawn": "ZoraRiver_FromZoraDomain",
+    "position": [
+     142.04,
+     130.535,
+     -40.737
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0x8440E4D1"
+   },
+   {
+    "area": 41,
+    "label": "From Hyrule Field",
+    "spawn": "ZoraRiver_Entrance",
+    "position": [
+     -90.389,
+     96.095,
+     25.166
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0xE3B3B6B5"
+   },
+   {
+    "area": 41,
+    "label": "Lower river",
+    "spawn": "",
+    "position": [
+     -77.014,
+     97.469,
+     14.005
+    ],
+    "place": "ZoraRiver",
+    "recordKey": "0xF4D047B8"
+   },
+   {
+    "area": 42,
+    "label": "From Zora's River",
+    "spawn": "ZoraDomain_FromZoraRiver",
+    "position": [
+     4.503,
+     103.933,
+     -37.029
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0xAC2C5616"
+   },
+   {
+    "area": 42,
+    "label": "From Zora's Fountain",
+    "spawn": "ZoraDomain_FromZoraFountain",
+    "position": [
+     89.0,
+     119.436,
+     15.574
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0x9C7F233B"
+   },
+   {
+    "area": 42,
+    "label": "From Lake Hylia",
+    "spawn": "ZoraDomain_FromLakeHylia",
+    "position": [
+     3.277,
+     93.63,
+     -3.717
+    ],
+    "place": "ZoraDomain",
+    "recordKey": "0x45A8AC4C"
+   },
+   {
+    "area": 43,
+    "label": "From the Ice Cavern",
+    "spawn": "ZoraFountain_FromIceCavern",
+    "position": [
+     47.22,
+     107.611,
+     -62.712
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0xA76EE407"
+   },
+   {
+    "area": 43,
+    "label": "From the Ice Cavern (lower)",
+    "spawn": "ZoraFountain_FromIceCavern_Backdoor",
+    "position": [
+     42.085,
+     88.003,
+     -53.663
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0xE626C2D0"
+   },
+   {
+    "area": 43,
+    "label": "From Zora's Domain",
+    "spawn": "ZoraFountain_FromZoraDomain",
+    "position": [
+     -11.0,
+     101.631,
+     -24.531
+    ],
+    "place": "ZoraFountain",
+    "recordKey": "0x9193FAD7"
+   },
+   {
+    "area": 44,
+    "label": "Back entrance",
+    "spawn": "IceCavern_FromZoraFountain_Backdoor",
+    "position": [
+     -46.873,
+     97.558,
+     68.702
+    ],
+    "place": "IceCavern",
+    "recordKey": "0x592EE790"
+   },
+   {
+    "area": 44,
+    "label": "Entrance",
+    "spawn": "IceCavern_FromZoraFountain",
+    "position": [
+     16.717,
+     102.434,
+     99.47
+    ],
+    "place": "IceCavern",
+    "recordKey": "0x6E36CDF5"
+   },
+   {
+    "area": 45,
+    "label": "From Gerudo's Fortress",
+    "spawn": "GerudoValley_FromGerudoFortress",
+    "position": [
+     -62.433,
+     102.606,
+     -6.495
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0xD7E47271"
+   },
+   {
+    "area": 45,
+    "label": "From Hyrule Field",
+    "spawn": "GerudoValley_Entrance",
+    "position": [
+     72.649,
+     94.339,
+     16.581
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0x7C8284D4"
+   },
+   {
+    "area": 45,
+    "label": "Valley river (from the lake)",
+    "spawn": "GerudoValley_FromLakeHylia",
+    "position": [
+     8.227,
+     10.3,
+     64.29
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0xAC7CC4DC"
+   },
+   {
+    "area": 45,
+    "label": "Tent area (race start)",
+    "spawn": "RunningRace_pos",
+    "position": [
+     -37.0,
+     101.2,
+     -18.017
+    ],
+    "place": "GerudoValley",
+    "recordKey": "0x71678474"
+   },
+   {
+    "area": 46,
+    "label": "From Gerudo Valley",
+    "spawn": "GerudoFortress_FromGerudoValley",
+    "position": [
+     -26.483,
+     106.555,
+     -23.173
+    ],
+    "place": "GerudoFortress",
+    "recordKey": "0xFFB4D630"
+   },
+   {
+    "area": 46,
+    "label": "From the Wasteland",
+    "spawn": "GerudoFortress_FromHountedWasteland",
+    "position": [
+     -31.301,
+     104.853,
+     -105.054
+    ],
+    "place": "GerudoFortress",
+    "recordKey": "0x70C1444F"
+   },
+   {
+    "area": 46,
+    "label": "From the Training Ground",
+    "spawn": "GerudoFortress_FromGerudoTrainingGround",
+    "position": [
+     7.84,
+     110.337,
+     0.053
+    ],
+    "place": "GerudoFortress",
+    "recordKey": "0x18AC75B9"
+   },
+   {
+    "area": 47,
+    "label": "Entrance",
+    "spawn": "GerudoTrainingGround_FromGerudoFortress",
+    "position": [
+     -1.75,
+     103.041,
+     11.882
+    ],
+    "place": "GerudoTrainingGround",
+    "recordKey": "0x361FFC5C"
+   },
+   {
+    "area": 47,
+    "label": "Entrance hall",
+    "spawn": "",
+    "position": [
+     -1.75,
+     99.259,
+     -1.488
+    ],
+    "place": "GerudoTrainingGround",
+    "recordKey": "0x0ED4C1F5"
+   },
+   {
+    "area": 48,
+    "label": "From Gerudo's Fortress",
+    "spawn": "HountedWasteland_FromGerudoFortress",
+    "position": [
+     115.788,
+     95.404,
+     53.642
+    ],
+    "place": "HountedWasteland",
+    "recordKey": "0xA6BD3CF0"
+   },
+   {
+    "area": 48,
+    "label": "From Desert Colossus",
+    "spawn": "HountedWasteland_FromDesertColossus",
+    "position": [
+     -103.155,
+     99.225,
+     -55.814
+    ],
+    "place": "HountedWasteland",
+    "recordKey": "0x3CAAF2FB"
+   },
+   {
+    "area": 48,
+    "label": "Fortress side",
+    "spawn": "",
+    "position": [
+     127.912,
+     96.717,
+     61.394
+    ],
+    "place": "HountedWasteland",
+    "recordKey": "0x504454F3"
+   },
+   {
+    "area": 49,
+    "label": "Spirit Temple door",
+    "spawn": "DesertColossus_FromSpiritTempleEntrance",
+    "position": [
+     -159.282,
+     96.181,
+     10.282
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0xDB3E529B"
+   },
+   {
+    "area": 49,
+    "label": "Statue's right hand",
+    "spawn": "DesertColossus_FromSpiritTempleRightHand",
+    "position": [
+     -164.52,
+     112.669,
+     32.5
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x27C49213"
+   },
+   {
+    "area": 49,
+    "label": "Statue's left hand",
+    "spawn": "DesertColossus_FromSpiritTempleLeftHand",
+    "position": [
+     -164.533,
+     112.668,
+     -11.826
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0xE5267DE3"
+   },
+   {
+    "area": 49,
+    "label": "From the Wasteland",
+    "spawn": "DesertColossus_FromHountedWasteland",
+    "position": [
+     -2.969,
+     100.1,
+     -0.003
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x035473A7"
+   },
+   {
+    "area": 49,
+    "label": "Requiem of Spirit warp",
+    "spawn": "SpiritRequiem",
+    "position": [
+     -125.955,
+     94.36,
+     10.471
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x44BF2891"
+   },
+   {
+    "area": 49,
+    "label": "Wasteland edge",
+    "spawn": "",
+    "position": [
+     19.259,
+     100.0,
+     -0.114
+    ],
+    "place": "DesertColossus",
+    "recordKey": "0x2A462607"
+   },
+   {
+    "area": 50,
+    "label": "Entrance",
+    "spawn": "SpiritTemple_Entrance",
+    "position": [
+     -0.0,
+     100.25,
+     7.661
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0xCFF3CE08"
+   },
+   {
+    "area": 50,
+    "label": "Right hand door (upper floor)",
+    "spawn": "SpiritTemple_FromRightHand",
+    "position": [
+     -55.75,
+     132.122,
+     39.254
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x7D07BFC3"
+   },
+   {
+    "area": 50,
+    "label": "Left hand door (upper floor)",
+    "spawn": "SpiritTemple_FromLeftHand",
+    "position": [
+     55.75,
+     132.122,
+     39.254
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x1A813BAB"
+   },
+   {
+    "area": 50,
+    "label": "Statue room (story spot)",
+    "spawn": "StartPos_SageOfSpirit",
+    "position": [
+     0.461,
+     136.167,
+     -75.916
+    ],
+    "place": "SpiritTemple",
+    "recordKey": "0x593848FF"
+   }
+  ],
+  "visitedPlaceFlags": [
+   "IsVisitLocation.KokiriForest",
+   "IsVisitLocation.InsideTheDekuTree",
+   "IsVisitLocation.LostWood",
+   "IsVisitLocation.SacredForestMeadow",
+   "IsVisitLocation.HyruleField",
+   "IsVisitLocation.LakeHylia",
+   "IsVisitLocation.LonLonRanch",
+   "IsVisitLocation.Market",
+   "IsVisitLocation.TimeTemple",
+   "IsVisitLocation.HyruleCastle",
+   "IsVisitLocation.KakarikoVillage",
+   "IsVisitLocation.Graveyard",
+   "IsVisitLocation.BottomOfTheWell",
+   "IsVisitLocation.DeathMountainTrail",
+   "IsVisitLocation.DodongoCavern",
+   "IsVisitLocation.GoronCity",
+   "IsVisitLocation.DeathMountainCrater",
+   "IsVisitLocation.ZoraRiver",
+   "IsVisitLocation.ZoraDomain",
+   "IsVisitLocation.ZoraFountain",
+   "IsVisitLocation.InsideJabuJabuBelly",
+   "IsVisitLocation.GerudoValley",
+   "IsVisitLocation.HountedWasteland",
+   "IsVisitLocation.DesertColossus",
+   "IsVisitLocation.SpiritTemple",
+   "IsVisitLocation.ForestTemple",
+   "IsVisitLocation.WaterTemple",
+   "IsVisitLocation.GanonCastle",
+   "IsVisitLocation.InsideGanonCastle",
+   "IsVisitLocation.ShadowTemple",
+   "IsVisitLocation.FireTemple",
+   "IsVisitLocation.IceCavern",
+   "IsVisitLocation.GerudoFortress",
+   "IsVisitLocation.GerudoTrainingGround"
+  ],
+  "doorwayCount": 138,
+  "recordKeyRule": "murmur3 seed 0 of \"<area banc name>/<spawn point>\" or \"<area banc name>/@x,y,z\" (positions rounded to integers); 214 of 214 reproduced"
+ },
+ "rsdbPouchActorInfo": {
+  "file": "RSDB/PouchActorInfo.Product.111.rstbl.byml.zs",
+  "format": "BYML version 7, little-endian (magic YB), zstd with the game dictionary; root = array of 395 dicts, one per item, keyed by string __RowId, sorted ascending by __RowId",
+  "fieldPresence": {
+   "__RowId": 395,
+   "PouchCategory": 389,
+   "PouchGetType": 389,
+   "PouchSpecialDeal": 389,
+   "PouchTabCategory": 389,
+   "BundleActorNum": 387,
+   "IsAutoSaveAfterGet": 265,
+   "ActionGuideType": 209,
+   "AssignableItem": 143,
+   "BuyingPrice": 116,
+   "SellingPrice": 97,
+   "MaxNumGameData": 59,
+   "BottleItem": 56,
+   "WeaponType": 22,
+   "WeaponSubType": 7
+  },
+  "modRows": [
+   {
+    "mod": 742285,
+    "row": "Item_Paraglider",
+    "fields": "BundleActorNum 1, IsAutoSaveAfterGet true, PouchCategory KeyItem, PouchGetType Large, PouchSpecialDeal None, PouchTabCategory KeyItem",
+    "insertedAt": "sorted position (index 125 of 396)"
+   },
+   {
+    "mod": 742264,
+    "row": "Weapon_Sword_ForgeRed",
+    "fields": "PouchCategory Weapon, WeaponType LargeSword, WeaponSubType ForAdult, PouchTabCategory Equipment, BuyingPrice 150, EquipmentPerformance 6, ActionGuideType EquipmentMenu, WeaponSheathName = actor-param path string",
+    "insertedAt": "sorted position (index 392 of 396)"
+   },
+   {
+    "mod": 755930,
+    "row": "Weapon_Shield_DarkLinkShield_DF",
+    "fields": "only BuyingPrice 80 and __RowId (a row may be nearly empty)",
+    "insertedAt": "sorted position"
+   },
+   {
+    "mod": 743402,
+    "row": "existing armour, gauntlet and boot rows",
+    "fields": "ChildEquipment (actor-param path string) added to 17 rows; WeaponSubType comma flag strings edited (ForAdult removed from Mirror/Biggoron/Master/Giant rows)",
+    "insertedAt": "edit in place"
+   },
+   {
+    "mod": 741615,
+    "row": "Weapon_Shield_Deku, Weapon_Shield_Hylian",
+    "fields": "WeaponSubType flag text case-edited (CanEat to CanEaT); flags are one comma-separated string",
+    "insertedAt": "edit in place"
+   }
+  ],
+  "confidence": "confirmed (diff of mod rows against the stock file)"
+ }
+}
