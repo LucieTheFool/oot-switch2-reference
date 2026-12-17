@@ -34,6 +34,9 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Key-name recovery pass 2: 249 new 32-bit names (131 BoolExp step comparisons, 118 HavePlayedEvent); 1,569 still unnamed.
 - Placement key coverage: 407 of the unexplained 64-bit keys proven to be Master Quest dungeon placements (files absent from the install), 4,948 more inferred (likely); categories by actor class for tracker use.
 - Zelda Notes static pass: Quest Challenger (20 Step_<Challenge> enums at Complete) and Traveler (36 IsVisitLocation bools) derived as likely; Hall keys for Dodongo, Flying Tile, Tailpasaran and Iron Knuckle; guesses for Hero of Historic Battles and Explorer; Stalfos and Lizalfos rows flagged for correction.
+- Key-name recovery pass 3: 92 new names (65 confirmed by reproduction, 27 likely); 1,477 keys still unnamed.
+- Added the in-game confirmation runbook, a checklist, a results template and tools/live_probe.py (read-only probe, synthetic-memory tests). Nothing in it was run in game yet.
+- Note: Master Quest data (1,412 key names, 12 `_MQ` scenes in the add-on content) exists in the 1.1.1 files but the mode is not playable in this build; a Master Quest add-on is reported as planned. Tracked as future work only.
 
 ## 2026-12-12
 
