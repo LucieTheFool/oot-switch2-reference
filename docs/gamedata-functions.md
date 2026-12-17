@@ -91,8 +91,8 @@ The pointer variables sit in the data area and the functions in code, with call 
 
 | Topic | Ours | Theirs | Result |
 |---|---|---|---|
-| GameDataMgr location | live-memory-emulators: Atlas reads a u64 at main+0x04E90CE8 and expects an object vtable at main+0x04C58270 | pointer variable at main+0x4E842A8 (1.1.1) / main+0x4E13E48 (1.0.0) | **differ**: Neither pack offset equals the Atlas offset. Atlas does not name a game build (our record has gameRevision null), so this is unresolved, not proven wrong; the pack offsets are unverified too. |
-| Engine vtable main+0x4B63438 | live-memory.md: found live in two ports (confirmed) | no vtable at that offset in the pack | **no-overlap**: Nothing to compare. |
+| GameDataMgr location | live-memory-emulators: Atlas reads a u64 at main+0x04E90CE8 and expects an object vtable at main+0x04C58270 | pointer variable at main+0x4E842A8 (1.1.1) / main+0x4E13E48 (1.0.0) | **differ, checked in our 1.1.1 module** ([mod-offsets-verification.md](mod-offsets-verification.md)): `0x4E842A8` is the GameDataMgr (factory `0x11FCF90`, table layout matches the Cheat GUI config; confirmed). The Atlas pair `0x4E90CE8`/`0x4C58270` is a consistent pair for a different 0xAE8-byte singleton (factory `0xEA4660`), so Atlas's GDM offset is likely not the GameDataMgr in 1.1.1; Atlas's record vtables (`0x4C20658`, `0x4C20718`, `0x4C20E98`) do match 1.1.1 element classes. |
+| Engine vtable main+0x4B63438 | live-memory.md: found live in two ports (confirmed) | no vtable at that offset in the pack | **exists in our module**: a constructed vtable (data array of code pointers, referenced only by one 5 KB function at `0x2E43210`); health-record role likely, see [mod-offsets-verification.md](mod-offsets-verification.md). The pack just does not name it. |
 | GameData is the store the saves come from | live-memory.md: live tables are a copy of the GameData store | engine notes: flags and values are looked up by name hash through the GameDataMgr | **agrees**: Consistent in kind only; hash scheme not compared. |
 
 ## Uncertainties

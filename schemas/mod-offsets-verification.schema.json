@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mod-published 1.1.1 offsets checked against our own module",
+  "type": "object",
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "offsetRule": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "confidenceRule": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "string"
+          },
+          "claimedBy": {
+            "type": "string"
+          },
+          "sourceNote": {
+            "type": "string"
+          },
+          "ourKind": {
+            "type": "string"
+          },
+          "ourFinding": {
+            "type": "string"
+          },
+          "docsRelation": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "offset",
+          "claimedBy",
+          "sourceNote",
+          "ourKind",
+          "ourFinding",
+          "docsRelation",
+          "confidence",
+          "evidence"
+        ]
+      }
+    },
+    "hookSites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ipsOffset": {
+            "type": "string"
+          },
+          "mainOffset": {
+            "type": "string"
+          },
+          "site": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ipsOffset",
+          "mainOffset",
+          "site",
+          "purpose",
+          "confidence"
+        ]
+      }
+    },
+    "atlasResolution": {
+      "type": "object",
+      "properties": {
+        "atlasPair": {
+          "type": "string"
+        },
+        "ours111": {
+          "type": "string"
+        },
+        "recordVtables": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "atlasPair",
+        "ours111",
+        "recordVtables",
+        "verdict",
+        "confidence"
+      ]
+    }
+  },
+  "required": [
+    "doc",
+    "build",
+    "buildId",
+    "offsetRule",
+    "method",
+    "confidenceRule",
+    "entries",
+    "hookSites",
+    "atlasResolution"
+  ]
+}

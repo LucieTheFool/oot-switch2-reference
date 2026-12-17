@@ -1,0 +1,354 @@
+{
+  "doc": "docs/mod-offsets-verification.md",
+  "build": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "offsetRule": "module offset = Ghidra address minus 0x7100000000; IPS offset = NSO/memory offset + 0x100",
+  "method": "static reading of our own analysed module (decompile, references, callers) compared with the published mod notes; nothing run on a game by us",
+  "confidenceRule": "confirmed = two independent sources and our code agree; likely = static reading or a single source; guess = unverified",
+  "entries": [
+    {
+      "id": "gdm-slot",
+      "item": "GameDataMgr holder slot",
+      "offset": "0x4C7E180",
+      "claimedBy": "747391; 743877 (OFF_GD_HOLDER)",
+      "sourceNote": "config: object 0x4c7e180, chain [0x0,0x0]; header: 'holder -> game data manager'",
+      "ourKind": "data slot (8 bytes)",
+      "ourFinding": "Pointer-typed data slot whose stored value is the address 0x4E842A8 (the GameDataMgr pointer variable); about 1,228 references. It is a GOT-style slot, not the manager. Dereferencing twice (slot, then variable) gives the manager object.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Both mods use it as a double-dereference chain; our module slot contents = 0x4E842A8; matches docs/grant-and-warp-paths.md and gamedata-functions.md."
+    },
+    {
+      "id": "gdm-var",
+      "item": "Second save object / top-level save_data object",
+      "offset": "0x4E842A8",
+      "claimedBy": "747391 (save_data.object, chain [0x0])",
+      "sourceNote": "config: offset 0x4e842a8, one dereference",
+      "ourKind": "named pointer variable GAMEDATAMGR_PTR",
+      "ourFinding": "8-byte pointer variable (2,243 references) that holds the GameDataMgr. Written only by the singleton factory at 0x11FCF90 (allocates 0xD38 bytes, stores the secondary base at +0xD18 with vtable 0x4C1F100 into 0x4E842A0) and cleared by the destructor 0x37420A0. It is the SAME manager the 0x4C7E180 chain reaches, not a second object; the survey's 'second save object' wording is a naming artefact of the config having two ways in.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Kabosune symbol pack, cheat config and our code agree. Matches our GameDataMgrPtr entry."
+    },
+    {
+      "id": "gdm-bool-table",
+      "item": "GameData bool record table (array +0x18, table +0x20, capacity +0x2C, count +0x10, stride 24, value +0x16)",
+      "offset": "mgr+0x10..0x2C",
+      "claimedBy": "747391 (save_data with count 0x10)",
+      "sourceNote": "config chain 0x4c7e180 [0,0]",
+      "ourKind": "manager field layout",
+      "ourFinding": "Read by the bool getters 0x20D9C0 and 0x20FD90: count at +0x10, record array at +0x18 (24-byte records, bool byte at +0x16), open-addressing hash table at +0x20 of {u32 hash, u32 index} pairs with capacity at +0x2C; probe starts at hash mod capacity, stops on an empty slot or after one lap, out-of-range index falls back to 0. Bool container sits at mgr+0x08 (its element vtable constructor at 0x11A3AB0 builds 24-byte elements).",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Cheat config, Wayfarer getter use and our decompile of 0x20D9C0/0x20FD90 agree field for field."
+    },
+    {
+      "id": "gdm-int-table",
+      "item": "GameData int record table (count +0xD0, array +0xD8, table +0xE0, capacity +0xEC, stride 40, value +0x1C)",
+      "offset": "mgr+0xD0..0xEC",
+      "claimedBy": "747391 (top-level save_data)",
+      "sourceNote": "config: array_ptr 0xd8, table_ptr 0xe0, capacity 0xec, stride 40, value 0x1c",
+      "ourKind": "manager field layout",
+      "ourFinding": "Read by GAMEDATA_GET_INT 0x17B3B0 and the pouch-side variant 0x5960B0: count +0xD0, array +0xD8 (40-byte records, value at +0x1C), hash table +0xE0, capacity +0xEC. Int container sits at mgr+0xC8; element constructor 0x11A3B40 builds 40-byte elements. Atlas's Bool-to-Int distance 0xC0 equals ours (0xC8 minus 0x08).",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Cheat config, Kabosune GameDataGetInt at 0x17B3B0 and our decompile agree."
+    },
+    {
+      "id": "gdm-enum-table",
+      "item": "GameData second typed table (count +0x250, array +0x258, table +0x260, capacity +0x26C, stride 56, value +0x1C)",
+      "offset": "mgr+0x250..0x26C",
+      "claimedBy": "747391 (5 cheats use it)",
+      "sourceNote": "config: array_ptr 0x258, table_ptr 0x260, capacity 0x26c, stride 56, value 0x1c, count 0x250",
+      "ourKind": "manager field layout",
+      "ourFinding": "Read by GAMEDATA_GET_ENUM 0x17BF90 (Kabosune's GameDataGetEnum): count +0x250, array +0x258 with 0x38-byte records (u32 value at +0x1C), hash table +0x260, capacity +0x26C. So the 'second table' is the enum/typed container of the same manager.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Cheat config, Kabosune function list and our decompile agree."
+    },
+    {
+      "id": "health-vtable",
+      "item": "Player health record vtable",
+      "offset": "0x4B63438",
+      "claimedBy": "747391 (signature '8055ab31 {main+0x4b63438}')",
+      "sourceNote": "config: live watchpoint session; record = {u32 hp}{hash 8055ab31}{vtable}{u32 max}{hash a11de0fb}; hp at record+0, max at +16, quarter hearts",
+      "ourKind": "data: vtable-shaped array of function pointers",
+      "ourFinding": "Data array of code pointers (first entry 0x2E48330) with exactly two references, both inside one large function at 0x2E43210 (5,096 bytes) that stores the pointer. Neighbouring earlier vtables hold methods at 0x2F8E7A0-0x2F8E810, the same code cluster as the damage hook function 0x2F8E760 and the magic-meter refill caller 0x2E80F80. docs/live-memory.md independently reports this vtable found live in two ports as a Life/MaxLife pair. Not a pack symbol (our gamedata-functions note 'no overlap' is superseded: it exists in code as a constructed vtable).",
+      "docsRelation": "agrees",
+      "confidence": "likely",
+      "evidence": "Existence as a constructed vtable is confirmed by our code and live-memory.md; the 'player health record' role and the 16-byte hp/max layout rest on live watchpoints from the cheat config and the live-memory doc, not on our static reading."
+    },
+    {
+      "id": "player-global",
+      "item": "Player global pointer (Link actor at +0x480)",
+      "offset": "0x4E371D0",
+      "claimedBy": "747391 (moon-jump resolver, chain 0x480,0x270,0x50,0x20,0x190,0x78,0x8)",
+      "sourceNote": "config: offset 0x4e371d0, mask 0xffffff, u64",
+      "ourKind": "bss pointer variable",
+      "ourFinding": "8-byte pointer variable with 4 references: set to an object address at the end of the constructor 0x3076BF0 (object at least 0x1AA8 bytes; vtables stored at +0x1250 and +0x1A78), zeroed at its start, and cleared in 0xD0F8D0; also read (as non-null guard) by 0xE97240, which then zeroes a u32 at object+0x1A98. It is a singleton pointer to a player-related manager object; the chain step +0x480 to the Link actor and the deeper steps were not verified statically.",
+      "docsRelation": "unrelated (no earlier doc)",
+      "confidence": "likely",
+      "evidence": "Single source for the chain; our code confirms only the singleton variable and its lifetime. Survey called it 'guess'."
+    },
+    {
+      "id": "physics-base",
+      "item": "Physics world pointer chain base",
+      "offset": "0x4C7DF00",
+      "claimedBy": "747391 (moon-jump resolver, chain 0x0,0xC0,0xC8,0xE0,0x48,0 / 0x0,0xC0,0xC8,0xE0,0x30,0x10,0)",
+      "sourceNote": "config: two chains from this slot",
+      "ourKind": "data slot (8 bytes)",
+      "ourFinding": "GOT-style slot whose stored value is 0x4E87FF0 (about 1,264 references to the slot). The variable at 0x4E87FF0 holds a 0x170-byte singleton built by 0xF91B50 (secondary base at +0x150 with vtable 0x4C2FEA0), destroyed by 0x3848A00. The singleton exists; that it is a physics world, and the pose-page and rigid-body layout behind +0xC0, were not verified.",
+      "docsRelation": "unrelated (no earlier doc)",
+      "confidence": "guess",
+      "evidence": "Slot and singleton factory are real in our module; role unverified."
+    },
+    {
+      "id": "bool-getter-20d9c0",
+      "item": "GameData bool getter",
+      "offset": "0x20D9C0",
+      "claimedBy": "743877 (FN_BOOL2: (gd, u8 *out, hash) -> found)",
+      "sourceNote": "header cheats.h; research notes use it for the age bool (hash 0xCEA220D3)",
+      "ourKind": "function (364 bytes, 111 callers)",
+      "ourFinding": "Signature (mgr, u8* out, u32 hash): returns 0 for hash 0; looks in the 24-byte-record table at +0x20, else the second table at +0x80/+0x8C (64-byte entries whose bool is read through a virtual call and value pointer +0x28); stores one byte and returns 1, else 0. A sibling 0x20FD90 (520 bytes, 34 callers, Wayfarer FN_BOOLGET) first tries an overlay ring at +0x30..+0x40 and a virtual hook at +0x08, then the same tables; Wayfarer uses 0x20FD90 for the loading flag and 0x20D9C0 for the age flag. Neither is a Kabosune symbol (the pack's bool getter with a key handle is 0x179F70).",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Notes, cheat-config layout and our decompile agree; both getters read the same record layout."
+    },
+    {
+      "id": "pouch-count",
+      "item": "Pouch count by name",
+      "offset": "0x5963E0",
+      "claimedBy": "743877 (FN_POUCH_COUNT: (pm, &name, 0, 0) -> count, negative if unknown)",
+      "sourceNote": "header and research notes",
+      "ourKind": "named function POUCH_GET_CONTENT_NUM (1,796 bytes, 84 callers)",
+      "ourFinding": "Kabosune label PouchGetContentNum at the same address; shape (pouch manager, name pointer, ...) matches the call convention.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Kabosune pack, Wayfarer notes and our module agree on address and role (decompile not read in full)."
+    },
+    {
+      "id": "pouch-max",
+      "item": "Pouch capacity of current pouch",
+      "offset": "0x595CF0",
+      "claimedBy": "743877 (FN_POUCH_MAX)",
+      "sourceNote": "header comment: capacity",
+      "ourKind": "function (960 bytes, 33 callers, unlabelled)",
+      "ourFinding": "Unlabelled function immediately before the count function; called from the same pouch code. Role taken from the note; our decompile was not read.",
+      "docsRelation": "extends",
+      "confidence": "likely",
+      "evidence": "Single source; not in the Kabosune list."
+    },
+    {
+      "id": "pouch-add",
+      "item": "Pouch add",
+      "offset": "0x110D570",
+      "claimedBy": "743877 (FN_POUCH_ADD: (pm,&name,0,delta,...))",
+      "sourceNote": "header",
+      "ourKind": "named function POUCH_ADD_CONTENT (21,348 bytes, 13 callers)",
+      "ourFinding": "Kabosune label PouchAddContent at the same address; very large function with 13 callers, consistent with a central add path.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Kabosune pack, Wayfarer notes and our module agree on address."
+    },
+    {
+      "id": "rupee-getters",
+      "item": "Rupee wallet maximum and current getters (notes call them FN_MAGIC_MAX / FN_MAGIC_CUR)",
+      "offset": "0xA676A0 / 0xA67C30",
+      "claimedBy": "743877 (FN_MAGIC_MAX 0xA676A0, FN_MAGIC_CUR 0xA67C30)",
+      "sourceNote": "research notes admit the pair reads as rupees",
+      "ourKind": "functions (232 and 108 bytes)",
+      "ourFinding": "0xA67C30 reads the PlayerStatus key held at pouch manager +0x3BC0 with member hash 0xC995BBB8 (CurrentRupee in our key leads); 0xA676A0 looks up struct PouchContentMaxNum (0xF80F8077) with member 0x3B58CA14 through the pouch-side int reader 0x5960B0, i.e. the wallet capacity. The 'magic' names in the header are misnomers.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Matches docs/key-name-leads-mods.md (labels swapped) and docs/grant-and-warp-paths.md."
+    },
+    {
+      "id": "rupee-setter",
+      "item": "Rupee setter",
+      "offset": "0x9B39E0",
+      "claimedBy": "743877 (setter with ctx pouch manager +0x3BC0, hash 0xC995BBB8)",
+      "sourceNote": "research notes stage 3",
+      "ourKind": "named function GAMEDATA_SET_INT (440 bytes, 51 callers)",
+      "ourFinding": "Kabosune GameDataSetInt; takes (mgr, value, key handle, member hash). Per docs/grant-and-warp-paths.md it appends a 12-byte {value, key index, op} entry to a ring at mgr+0xF8 rather than writing the table directly. Rupees = this setter with key at pouch manager +0x3BC0 and member 0xC995BBB8.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Notes, Kabosune pack and our grant-path doc agree."
+    },
+    {
+      "id": "magic-path",
+      "item": "Magic meter path (no single setter)",
+      "offset": "0x944E50 / 0x2E80F80 / 0x4B4DFC0",
+      "claimedBy": "743877 (FN_MAGIC_COMP, FN_MAGIC_FILL, MAGIC_COMP_VT; hashes 0x39E8A20D max, 0xCBCA2F4D current)",
+      "sourceNote": "research notes: the data-store pair alone does not move the meter",
+      "ourKind": "functions and vtable",
+      "ourFinding": "0x944E50(actor) returns [[actor+0x270]+0x358] (the component, 0 if +0x270 is null). 0x2E80F80(component) reads a value from the game data (via 0x163D20 using the field at component+0x1BB4), passes it to 0x2F8E730 on the sub-record at component+0x1B78 and sets bit 0x2000 at component+0x1C34. 0x4B4DFC0 is referenced only by constructor 0x11A69B0. The hash pair 0x39E8A20D/0xCBCA2F4D are PlayerStatus.MPMax/MP (confirmed-by-reproduction in our key leads).",
+      "docsRelation": "agrees",
+      "confidence": "likely",
+      "evidence": "Static reading only; chain agrees with the notes, but the effect on the HUD meter was not verified."
+    },
+    {
+      "id": "event-path",
+      "item": "Event-request path",
+      "offset": "0xBCC100 / 0xD79F10 / 0xD7A820 / 0x2BC440 / 0x20B6F0",
+      "claimedBy": "743877 (FN_EVENT, FN_MAKE_ARG, FN_REQUEST, FN_SET_LINK, FN_REL_LINK)",
+      "sourceNote": "research notes: Dm_SY_BancChangeGo with args NextBanc, NextStartPos, BootEventName, IsCheckAir",
+      "ourKind": "functions",
+      "ourFinding": "0xD7A820 = EVENT_REQUEST (Kabosune), refuses when EventMgr flag bit 11 at +0xB8 is set; 0xD79F10 = EVENT_REQUEST_INIT (zero-initialises a request buffer with 0x80-byte inline string slots). 0xBCC100(mgr, flag): reads the object at mgr+0x68; with flag bit 0 clear it returns 1 whenever that pointer is non-null, with the bit set it also checks the current slot; 51 callers. 0x2BC440(link, actor, id) stores actor+0x1B0 into link+8 and the actor id at link+0x10 (a weak actor reference); 0x20B6F0 is the release of such a link. Starter-actor link offset +0x1950 inside the request buffer is taken from the notes.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Labels from Kabosune plus matching call shapes; 0xBCC100 semantics 'event is playing' is the notes' wording, not proven by us."
+    },
+    {
+      "id": "age-bool",
+      "item": "Age check bool (Sequence_IsChildhood)",
+      "offset": "hash 0xCEA220D3 via 0x20D9C0",
+      "claimedBy": "743877",
+      "sourceNote": "header H_CHILD; docs/enums.md",
+      "ourKind": "hash used with the bool getter",
+      "ourFinding": "Same getter as above; hash is our Sequence_IsChildhood. The function FN_AGE 0x4B6DB0 reads a flag in Link's component (+0x1C5D bit 8) and otherwise looks up PlayerGameParam.",
+      "docsRelation": "agrees",
+      "confidence": "likely",
+      "evidence": "Hash matches docs/enums.md; 0x4B6DB0 not decompiled to the end."
+    },
+    {
+      "id": "pm-var",
+      "item": "PouchMgr pointer variable (OFF_PM)",
+      "offset": "0x4E78E28",
+      "claimedBy": "743877",
+      "sourceNote": "header OFF_PM",
+      "ourKind": "named pointer variable POUCHMGR_PTR (653 refs)",
+      "ourFinding": "Kabosune label POUCHMGR_PTR at the same address.",
+      "docsRelation": "agrees",
+      "confidence": "confirmed",
+      "evidence": "Kabosune pack, notes and our module agree."
+    }
+  ],
+  "hookSites": [
+    {
+      "ipsOffset": "0x49D9C0",
+      "mainOffset": "0x49D8C0",
+      "site": "Entry of FUN 0x49D8C0 (5,556 bytes, no direct callers); original instruction pacibsp",
+      "purpose": "Per-frame Player actor update per notes (slot 0x848); Link found by owner+0x18 vtable 0x4B25E18 and name Player",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x49DDF8",
+      "mainOffset": "0x49DCF8",
+      "site": "cas w11,w12,[x13] inside the same function; followed by a load of [x19+0x1C10] and its +8 field",
+      "purpose": "Life compare-and-swap; the notes' life word = [owner+0x1C10]+8 matches the instructions that follow (slot 0x870)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x934A90",
+      "mainOffset": "0x934990",
+      "site": "bl 0x9352F0 inside FUN 0x934390 (3,320 bytes); the callee has 81 callers",
+      "purpose": "Movement speed hook per notes (slot 0x858); the call is followed by a chain of loads from [x20+0x18]+0x270",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x27CD040",
+      "mainOffset": "0x27CCF40",
+      "site": "bl 0x320B1E0 inside FUN 0x27CCB90 (1,744 bytes)",
+      "purpose": "Movement-speed hook per notes (slot 0x868); the callee copies a parameter block into an object at +0x2048..+0x2128",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x27D08E4",
+      "mainOffset": "0x27D07E4",
+      "site": "bl 0x320B1E0 inside FUN 0x27D0310 (1,612 bytes)",
+      "purpose": "Second call site of the same callee as above (slot 0x868)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x280FC44",
+      "mainOffset": "0x280FB44",
+      "site": "bl 0x3019C50 inside FUN 0x280FA80 (416 bytes); callee 1,188 bytes with 3 callers",
+      "purpose": "Movement-speed hook per notes (slot 0x860)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x2F8E860",
+      "mainOffset": "0x2F8E760",
+      "site": "Entry of FUN 0x2F8E760 (52 bytes, 2 callers); original ldp w9,w8,[x1]",
+      "purpose": "If bits 0 and 1 of [obj+0x10] are clear: sets bit (param2[1] and 0x1F) in [obj+0x14] and subtracts param2[0] from [obj+0x18]. A decrement-with-flag on a meter-like record, called from 0x279AA80 and 0x2E80FF0 (next to the magic refill). Notes call it the damage hook (slot 0x850)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x32BBDE0",
+      "mainOffset": "0x32BBCE0",
+      "site": "Entry of FUN 0x32BBCE0 (128 bytes); referenced from a data table at 0x4BA4B10",
+      "purpose": "Reads GameData bool 0x7C138E1F into [obj+0x20], calls a helper on a global, then sets the top two bits of [obj+0x18] to 01. Notes: scene reset (slot 0x840)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x32C1EB0",
+      "mainOffset": "0x32C1DB0",
+      "site": "Function entry bytes (pacibsp) that Ghidra did not create a function for; no references; reads the global slot 0x4C7E178",
+      "purpose": "Same shape as the two neighbours; notes: scene reset (slot 0x838)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x32D8600",
+      "mainOffset": "0x32D8500",
+      "site": "Entry of FUN 0x32D8500 (72 bytes); referenced from a data table at 0x4BB4540",
+      "purpose": "Calls a helper via slot 0x4C7E178 and sets the top two bits of [obj+0x18] to 10. Notes: scene reset (slot 0x830)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x34695F8",
+      "mainOffset": "0x34694F8",
+      "site": "bl 0x3C427F0 inside FUN 0x34693D0 (1,780 bytes)",
+      "purpose": "Controller reader: call to an nn::hid pad-state function (slot 0x800); the notes' wf_npad_fn list matches 0x3C427F0, 0x3C42810, 0x3C42820, 0x3C42800, 0x3C42830",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x3469624",
+      "mainOffset": "0x3469524",
+      "site": "bl 0x3C42810 inside the same function",
+      "purpose": "Controller reader (slot 0x808)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x3469650",
+      "mainOffset": "0x3469550",
+      "site": "bl 0x3C42820 inside the same function",
+      "purpose": "Controller reader (slot 0x810)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x346976C",
+      "mainOffset": "0x346966C",
+      "site": "bl 0x3C42800 inside the same function",
+      "purpose": "Controller reader (slot 0x818)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x3469798",
+      "mainOffset": "0x3469698",
+      "site": "bl 0x3C42830 inside the same function",
+      "purpose": "Controller reader (slot 0x820)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x346C0F0",
+      "mainOffset": "0x346BFF0",
+      "site": "bl 0x129E290 inside FUN 0x346BE50 (1,776 bytes)",
+      "purpose": "Graphics init: call of 0x129E290 (the NVN loader per the notes' NVN_LOADER) just before NVN function-table use via slot 0x4C8D000+0xBE8 (slot 0x828)",
+      "confidence": "likely"
+    },
+    {
+      "ipsOffset": "0x346C1D4",
+      "mainOffset": "0x346C0D4",
+      "site": "bl 0x129E290 inside the same function",
+      "purpose": "Second call of the same loader on another path (slot 0x828)",
+      "confidence": "likely"
+    }
+  ],
+  "atlasResolution": {
+    "atlasPair": "pointer at main+0x4E90CE8, object vtable main+0x4C58270; Bool/Int at GDM+0x170/+0x230",
+    "ours111": "Both offsets are a consistent pair in 1.1.1, but for a different singleton: pointer variable 0x4E90CE8 holds the secondary base (+0xAC8) of a 0xAE8-byte object built by 0xEA4660 and destroyed by 0x3AA9860/0x3AA9900; its vtable is 0x4C58270. That object's constructor (0xEA46E0) sets floats, matrices, two mutexes and a system tick; it holds no hash tables. The GameDataMgr is 0x4E842A8 (vtable 0x4C1F100, bool container at +0x08, int container at +0xC8).",
+    "recordVtables": "Atlas's record vtables +0x4C20658 (Bool), +0x4C20718 (Int), +0x4C20E98 (token) are each referenced by exactly one element-array constructor in our module (0x11A3AB0 24-byte elements, 0x11A3B40 40-byte, 0xE00F50 48-byte elements), so they match 1.1.1 element classes.",
+    "verdict": "Atlas's record layouts and record vtable offsets agree with 1.1.1; its GDM pointer offset does not point to the GameDataMgr in 1.1.1 (Kabosune's 0x4E842A8 does, backed by the cheat config and our decompiles). Atlas's Bool+0x170 / Int+0x230 would put the containers at GDM+0x170, which does not fit the 0xAE8-byte object either, so the Atlas GDM offset is probably for another build or mislabelled. Not resolved further.",
+    "confidence": "likely"
+  }
+}
