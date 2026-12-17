@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "key-name-recovery",
+  "description": "Mass recovery of 32-bit GameData key names (build 1.1.1): counts per family and method, plus hash/name leads reproduced by tools/key_name_recovery.py. 64-bit key algorithm tests.",
+  "type": "object",
+  "required": ["build", "generator", "keyCount32", "named32", "unnamed32", "byConfidence", "byMethod", "byFamily", "unnamedByFamily", "keys64", "leads"],
+  "properties": {
+    "build": {"type": "string"},
+    "generator": {"type": "string"},
+    "keyCount32": {"type": "integer"},
+    "named32": {"type": "integer"},
+    "unnamed32": {"type": "integer"},
+    "namedInRepoBefore": {"type": "integer"},
+    "newlyNamed": {"type": "integer"},
+    "repoAgree": {"type": "integer"},
+    "repoDisagree": {"type": "integer"},
+    "structsTotal": {"type": "integer"},
+    "structsNamed": {"type": "integer"},
+    "byConfidence": {
+      "type": "object",
+      "properties": {
+        "confirmed-by-reproduction": {"type": "integer"},
+        "likely": {"type": "integer"}
+      },
+      "additionalProperties": false
+    },
+    "byMethod": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "byFamily": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "unnamedByFamily": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "keys64": {
+      "type": "object",
+      "properties": {
+        "keys": {"type": "integer"},
+        "knownRepoKeys": {"type": "integer"},
+        "repoKeysInTable": {"type": "integer"},
+        "candidateStrings": {"type": "integer"},
+        "algorithmsTested": {"type": "array", "items": {"type": "string"}},
+        "hashHits": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "placementIdRelation": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "keysWhoseXor2PartnerIsAlsoAKey": {"type": "integer"},
+        "repoKeysEqualPlacementId": {"type": "integer"},
+        "repoKeysEqualPlacementIdXor2": {"type": "integer"}
+      }
+    },
+    "leads": {
+      "type": "array",
+      "description": "Rows [hash, name, family, method, confidence]; hash is the 32-bit key hash as 0xXXXXXXXX.",
+      "items": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 5,
+        "prefixItems": [
+          {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+          {"type": "string"},
+          {"type": "string"},
+          {"enum": ["struct-member-rule", "placement-id-rule", "struct-name", "top-level-token", "event-hash-triple", "member-affix-rule", "top-level-affix"]},
+          {"enum": ["confirmed-by-reproduction", "likely"]}
+        ]
+      }
+    }
+  }
+}
