@@ -1,0 +1,741 @@
+{
+ "build": "1.1.1",
+ "totalBool64bitKeys": 11657,
+ "explainedBefore": {
+  "total": 6302,
+  "directPlacementHash": 3686,
+  "placementHashXor2Only": 2616
+ },
+ "unexplainedBefore": 5355,
+ "sourcesSearched": [
+  {
+   "source": "Area Banc files, Actors[].Hash (Static + Dynamic, 167 files)",
+   "keysExplained": 6302,
+   "confidence": "confirmed",
+   "note": "3,686 keys equal the hash, 2,616 equal hash xor 2 (earlier work)"
+  },
+  {
+   "source": "Banc non-actor id fields (Src/Dst/Reference/InstanceID/groups/rails/PlgGuid)",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "only repeat placement ids already counted"
+  },
+  {
+   "source": "Base BancBasedResource MapParam/GmdReset",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "all ids already explained"
+  },
+  {
+   "source": "AoC1 BancBasedResource MapParam + GmdReset (add-on content, 12 _MQ scenes)",
+   "keysExplained": 407,
+   "confidence": "confirmed",
+   "note": "ids belong to _MQ scenes whose Banc files are not in the install"
+  },
+  {
+   "source": "PreComputedCulling RuntimeId culling files",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "1,486 keys appear, all already explained"
+  },
+  {
+   "source": "Phive StaticCompoundBody / NavMesh / StitchedNavMesh",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "6,142+ keys appear, all already explained"
+  },
+  {
+   "source": "Other romfs files (System lighting-rig settings, Pack dictionary, other byml/bgyml/ainb/bphsc)",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "only already-explained keys"
+  },
+  {
+   "source": "main executable image (raw u64 scan)",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "100 already-explained keys appear as constants, no residual key"
+  },
+  {
+   "source": "AutoPlacement spawn tables (Scene/Component/AutoPlacementMgrParam)",
+   "keysExplained": 0,
+   "confidence": "confirmed",
+   "note": "parameter tables keyed by names; contain no u64 ids"
+  },
+  {
+   "source": "Runtime-minted ids (parent id + index hash)",
+   "keysExplained": 0,
+   "confidence": "guess",
+   "note": "not found; a xor of any single bit 0..63 or +-1,2,4,8 against all placement ids gives no match; not decompiled"
+  }
+ ],
+ "mqEvidence": {
+  "keysAttributedToMQScene": 407,
+  "viaMapParamInstanceId": 318,
+  "viaGmdReset": 89,
+  "both": 0,
+  "byScene": {
+   "BottomOfTheWell_MQ": 16,
+   "DodongoCavern_MQ": 17,
+   "FireTemple_MQ": 36,
+   "ForestTemple_MQ": 84,
+   "GerudoTrainingGround_MQ": 36,
+   "IceCavern_MQ": 12,
+   "InsideGanonCastle_MQ": 12,
+   "InsideJabuJabuBelly_MQ": 36,
+   "InsideTheDekuTree_MQ": 38,
+   "ShadowTemple_MQ": 52,
+   "SpiritTemple_MQ": 46,
+   "WaterTemple_MQ": 22
+  }
+ },
+ "remainingUnattributedToScene": 4948,
+ "residualPlacements": 3296,
+ "residualPairs": 2059,
+ "residualSingles": 1237,
+ "residualResetClass": {
+  "24": 3160,
+  "280": 957,
+  "88": 1112,
+  "25": 126
+ },
+ "residualEnemyPlacementsBySignature": 957,
+ "residualExpectedKeysByCategory": {
+  "enemy": 1965,
+  "pot": 892,
+  "rock": 429,
+  "breakable_other": 413,
+  "chest": 345,
+  "plant_tree": 336,
+  "other": 220,
+  "rupee": 197,
+  "spawner_counter": 193,
+  "gold_skulltula": 163,
+  "fairy": 82,
+  "shop": 43,
+  "heart": 42,
+  "animal": 35
+ },
+ "explainedByCategory": {
+  "chest": {
+   "keys": 424,
+   "id": 212,
+   "reset_24": 424,
+   "id_xor2": 212
+  },
+  "gold_skulltula": {
+   "keys": 200,
+   "id_xor2": 100,
+   "reset_24": 200,
+   "id": 100
+  },
+  "heart": {
+   "keys": 46,
+   "id": 46,
+   "reset_24": 46
+  },
+  "rupee": {
+   "keys": 214,
+   "id": 214,
+   "reset_24": 214
+  },
+  "enemy": {
+   "keys": 2103,
+   "id": 1122,
+   "reset_25": 159,
+   "id_xor2": 981,
+   "reset_24": 987,
+   "reset_280": 954,
+   "reset_88": 3
+  },
+  "pot": {
+   "keys": 1073,
+   "id": 511,
+   "reset_88": 511,
+   "id_xor2": 562,
+   "reset_24": 562
+  },
+  "plant_tree": {
+   "keys": 395,
+   "id_xor2": 251,
+   "reset_24": 251,
+   "id": 144,
+   "reset_88": 144
+  },
+  "rock": {
+   "keys": 517,
+   "id_xor2": 236,
+   "reset_24": 350,
+   "id": 281,
+   "reset_88": 167
+  },
+  "breakable_other": {
+   "keys": 493,
+   "id": 353,
+   "reset_24": 188,
+   "id_xor2": 140,
+   "reset_88": 305
+  },
+  "fairy": {
+   "keys": 199,
+   "id": 177,
+   "reset_25": 155,
+   "reset_88": 22,
+   "id_xor2": 22,
+   "reset_24": 22
+  },
+  "shop": {
+   "keys": 138,
+   "id": 138,
+   "reset_24": 3,
+   "reset_25": 135
+  },
+  "animal": {
+   "keys": 40,
+   "id": 40,
+   "reset_88": 40
+  },
+  "spawner_counter": {
+   "keys": 218,
+   "id_xor2": 22,
+   "reset_24": 93,
+   "id": 196,
+   "reset_88": 125
+  },
+  "other": {
+   "keys": 242,
+   "id": 152,
+   "reset_24": 227,
+   "id_xor2": 90,
+   "reset_88": 15
+  }
+ },
+ "explainedByArea": {
+  "BottomOfTheWell": {
+   "enemy": 67,
+   "spawner_counter": 18,
+   "pot": 86,
+   "chest": 24,
+   "other": 13,
+   "rupee": 6,
+   "plant_tree": 19,
+   "fairy": 2,
+   "rock": 16,
+   "gold_skulltula": 6
+  },
+  "DeathMountainCrater": {
+   "rupee": 10,
+   "rock": 82,
+   "enemy": 19,
+   "chest": 4,
+   "breakable_other": 7,
+   "pot": 14,
+   "fairy": 6,
+   "heart": 2,
+   "gold_skulltula": 4
+  },
+  "DeathMountainTrail": {
+   "rock": 54,
+   "enemy": 56,
+   "fairy": 6,
+   "plant_tree": 4,
+   "rupee": 6,
+   "gold_skulltula": 8,
+   "other": 2,
+   "chest": 2,
+   "animal": 2,
+   "breakable_other": 6,
+   "heart": 1,
+   "spawner_counter": 1
+  },
+  "DesertColossus": {
+   "rock": 58,
+   "fairy": 22,
+   "enemy": 36,
+   "breakable_other": 82,
+   "other": 26,
+   "gold_skulltula": 6,
+   "chest": 6,
+   "heart": 1
+  },
+  "DodongoCavern": {
+   "enemy": 89,
+   "pot": 74,
+   "spawner_counter": 12,
+   "breakable_other": 34,
+   "chest": 18,
+   "gold_skulltula": 10,
+   "fairy": 1,
+   "heart": 1
+  },
+  "DreamWorld": {
+   "spawner_counter": 27,
+   "enemy": 171,
+   "other": 21,
+   "plant_tree": 11,
+   "pot": 46,
+   "breakable_other": 7,
+   "chest": 20
+  },
+  "FireTemple": {
+   "enemy": 156,
+   "breakable_other": 14,
+   "pot": 36,
+   "chest": 32,
+   "heart": 3,
+   "other": 15,
+   "gold_skulltula": 10,
+   "rock": 6,
+   "spawner_counter": 7,
+   "fairy": 2
+  },
+  "ForestTemple": {
+   "other": 8,
+   "enemy": 87,
+   "pot": 57,
+   "heart": 1,
+   "fairy": 2,
+   "spawner_counter": 9,
+   "chest": 24,
+   "gold_skulltula": 10
+  },
+  "GanonCastle": {
+   "gold_skulltula": 2
+  },
+  "GerudoFortress": {
+   "other": 33,
+   "pot": 37,
+   "breakable_other": 26,
+   "enemy": 16,
+   "gold_skulltula": 4,
+   "chest": 4
+  },
+  "GerudoTrainingGround": {
+   "chest": 46,
+   "enemy": 54,
+   "spawner_counter": 6,
+   "rupee": 24,
+   "pot": 2,
+   "other": 21,
+   "breakable_other": 2
+  },
+  "GerudoValley": {
+   "chest": 12,
+   "enemy": 22,
+   "rock": 48,
+   "pot": 16,
+   "fairy": 4,
+   "gold_skulltula": 8,
+   "other": 4
+  },
+  "GoronCity": {
+   "shop": 20,
+   "pot": 26,
+   "rock": 78,
+   "spawner_counter": 2,
+   "breakable_other": 13,
+   "chest": 12,
+   "fairy": 4,
+   "other": 4,
+   "gold_skulltula": 4
+  },
+  "Graveyard": {
+   "fairy": 26,
+   "rupee": 8,
+   "enemy": 50,
+   "breakable_other": 2,
+   "gold_skulltula": 4,
+   "chest": 12,
+   "spawner_counter": 4,
+   "heart": 1,
+   "rock": 4
+  },
+  "HountedWasteland": {
+   "enemy": 12,
+   "breakable_other": 4,
+   "pot": 16,
+   "gold_skulltula": 2,
+   "chest": 2
+  },
+  "HyruleCastle": {
+   "fairy": 11,
+   "plant_tree": 3,
+   "enemy": 4,
+   "pot": 12,
+   "spawner_counter": 2,
+   "breakable_other": 12,
+   "gold_skulltula": 4,
+   "other": 1
+  },
+  "HyruleField": {
+   "fairy": 26,
+   "chest": 14,
+   "plant_tree": 139,
+   "enemy": 276,
+   "breakable_other": 26,
+   "rock": 40,
+   "rupee": 26,
+   "other": 24,
+   "heart": 2,
+   "animal": 22,
+   "pot": 22,
+   "gold_skulltula": 22
+  },
+  "IceCavern": {
+   "breakable_other": 188,
+   "pot": 30,
+   "rupee": 12,
+   "enemy": 46,
+   "chest": 8,
+   "other": 13,
+   "gold_skulltula": 6,
+   "spawner_counter": 3,
+   "fairy": 2
+  },
+  "InsideGanonCastle": {
+   "spawner_counter": 27,
+   "rupee": 24,
+   "enemy": 92,
+   "chest": 32,
+   "pot": 92,
+   "breakable_other": 28,
+   "other": 5
+  },
+  "InsideJabuJabuBelly": {
+   "enemy": 107,
+   "chest": 8,
+   "gold_skulltula": 8,
+   "pot": 38,
+   "spawner_counter": 8,
+   "breakable_other": 4,
+   "animal": 1,
+   "heart": 1
+  },
+  "InsideTheDekuTree": {
+   "enemy": 66,
+   "rupee": 3,
+   "spawner_counter": 9,
+   "plant_tree": 46,
+   "heart": 10,
+   "other": 14,
+   "chest": 12,
+   "gold_skulltula": 8
+  },
+  "KakarikoVillage": {
+   "shop": 24,
+   "fairy": 18,
+   "plant_tree": 51,
+   "pot": 60,
+   "heart": 2,
+   "spawner_counter": 15,
+   "gold_skulltula": 12,
+   "chest": 6,
+   "other": 1,
+   "breakable_other": 3
+  },
+  "KokiriForest": {
+   "rupee": 17,
+   "heart": 14,
+   "enemy": 87,
+   "plant_tree": 44,
+   "rock": 75,
+   "pot": 16,
+   "shop": 23,
+   "fairy": 10,
+   "chest": 14,
+   "other": 1,
+   "gold_skulltula": 6
+  },
+  "LostWood": {
+   "enemy": 94,
+   "plant_tree": 36,
+   "rock": 6,
+   "fairy": 10,
+   "spawner_counter": 1,
+   "gold_skulltula": 6,
+   "chest": 2
+  },
+  "Market": {
+   "shop": 47,
+   "pot": 108,
+   "breakable_other": 11,
+   "enemy": 26,
+   "chest": 24,
+   "spawner_counter": 6,
+   "fairy": 8,
+   "plant_tree": 1,
+   "gold_skulltula": 2
+  },
+  "SacredForestMeadow": {
+   "enemy": 60,
+   "plant_tree": 28,
+   "spawner_counter": 3,
+   "fairy": 8,
+   "gold_skulltula": 2,
+   "other": 2,
+   "chest": 4
+  },
+  "ShadowTemple": {
+   "pot": 124,
+   "spawner_counter": 29,
+   "enemy": 101,
+   "rupee": 18,
+   "other": 9,
+   "chest": 28,
+   "breakable_other": 6,
+   "fairy": 2,
+   "gold_skulltula": 10,
+   "heart": 1
+  },
+  "SpiritTemple": {
+   "gold_skulltula": 10,
+   "rupee": 18,
+   "enemy": 146,
+   "other": 21,
+   "chest": 30,
+   "spawner_counter": 19,
+   "pot": 61,
+   "breakable_other": 4,
+   "heart": 1
+  },
+  "WaterTemple": {
+   "breakable_other": 12,
+   "enemy": 105,
+   "pot": 48,
+   "spawner_counter": 10,
+   "chest": 18,
+   "fairy": 2,
+   "gold_skulltula": 10,
+   "heart": 1
+  },
+  "ZoraDomain": {
+   "shop": 24,
+   "pot": 20,
+   "fairy": 3,
+   "animal": 15,
+   "chest": 2,
+   "rupee": 6,
+   "gold_skulltula": 2,
+   "other": 3
+  },
+  "ZoraFountain": {
+   "rupee": 16,
+   "gold_skulltula": 6,
+   "heart": 2,
+   "rock": 6,
+   "chest": 2,
+   "enemy": 30,
+   "pot": 16,
+   "fairy": 6,
+   "plant_tree": 1,
+   "breakable_other": 2
+  },
+  "ZoraRiver": {
+   "rupee": 20,
+   "rock": 44,
+   "fairy": 18,
+   "plant_tree": 12,
+   "heart": 2,
+   "gold_skulltula": 8,
+   "pot": 16,
+   "enemy": 28,
+   "other": 1,
+   "chest": 2
+  }
+ },
+ "dungeonPlacementsExplained": 1816,
+ "sigTable": [
+  {
+   "resetLowBit": "24",
+   "resetHighBit": "280",
+   "residualPlacements": 499,
+   "explainedCategoryMix": {
+    "enemy": 474
+   }
+  },
+  {
+   "resetLowBit": "280",
+   "resetHighBit": "24",
+   "residualPlacements": 427,
+   "explainedCategoryMix": {
+    "enemy": 450
+   }
+  },
+  {
+   "resetLowBit": "24",
+   "resetHighBit": "88",
+   "residualPlacements": 398,
+   "explainedCategoryMix": {
+    "pot": 266,
+    "rock": 78,
+    "plant_tree": 68,
+    "breakable_other": 34,
+    "fairy": 11,
+    "other": 8
+   }
+  },
+  {
+   "resetLowBit": "88",
+   "resetHighBit": "24",
+   "residualPlacements": 383,
+   "explainedCategoryMix": {
+    "pot": 245,
+    "rock": 89,
+    "plant_tree": 76,
+    "breakable_other": 50,
+    "fairy": 11,
+    "other": 7
+   }
+  },
+  {
+   "resetLowBit": null,
+   "resetHighBit": "24",
+   "residualPlacements": 381,
+   "explainedCategoryMix": {
+    "rupee": 113,
+    "other": 101,
+    "plant_tree": 55,
+    "spawner_counter": 50,
+    "pot": 30,
+    "rock": 25
+   }
+  },
+  {
+   "resetLowBit": "24",
+   "resetHighBit": null,
+   "residualPlacements": 368,
+   "explainedCategoryMix": {
+    "other": 107,
+    "rupee": 101,
+    "plant_tree": 52,
+    "spawner_counter": 43,
+    "heart": 24,
+    "rock": 22
+   }
+  },
+  {
+   "resetLowBit": "24",
+   "resetHighBit": "24",
+   "residualPlacements": 352,
+   "explainedCategoryMix": {
+    "chest": 212,
+    "gold_skulltula": 100,
+    "rock": 68,
+    "breakable_other": 48,
+    "enemy": 2,
+    "other": 2
+   }
+  },
+  {
+   "resetLowBit": null,
+   "resetHighBit": "88",
+   "residualPlacements": 168,
+   "explainedCategoryMix": {
+    "breakable_other": 101,
+    "spawner_counter": 58,
+    "animal": 20
+   }
+  },
+  {
+   "resetLowBit": "88",
+   "resetHighBit": null,
+   "residualPlacements": 163,
+   "explainedCategoryMix": {
+    "breakable_other": 120,
+    "spawner_counter": 67,
+    "animal": 20
+   }
+  },
+  {
+   "resetLowBit": "25",
+   "resetHighBit": null,
+   "residualPlacements": 66,
+   "explainedCategoryMix": {
+    "fairy": 71,
+    "shop": 67,
+    "enemy": 65
+   }
+  },
+  {
+   "resetLowBit": null,
+   "resetHighBit": "25",
+   "residualPlacements": 60,
+   "explainedCategoryMix": {
+    "fairy": 84,
+    "enemy": 74,
+    "shop": 68
+   }
+  },
+  {
+   "resetLowBit": "280",
+   "resetHighBit": null,
+   "residualPlacements": 18,
+   "explainedCategoryMix": {
+    "enemy": 16
+   }
+  },
+  {
+   "resetLowBit": null,
+   "resetHighBit": "280",
+   "residualPlacements": 13,
+   "explainedCategoryMix": {
+    "enemy": 14
+   }
+  }
+ ],
+ "filesScanned": {
+  "rawU64Scan": 128399,
+  "excluded": "Model/, Texture*, Movie* trees (graphics/video assets)",
+  "errors": 0,
+  "method": "every non-excluded romfs entry (decompressed) searched for any of the 11,657 keys or key xor 2 as a little-endian u64 at 0- and 4-byte alignment; also the uncompressed main image"
+ },
+ "saveEvidence": {
+  "sets": "6 hundo slots + 6 live + 2 maintainer saves",
+  "setBool64PerSave": "635-706",
+  "inResidual": 0,
+  "inExplained": "all"
+ },
+ "conclusion": {
+  "mqKeysProven": 407,
+  "mqKeysInferred": 4948,
+  "confidence": "likely",
+  "sizeCaveat": "3,296 residual placements vs 1,816 explained placements in the 12 base counterpart dungeons (ratio 1.8); MQ layouts alone may not account for all, so up to ~1,500 placements could come from other not-installed content"
+ },
+ "trackerClasses": [
+  {
+   "class": "checklist-worthy",
+   "categories": [
+    "chest",
+    "gold_skulltula",
+    "heart"
+   ],
+   "explainedKeys": 670,
+   "note": "chests (212 placements, 2 keys each), gold skulltulas (100), heart pieces/containers/recovery hearts (46 keys)"
+  },
+  {
+   "class": "counters",
+   "categories": [
+    "rupee",
+    "enemy"
+   ],
+   "explainedKeys": 2317,
+   "note": "rupee pickups, enemy-defeated state; useful for percent only"
+  },
+  {
+   "class": "world-state noise",
+   "categories": [
+    "pot",
+    "plant_tree",
+    "rock",
+    "breakable_other",
+    "spawner_counter",
+    "animal",
+    "fairy",
+    "shop",
+    "other"
+   ],
+   "explainedKeys": 3315,
+   "note": "respawning or purely visual state; not collectibles"
+  }
+ ]
+}

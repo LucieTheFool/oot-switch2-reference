@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "placement-key-coverage",
+  "description": "Coverage of the 11,657 Bool64bitKey save flags by placement source, category and area (build 1.1.1). Counts only.",
+  "type": "object",
+  "required": [
+    "build",
+    "totalBool64bitKeys",
+    "explainedBefore",
+    "unexplainedBefore",
+    "sourcesSearched",
+    "mqEvidence",
+    "remainingUnattributedToScene",
+    "residualPlacements",
+    "residualResetClass",
+    "residualExpectedKeysByCategory",
+    "explainedByCategory",
+    "explainedByArea",
+    "sigTable",
+    "trackerClasses",
+    "conclusion",
+    "filesScanned",
+    "saveEvidence"
+  ],
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "totalBool64bitKeys": {
+      "type": "integer"
+    },
+    "unexplainedBefore": {
+      "type": "integer"
+    },
+    "remainingUnattributedToScene": {
+      "type": "integer"
+    },
+    "residualPlacements": {
+      "type": "integer"
+    },
+    "residualPairs": {
+      "type": "integer"
+    },
+    "residualSingles": {
+      "type": "integer"
+    },
+    "dungeonPlacementsExplained": {
+      "type": "integer"
+    },
+    "residualEnemyPlacementsBySignature": {
+      "type": "integer"
+    },
+    "explainedBefore": {
+      "type": "object",
+      "required": [
+        "total",
+        "directPlacementHash",
+        "placementHashXor2Only"
+      ]
+    },
+    "sourcesSearched": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "keysExplained",
+          "confidence",
+          "note"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "keysExplained": {
+            "type": "integer"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mqEvidence": {
+      "type": "object",
+      "required": [
+        "keysAttributedToMQScene",
+        "viaMapParamInstanceId",
+        "viaGmdReset",
+        "byScene"
+      ]
+    },
+    "residualResetClass": {
+      "type": "object"
+    },
+    "residualExpectedKeysByCategory": {
+      "type": "object"
+    },
+    "explainedByCategory": {
+      "type": "object"
+    },
+    "explainedByArea": {
+      "type": "object"
+    },
+    "sigTable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "residualPlacements",
+          "explainedCategoryMix"
+        ]
+      }
+    },
+    "trackerClasses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "class",
+          "categories",
+          "explainedKeys",
+          "note"
+        ]
+      }
+    },
+    "conclusion": {
+      "type": "object",
+      "required": [
+        "mqKeysProven",
+        "mqKeysInferred",
+        "confidence",
+        "sizeCaveat"
+      ]
+    },
+    "filesScanned": {
+      "type": "object"
+    },
+    "saveEvidence": {
+      "type": "object"
+    }
+  }
+}
