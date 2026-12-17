@@ -46,24 +46,24 @@ The [Scarecrow's Song note array and timing data](scarecrow.md) are listed with 
 | *CurrentStage* | 0x1D6189DA | String64 | current stage name, e.g. "LostWood_Child" (also in the save) | confirmed |
 | *Capacity.Arrow* | 0x418DB791 | Int | Arrow capacity | likely |
 | *Capacity.DekuStick* | 0x457616B0 | Int | Deku Stick capacity | confirmed |
-| ** | 0x59979321 | Enum |  |  |
-| ** | 0x7001F17C | Bool | heart_pieces.004 | likely |
+| PlayerStatus.LiftGrade | 0x59979321 | Enum |  |  |
+| IsTreasureBoxOpen.15856256242099990922 | 0x7001F17C | Bool | heart_pieces.004 | likely |
 | *Capacity.DekuNut* | 0x735B00F7 | Int | Deku Nut capacity | confirmed |
 | *Capacity.DekuSeed* | 0xAE8CC742 | Int | Deku Seed capacity | confirmed |
 | *LocationList* | 0xC458F1EB | String64Array | where you are inside the stage, e.g. ["HyruleField","LakeHylia"] | confirmed |
 | *SunSongCount* | 0xD457EE3A | Int64 | goes up by one each time Sun's Song is played (cannot tell day from night) | confirmed |
 | *Capacity.Wallet* | 0xE0010A50 | Int | Wallet size | confirmed |
 | *Capacity.Bomb* | 0xE753508B | Int | Bomb capacity | confirmed |
-| *Magic Bean patch planted: Zora's River (by the bean seller)* | 0x5EEA40A6 |  | magic_beans_planted, magic_beans_planted.001 | confirmed |
-| *Magic Bean patch planted: Kokiri Forest (by the shop)* | 0xB55ACADD |  | magic_beans_planted, magic_beans_planted.002 | confirmed |
-| *Magic Bean patch planted: Graveyard (northwest corner)* | 0x274B7E3D |  | magic_beans_planted, magic_beans_planted.003 | confirmed |
-| *Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)* | 0xF2CEBA92 |  | magic_beans_planted, magic_beans_planted.004 | confirmed |
-| *Magic Bean patch planted: Lost Woods (by the Skull Kid)* | 0x610EB13C |  | magic_beans_planted, magic_beans_planted.005 | likely |
-| *Magic Bean patch planted: Lost Woods (by the Deku Theater)* | 0x5EBF7C8B |  | magic_beans_planted, magic_beans_planted.006 | likely |
-| *Magic Bean patch planted: Lake Hylia (by the laboratory)* | 0xB0377637 |  | magic_beans_planted, magic_beans_planted.007 | confirmed |
-| *Magic Bean patch planted: Gerudo Valley (below the second bridge)* | 0x50A1775E |  | magic_beans_planted, magic_beans_planted.008 | confirmed |
-| *Magic Bean patch planted: Death Mountain Crater (Bolero of Fire)* | 0x562FAB76 |  | magic_beans_planted, magic_beans_planted.009 | confirmed |
-| *Magic Bean patch planted: Desert Colossus (Spirit Temple)* | 0x2A1C58CE |  | magic_beans_planted, magic_beans_planted.010 | likely |
+| IsPlantedMagicBean_SmallFarm.17092212646454540992 | 0x5EEA40A6 |  | magic_beans_planted, magic_beans_planted.001 | confirmed |
+| IsPlantedMagicBean_SmallFarm.6092667454768667954 | 0xB55ACADD |  | magic_beans_planted, magic_beans_planted.002 | confirmed |
+| IsPlantedMagicBean_SmallFarm.17500344509500247365 | 0x274B7E3D |  | magic_beans_planted, magic_beans_planted.003 | confirmed |
+| IsPlantedMagicBean_SmallFarm.18350441421271687772 | 0xF2CEBA92 |  | magic_beans_planted, magic_beans_planted.004 | confirmed |
+| IsPlantedMagicBean_SmallFarm.176409868210268833 | 0x610EB13C |  | magic_beans_planted, magic_beans_planted.005 | likely |
+| IsPlantedMagicBean_SmallFarm.5234955674857122897 | 0x5EBF7C8B |  | magic_beans_planted, magic_beans_planted.006 | likely |
+| IsPlantedMagicBean_SmallFarm.6833516270248855649 | 0xB0377637 |  | magic_beans_planted, magic_beans_planted.007 | confirmed |
+| IsPlantedMagicBean_SmallFarm.10857724324414230743 | 0x50A1775E |  | magic_beans_planted, magic_beans_planted.008 | confirmed |
+| IsPlantedMagicBean_SmallFarm.12044463103654268862 | 0x562FAB76 |  | magic_beans_planted, magic_beans_planted.009 | confirmed |
+| IsPlantedMagicBean_SmallFarm.14429198438059673734 | 0x2A1C58CE |  | magic_beans_planted, magic_beans_planted.010 | likely |
 | *Big Poe points sold (counter)* | 0x40772671 |  | big_poes, big_poes.001, big_poes.002 | confirmed |
 | *Conversations (all)* | 0x578AD591 | Int64 | every conversation, +1 per talk (People Spoken To counts only new NPCs) | likely |
 | *Current area number* | 0x73736CDE | Int | number of the area Link is in; changes on area transitions (looked like Places Visited at first) | likely |

@@ -113,7 +113,7 @@ See the [pinned save-editor comparison](save-editor-coverage.md) and its [per-fi
 
 **Value:** Actor tables, item tables, asset extractors (asm-differ, tool chains) for cross-checking N64 facts against the remake
 
-**License:** Public domain / no explicit license (check repo)
+**License:** none declared: the repository has no top-level LICENSE file and GitHub reports no licence. Treat as all rights reserved; only facts (names, offsets, tables) are taken, no code or assets
 
 ### OoT-Randomizer (Python)
 **Repository:** https://github.com/OoTRandomizer/OoT-Randomizer  

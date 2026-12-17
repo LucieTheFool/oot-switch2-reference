@@ -6,6 +6,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 
 ## 2026-12-16
 
+- Corrections: Hall of the Fallen Foes Stalfos and Lizalfos rows flagged (likely) and a Shabom row added; Giant's Knife checklist entry accepts `IsGet.Weapon_Sword_BrokenGiant` as an alternative; zeldaret/oot licence reworded (none declared); caption-file rupee key clarified (`CaptionData.CurrentRupee` is `0xA9557547`, the wallet is `PlayerStatus.CurrentRupee` `0xA77921D7`); the 54 named keys from the last naming pass now show their names in the key pages.
 - [Open questions](docs/open-questions.md): indexed unresolved mappings and proposed checks, including the three recent public-source audits.
 - Keys: corrected the [Scarecrow's Song reference](docs/keys/scarecrow.md). `IsGet.Item_Melody_ScarecrowSong` controls songbook visibility; `AskBonooru_listentothesong` marks a conversation step. The note array and timing data are likely; playback is still unverified.
 - Live-memory audit: documented Ocarina Atlas v3.0.0's RPC and process-bridge backends, GameDataMgr and SaveBuf lookups, and live player telemetry. All 100 Skulltula pairs join to the reference; 25 u32 hashes are leads outside the structured key lists.

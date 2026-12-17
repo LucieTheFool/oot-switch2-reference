@@ -54,7 +54,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Wallmaster | `DefeatedEnemyNum.Enemy_Wallmaster` | `0xC5FBBDAA` |
 | Wolfos | `DefeatedEnemyNum.Enemy_Wolfos` | `0x8E7FA890` |
 | Meg, Firstborn | `DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg` | `0x1381A973` |
-| Stalfos (Warrior) | `DefeatedEnemyNum.Enemy_Stalfos` | `0xC102B496` |
+| Stalfos (Warrior) | `DefeatedEnemyNum.Enemy_Stalfos` (likely wrong for the Hall, see corrections) | `0xC102B496` |
 | Gohma | `DefeatedEnemyNum.Enemy_DungeonBoss_Gohma` | `0xEE850AD3` |
 | Phantom Ganon | `DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon` | `0xC9175B2A` |
 | Octorok | `DefeatedEnemyNum.Enemy_Octorok` | `0xA6CE17F2` |
@@ -64,7 +64,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Beamos | `DefeatedEnemyNum.Enemy_Beamos` | `0xF7CEFBF2` |
 | Armos | `DefeatedEnemyNum.Enemy_Amos` | `0xFE25DFF2` |
 | Fire Keese | `DefeatedEnemyNum.Enemy_Keese_Fire` | `0xEE50ECB3` |
-| Lizalfos | `DefeatedEnemyNum.Enemy_Lizalfos` | `0x96751A0D` |
+| Lizalfos | `DefeatedEnemyNum.Enemy_Lizalfos` (likely wrong for the Hall, see corrections) | `0x96751A0D` |
 | Flare Dancer | `DefeatedEnemyNum.Enemy_MiddleBoss_FlareDancer` | `0x8829B312` |
 | Torch Slug | `DefeatedEnemyNum.Enemy_TorchSlug` | `0xA839C6A9` |
 | Red Bubble | `DefeatedEnemyNum.Enemy_Bubble_Red` | `0x098213C6` |
@@ -109,7 +109,7 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Big Poe | `DefeatedEnemyNum.Enemy_Poe_Big` | `0x55D0A7A2` |
 | Poe (Field) | `DefeatedEnemyNum.Enemy_Poe_Hyrule` | `0x4735EF69` |
 | Flat the Younger | `DefeatedEnemyNum.Enemy_Poe_Flat` | `0x4675978D` |
-| Stalfos (Knight) | `DefeatedEnemyNum.Enemy_Stalfos` | `0xC102B496` |
+| Stalfos (Knight) | `DefeatedEnemyNum.Enemy_Stalfos` (likely wrong for the Hall, see corrections) | `0xC102B496` |
 | Dead Hand | `DefeatedEnemyNum.Enemy_DeadHand` | `0x5E1801C3` |
 | Bongo Bongo | `DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo` | `0xB4396BB4` |
 | Peahat Larva | `DefeatedEnemyNum.Enemy_Peahat_Larva` | `0x6A7C6C29` |
@@ -121,9 +121,18 @@ One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 
 | Skulltula | `DefeatedEnemyNum.Enemy_Skulltula` | `0xDCCA4695` |
 | Gold Skulltula | `DefeatedEnemyNum.Enemy_Skulltula_Gold` | `0x080C4764` |
 | Stalchild | `DefeatedEnemyNum.Enemy_Stalchild` | `0x361B83AD` |
+| Shabom | `DefeatedEnemyNum.Enemy_Shabom` (likely) | `0xE489EB00` |
 | Iron Knuckle (Castle) | White `0x7E07F076` or Black `0x41670C47` (candidates, see [zelda-notes-medals.md](zelda-notes-medals.md)) |  |
 | Ganondorf | `DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf` | `0xE349F29F` |
 | Ganon | `DefeatedEnemyNum.Enemy_DungeonBoss_Ganon` | `0x6D834709` |
+
+### Corrections to the Hall rows (likely)
+
+Evidence for all three: the Hall scene placement and key list, static analysis only; see [zelda-notes-medals.md](zelda-notes-medals.md). Row keys above are left as first recorded.
+
+- **Stalfos (both rows):** the Hall has no statue keyed on `Enemy_Stalfos`. Its two Stalfos statues use `DefeatedEnemyNum.Enemy_Stalfos_Weak` (`0x8B5B9983`) and a Shadow Temple Stalfos flag (the Bool `DreamWorld_DefeatStalfos`, true or the Stalfos count). Which list row maps to which is not resolved.
+- **Lizalfos:** no Hall flag on `Enemy_Lizalfos`. Its Lizalfos-type statues use `Enemy_MiddleBoss_Lizalfos` (`0x8B842556`) and `Enemy_Dinolfos` (`0xFE8353AF`); the list has no Dinolfos row.
+- **Shabom:** the Hall has a Shabom statue (`DefeatedEnemyNum.Enemy_Shabom`, `0xE489EB00`) that had no row; added above.
 
 ## Memory layout (live)
 

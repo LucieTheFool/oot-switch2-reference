@@ -143,7 +143,7 @@ Header + 2 Bool records + the Bool64 record (hash `0xBE9F04BD`, offset 0), no da
 
 ## caption.sav
 
-The slot picker's summary: 27 Bool, 12 Int, 1 Float, 1 Vector3, 2 String64, 1 String64Array, 1 Binary, 1 UInt, Bool64 record. Every name below was confirmed by hashing it (`CaptionData.` prefix):
+The slot picker's summary: 27 Bool, 12 Int, 1 Float, 1 Vector3, 2 String64, 1 String64Array, 1 Binary, 1 UInt, Bool64 record. Every name below was confirmed by hashing it (`CaptionData.` prefix). Note `CaptionData.CurrentRupee` (`0xA9557547`) is the slot-preview copy; the live wallet is `PlayerStatus.CurrentRupee` (`0xA77921D7`, progress.sav):
 
 | Keys | Type |
 |---|---|

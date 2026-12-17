@@ -918,6 +918,11 @@
       "memory": {
         "stride": "0x28",
         "value": "s32 at +0x1C"
+      },
+      "correction": {
+        "status": "likely",
+        "finding": "The key is probably wrong for the Hall: both rows carry Enemy_Stalfos, but the Hall has two Stalfos statues keyed on Enemy_Stalfos_Weak (0x8B5B9983) and on the Shadow Temple Stalfos flag (Bool DreamWorld_DefeatStalfos, OR the Stalfos count).",
+        "evidence": "Hall scene placement (docs/zelda-notes-medals.md): the Hall's Stalfos statues use DefeatedEnemyNum.Enemy_Stalfos_Weak (0x8B5B9983) and the Bool DreamWorld_DefeatStalfos (Shadow Temple Stalfos), not Enemy_Stalfos. Static analysis; which of the two list rows is which is not resolved."
       }
     },
     {
@@ -1078,6 +1083,11 @@
       "memory": {
         "stride": "0x28",
         "value": "s32 at +0x1C"
+      },
+      "correction": {
+        "status": "likely",
+        "finding": "The Hall has no statue flag on Enemy_Lizalfos (0x96751A0D). Its Lizalfos-type statues use Enemy_MiddleBoss_Lizalfos (0x8B842556) and Enemy_Dinolfos (0xFE8353AF); the list has no Dinolfos row.",
+        "evidence": "Hall scene placement (docs/zelda-notes-medals.md): presence flags HaveDefeatedEnemy_Enemy_MiddleBoss_Lizalfos and HaveDefeatedEnemy_Enemy_Dinolfos; none for Enemy_Lizalfos. Static analysis."
       }
     },
     {
@@ -1798,6 +1808,11 @@
       "memory": {
         "stride": "0x28",
         "value": "s32 at +0x1C"
+      },
+      "correction": {
+        "status": "likely",
+        "finding": "The key is probably wrong for the Hall: both rows carry Enemy_Stalfos, but the Hall has two Stalfos statues keyed on Enemy_Stalfos_Weak (0x8B5B9983) and on the Shadow Temple Stalfos flag (Bool DreamWorld_DefeatStalfos, OR the Stalfos count).",
+        "evidence": "Hall scene placement (docs/zelda-notes-medals.md): the Hall's Stalfos statues use DefeatedEnemyNum.Enemy_Stalfos_Weak (0x8B5B9983) and the Bool DreamWorld_DefeatStalfos (Shadow Temple Stalfos), not Enemy_Stalfos. Static analysis; which of the two list rows is which is not resolved."
       }
     },
     {
@@ -2013,6 +2028,18 @@
       "memory": {
         "stride": "0x28",
         "value": "s32 at +0x1C"
+      }
+    },
+    {
+      "statue": "Shabom",
+      "keyName": "DefeatedEnemyNum.Enemy_Shabom",
+      "key": "0xE489EB00",
+      "unlockedWhen": "count >= 1",
+      "status": "likely",
+      "correction": {
+        "status": "likely",
+        "finding": "Row added: the Hall has a Shabom statue (presence flag HaveDefeatedEnemy_Enemy_Shabom) that the list lacked. Value not read from a save.",
+        "evidence": "Hall scene placement and key list (docs/zelda-notes-medals.md). Static analysis."
       }
     }
   ]

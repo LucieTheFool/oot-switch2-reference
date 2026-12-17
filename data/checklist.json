@@ -3855,9 +3855,16 @@
    "number": 3,
    "name": "Giant's Knife",
    "countsToward100": true,
-   "doneWhen": "IsGet.Weapon_Sword_Giant",
+   "doneWhen": "(IsGet.Weapon_Sword_Giant OR IsGet.Weapon_Sword_BrokenGiant)",
    "rule": {
-    "name": "IsGet.Weapon_Sword_Giant"
+    "any": [
+     {
+      "name": "IsGet.Weapon_Sword_Giant"
+     },
+     {
+      "name": "IsGet.Weapon_Sword_BrokenGiant"
+     }
+    ]
    },
    "keys": [
     {
@@ -3865,10 +3872,16 @@
      "name": "IsGet.Weapon_Sword_Giant",
      "type": "Bool",
      "catalogue": "item-owned"
+    },
+    {
+     "hash": "0x720DF203",
+     "name": "IsGet.Weapon_Sword_BrokenGiant",
+     "type": "Bool",
+     "catalogue": "item-owned"
     }
    ],
    "confidence": "likely",
-   "evidence": "Flag name in the game data tables names the item; true in saves that hold it.",
+   "evidence": "Flag name in the game data tables names the item; true in saves that hold it. The broken-knife flag is an either-or alternative (docs/hundo-gap-analysis.md section 3): saves that bought the knife and later broke it have the broken flag true and a knife stock of 0. Still counted; the in-game completion count has not been read with and without the knife.",
    "savesDone": "12/12"
   },
   {
