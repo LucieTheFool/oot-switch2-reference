@@ -28,7 +28,9 @@ class LeadTests(unittest.TestCase):
         for x in self.d["leads"]:
             self.assertEqual(x["confidence"], "likely")
             self.assertTrue(x["evidence"])
-            self.assertFalse(ours[int(x["hash"], 16)][1].get("name"), x)
+            have = ours[int(x["hash"], 16)][1].get("name")
+            # a lead may since have been applied: then the key carries exactly the lead's name
+            self.assertTrue(not have or have == x["candidateName"], x)
 
     def test_counts_are_consistent(self):
         s = self.d["stats"]
