@@ -24,6 +24,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Save format: decoded the option.sav event-log and position-trail ring buffers, five progress UInt64 keys, the Int64 keys, the header word, the Bool64 wildcard kind and the autosave cooldown (static analysis, likely).
 - GameBanana survey: 284 mods classified (8 high, 88 medium, 188 low value for data mining); build 1.1.1 offsets from mod notes (likely); 13 key names confirmed by hash reproduction.
 - Key-name recovery: 12,298 new key names (9,234 confirmed by hash reproduction, 3,945 likely) from derivation rules and game data strings; all 881 names already in the repo agree. The 64-bit keys are the placement ids themselves (or id xor 2), not name hashes.
+- Keys: named 54 previously unnamed keys (12 per-instance flags, 42 time-of-day keys) whose names are reproduced exactly by Murmur3 of a derivation rule; 4 further candidates stay as leads.
 
 ## 2026-12-12
 
