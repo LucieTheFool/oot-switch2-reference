@@ -1,0 +1,644 @@
+{
+  "meta": {
+    "build": "1.1.1",
+    "status": "static analysis only (decompiler reading of the maintainer's own install); nothing reproduced live",
+    "summary": "The recorder (pointer at main+0x4E6B718, adder main+0xE46590) logs 28 distinct entry kinds from 23 writer functions. The game also has a separate 27-entry statistics enum whose names line up with 13 keyed Zelda Notes medals; its counters feed a milestone reporter (main+0xCF7AF0), not the save's medal Int64s. No medal tier table exists in main: the ladders found are telemetry milestone ladders. The medal Int64 hashes still occur nowhere in main as constants.",
+    "addressNote": "Offsets are main offsets (Ghidra address minus 0x7100000000)."
+  },
+  "recorder": {
+    "pointerVariable": "0x4E6B718",
+    "adder": "0xE46590",
+    "entry": "24 bytes {u32 time since start (clamped), u32 kind, u32 name hash 1/value, u32 name hash 2/value, s32 v1, s32 v2}",
+    "kindsPreviouslyDocumented": [
+      "0x03",
+      "0x0C",
+      "0x17-0x1A",
+      "0x1C-0x1E",
+      "0x21-0x26"
+    ],
+    "correction": "Writers also emit kinds 0x01, 0x02, 0x05, 0x06, 0x07, 0x12-0x15 and 0x1F, 0x20 (not in the earlier list). The 23 'writers' include two large functions that call the adder inline (0x587E80 and 0x92DA90) and are themselves wrapped by other writers for kinds 0x19 and 0x22.",
+    "writers": [
+      {
+        "writer": "0xE462F0",
+        "kind": "0x1C",
+        "fields": "name hash 1, name hash 2, int, int",
+        "event": "Life depleted: two actor names (victim and cause/weapon) plus two ints",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x488750"
+        ],
+        "evidence": "Only caller handles LifeDepleted_%s, Weapon, Reason, Suspect and the player/ally damage reports.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0xE468E0",
+        "kind": "0x01",
+        "fields": "name hash, int, int",
+        "event": "Damage/life event for one named actor",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x488750"
+        ],
+        "evidence": "Same caller as 0x1C.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0xE45E90",
+        "kind": "0x21",
+        "fields": "name hash, name hash, int, int",
+        "event": "Enemy death/defeat record (actor name + killer/cause name)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x3A8BB0"
+        ],
+        "evidence": "Caller is the actor death handler (strings death, Enemy_Octorok, Enemy_DungeonBoss_Ganon, LifeDepleted_%s); the same function also bumps stat 1 defeat_total and stat 5 death_times.",
+        "medal": "Monster's Bane (counted separately by stat 1)"
+      },
+      {
+        "writer": "0xE469A0",
+        "kind": "0x03",
+        "fields": "name hash, name hash, int, int",
+        "event": "Enemy death/defeat record, variant of 0x21",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x3A8BB0"
+        ],
+        "evidence": "Same caller as 0x21.",
+        "medal": "Monster's Bane (counted separately by stat 1)"
+      },
+      {
+        "writer": "0x323EFE0",
+        "kind": "0x02",
+        "fields": "name hash, name hash, int, int",
+        "event": "Enemy death/defeat record, variant of 0x21",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x3A8BB0"
+        ],
+        "evidence": "Same caller as 0x21.",
+        "medal": "Monster's Bane (counted separately by stat 1)"
+      },
+      {
+        "writer": "0x323EF20",
+        "kind": "0x25",
+        "fields": "name hash, int, int",
+        "event": "Life depleted record for one actor (internal reason)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x49A3D0"
+        ],
+        "evidence": "Caller handles LifeDepleted_%s, Reason, Suspect, internal.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0x323F5D0",
+        "kind": "0x20",
+        "fields": "name hash, int",
+        "event": "Unidentified named event with one int",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x8D7AB0 (9 callers)",
+          "0x292CD60",
+          "0x2DDF540"
+        ],
+        "evidence": "Callers have no strings and no named calls.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x323F420",
+        "kind": "0x1E",
+        "fields": "song name via Item_Melody_%s, song index (<13)",
+        "event": "Ocarina song event (one of the 13 songs)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x3296E20",
+          "0x32978A0"
+        ],
+        "evidence": "Entry name is built from the string Item_Melody_%s with the song-name table; index must be below 13.",
+        "medal": "Musician (stat 15 ocarina_play_total)"
+      },
+      {
+        "writer": "0xE461E0",
+        "kind": "0x26",
+        "fields": "name hash, name hash, bool",
+        "event": "Actor event with two names and a flag (name read from the actor's definition)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x11F78C0 (22 KB actor update)"
+        ],
+        "evidence": "Name taken from actor+0x260 of the object.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0xE46AB0",
+        "kind": "0x1D",
+        "fields": "int, int",
+        "event": "Pouch content gained (item/rupee amount)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "POUCH_ADD_CONTENT",
+          "0x33A4FA0",
+          "0x33A6D70"
+        ],
+        "evidence": "Called from the pouch add function and the pouch expansion/rupee code.",
+        "medal": "Wealthy One / Lover of Luxury inputs (likely, not tied to a stat)"
+      },
+      {
+        "writer": "0x323F170",
+        "kind": "0x07",
+        "fields": "int, int",
+        "event": "Item used",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x32293A0"
+        ],
+        "evidence": "Caller is the item-use report (porter/aly_integrated_value_item) and also raises stat 2 used_item_total.",
+        "medal": "none directly (stat 2 has no medal)"
+      },
+      {
+        "writer": "0x323F0F0",
+        "kind": "0x06",
+        "fields": "int, int",
+        "event": "Magic power used (Din's Fire, Farore's Wind, Nayru's Love, arrows, Lens)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x3228A70"
+        ],
+        "evidence": "Caller reports integrated_value_magic with the spell names and raises stat 4 used_magic_power_total.",
+        "medal": "Magic User (stat 4)"
+      },
+      {
+        "writer": "0xE46400",
+        "kind": "0x19",
+        "fields": "name hash 1, name hash 2, floats (positions)",
+        "event": "Position/area sample from the player update (travel)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x587E80"
+        ],
+        "evidence": "Called from the player update with two strings and float vectors.",
+        "medal": "Distance Trekker (guess)"
+      },
+      {
+        "writer": "0xE46680",
+        "kind": "0x22",
+        "fields": "4 bytes packed into 2 ints",
+        "event": "Controller stick state sample (two 2D axes, offset by 0x80)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x587E80"
+        ],
+        "evidence": "Packed as (byte<<8 ^ 0x8000) | (signed + 0x80).",
+        "medal": "none"
+      },
+      {
+        "writer": "0xE46870",
+        "kind": "0x1A",
+        "fields": "int",
+        "event": "Unidentified state change (one int)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x11D4910"
+        ],
+        "evidence": "Caller has no strings.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x323F790",
+        "kind": "0x24",
+        "fields": "int, bool",
+        "event": "Unidentified actor/player state change (values 2, 4, 6 seen)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x27F66D0",
+          "0x27FED40",
+          "0x27FF670",
+          "0x2E7F7A0"
+        ],
+        "evidence": "One caller maps internal modes 0x12/0x14/0x15 to 2/4/6.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x323F540",
+        "kind": "0x1F",
+        "fields": "name hash, ints",
+        "event": "Pick-up event (silver rupee counter lines)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x28355C0"
+        ],
+        "evidence": "Caller uses IsPickUp and SilverRupeeCounter_Get_%02d.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0x323F2B0",
+        "kind": "0x17",
+        "fields": "name hash",
+        "event": "Named event from a JSON-style report",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x2F96DD0"
+        ],
+        "evidence": "Caller formats a JSON object with a name field.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x323F360",
+        "kind": "0x18",
+        "fields": "name hash, int",
+        "event": "Named value event from a JSON-style report",
+        "confidence": "guess",
+        "callerFunctions": [
+          "0x2F95260",
+          "0x2F99230",
+          "0x2F9A2D0"
+        ],
+        "evidence": "Callers format a JSON object with a name field.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x323F1F0",
+        "kind": "0x0C",
+        "fields": "item name hash, slot index",
+        "event": "Item assigned to a pouch slot (equip/slot change)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x33A45A0"
+        ],
+        "evidence": "Caller sets pouch slot state with the Empty name and GameData enum writes.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0x323F6C0",
+        "kind": "0x23",
+        "fields": "name hash, bool",
+        "event": "Equipment toggled (slots 0xE-0x11 and 0x32)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "0x33A7280"
+        ],
+        "evidence": "Caller returns early unless the slot is in that set.",
+        "medal": "none known"
+      },
+      {
+        "writer": "0x587E80",
+        "kind": "0x12-0x15 (inline)",
+        "fields": "previous/new value pairs",
+        "event": "Four change-detection records inside the player update (value compared with a cached copy, entry written on change)",
+        "confidence": "guess",
+        "callerFunctions": [
+          "itself"
+        ],
+        "evidence": "Four inline adders, each guarded by a not-equal compare against a cached word.",
+        "medal": "unknown"
+      },
+      {
+        "writer": "0x92DA90",
+        "kind": "0x05 (inline)",
+        "fields": "counter id, amount",
+        "event": "Counter increment; written to the log only for counter ids 5, 6 and 12 (stats 0x12 cucco flight, 0x13 z-targeting, 0x1A Navi talk)",
+        "confidence": "likely",
+        "callerFunctions": [
+          "15 callers incl. POUCH_ADD_CONTENT"
+        ],
+        "evidence": "Guarded by id>=5 and not 7..11; also forwards every id <13 to the milestone function through a table.",
+        "medal": "stats 0x12/0x13/0x1A have no medal"
+      }
+    ]
+  },
+  "statsEnum": {
+    "description": "27-entry enum of statistic names used by the milestone reporter; name table at main+0x3F0C050..0x3F0C267, offset index at main+0x3F0C280.",
+    "entries": [
+      {
+        "index": 0,
+        "name": "playtime_total",
+        "medal": "Citizen of Hyrule",
+        "confidence": "likely",
+        "saveKey": "0xE573F564 (UInt, seconds)"
+      },
+      {
+        "index": 1,
+        "name": "defeat_total",
+        "medal": "Monster's Bane",
+        "confidence": "likely",
+        "saveKey": "0xF7CB0EE2"
+      },
+      {
+        "index": 2,
+        "name": "used_item_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 3,
+        "name": "used_special_item_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 4,
+        "name": "used_magic_power_total",
+        "medal": "Magic User",
+        "confidence": "likely",
+        "saveKey": "0xF5F1954D"
+      },
+      {
+        "index": 5,
+        "name": "death_times",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 6,
+        "name": "rupee_total",
+        "medal": "Wealthy One",
+        "confidence": "likely",
+        "saveKey": "0x0B7F5726"
+      },
+      {
+        "index": 7,
+        "name": "travel_distance_total",
+        "medal": "Distance Trekker",
+        "confidence": "likely",
+        "saveKey": "0x3EEAFADD"
+      },
+      {
+        "index": 8,
+        "name": "treasure_box_count",
+        "medal": "Treasure Hunter",
+        "confidence": "likely",
+        "saveKey": "0x4766A777"
+      },
+      {
+        "index": 9,
+        "name": "gold_skulltula_count",
+        "medal": "Token Collector",
+        "confidence": "likely",
+        "saveKey": "0x04735978"
+      },
+      {
+        "index": 10,
+        "name": "npc_talked_count",
+        "medal": "Social Butterfly",
+        "confidence": "likely",
+        "saveKey": "0x64B98A4E"
+      },
+      {
+        "index": 11,
+        "name": "virtual_amiibo_used_total",
+        "medal": "amiibo Enthusiast",
+        "confidence": "likely (stat exists; its save key is not identified)",
+        "saveKey": null
+      },
+      {
+        "index": 12,
+        "name": "pandemonium_play_total",
+        "medal": "Hall Conqueror or Hero of Historic Battles (one of them)",
+        "confidence": "guess",
+        "saveKey": null
+      },
+      {
+        "index": 13,
+        "name": "fishing_total",
+        "medal": "Angler",
+        "confidence": "likely",
+        "saveKey": "0xCAA00E60"
+      },
+      {
+        "index": 14,
+        "name": "mini_game_play_total",
+        "medal": "Game Player",
+        "confidence": "likely",
+        "saveKey": "0x3F31AD53"
+      },
+      {
+        "index": 15,
+        "name": "ocarina_play_total",
+        "medal": "Musician",
+        "confidence": "likely",
+        "saveKey": "0xD457EE3A"
+      },
+      {
+        "index": 16,
+        "name": "grass_cut_count_total",
+        "medal": "Grass Slasher",
+        "confidence": "likely",
+        "saveKey": "0x2A24450A"
+      },
+      {
+        "index": 17,
+        "name": "pots_broken_total",
+        "medal": "Crusher",
+        "confidence": "likely",
+        "saveKey": "0xCB183657"
+      },
+      {
+        "index": 18,
+        "name": "cucco_flight_distance_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 19,
+        "name": "z_targeting_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 20,
+        "name": "jump_count_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 21,
+        "name": "roll_count_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 22,
+        "name": "gossip_stone_access_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 23,
+        "name": "underwater_time_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 24,
+        "name": "stones_lifted_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 25,
+        "name": "sword_swing_count_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      },
+      {
+        "index": 26,
+        "name": "navi_talk_count_total",
+        "medal": null,
+        "confidence": "",
+        "saveKey": null
+      }
+    ]
+  },
+  "recorderCounterToStat": {
+    "table": "main+0x3F0B8E0 (13 entries)",
+    "stats": [
+      6,
+      7,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26
+    ],
+    "note": "Counter ids 0..12 passed to 0x92DA90 map to these stat indices before the milestone call; callers: 0x3A8BB0 (stat 1 and 5, and 0xC), 0x32293A0 (stat 2), 0x3228A70 (stat 4), 0x28CD1C0 (stat 8), 0x7C6DF10 and 0x28B3DB0 (stat 10, NPC talk, also references _TalkFlagForZeldaNotes), 0x27DCE30 (stat 13)."
+  },
+  "milestone": {
+    "function": "0xCF7AF0",
+    "behaviour": "Reads a ladder of milestone values for the stat, builds the report names Milestone.Add.<stat> and <stat>_<value>, and queues the result when the player-report queue is enabled.",
+    "ladders": [
+      {
+        "id": "A",
+        "values": "10..100 step 10, 150, 200, 300, 400, 500, 999",
+        "stats": [
+          0
+        ],
+        "tableAddress": "0x3F0BA18"
+      },
+      {
+        "id": "B",
+        "values": "100..1000 step 100, 1500, 2000, 3000, 4000, 5000, 9999",
+        "stats": [
+          1,
+          2,
+          3
+        ],
+        "tableAddress": "0x3F0BAA0"
+      },
+      {
+        "id": "C",
+        "values": "500, 1000..9000 step 1000, 9999",
+        "stats": [
+          6
+        ],
+        "tableAddress": "0x3F0BB28"
+      },
+      {
+        "id": "D",
+        "values": "20, 40, 60, 80, 100, 150, 200..500 step 50, 999",
+        "stats": [
+          7
+        ],
+        "tableAddress": "0x3F0BBB0"
+      },
+      {
+        "id": "E",
+        "values": "10..100 step 10, 120, 140, 160, 179",
+        "stats": [
+          8
+        ],
+        "tableAddress": "0x3F0BC38"
+      },
+      {
+        "id": "F",
+        "values": "10..100 step 10",
+        "stats": [
+          9
+        ],
+        "tableAddress": "0x3F0BCC0"
+      },
+      {
+        "id": "G",
+        "values": "10..150 step 10",
+        "stats": [
+          10
+        ],
+        "tableAddress": "0x3F0BD48"
+      },
+      {
+        "id": "H",
+        "values": "100..1000 step 100, 2000..5000 step 1000, 9999",
+        "stats": [
+          16,
+          19,
+          20,
+          21,
+          25
+        ],
+        "tableAddress": "0x3F0BDD0"
+      },
+      {
+        "id": "I",
+        "values": "10, 50, 100, 200..500 step 100, 999",
+        "stats": [
+          18
+        ],
+        "tableAddress": "0x3F0BE58"
+      },
+      {
+        "id": "J",
+        "values": "10..100 step 10, 200, 300, 400, 500, 999",
+        "stats": [
+          4,
+          5,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          22,
+          23,
+          24,
+          26
+        ],
+        "tableAddress": "0x3F0BEE0"
+      }
+    ],
+    "caution": "These are telemetry ladders, not the in-app bronze/silver/gold/master tiers. Their caps still match three master values: Gold Skulltula 100, NPC talks 150; Treasure Hunter's ladder ends at 179."
+  },
+  "thresholds": {
+    "tierTableFound": false,
+    "evidence": "Searched all of main for the 15 mapped medal hashes as 4-byte data and for each tier array (stride 4, 8, 16; i32, i64, float). Only coincidental matches were found, none next to a medal key or referenced by medal code. The medal keys are not named by any string in main (hashing every module string and prefix combinations produced no hit), so tiers are an app-side table.",
+    "treasureHunterComplete": {
+      "value": null,
+      "confidence": "guess",
+      "note": "The treasure_box_count milestone ladder ends at 179; the earlier guess was 184. A 100% save holds 175 with 176 chests open, so the stat is not the plain chest total; 179 is a ladder ceiling, not proven as the Complete value."
+    },
+    "hallStatueUnlock": {
+      "determined": false,
+      "note": "No code found tying statue unlock to DefeatedEnemyNum >= 1; only that the Hall scene is called DreamWorld/pandemonium internally."
+    }
+  },
+  "unresolved": [
+    "Hero of Historic Battles, Explorer, Hall Conqueror and amiibo Enthusiast save keys: only stats 11 and 12 point at them (see statsEnum); Explorer has no stat in the enum.",
+    "Which Int64 key each stat writes (the stat names are not hashed to the keys; the writer is not found).",
+    "Kinds 0x17, 0x18, 0x1A, 0x20, 0x24, 0x26 events."
+  ]
+}

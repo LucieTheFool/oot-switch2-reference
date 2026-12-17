@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zelda-notes-recorder",
+  "description": "Static-analysis facts about the Zelda Notes play-log recorder, the statistics enum and the milestone ladders (build 1.1.1).",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "build",
+        "status",
+        "summary"
+      ]
+    },
+    "recorder": {
+      "type": "object",
+      "properties": {
+        "writers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "writer",
+              "kind",
+              "event",
+              "confidence",
+              "evidence",
+              "medal"
+            ],
+            "properties": {
+              "writer": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              },
+              "callerFunctions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "medal": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "writers"
+      ]
+    },
+    "statsEnum": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "name"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "medal": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "saveKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "entries"
+      ]
+    },
+    "recorderCounterToStat": {
+      "type": "object"
+    },
+    "milestone": {
+      "type": "object",
+      "properties": {
+        "ladders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "values",
+              "stats"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "values": {
+                "type": "string"
+              },
+              "stats": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "tableAddress": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object"
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "recorder",
+    "statsEnum",
+    "milestone",
+    "thresholds"
+  ]
+}
