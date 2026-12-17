@@ -1,0 +1,381 @@
+{
+  "meta": {
+    "gameBuild": "1.1.1 (main build id E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348)",
+    "date": "2026-12-16",
+    "method": "Save comparison across 19 of the maintainer's own save files (6 live slots, 2 further copies, 6 full-completion slots, 5 saves without the song) plus a static Ghidra pass that found no code path (see ghidraResult).",
+    "overallConfidence": "likely: record contents are observed; their role in playback is not tested in game."
+  },
+  "keys": [
+    {
+      "hash": "0x5E86FB4D",
+      "name": "IsGet.Item_Melody_ScarecrowSong",
+      "type": "Bool",
+      "role": "songbook visibility flag",
+      "unlearnedValue": "false",
+      "learnedValue": "true",
+      "confidence": "confirmed",
+      "evidence": "Set alone, the song appears in the songbook (maintainer observation, 2026-11-17); true in all 14 saves that have the song, false in all 5 that do not."
+    },
+    {
+      "hash": "0xFDF0F4B8",
+      "name": "AskBonooru_listentothesong",
+      "type": "Bool",
+      "role": "Bonooru conversation step",
+      "unlearnedValue": "false",
+      "learnedValue": "true",
+      "confidence": "confirmed",
+      "evidence": "Flipped by the Bonooru interaction; does not make the song visible."
+    },
+    {
+      "hash": "0xCC535536",
+      "name": null,
+      "label": "Scarecrow's Song notes",
+      "type": "UIntArray",
+      "length": 8,
+      "role": "the recorded note ids",
+      "unlearnedValue": "[0,0,0,0,0,0,0,0]",
+      "learnedValue": "8 non-zero note ids",
+      "confidence": "likely",
+      "evidence": "Array length is 8 in every save, zero when unlearned, filled when learned; key list default 0 with reset type 8."
+    },
+    {
+      "hash": "0x3339DF55",
+      "name": null,
+      "label": "Scarecrow's Song timing data",
+      "type": "Binary",
+      "declaredSize": 376,
+      "role": "timed button record of the song",
+      "unlearnedValue": "zero-length binary",
+      "learnedValue": "376 bytes: up to 47 records of 8 bytes, unused tail zero",
+      "confidence": "likely",
+      "evidence": "Empty (0 bytes) in all 5 unlearned saves, 376 bytes in all 14 learned saves; key list declares size 376."
+    }
+  ],
+  "noteEncoding": {
+    "arrayLength": 8,
+    "lengthCap": "8 (fixed by the key's array size; every save holds exactly 8 slots, 0 = empty). Whether fewer than 8 notes are accepted is not known.",
+    "noteIds": [
+      {
+        "button": "L",
+        "id": 4,
+        "maskBit": "0x02",
+        "confidence": "likely",
+        "evidence": "Live saves: array 4 pairs with blob tag low byte 0x03."
+      },
+      {
+        "button": "R",
+        "id": 7,
+        "maskBit": "0x04",
+        "confidence": "likely",
+        "evidence": "Live saves: array 7 pairs with blob tag low byte 0x05."
+      },
+      {
+        "button": "A",
+        "id": 11,
+        "maskBit": "0x08",
+        "confidence": "likely",
+        "evidence": "Full-completion saves: array 11 pairs with blob tag low byte 0x09."
+      },
+      {
+        "button": "Y",
+        "id": 13,
+        "maskBit": "0x10",
+        "confidence": "likely",
+        "evidence": "Full-completion saves: array 13 pairs with blob tag low byte 0x11."
+      },
+      {
+        "button": "X",
+        "id": 16,
+        "maskBit": "0x20",
+        "confidence": "guess",
+        "evidence": "id from the existing key page; the mask bit continues the pattern but no save contains X."
+      }
+    ],
+    "observedSongs": [
+      {
+        "source": "live autosave slots and 2 copies (8 saves)",
+        "notes": [
+          7,
+          4,
+          7,
+          4,
+          7,
+          4,
+          7,
+          4
+        ]
+      },
+      {
+        "source": "full-completion slots (6 saves)",
+        "notes": [
+          11,
+          13,
+          11,
+          13,
+          11,
+          13,
+          11,
+          13
+        ]
+      }
+    ]
+  },
+  "timingBlob": {
+    "size": 376,
+    "recordSize": 8,
+    "maxRecords": 47,
+    "record": [
+      {
+        "offset": 0,
+        "size": 4,
+        "type": "u32 LE",
+        "field": "tag",
+        "meaning": "Low byte: bit0 always 1, bits 1-4 = held-button mask (see noteIds). Byte 3: 2 = button(s) held, 1 = rest (mask empty). Bytes 1-2: constant 0x80 0x80.",
+        "confidence": "likely"
+      },
+      {
+        "offset": 4,
+        "size": 4,
+        "type": "u32 LE",
+        "field": "duration",
+        "meaning": "Length of that segment; unit unknown (frames are the likely unit).",
+        "confidence": "guess"
+      }
+    ],
+    "terminator": "first all-zero record; the rest of the 376 bytes is zero",
+    "confidence": "likely",
+    "anomalies": "One full-completion record has byte 3 = 0 (tag 0x00808011) instead of 2; its meaning is unknown. Record counts differ from 8 in the full-completion saves (12), so the blob is not strictly note, rest, note.",
+    "liveSongRecords": [
+      {
+        "tag": "0x02808005",
+        "value": 30
+      },
+      {
+        "tag": "0x01808001",
+        "value": 6
+      },
+      {
+        "tag": "0x02808003",
+        "value": 22
+      },
+      {
+        "tag": "0x01808001",
+        "value": 10
+      },
+      {
+        "tag": "0x02808005",
+        "value": 32
+      },
+      {
+        "tag": "0x01808001",
+        "value": 2
+      },
+      {
+        "tag": "0x02808003",
+        "value": 20
+      },
+      {
+        "tag": "0x01808001",
+        "value": 140
+      },
+      {
+        "tag": "0x02808005",
+        "value": 26
+      },
+      {
+        "tag": "0x01808001",
+        "value": 4
+      },
+      {
+        "tag": "0x02808003",
+        "value": 20
+      },
+      {
+        "tag": "0x01808001",
+        "value": 22
+      },
+      {
+        "tag": "0x02808005",
+        "value": 24
+      },
+      {
+        "tag": "0x01808001",
+        "value": 2
+      },
+      {
+        "tag": "0x02808003",
+        "value": 16
+      }
+    ],
+    "fullCompletionSongRecords": [
+      {
+        "tag": "0x02808009",
+        "value": 8
+      },
+      {
+        "tag": "0x01808001",
+        "value": 2
+      },
+      {
+        "tag": "0x02808011",
+        "value": 8
+      },
+      {
+        "tag": "0x02808009",
+        "value": 10
+      },
+      {
+        "tag": "0x02808011",
+        "value": 6
+      },
+      {
+        "tag": "0x01808001",
+        "value": 2
+      },
+      {
+        "tag": "0x02808009",
+        "value": 6
+      },
+      {
+        "tag": "0x02808019",
+        "value": 2
+      },
+      {
+        "tag": "0x00808011",
+        "value": 4
+      },
+      {
+        "tag": "0x01808001",
+        "value": 4
+      },
+      {
+        "tag": "0x02808009",
+        "value": 4
+      },
+      {
+        "tag": "0x02808019",
+        "value": 4
+      }
+    ],
+    "note": "Live songs are strictly 8 notes with 7 rests between them (15 records). The full-completion song is 12 records and includes a two-button record (tag low byte 0x19), so it is a held-button timeline rather than a list of 8 notes."
+  },
+  "validation": {
+    "knownFromCode": "Not determined. The Ghidra pass found no code that loads these three keys by their 32-bit hash; the key names are not in the module's strings, so xrefs cannot be reached from the hash.",
+    "knownFromSaves": [
+      "Every save with the song has all four values set together (flag, ask flag, 8 notes, 376-byte binary); every save without it has none.",
+      "All 14 learned saves hold either of two distinct songs, so any 8-slot note array plus matching blob has been seen to load only for those two.",
+      "Stored note ids are consistent with the blob's button masks."
+    ],
+    "unknown": [
+      "Whether the game checks length, required notes or a minimum of distinct buttons.",
+      "Whether the game reads the note array, the blob or both when the player plays the song.",
+      "Why the one child playback attempt with flag and notes but no timing record froze."
+    ]
+  },
+  "ghidraResult": {
+    "build": "1.1.1",
+    "negativeFindings": [
+      "No movz/movk or literal-pool use of 0xCC535536, 0x3339DF55 or 0xFDF0F4B8 in code; 0x5E86FB4D appears once in read-only data (a table entry).",
+      "No Struct.Member name match for the two unnamed keys among ~6.6 million candidates (module strings, key-name tokens, known struct and member names).",
+      "Event-flow names 'OneShotSetPierrePerformanceGameData', 'QueryCheckForRecordingPierre', 'OneShotPlayScarecrowSongForEnding' and the Bonooru/AskBonooru names have no direct code references, so the flow could not be followed from code."
+    ],
+    "usefulLeads": [
+      "Code strings: OcarinaCreationMgr, OcarinaMgr, OcarinaKeyAssign, OneShotSetPierrePerformanceGameData, QueryCheckForRecordingPierre, game::npc::PierreCallOcarinaParam, ScarecrowType, SeqOneShotSetGameDataAppearScarecrowFalseAll.",
+      "A map-data serialiser writes a 2-byte 'scarecrow' field and a 2-byte 'ocarina_score' field; these are map records and not the song data (likely)."
+    ]
+  },
+  "relatedProgressKeys": [
+    {
+      "hash": "0x9472302B",
+      "name": "Step_SubEvent_GetScarecrow",
+      "type": "Enum",
+      "unlearned": "0x17BFAA46 (398436934)",
+      "learned": "0x4C0A63F4 (1275749364)"
+    },
+    {
+      "hash": "0x89C33361",
+      "name": "ChallengeMenu_State.SubEvent_GetScarecrow",
+      "type": "Enum",
+      "note": "hundo saves equal the no-song saves here and differ only from the live saves; not tied to learning the song"
+    },
+    {
+      "hash": "0x23E7E426",
+      "name": "HavePlayedGetEvent.Item_Melody_ScarecrowSong",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0xE184AE19",
+      "name": "HaveTalked.Npc_Bonooru",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0x4E2C4DF8",
+      "name": "Bonooru_ThatsIt",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0xD84AB9A9",
+      "name": "Bonooru_Talked_Adult",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0xE3507CB7",
+      "name": "Bonooru_Talked_Child",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0xEDAF48AC",
+      "name": "HavePlayedEvent.Npc_Bonooru_BlewOcarinaByPlayer",
+      "type": "Bool",
+      "learned": "true"
+    },
+    {
+      "hash": "0x8C1DA521",
+      "name": "Askpierre_listentothesong",
+      "type": "Bool",
+      "note": "true only in full-completion saves; a Pierre-named twin of the Bonooru flag"
+    }
+  ],
+  "recipe": {
+    "confidence": "likely",
+    "tested": false,
+    "steps": [
+      {
+        "key": "0x5E86FB4D",
+        "set": "true",
+        "why": "songbook visibility (confirmed)"
+      },
+      {
+        "key": "0xFDF0F4B8",
+        "set": "true",
+        "why": "Bonooru step; seen set in every learned save"
+      },
+      {
+        "key": "0xCC535536",
+        "set": "[7,4,7,4,7,4,7,4]",
+        "why": "8 note ids, taken from a real recording"
+      },
+      {
+        "key": "0x3339DF55",
+        "set": "376 bytes: the 15 liveSongRecords as 8-byte records (little-endian tag then duration), then zero padding to 376",
+        "why": "matching timing record; the container must be rewritten because the empty binary grows from 0 to 376 bytes"
+      }
+    ],
+    "optional": [
+      "0x9472302B = 0x4C0A63F4 and 0x23E7E426 = true, to match a normal learned save"
+    ],
+    "customSong": "For a different song, build the note array from the id table and one blob record per held-button segment; keep the array and blob in agreement. Untested.",
+    "risk": "If the game needs the blob, writing only the flags and notes leaves playback undefined (a child playback attempt froze in that state; cause unproven). Test on a copy of a save."
+  },
+  "openQuestions": [
+    "Is a shorter song (fewer than 8 notes) accepted?",
+    "What is the duration unit and does playback use it?",
+    "What is the record with kind byte 0?",
+    "Where is the song read: the Bonooru flow, the ocarina input code or the field scarecrow actors?"
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scarecrow-song",
+  "description": "Scarecrow's Song save records: keys, note array, timing blob layout, recipe.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "gameBuild",
+        "date",
+        "method",
+        "overallConfidence"
+      ],
+      "properties": {
+        "gameBuild": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "overallConfidence": {
+          "type": "string"
+        }
+      }
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hash",
+          "type",
+          "role",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer"
+          },
+          "declaredSize": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string"
+          },
+          "unlearnedValue": {
+            "type": "string"
+          },
+          "learnedValue": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "guess"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "noteEncoding": {
+      "type": "object",
+      "required": [
+        "arrayLength",
+        "lengthCap",
+        "noteIds",
+        "observedSongs"
+      ],
+      "properties": {
+        "arrayLength": {
+          "type": "integer"
+        },
+        "lengthCap": {
+          "type": "string"
+        },
+        "noteIds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "button",
+              "id",
+              "maskBit",
+              "confidence",
+              "evidence"
+            ],
+            "properties": {
+              "button": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "maskBit": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "observedSongs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "notes"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "timingBlob": {
+      "type": "object",
+      "required": [
+        "size",
+        "recordSize",
+        "maxRecords",
+        "record",
+        "terminator",
+        "confidence",
+        "liveSongRecords",
+        "fullCompletionSongRecords"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer"
+        },
+        "recordSize": {
+          "type": "integer"
+        },
+        "maxRecords": {
+          "type": "integer"
+        },
+        "record": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "size",
+              "type",
+              "field",
+              "meaning",
+              "confidence"
+            ],
+            "properties": {
+              "offset": {
+                "type": "integer"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "guess"
+                ]
+              }
+            }
+          }
+        },
+        "terminator": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "anomalies": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "liveSongRecords": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tag",
+              "value"
+            ],
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "fullCompletionSongRecords": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tag",
+              "value"
+            ],
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "knownFromCode",
+        "knownFromSaves",
+        "unknown"
+      ],
+      "properties": {
+        "knownFromCode": {
+          "type": "string"
+        },
+        "knownFromSaves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ghidraResult": {
+      "type": "object",
+      "required": [
+        "build",
+        "negativeFindings",
+        "usefulLeads"
+      ],
+      "properties": {
+        "build": {
+          "type": "string"
+        },
+        "negativeFindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usefulLeads": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relatedProgressKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hash",
+          "name",
+          "type"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "learned": {
+            "type": "string"
+          },
+          "unlearned": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "required": [
+        "confidence",
+        "tested",
+        "steps",
+        "risk"
+      ],
+      "properties": {
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "likely",
+            "guess"
+          ]
+        },
+        "tested": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "set",
+              "why"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "set": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "customSong": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "keys",
+    "noteEncoding",
+    "timingBlob",
+    "validation",
+    "ghidraResult",
+    "relatedProgressKeys",
+    "recipe",
+    "openQuestions"
+  ]
+}
