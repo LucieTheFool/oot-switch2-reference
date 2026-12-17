@@ -37,6 +37,8 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Key-name recovery pass 3: 92 new names (65 confirmed by reproduction, 27 likely); 1,477 keys still unnamed.
 - Added the in-game confirmation runbook, a checklist, a results template and tools/live_probe.py (read-only probe, synthetic-memory tests). Nothing in it was run in game yet.
 - Note: Master Quest data (1,412 key names, 12 `_MQ` scenes in the add-on content) exists in the 1.1.1 files but the mode is not playable in this build; a Master Quest add-on is reported as planned. Tracked as future work only.
+- Scarecrow's Song reference: note-array ids, timing-blob layout, learned-save key diffs and an untested edit recipe; the game's validation was not found.
+- Equipment and D-pad reference: equip storage and name format, per-slot recipes, worn-state bools; no per-direction D-pad key exists (likely).
 
 ## 2026-12-12
 
