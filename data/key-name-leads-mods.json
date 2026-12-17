@@ -1,0 +1,315 @@
+{
+  "gameVersion": "1.1.1",
+  "snapshot": "2026-12-16",
+  "method": "Murmur3 x86_32, seed 0, unsigned, over the UTF-8 name, case-sensitive; type checked against our private GameDataList table.",
+  "leads": [
+    {
+      "hash": "0x0187AAA2",
+      "candidateName": "PlayerStatus.IsActiveGlassTruth",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0x0B570AB2",
+      "candidateName": "Sequence_ReservedNextStartPosName",
+      "type": "String64",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (String64) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0x1662143E",
+      "candidateName": "Sequence_ReservedNextCancelSleepRot",
+      "type": "Vector3",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Vector3) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0x2FD0BC6C",
+      "candidateName": "IsGameOverTrig",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0x52046B85",
+      "candidateName": "Sequence_ReservedNextPosition",
+      "type": "Vector3",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Vector3) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0x706D2E88",
+      "candidateName": "ShadowTemple_RoomB3FB4FJ_Departure",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xA14867AC",
+      "candidateName": "Sequence_IsAlternative_KakarikoAdult",
+      "type": "BoolExp",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (BoolExp) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xA242CCC2",
+      "candidateName": "Sequence_ReservedBootEventName",
+      "type": "String64",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (String64) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xC7EFCD7A",
+      "candidateName": "Goto_HyruleCastle_IsAfter_Step03_02_Exp",
+      "type": "BoolExp",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (BoolExp) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xEE27BF71",
+      "candidateName": "Sequence_ReservedNextBanc",
+      "type": "String64",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (String64) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xEF2B60C2",
+      "candidateName": "Sequence_IsLoadingBanc",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743877,
+        743269
+      ]
+    },
+    {
+      "hash": "0xF5DEEF0A",
+      "candidateName": "System_IsSaveLoading",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743269
+      ]
+    },
+    {
+      "hash": "0xF96989B6",
+      "candidateName": "Sequence_IsEventBancChangePause",
+      "type": "Bool",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name appears in the mod notes or scripts; Murmur3 x86_32 seed 0 of the name equals the hash and the GameDataList type (Bool) agrees.",
+      "modIds": [
+        743269
+      ]
+    }
+  ],
+  "memberHashes": [
+    {
+      "hash": "0x39E8A20D",
+      "name": "MPMax",
+      "kind": "struct-member (bare member name)",
+      "gameDataListType": null,
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Murmur3 of the bare member name. Not a GameDataList key: the full key is PlayerStatus.MPMax (0x12D63A97). The mod notes call it \"wallet max\" but its own header names it the magic meter max.",
+      "modIds": [
+        743877
+      ]
+    },
+    {
+      "hash": "0xCBCA2F4D",
+      "name": "MP",
+      "kind": "struct-member (bare member name)",
+      "gameDataListType": null,
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Murmur3 of the bare member name. Not a GameDataList key: the full key is PlayerStatus.MP (0x76B18200). The mod header names it the current magic value; the prose calls it rupees.",
+      "modIds": [
+        743877
+      ]
+    },
+    {
+      "hash": "0xC995BBB8",
+      "name": "CurrentRupee",
+      "kind": "struct-member (bare member name)",
+      "gameDataListType": null,
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Murmur3 of the bare member name. Not a GameDataList key: the full key is PlayerStatus.CurrentRupee (0xA77921D7). The mod header calls it \"wallet current value\", which matches.",
+      "modIds": [
+        743877
+      ]
+    },
+    {
+      "hash": "0xE0010A50",
+      "name": "PouchContentMaxNum.Rupee",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (200/500/1000 = wallet tiers). In a maxed save of ours the value is 1000.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x418DB791",
+      "name": "PouchContentMaxNum.Arrow",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (30/40/50). In a maxed save of ours the value is 50.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0xE753508B",
+      "name": "PouchContentMaxNum.Bomb",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (20/30/40). In a maxed save of ours the value is 40.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0xAE8CC742",
+      "name": "PouchContentMaxNum.DekuSeed",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (30/40/50). In a maxed save of ours the value is 50.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x735B00F7",
+      "name": "PouchContentMaxNum.DekuNut",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (20/30/40). In a maxed save of ours the value is 40.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x457616B0",
+      "name": "PouchContentMaxNum.DekuStick",
+      "kind": "full GameDataList key (Int)",
+      "gameDataListType": "Int",
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Name reproduces the hash (Murmur3 x86_32 seed 0); GameDataList type Int agrees; the mod config uses it as a capacity written by tier (10/20/30). In a maxed save of ours the value is 30.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0xBE69DE49",
+      "name": "Empty",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "confirmed-by-reproduction",
+      "evidence": "Bare enum value name; hash used as an enum value in the mod config (bottle contents). Short word, so a coincidental match is possible; Empty also equals the default of the item enum keys.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0xEABA6067",
+      "name": "RedPotion",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "likely",
+      "evidence": "Bare enum value name; hash used as an enum value for bottle contents in the mod config. Short word, so a coincidental match is possible.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x049D37C1",
+      "name": "GreenPotion",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "likely",
+      "evidence": "Bare enum value name; hash used as an enum value for bottle contents in the mod config. Short word, so a coincidental match is possible.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x73356827",
+      "name": "MaxMilk",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "likely",
+      "evidence": "Bare enum value name; hash used as an enum value for bottle contents in the mod config. Short word, so a coincidental match is possible.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x74D62ECB",
+      "name": "Bug",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "likely",
+      "evidence": "Bare enum value name; hash used as an enum value for bottle contents in the mod config. Short word, so a coincidental match is possible.",
+      "modIds": [
+        747391
+      ]
+    },
+    {
+      "hash": "0x1E834EF8",
+      "name": "Fish",
+      "kind": "enum value name",
+      "gameDataListType": null,
+      "confidence": "likely",
+      "evidence": "Bare enum value name; hash used as an enum value for bottle contents in the mod config. Short word, so a coincidental match is possible.",
+      "modIds": [
+        747391
+      ]
+    }
+  ],
+  "scan": {
+    "textFilesScanned": 1426,
+    "distinct0xHashLikeValues": 463,
+    "inGameDataList": 221,
+    "inGameDataListNamedBefore": 215,
+    "inGameDataListUnnamedNowNamed": 6,
+    "notInGameDataList": 242,
+    "notInGameDataListNamedHere": 9,
+    "note": "The 232 other values not in the table are mostly code offsets and addresses; they were not individually classified."
+  }
+}

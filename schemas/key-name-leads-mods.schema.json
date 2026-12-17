@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "key-name-leads-mods",
+  "description": "Key names and member hashes taken from GameBanana mod notes and configs, each reproduced by Murmur3 x86_32 seed 0.",
+  "type": "object",
+  "required": ["gameVersion", "snapshot", "method", "leads", "memberHashes", "scan"],
+  "properties": {
+    "gameVersion": {"type": "string"},
+    "snapshot": {"type": "string"},
+    "method": {"type": "string"},
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "candidateName", "type", "confidence", "evidence", "modIds"],
+        "properties": {
+          "hash": {"type": "string"},
+          "candidateName": {"type": "string"},
+          "type": {"type": "string"},
+          "confidence": {"enum": ["confirmed-by-reproduction", "likely", "guess"]},
+          "evidence": {"type": "string"},
+          "modIds": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "memberHashes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "name", "kind", "confidence", "evidence", "modIds"],
+        "properties": {
+          "hash": {"type": "string"},
+          "name": {"type": "string"},
+          "kind": {"type": "string"},
+          "gameDataListType": {"type": ["string", "null"]},
+          "confidence": {"enum": ["confirmed-by-reproduction", "likely", "guess"]},
+          "evidence": {"type": "string"},
+          "modIds": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "scan": {"type": "object"}
+  }
+}
