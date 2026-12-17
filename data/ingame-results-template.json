@@ -538,13 +538,13 @@
   },
   {
    "id": "S7a",
-   "title": "Trainer grant test: hearts by keys (pending the trainer grant module)",
+   "title": "Tool grant test: hearts by keys (pending the grant module)",
    "ports": [
     "primary"
    ],
    "pending": true,
    "do": [
-    "Run only when the trainer's grant module exists.",
+    "Run only when the tool's grant module exists.",
     "Read Life/MaxLife with --engine-hearts, grant one heart container by keys (MaxLife +4, Life = MaxLife), read again, then take damage."
    ],
    "watch": [
@@ -585,13 +585,13 @@
   },
   {
    "id": "S7b",
-   "title": "Trainer grant test: rupees (pending the trainer grant module)",
+   "title": "Tool grant test: rupees (pending the grant module)",
    "ports": [
     "primary"
    ],
    "pending": true,
    "do": [
-    "Run only when the trainer's grant module exists.",
+    "Run only when the tool's grant module exists.",
     "Note wallet size; grant a rupee amount that stays under capacity by keys (write both copies of PlayerStatus.CurrentRupee); read back; pick up one rupee."
    ],
    "watch": [

@@ -34,7 +34,7 @@ from key_name_recovery import load_byml  # noqa: E402
 
 M = lambda s: mmh3.hash(s, 0, signed=False)
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEF_LOCAL = os.environ.get('OOT_LOCAL', 'C:/Users/Lucie/re-tools/local')
+DEF_LOCAL = os.environ.get('OOT_LOCAL', 'local')
 RACES = ['Hylia', 'Goron', 'Zora', 'Kokiri', 'Gerudo']
 METHODS = {'boolexp-step-compare', 'boolexp-dream-plate', 'hpe-test-npc', 'hpe-numeric-neighbour'}
 VARIANTS = ['_D_N', '_D_T', '_D_S', '_D_E', '_D_GN', '_D_GT']

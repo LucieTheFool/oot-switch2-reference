@@ -20,7 +20,7 @@ A member name is accepted only if the member hash AND the full key hash AND the 
 import argparse, collections, csv, json, multiprocessing as mp, os, re, struct, sys, time
 import mmh3
 
-DEF_LOCAL = os.environ.get('OOT_LOCAL', 'C:/Users/Lucie/re-tools/local')
+DEF_LOCAL = os.environ.get('OOT_LOCAL', 'local')
 M = lambda s: mmh3.hash(s, 0, signed=False)
 M64 = (1 << 64) - 1
 
@@ -119,7 +119,7 @@ def main():
     ap.add_argument('--ids', default=DEF_LOCAL + '/placement-ids.txt')
     ap.add_argument('--paths', default=DEF_LOCAL + '/work/rom_list.tsv')
     ap.add_argument('--extra-names', nargs='*', default=[
-        'C:/Users/Lucie/AppData/Local/hermes/cache/scratch/oot-research/ootrr/data/flag_names.tsv',
+        DEF_LOCAL + '/ootrr-flag_names.tsv',
         DEF_LOCAL + '/key-names-from-module.tsv'],
         help='third-party / own name lists (tab-separated, any column) used as extra candidates')
     ap.add_argument('--repo-keys', default=os.path.join(os.path.dirname(__file__), '..', 'data', 'keys'))
