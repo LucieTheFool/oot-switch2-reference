@@ -103,6 +103,15 @@ class Verbs(unittest.TestCase):
         self.assertEqual(got, {1: 'Walk', 51: None})
 
 
+class Deaths(unittest.TestCase):
+    def test_only_differences_and_missing_causes_are_kept(self):
+        cell = lambda **f: {'$type': 'x', 'RowKey': 'r', 'ColumnKey': 'Data', **f}
+        base = b.death_table({'CellList': {'Drowned___Data': cell(IsDropItem=True), 'Frozen___Data': cell(IsDropItem=True), 'AI___Data': cell(IsIgnoreThisDeathReason=True)}}, NAME)
+        other = b.death_table({'CellList': {'Drowned___Data': cell(DeathProcedure=H('Run')), 'Frozen___Data': cell(IsDropItem=True)}}, NAME)
+        self.assertEqual(b.differences(other, base), {'Drowned': {'deathProcedure': 'Run', 'isDropItem': None}, 'AI': None})
+        self.assertEqual(b.differences(base, base), {})
+
+
 class Graphs(unittest.TestCase):
     def test_reach_follows_calls_and_lists_what_no_pack_has(self):
         lib = {'a': ('own', {'modules': [{'file': 'b.ainb'}, {'file': 'gone.ainb'}]}), 'b': ('shared', {'modules': [{'file': 'a.ainb'}]})}
