@@ -7,12 +7,13 @@
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["description", "generatedBy", "totalInputRows", "includedRows", "excludedRows", "exclusions"],
+      "required": ["description", "generatedBy", "totalInputRows", "includedRows", "sharedOriginGroups", "excludedRows", "exclusions"],
       "properties": {
         "description": {"type": "string"},
         "generatedBy": {"type": "string"},
         "totalInputRows": {"type": "integer"},
         "includedRows": {"type": "integer"},
+        "sharedOriginGroups": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 2}, "description": "Citation groups that share one origin (mirrors / duplicated content); each group lists its member citations."},
         "excludedRows": {"type": "integer"},
         "exclusions": {
           "type": "object",
@@ -46,7 +47,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["citation", "project", "commit", "commitDate", "path", "permalink", "evidenceType", "build", "scope", "useRestriction", "notes"],
+        "required": ["citation", "project", "commit", "commitDate", "path", "permalink", "evidenceType", "build", "scope", "useRestriction", "notes", "sharedOrigin"],
         "properties": {
           "citation": {"type": "integer"},
           "project": {"type": "string"},
@@ -58,7 +59,8 @@
           "build": {"type": ["string", "null"]},
           "scope": {"type": ["string", "null"]},
           "useRestriction": {"type": ["string", "null"]},
-          "notes": {"type": ["string", "null"]}
+          "notes": {"type": ["string", "null"]},
+          "sharedOrigin": {"type": ["integer", "null"], "description": "Citation of the origin row when this row mirrors or duplicates another row's content; mirrors are not independent confirmation. Null for independent rows."}
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Factual index of the external sources cited by this reference's community source review, limited to the Switch 2 remake (vanilla, no Master Quest). This repository's own rows and N64-era sources are excluded and counted under meta.exclusions. Per-row build, scope, useRestriction and notes are null unless the source review states the fact (unknown is link-only); licence and use restrictions live in the referenced project entry.",
+    "description": "Factual index of the external sources cited by this reference's community source review, limited to the Switch 2 remake (vanilla, no Master Quest). This repository's own rows and N64-era sources are excluded and counted under meta.exclusions. Per-row build, scope, useRestriction and notes are null unless the source review states the fact (unknown is link-only); licence and use restrictions live in the referenced project entry. sharedOrigin names the origin citation when a row mirrors or duplicates another row's content, so mirrors are never counted as independent confirmation and keep the upstream's credit.",
     "excludedRows": 19,
     "exclusions": {
       "nonRemakeReasons": {
@@ -22,6 +22,16 @@
     },
     "generatedBy": "tools/build_source_registry.py",
     "includedRows": 74,
+    "sharedOriginGroups": [
+      [
+        75,
+        154
+      ],
+      [
+        113,
+        181
+      ]
+    ],
     "totalInputRows": 93
   },
   "projects": {
@@ -137,6 +147,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/LICENSE",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -150,6 +161,7 @@
       "permalink": "https://github.com/ItsNotRexed/Hookshot/blob/38b90dfe70abcd9e9a9c09d17b70808c16f0153d/LICENSE",
       "project": "ItsNotRexed/Hookshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -163,6 +175,7 @@
       "permalink": "https://github.com/antonioalvromero/Ocarina-Atlas/blob/4ae9f3c985741be118a130aef1be7a85804070cd/LICENSE",
       "project": "antonioalvromero/Ocarina-Atlas",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -176,6 +189,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/LICENSE",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -189,6 +203,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/README.md",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -202,6 +217,7 @@
       "permalink": "https://github.com/pixl27/ProjectReLink/blob/54c76d55c8182a9eaca0db82a12c438842236038/LICENSE",
       "project": "pixl27/ProjectReLink",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -215,6 +231,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/README.md",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -228,6 +245,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/actor_stats.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -241,6 +259,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/data_info.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -254,6 +273,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/drops.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -267,6 +287,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/event_index.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -280,6 +301,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/logic_rules.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -293,6 +315,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/oot_flags_db.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -306,6 +329,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/scene_index.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -319,6 +343,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/spawns.json",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -332,6 +357,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/global/event_priority.csv",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -345,6 +371,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_fight_cards.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -358,6 +385,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_fight_names.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -371,6 +399,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_kinds.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -384,6 +413,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_mode_weights.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -397,6 +427,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_placements.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -410,6 +441,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/enemy_sizes.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -423,6 +455,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flag_names.tsv",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -436,6 +469,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/items.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -449,6 +483,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/locations.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -462,6 +497,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/shops.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -475,6 +511,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/src/clawshot/data/item_actors.toml",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -488,6 +525,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/src/clawshot/data/locations.toml",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -501,6 +539,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/src/clawshot/data/shops.toml",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -514,6 +553,7 @@
       "permalink": "https://github.com/pixl27/ProjectReLink/blob/54c76d55c8182a9eaca0db82a12c438842236038/gpu/vk/oot_cheat_items.h",
       "project": "pixl27/ProjectReLink",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -527,6 +567,7 @@
       "permalink": "https://github.com/pixl27/ProjectReLink/blob/54c76d55c8182a9eaca0db82a12c438842236038/gpu/vk/oot_tp_places_data.h",
       "project": "pixl27/ProjectReLink",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -540,6 +581,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/asb.md",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -553,6 +595,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/camera.md",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -566,6 +609,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/enemy-spawning.md",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -579,6 +623,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/ragdoll-and-animation.md",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -592,6 +637,7 @@
       "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/structures.md",
       "project": "Kabosune/oot-remake-modding",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -605,6 +651,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/data/damage-tables.mdx",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -618,6 +665,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mechanics/boss-ai.mdx",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -631,6 +679,7 @@
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mechanics/links-speed.mdx",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -639,11 +688,12 @@
       "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
       "commitDate": "2026-12-21",
       "evidenceType": "documentation",
-      "notes": null,
+      "notes": "docs/info/mirrors/FINDINGS.mdx mirrors the original sloperina findings page -- the mirror is not independent confirmation",
       "path": "docs/info/mirrors/FINDINGS.mdx",
       "permalink": "https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mirrors/FINDINGS.mdx",
       "project": "tustin2121/OoT26-docs",
       "scope": null,
+      "sharedOrigin": 181,
       "useRestriction": null
     },
     {
@@ -657,6 +707,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/logic/World/Fire%20Temple.json",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -670,6 +721,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/docs/logic.md",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -683,6 +735,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/tests/test_tracker_restock.py",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -696,6 +749,7 @@
       "permalink": "https://github.com/pedro-ggomes/oot-remake-easy-fishing/blob/4b06708de1dc4f652f08588649d18edaa3c783f6/make_mod.py",
       "project": "pedro-ggomes/oot-remake-easy-fishing",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -709,6 +763,7 @@
       "permalink": "https://git.magicbean.dev/MagicBeanDev/Longshot/src/commit/a2dc5385901812d183c4b7f0f9d48b295f17a510/LICENSE",
       "project": "MagicBeanDev/Longshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -722,6 +777,7 @@
       "permalink": "https://git.magicbean.dev/MagicBeanDev/Longshot/src/commit/a2dc5385901812d183c4b7f0f9d48b295f17a510/host/oot_state_tap.c",
       "project": "MagicBeanDev/Longshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -735,6 +791,7 @@
       "permalink": "https://git.magicbean.dev/MagicBeanDev/Longshot/src/commit/a2dc5385901812d183c4b7f0f9d48b295f17a510/gpu/vk/oot_cheat_items.h",
       "project": "MagicBeanDev/Longshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -748,6 +805,7 @@
       "permalink": "https://git.magicbean.dev/MagicBeanDev/Longshot/src/commit/a2dc5385901812d183c4b7f0f9d48b295f17a510/host/oot_sprint.c",
       "project": "MagicBeanDev/Longshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -761,6 +819,7 @@
       "permalink": "https://git.magicbean.dev/MagicBeanDev/Longshot/src/commit/a2dc5385901812d183c4b7f0f9d48b295f17a510/docs/dev/reference/control-bridge.md",
       "project": "MagicBeanDev/Longshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -774,6 +833,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/README.md",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -782,11 +842,12 @@
       "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
       "commitDate": "2026-12-05",
       "evidenceType": "data-extract",
-      "notes": null,
+      "notes": "oot_flags_db.json: the save editor's copy and the docs extract parse identically -- one shared flag database, not two independent confirmations",
       "path": "oot_flags_db.json",
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/oot_flags_db.json",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": 75,
       "useRestriction": null
     },
     {
@@ -800,6 +861,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_actor_stats.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -813,6 +875,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_all.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -826,6 +889,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_damage_ext.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -839,6 +903,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_drops.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -852,6 +917,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_scene_index.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -865,6 +931,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/LICENSE",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -878,6 +945,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/airwalls.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -891,6 +959,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/exits.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -904,6 +973,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/gamedata_fields.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -917,6 +987,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/interactions.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -930,6 +1001,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/places.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -943,6 +1015,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/rails.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -956,6 +1029,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/warps.json",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -969,6 +1043,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/docs/COLLISION.md",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -982,6 +1057,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/docs/FINDINGS.md",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -995,6 +1071,7 @@
       "permalink": "https://github.com/hiKareeem/Clawshot/blob/ae01d560dead9568befd1420af9fcf229ecf2361/NOTICE",
       "project": "hiKareeem/Clawshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1008,6 +1085,7 @@
       "permalink": "https://github.com/ItsNotRexed/Hookshot/blob/38b90dfe70abcd9e9a9c09d17b70808c16f0153d/nx2/saveedit/oot_catalog.py",
       "project": "ItsNotRexed/Hookshot",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1021,6 +1099,7 @@
       "permalink": "https://github.com/antonioalvromero/Ocarina-Atlas/blob/4ae9f3c985741be118a130aef1be7a85804070cd/src/lib/lichii/memory-reader.ts",
       "project": "antonioalvromero/Ocarina-Atlas",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1034,6 +1113,7 @@
       "permalink": "https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/ootdialog.py",
       "project": "mrissaoussama/oot26-save-editor",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1047,6 +1127,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/src/features/scene/eventskip.cpp",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1060,6 +1141,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/src/features/scene/timeofday.cpp",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1073,6 +1155,7 @@
       "permalink": "https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/src/features/views/enemyhp.cpp",
       "project": "PracticeROM/sloperina",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     },
     {
@@ -1086,6 +1169,7 @@
       "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/randomizer/core/src/slice/trap_chests.rs",
       "project": "ootrando/ootrr",
       "scope": null,
+      "sharedOrigin": null,
       "useRestriction": null
     }
   ]

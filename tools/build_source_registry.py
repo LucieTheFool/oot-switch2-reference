@@ -153,6 +153,37 @@ ROW_NOTES = {
     116: "JSON file with '#' comments; strict JSON parsing fails",
 }
 
+# Shared origins the source review calls out. Two repositories are NOT two
+# confirmations: mirrors share one origin and must credit it, and rows of one
+# shared origin are not independent of each other. Upstream credit is preserved
+# by naming the origin repository in each entry.
+#
+#   sharedOrigin: citation number of the origin row; every other row listed
+#   under it mirrors that origin and must keep the origin's credit.
+#   sharedContent: files with identical content under different repositories;
+#   the origin is the upstream the other repositories' copies derive from.
+#
+# Keyed by frozenset of citation numbers, so lookups are order-free.
+SHARED_ORIGINS = {
+    # The editor's oot_flags_db.json and the docs copy parse identically:
+    # one flag database, not two confirmations.
+    frozenset({75, 154}): {
+        "kind": "sharedContent",
+        "origin": 75,
+        "note": ("oot_flags_db.json: the save editor's copy and the docs extract parse "
+                 "identically -- one shared flag database, not two independent confirmations"),
+    },
+    # The docs findings page is a mirror of sloperina's findings: prefer the
+    # original and credit it.
+    frozenset({113, 181}): {
+        "kind": "sharedOrigin",
+        "origin": 181,
+        "note": ("docs/info/mirrors/FINDINGS.mdx mirrors the original sloperina "
+                 "findings page -- the mirror is not independent confirmation"),
+    },
+}
+
+
 EVIDENCE_ENUM = ["license", "readme", "documentation", "data-extract", "source-code", "test"]
 
 
@@ -224,12 +255,34 @@ def main() -> int:
             "scope": None,
             "useRestriction": None,
             "notes": ROW_NOTES.get(citation),
+            "sharedOrigin": None,  # filled below from SHARED_ORIGINS
         })
 
     if len(included) + sum(excluded_self.values()) + sum(excluded_nonremake.values()) != len(rows):
         raise ValueError("reconciliation failed: included + excluded != input rows")
     if not included:
         raise ValueError("no rows included -- check the CSV")
+
+    # Shared-origin groups: a group is emitted only when every member row is
+    # present in this registry; members must name the origin row so a mirror
+    # never passes as independent confirmation (upstream credit preserved).
+    present = {r["citation"] for r in included}
+    for group, entry in sorted(SHARED_ORIGINS.items(), key=lambda kv: sorted(kv[0])):
+        members = sorted(group)
+        missing = [c for c in members if c not in present]
+        if missing:
+            print(f"note: shared-origin group {members} not emitted (rows {missing} absent)")
+            continue
+        origin = entry["origin"]
+        if origin not in present:
+            raise ValueError(f"shared-origin group {members}: origin citation {origin} absent")
+        for r in included:
+            if r["citation"] not in group:
+                continue
+            if r["citation"] != origin:
+                r["sharedOrigin"] = origin
+                if not r["notes"]:
+                    r["notes"] = entry["note"]
 
     doc = {
         "meta": {
@@ -239,11 +292,16 @@ def main() -> int:
                 "This repository's own rows and N64-era sources are excluded and counted "
                 "under meta.exclusions. Per-row build, scope, useRestriction and notes are "
                 "null unless the source review states the fact (unknown is link-only); "
-                "licence and use restrictions live in the referenced project entry."
+                "licence and use restrictions live in the referenced project entry. "
+                "sharedOrigin names the origin citation when a row mirrors or duplicates "
+                "another row's content, so mirrors are never counted as independent "
+                "confirmation and keep the upstream's credit."
             ),
             "generatedBy": "tools/build_source_registry.py",
             "totalInputRows": len(rows),
             "includedRows": len(included),
+            "sharedOriginGroups": sorted(sorted(k) for k in SHARED_ORIGINS
+                                         if all(c in {r["citation"] for r in included} for c in k)),
             "excludedRows": sum(excluded_self.values()) + sum(excluded_nonremake.values()),
             "exclusions": {
                 "selfRows": sum(excluded_self.values()),
