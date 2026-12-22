@@ -1,0 +1,800 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "world-transitions",
+  "description": "Start positions, exits, event map changes and grotto pairs of build 1.1.1, read from the data files. Not checked in the running game.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "doc",
+    "method",
+    "units",
+    "sources",
+    "counts",
+    "comparison",
+    "unresolved",
+    "maps",
+    "exits",
+    "exitsWithoutDestination",
+    "eventMoves",
+    "grottos",
+    "startPositions"
+  ],
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "doc": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "citation",
+          "project",
+          "commit",
+          "path",
+          "use"
+        ],
+        "properties": {
+          "citation": {
+            "type": "integer"
+          },
+          "project": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "maps",
+        "startPositions",
+        "exits",
+        "exitsWithoutDestination",
+        "edges",
+        "edgesByReturn",
+        "eventMoves",
+        "grottoPairs",
+        "placedWarpObjects",
+        "playerWarpSteps",
+        "masterQuestFilesExcluded"
+      ],
+      "properties": {
+        "maps": {
+          "type": "integer"
+        },
+        "startPositions": {
+          "type": "integer"
+        },
+        "exits": {
+          "type": "integer"
+        },
+        "exitsWithoutDestination": {
+          "type": "integer"
+        },
+        "edges": {
+          "type": "integer"
+        },
+        "edgesByReturn": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "eventMoves": {
+          "type": "integer"
+        },
+        "grottoPairs": {
+          "type": "integer"
+        },
+        "placedWarpObjects": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "playerWarpSteps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "masterQuestFilesExcluded": {
+          "type": "integer"
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "startRecords",
+        "exits",
+        "warpNames",
+        "places"
+      ],
+      "properties": {
+        "startRecords": {
+          "type": "object",
+          "required": [
+            "community",
+            "placed",
+            "distinctNameAndPosition",
+            "same",
+            "communityOnly",
+            "placedOnly",
+            "tableNames"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "placed": {
+              "type": "integer"
+            },
+            "distinctNameAndPosition": {
+              "type": "integer"
+            },
+            "same": {
+              "type": "integer"
+            },
+            "communityOnly": {
+              "type": "integer"
+            },
+            "placedOnly": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tableNames": {
+              "type": "integer"
+            }
+          }
+        },
+        "exits": {
+          "type": "object",
+          "required": [
+            "community",
+            "exitObjects",
+            "triggersMatched",
+            "communityOnly",
+            "adultMapExitsListed",
+            "ofThoseListedWithAnotherMap",
+            "withoutSingleTrigger"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "exitObjects": {
+              "type": "integer"
+            },
+            "triggersMatched": {
+              "type": "integer"
+            },
+            "communityOnly": {
+              "type": "integer"
+            },
+            "adultMapExitsListed": {
+              "type": "integer"
+            },
+            "ofThoseListedWithAnotherMap": {
+              "type": "integer"
+            },
+            "withoutSingleTrigger": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "warpNames": {
+          "type": "object",
+          "required": [
+            "community",
+            "inTable",
+            "notInTable"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "inTable": {
+              "type": "integer"
+            },
+            "notInTable": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "places": {
+          "type": "object",
+          "required": [
+            "community",
+            "rooms",
+            "roomsSameCentre",
+            "roomsInMapData",
+            "roomsInMapDataWithCentre",
+            "grottos",
+            "grottosNearAHole",
+            "interiors"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "rooms": {
+              "type": "integer"
+            },
+            "roomsSameCentre": {
+              "type": "integer"
+            },
+            "roomsInMapData": {
+              "type": "integer"
+            },
+            "roomsInMapDataWithCentre": {
+              "type": "integer"
+            },
+            "grottos": {
+              "type": "integer"
+            },
+            "grottosNearAHole": {
+              "type": "integer"
+            },
+            "interiors": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "id",
+          "era",
+          "toMap",
+          "start",
+          "reason"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "toMap": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "era",
+          "areaIndex",
+          "preloads"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "areaIndex": {
+            "type": "integer"
+          },
+          "preloads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "map",
+                "radius",
+                "alternativeFlag"
+              ],
+              "properties": {
+                "map": {
+                  "type": "string"
+                },
+                "radius": {
+                  "type": "number"
+                },
+                "alternativeFlag": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "id",
+          "name",
+          "pos",
+          "yaw",
+          "start",
+          "to",
+          "alternative",
+          "leaveEvent",
+          "arriveEvent",
+          "firstVisit",
+          "extra",
+          "mayStartInAir",
+          "hiddenOnMap",
+          "triggerIds",
+          "logic"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "start": {
+            "type": "string"
+          },
+          "to": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "child": {
+                "type": "object",
+                "required": [
+                  "map",
+                  "startExists",
+                  "return",
+                  "returnId"
+                ],
+                "properties": {
+                  "map": {
+                    "type": "string"
+                  },
+                  "startExists": {
+                    "type": "boolean"
+                  },
+                  "return": {
+                    "type": "string",
+                    "enum": [
+                      "pair",
+                      "other-name",
+                      "one-way",
+                      "start-missing"
+                    ]
+                  },
+                  "returnId": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                }
+              },
+              "adult": {
+                "type": "object",
+                "required": [
+                  "map",
+                  "startExists",
+                  "return",
+                  "returnId"
+                ],
+                "properties": {
+                  "map": {
+                    "type": "string"
+                  },
+                  "startExists": {
+                    "type": "boolean"
+                  },
+                  "return": {
+                    "type": "string",
+                    "enum": [
+                      "pair",
+                      "other-name",
+                      "one-way",
+                      "start-missing"
+                    ]
+                  },
+                  "returnId": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "alternative": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "required": [
+              "flag",
+              "map",
+              "startExists"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "map": {
+                "type": "string"
+              },
+              "startExists": {
+                "type": "boolean"
+              }
+            }
+          },
+          "leaveEvent": {
+            "type": "string"
+          },
+          "arriveEvent": {
+            "type": "string"
+          },
+          "firstVisit": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "required": [
+              "flag",
+              "event"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              }
+            }
+          },
+          "extra": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "required": [
+              "flag",
+              "event"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              }
+            }
+          },
+          "mayStartInAir": {
+            "type": "boolean"
+          },
+          "hiddenOnMap": {
+            "type": "boolean"
+          },
+          "triggerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "logic": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "exitsWithoutDestination": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "id"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "eventMoves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "flow",
+          "entries",
+          "kind",
+          "calls",
+          "era",
+          "map",
+          "mapFrom",
+          "start",
+          "startFrom",
+          "startExists",
+          "pos",
+          "arriveEvent",
+          "itemWarp",
+          "steps"
+        ],
+        "properties": {
+          "flow": {
+            "type": "string"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "passes-map"
+            ]
+          },
+          "calls": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "era": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "map": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mapFrom": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "start": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "startFrom": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "startExists": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pos": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "arriveEvent": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "itemWarp": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "steps": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "grottos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "entryId",
+          "exitId",
+          "entryPos",
+          "arriveInside",
+          "exitPos",
+          "arriveOutside",
+          "exitEvent",
+          "pairGap"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "entryId": {
+            "type": "string"
+          },
+          "exitId": {
+            "type": "string"
+          },
+          "entryPos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "arriveInside": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "exitPos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "arriveOutside": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "exitEvent": {
+            "type": "string"
+          },
+          "pairGap": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "startPositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "name",
+          "id",
+          "pos",
+          "yaw",
+          "inTable",
+          "floor"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "inTable": {
+            "type": "boolean"
+          },
+          "floor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
