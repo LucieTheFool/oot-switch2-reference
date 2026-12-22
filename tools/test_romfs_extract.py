@@ -142,6 +142,12 @@ class Formats(unittest.TestCase):
         b += b'\xc1' + (1).to_bytes(3, 'big') + (0).to_bytes(3, 'big') + b'\xd1' + struct.pack('>i', -5)
         self.assertEqual(byml(b), {'a': -5})
 
+    def test_big_endian_byml_as_used_by_the_save_data_list(self):
+        node = b'\xc1\x00\x00\x02' + b'\x00\x00\x00\xd5' + struct.pack('>I', 60) + b'\x00\x00\x01\xd1' + struct.pack('>i', -24)
+        keys = b'\xc2\x00\x00\x02' + struct.pack('>3I', 16, 21, 23) + b'Hash\0N\0\0'
+        b = b'BY' + struct.pack('>HIII', 7, 16, 0, 40) + keys + node + struct.pack('>Q', 2 ** 63 + 5)
+        self.assertEqual(byml(b), {'Hash': 2 ** 63 + 5, 'N': -24})
+
     def test_byml_damage_is_a_format_error(self):
         b = make_byml({'a': [1, 2, 3]})
         for bad in (b'BY' + b[2:], b[:-6], b[:20]):

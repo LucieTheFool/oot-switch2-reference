@@ -1,0 +1,1033 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "enemy-spawns",
+  "description": "Where the enemies of build 1.1.1 come from (placed, summoned by another actor, spawned by a manager, unknown) and which respawn setting each has. Ids are decimal strings of unsigned 64-bit numbers. Null means the files do not state it.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "counts",
+    "comparison",
+    "resetSettings",
+    "resetTypesAllObjects",
+    "spawners",
+    "summons",
+    "groups",
+    "sharedIds",
+    "kinds",
+    "placements"
+  ],
+  "properties": {
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "sceneFiles",
+        "placements",
+        "distinctIds",
+        "placedKinds",
+        "kinds",
+        "galleryPlacements",
+        "byAgeOfSceneFile",
+        "withLogicModule",
+        "logicModules",
+        "withPresenceFlag",
+        "intendedForEvent",
+        "nocturnal",
+        "kindsByOrigin",
+        "actorsNeverPlaced",
+        "actorsInGameActorInfo",
+        "otherObjectLinksToEnemies",
+        "unreadActorPacks",
+        "masterQuestFilesExcluded"
+      ],
+      "properties": {
+        "sceneFiles": {
+          "type": "integer"
+        },
+        "placements": {
+          "type": "integer"
+        },
+        "distinctIds": {
+          "type": "integer"
+        },
+        "placedKinds": {
+          "type": "integer"
+        },
+        "kinds": {
+          "type": "integer"
+        },
+        "galleryPlacements": {
+          "type": "integer"
+        },
+        "byAgeOfSceneFile": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "withLogicModule": {
+          "type": "integer"
+        },
+        "logicModules": {
+          "type": "integer"
+        },
+        "withPresenceFlag": {
+          "type": "integer"
+        },
+        "intendedForEvent": {
+          "type": "integer"
+        },
+        "nocturnal": {
+          "type": "integer"
+        },
+        "kindsByOrigin": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "actorsNeverPlaced": {
+          "type": "integer"
+        },
+        "actorsInGameActorInfo": {
+          "type": "integer"
+        },
+        "otherObjectLinksToEnemies": {
+          "type": "integer"
+        },
+        "unreadActorPacks": {
+          "type": "integer"
+        },
+        "masterQuestFilesExcluded": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "vanillaPlacements",
+        "excludedExtraPlacements",
+        "excludedCustomKinds",
+        "inPublicSceneList",
+        "missingFromPublicSceneList",
+        "missingButInGameFiles",
+        "missingWithoutParamsOrLogic",
+        "missingByScene",
+        "matchedInGameFiles",
+        "sameActor",
+        "sameRoom",
+        "samePosition",
+        "sameAge",
+        "unmatched",
+        "mapNameDifferences",
+        "kindsUsed",
+        "kindsWithPublicStats",
+        "kindsWithMaxLifeInGameFiles",
+        "kindsWithoutPublicStats",
+        "placementsNotInCommunityList",
+        "placementsNotInCommunityListByActor",
+        "respawnDisagreements"
+      ],
+      "properties": {
+        "vanillaPlacements": {
+          "type": "integer"
+        },
+        "excludedExtraPlacements": {
+          "type": "integer"
+        },
+        "excludedCustomKinds": {
+          "type": "integer"
+        },
+        "inPublicSceneList": {
+          "type": "integer"
+        },
+        "missingFromPublicSceneList": {
+          "type": "integer"
+        },
+        "missingButInGameFiles": {
+          "type": "integer"
+        },
+        "missingWithoutParamsOrLogic": {
+          "type": "integer"
+        },
+        "missingByScene": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scene",
+              "placements"
+            ],
+            "properties": {
+              "scene": {
+                "type": "string"
+              },
+              "placements": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "matchedInGameFiles": {
+          "type": "integer"
+        },
+        "sameActor": {
+          "type": "integer"
+        },
+        "sameRoom": {
+          "type": "integer"
+        },
+        "samePosition": {
+          "type": "integer"
+        },
+        "sameAge": {
+          "type": "integer"
+        },
+        "unmatched": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "actor",
+              "map"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "actor": {
+                "type": "string"
+              },
+              "map": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "mapNameDifferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "community",
+              "gameFile",
+              "placements"
+            ],
+            "properties": {
+              "community": {
+                "type": "string"
+              },
+              "gameFile": {
+                "type": "string"
+              },
+              "placements": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "kindsUsed": {
+          "type": "integer"
+        },
+        "kindsWithPublicStats": {
+          "type": "integer"
+        },
+        "kindsWithMaxLifeInGameFiles": {
+          "type": "integer"
+        },
+        "kindsWithoutPublicStats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actor",
+              "maxLife"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "maxLife": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "placementsNotInCommunityList": {
+          "type": "integer"
+        },
+        "placementsNotInCommunityListByActor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actor",
+              "placements"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "placements": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "respawnDisagreements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actor",
+              "community",
+              "setting"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "community": {
+                "type": "string"
+              },
+              "setting": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resetSettings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "setting",
+          "kinds",
+          "kindsWithIsRespawn",
+          "placements",
+          "idKey",
+          "idXor2Key"
+        ],
+        "properties": {
+          "setting": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kinds": {
+            "type": "integer"
+          },
+          "kindsWithIsRespawn": {
+            "type": "integer"
+          },
+          "placements": {
+            "type": "integer"
+          },
+          "idKey": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "resetType",
+                "placements"
+              ],
+              "properties": {
+                "resetType": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "placements": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "idXor2Key": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "resetType",
+                "placements"
+              ],
+              "properties": {
+                "resetType": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "placements": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "resetTypesAllObjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "setting",
+          "resetType",
+          "placements"
+        ],
+        "properties": {
+          "setting": {
+            "type": "string"
+          },
+          "resetType": {
+            "type": "integer"
+          },
+          "placements": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "spawners": {
+      "type": "object",
+      "required": [
+        "maps",
+        "settings",
+        "stalchildAreas",
+        "guayAnchors",
+        "forbidAreas",
+        "tombstones"
+      ],
+      "properties": {
+        "maps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "map",
+              "settings"
+            ],
+            "properties": {
+              "map": {
+                "type": "string"
+              },
+              "settings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "parents",
+              "listedByAMap",
+              "actor",
+              "strongActor",
+              "values"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "parents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "listedByAMap": {
+                "type": "boolean"
+              },
+              "actor": {
+                "type": "string"
+              },
+              "strongActor": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stalchildAreas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "scene",
+              "pos",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              },
+              "pos": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "guayAnchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "scene",
+              "pos",
+              "actor",
+              "initIntervalFrame"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              },
+              "pos": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "actor": {
+                "type": "string"
+              },
+              "initIntervalFrame": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "forbidAreas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scene",
+              "areas"
+            ],
+            "properties": {
+              "scene": {
+                "type": "string"
+              },
+              "areas": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tombstones": {
+          "type": "object",
+          "required": [
+            "actor",
+            "placements",
+            "table"
+          ],
+          "properties": {
+            "actor": {
+              "type": "string"
+            },
+            "placements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "scene",
+                  "pos"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "scene": {
+                    "type": "string"
+                  },
+                  "pos": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "table": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "actor",
+                  "probability",
+                  "maxExist"
+                ],
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "probability": {
+                    "type": "number"
+                  },
+                  "maxExist": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "summons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "parent",
+          "via",
+          "slot",
+          "child",
+          "maxActors",
+          "createFirstWithParent",
+          "parentPlaced",
+          "childPlaced"
+        ],
+        "properties": {
+          "parent": {
+            "type": "string"
+          },
+          "via": {
+            "type": "string"
+          },
+          "slot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "child": {
+            "type": "string"
+          },
+          "maxActors": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createFirstWithParent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "parentPlaced": {
+            "type": "integer"
+          },
+          "childPlaced": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "actor",
+          "scene",
+          "room",
+          "enemies"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "scene": {
+            "type": "string"
+          },
+          "room": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enemies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sharedIds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scenes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actor",
+          "origins",
+          "unknownReason",
+          "placed",
+          "placedOutsideGallery",
+          "summonedBy",
+          "spawnedBy",
+          "namedInLogicOf",
+          "namedInEvents",
+          "respawnSetting",
+          "isRespawn",
+          "maxLife",
+          "defeatCounter",
+          "countsOnDeath",
+          "communityRespawn"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "placed",
+                "summoned",
+                "manager"
+              ]
+            }
+          },
+          "unknownReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "placed": {
+            "type": "integer"
+          },
+          "placedOutsideGallery": {
+            "type": "integer"
+          },
+          "summonedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spawnedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "namedInLogicOf": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "namedInEvents": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "respawnSetting": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isRespawn": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "maxLife": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "defeatCounter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "countsOnDeath": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "communityRespawn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "actor",
+          "scene",
+          "map",
+          "age",
+          "room",
+          "pos",
+          "rot",
+          "params",
+          "logic",
+          "presence",
+          "reset",
+          "community"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "scene": {
+            "type": "string"
+          },
+          "map": {
+            "type": "string"
+          },
+          "age": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "child",
+              "adult",
+              null
+            ]
+          },
+          "room": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "rot": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "params": {
+            "type": "object"
+          },
+          "logic": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "presence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "flag",
+              "negated"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "negated": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "reset": {
+            "type": "object",
+            "required": [
+              "setting",
+              "idKey",
+              "idXor2Key"
+            ],
+            "properties": {
+              "setting": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "idKey": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "idXor2Key": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "community": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "map",
+              "age"
+            ],
+            "properties": {
+              "map": {
+                "type": "string"
+              },
+              "age": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
