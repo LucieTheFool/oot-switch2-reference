@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence-record",
+  "description": "One provenance record for a single reference claim. Origin (where the claim came from), verification (how far it has been checked) and contributor role (who did what) are three independent axes. Every source reference must match a row of the pinned source registry (data/source-registry.json); community-sourced records keep that upstream credit even after local confirmation. A null reference is only allowed when legacyGaps declares the fact as an explicit legacy gap. Disagreements between sources on the same fact must be recorded, never overwritten.",
+  "type": "object",
+  "required": ["id", "claim", "origin", "verification", "contributor", "sources", "disagreements", "legacyGaps"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique record id within the evidence file.",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The fact or finding this record stands for, in the reference's own words."
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["own", "community", "combined"],
+      "description": "Where the claim came from. own = found locally in this reference's work; community = reported by an external source; combined = externally reported and independently confirmed locally."
+    },
+    "verification": {
+      "type": "string",
+      "enum": ["unverified", "locally-confirmed", "upstream-confirmed"],
+      "description": "How far the claim has been checked, independent of origin. unverified = as reported; locally-confirmed = reproduced in this reference's own environment; upstream-confirmed = the pinned upstream source states it and the statement was compared."
+    },
+    "contributor": {
+      "type": "object",
+      "required": ["role", "name"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["maintainer", "community", "tool"],
+          "description": "Role of the credited contributor, kept separate from origin: a maintainer can record a community claim and a tool can emit an own finding."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Public handle or role label of the contributor. No private identities."
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "description": "Pinned source references backing the claim, each pointing at one row of the source registry. Empty only when legacyGaps declares an explicit legacy gap for this record.",
+      "items": {
+        "type": "object",
+        "required": ["citation", "project", "commit", "path", "permalink", "buildTag", "credit"],
+        "properties": {
+          "citation": {
+            "type": "integer",
+            "description": "Citation number of the registry row this reference pins."
+          },
+          "project": {"type": "string", "minLength": 1},
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$",
+            "description": "Full pinned commit sha; must equal the registry row's pin."
+          },
+          "path": {"type": "string", "minLength": 1},
+          "permalink": {"type": "string", "pattern": "^https://"},
+          "buildTag": {
+            "type": ["string", "null"],
+            "description": "Remake build the reference was observed on (e.g. 1.1.1). null = unknown; the registry row's build stays the authority."
+          },
+          "credit": {
+            "type": "string",
+            "enum": ["upstream", "independent"],
+            "description": "Whether this reference is the origin of the fact (upstream) or an independent re-derivation. A mirror/duplicate reference (sharedOrigin in the registry) must be credited as upstream and must not be counted as independent confirmation."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "disagreements": {
+      "type": "array",
+      "description": "Recorded conflicts between sources on this claim. A disagreement must be listed here; no source may be silently overwritten.",
+      "items": {
+        "type": "object",
+        "required": ["citations", "topic", "resolution"],
+        "properties": {
+          "citations": {
+            "type": "array",
+            "items": {"type": "integer"},
+            "minItems": 2,
+            "description": "Citation numbers of the conflicting references."
+          },
+          "topic": {"type": "string", "minLength": 1},
+          "resolution": {
+            "type": ["string", "null"],
+            "description": "How the conflict was settled, or null when unresolved (open)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "legacyGaps": {
+      "type": "array",
+      "description": "Explicit legacy gaps: facts this reference carries without a pinned source reference, declared up front instead of being left implicit.",
+      "items": {
+        "type": "object",
+        "required": ["field", "reason"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "builds": {
+      "type": "array",
+      "description": "Remake builds this claim has been observed on. Free list of build tags; conflicting pins between sources are disagreements, not reasons to drop a build.",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "additionalProperties": false
+}
