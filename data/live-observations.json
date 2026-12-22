@@ -1,0 +1,282 @@
+{
+ "build": "1.1.1",
+ "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+ "confidence": "likely",
+ "method": "Read from pinned community source files and compared with this repository. No capture of a running game was used, so nothing here is confirmed.",
+ "sources": [
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "docs/dev/reference/control-bridge.md"
+  },
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "host/hos_main.c"
+  },
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "host/oot_sprint.c"
+  },
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "host/oot_state_tap.c"
+  },
+  {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "docs/FINDINGS.md"
+  },
+  {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "src/features/scene/eventskip.cpp"
+  },
+  {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "src/features/scene/timeofday.cpp"
+  },
+  {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "src/features/views/enemyhp.cpp"
+  },
+  {
+   "project": "antonioalvromero/Ocarina-Atlas",
+   "commit": "4ae9f3c985741be118a130aef1be7a85804070cd",
+   "path": "src/lib/lichii/memory-reader.ts"
+  }
+ ],
+ "format": {
+  "project": "MagicBeanDev/Longshot",
+  "release": "v3.1.1",
+  "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+  "pinnedCommitIsRelease": true,
+  "protocol": 1,
+  "framing": "one JSON object per line, UTF-8",
+  "sampleEvent": "oot",
+  "otherEvents": [
+   "present",
+   "state",
+   "log",
+   "log_dropped",
+   "map"
+  ],
+  "everyDefault": 60,
+  "maxFlags": 64,
+  "maxChanges": 32,
+  "flagOrder": [
+   "Bool",
+   "Int",
+   "Float",
+   "Enum",
+   "String64",
+   "UInt"
+  ],
+  "changeTypes": [
+   "Bool",
+   "Int",
+   "Enum",
+   "UInt"
+  ],
+  "v42SameFields": true,
+  "releases": [
+   {
+    "tag": "v3.0.0",
+    "commit": "09cbdd979eacfbd0c83e27fad7e50380985af02d",
+    "sampler": "4a152b7e9b87",
+    "description": null,
+    "sameSampler": false,
+    "sameDescription": false,
+    "eventName": "oot",
+    "note": "the sampler differs in one comment line only; the description was at docs/control.md"
+   },
+   {
+    "tag": "v3.1.0",
+    "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+    "sampler": "121e04ae8b83",
+    "description": "20e0c683d268",
+    "sameSampler": true,
+    "sameDescription": true,
+    "eventName": "oot",
+    "note": null
+   },
+   {
+    "tag": "v3.1.1",
+    "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+    "sampler": "121e04ae8b83",
+    "description": "20e0c683d268",
+    "sameSampler": true,
+    "sameDescription": true,
+    "eventName": "oot",
+    "note": null
+   },
+   {
+    "tag": "v3.2.0",
+    "commit": "79d192c655b52ef69a42918e385ff79b6dfabd1f",
+    "sampler": "121e04ae8b83",
+    "description": "20e0c683d268",
+    "sameSampler": true,
+    "sameDescription": true,
+    "eventName": "oot",
+    "note": null
+   },
+   {
+    "tag": "v4.0.0",
+    "commit": "b518d140c82c7ca301d8ca6dc570f18b49241d8d",
+    "sampler": null,
+    "description": "13ea9a8db8ff",
+    "sameSampler": false,
+    "sameDescription": false,
+    "eventName": "game",
+    "note": "the event is named game instead of oot; the sampler was rewritten in Rust"
+   },
+   {
+    "tag": "v4.1.0",
+    "commit": "73526462ec8e38f7a9a5abdb7300331e9cf8d5dc",
+    "sampler": null,
+    "description": "13ea9a8db8ff",
+    "sameSampler": false,
+    "sameDescription": false,
+    "eventName": "game",
+    "note": null
+   },
+   {
+    "tag": "v4.2.0",
+    "commit": "2843429fdafdd77a169afefc09841704d680a788",
+    "sampler": null,
+    "description": "df4b419a70de",
+    "sameSampler": false,
+    "sameDescription": false,
+    "eventName": "game",
+    "note": null
+   }
+  ]
+ },
+ "fields": [
+  {"field": "t", "key": null, "hash": null, "type": null, "unit": "seconds", "meaning": "host monotonic clock when sampled", "note": "not game time, not wall clock; the zero point is the host's"},
+  {"field": "frame", "key": null, "hash": null, "type": null, "unit": "presents", "meaning": "frames the game had presented when sampled", "note": "generated frames do not count; restarts with the game"},
+  {"field": "map", "key": "Sequence_CurrentBanc", "hash": "0x1D6189DA", "type": "String64", "unit": null, "meaning": "current map name", "note": null},
+  {"field": "pos", "key": null, "hash": null, "type": null, "unit": "metres", "meaning": "x, y, z of the actor being moved as Link", "note": "two decimals; in a cutscene it is the actor's position"},
+  {"field": "facing", "key": "Player_Rot_For_Map", "hash": "0xA4AEE8CD", "type": "Float", "unit": "degrees", "meaning": "Link's yaw, 0 toward +z, 90 toward +x, from -180 to below 180", "note": "the stored value plus 180, wrapped"},
+  {"field": "camera", "key": null, "hash": null, "type": null, "unit": "degrees", "meaning": "yaw of the gameplay camera from eye to target, same zero as facing", "note": "null when the camera points straight up or down"},
+  {"field": "event", "key": null, "hash": null, "type": null, "unit": null, "meaning": "an event is running: cutscene, conversation or map change", "note": "does not say which of the three"},
+  {"field": "loading", "key": "Sequence_IsLoadingBanc", "hash": "0xEF2B60C2", "type": "Bool", "unit": null, "meaning": "a map is loading", "note": "samples stop while Link is not updated, so silence is the more usual sign of a load"},
+  {"field": "age", "key": "Sequence_IsChildhood", "hash": "0xCEA220D3", "type": "Bool", "unit": null, "meaning": "child when the flag is set, else adult", "note": null},
+  {"field": "life", "key": "PlayerStatus.Life", "hash": "0x31AB5580", "type": "Int", "unit": "quarter hearts", "meaning": "Link's current life", "note": null},
+  {"field": "max_life", "key": "PlayerStatus.MaxLife", "hash": "0xFBE01DA1", "type": "Int", "unit": "quarter hearts", "meaning": "Link's maximum life", "note": null},
+  {"field": "rupees", "key": "PlayerStatus.CurrentRupee", "hash": "0xA77921D7", "type": "Int", "unit": "rupees", "meaning": "rupees held", "note": null},
+  {"field": "prompt", "key": null, "hash": "0x9824206C", "type": "String64", "unit": null, "meaning": "the A button's action, as the game names it", "note": "the key's name is not known"},
+  {"field": "music", "key": null, "hash": "0xCAD3FFE5", "type": "String64", "unit": null, "meaning": "the music playing, as the game names it", "note": "the key's name is not known"}
+ ],
+ "slots": [
+  {"constant": "STATE_GAMEDATA_SLOT", "mainOffset": "0x4C7E180", "ours": "GameDataMgrPtr", "agrees": true},
+  {"constant": "STATE_EVENTMGR_SLOT", "mainOffset": "0x4C7E090", "ours": "EventMgrPtr", "agrees": true},
+  {"constant": "STATE_CAMERAS_SLOT", "mainOffset": "0x4C86BC0", "ours": null, "agrees": null}
+ ],
+ "watchable": [
+  {"key": "DungeonRoom", "hash": "0x9B529F63", "type": "Int"},
+  {"key": null, "hash": "0x578D41E1", "type": "Enum"},
+  {"key": "Sequence_IsLoadingBanc", "hash": "0xEF2B60C2", "type": "Bool"}
+ ],
+ "topics": [
+  {"id": "position", "inStream": "pos", "entry": "player-position-rotation", "agreement": "agree", "reading": "x, y, z are three 32-bit floats at actor+0x31C.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "actor+0x31C, three floats; rotation matrix from +0x328"}, {"project": "antonioalvromero/Ocarina-Atlas", "path": "src/lib/lichii/memory-reader.ts", "claim": "a separate transform object, floats at +0x28; an older copy at +0x1C can stay at the spawn point"}], "note": "Atlas reads another object that holds the same position, not a rival offset for the actor."},
+  {"id": "facing", "inStream": "facing", "entry": "player-position-rotation", "agreement": "different-convention", "reading": "Longshot counts from +z, Atlas from -z, and Atlas gives 0 to 360. For one forward vector (x, z): Longshot atan2(x, z), Atlas atan2(x, -z), so Atlas = 180 - Longshot (mod 360).", "states": null, "claims": [{"project": "antonioalvromero/Ocarina-Atlas", "path": "src/lib/lichii/memory-reader.ts", "claim": "atan2(x, -z) of the transform's forward vector, 0 to 360"}], "note": "The formula follows from the two sources and assumes both forward vectors point the same way; not compared on a running game."},
+  {"id": "map", "inStream": "map", "entry": "scene-room-floor", "agreement": "agree", "reading": "The String64 key 0x1D6189DA is Sequence_CurrentBanc.", "states": null, "claims": [{"project": "antonioalvromero/Ocarina-Atlas", "path": "src/lib/lichii/memory-reader.ts", "claim": "reads the layout path the scene was loaded from and takes the map name out of it"}], "note": "Two routes to the same name; Atlas also turns it into its own scene list."},
+  {"id": "age", "inStream": "age", "entry": null, "agreement": "agree", "reading": "The Bool Sequence_IsChildhood says it directly.", "states": null, "claims": [{"project": "antonioalvromero/Ocarina-Atlas", "path": "src/lib/lichii/memory-reader.ts", "claim": "inferred from _Adult or _Child in the map or player text"}], "note": "Prefer the flag: maps shared by both ages have no suffix."},
+  {"id": "event-running", "inStream": "event", "entry": "cutscene-event-running", "agreement": "agree", "reading": "The event manager's pointer at +0x68 is the running event, 0 when none runs.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "manager at [[main+0x4C7E090]], running event at +0x68"}, {"project": "PracticeROM/sloperina", "path": "src/features/scene/eventskip.cpp", "claim": "keeps \"event running\" and \"event active or busy\" apart, so a manager can be busy with no event"}], "note": "This is the running test the existing entry lists as missing. It only says that some event runs."},
+  {"id": "camera", "inStream": "camera", "entry": null, "agreement": "one-source", "reading": "Yaw from the eye and target points (three 64-bit floats each) of the first camera's view.", "states": null, "claims": [], "note": "No second pinned source gives this chain."},
+  {"id": "clock", "inStream": null, "entry": "game-clock", "agreement": "agree", "reading": "[[main+0x4C7E898]]+0x578 is the clock object; its virtual function at +0x30 returns seconds into the day.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "same chain; the clock reads 06:00 and stands still until the story starts it"}, {"project": "PracticeROM/sloperina", "path": "src/features/scene/timeofday.cpp", "claim": "reads the seconds and turns them into hour and minute"}], "note": "A function result: a reader outside the game cannot get it from one memory read, and the telemetry does not carry it."},
+  {"id": "enemy-life", "inStream": null, "entry": null, "agreement": "one-source", "reading": "Life component at [[actor+0x270]+0x2B8]; current value object at +0x1C10, maximum at +0x1C18, each a 32-bit integer at +0x8. Enemies are actors whose name starts with Enemy_.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "the chain above, checked in game by its author on several enemies"}, {"project": "PracticeROM/sloperina", "path": "src/features/views/enemyhp.cpp", "claim": "lists up to 32 living enemies within 30 m of Link"}], "note": "The largest life per actor is in data/actor-registry.json."},
+  {"id": "room", "inStream": null, "entry": "scene-room-floor", "agreement": "agree", "reading": "The Int key DungeonRoom (0x9B529F63) records the dungeon room, -1 outside a dungeon. It can be watched by name.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "a record of the room only: writing it wakes nothing and does not move the map marker"}], "note": "docs/save-format.md has the same key from the writer's code: it is stored when a dungeon room is entered or left. When exactly it changes was not seen."},
+  {"id": "floor", "inStream": null, "entry": "scene-room-floor", "agreement": "not-found", "reading": null, "states": null, "claims": [], "note": "No pinned source gives a live floor number."},
+  {"id": "dialogue", "inStream": null, "entry": "dialogue-talk-window", "agreement": "one-source", "reading": "The message window is the UI screen named MessageDialog_00 (name at screen+0x178) in the UI manager's list ([[main+0x4C7E098]]: count +0x8, array +0x10). Its state is the 32-bit number at +0x2F8.", "states": {"2": "text appearing", "3": "all shown, waiting for A", "4": "choice shown", "5": "choices appearing", "6": "next page", "12": "closed"}, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "the chain and the states, read live by its author"}], "note": "This is the open or closed state the existing entry lists as missing. A running event is not the same: cutscenes and map changes run events with no text."},
+  {"id": "menu-screen", "inStream": null, "entry": null, "agreement": "one-source", "reading": "The Enum key 0x578D41E1 names the menu screen that is up; None in play and with the item wheel open. It can be watched by hash.", "states": null, "claims": [{"project": "PracticeROM/sloperina", "path": "docs/FINDINGS.md", "claim": "the key and its values, logged by its author"}], "note": "The key's own name is not known."}
+ ],
+ "conflicts": [
+  {
+   "id": "actor-manager",
+   "subject": "main+0x4E90D90",
+   "ours": "actor-mgr-slot-correction: not an actor list; do not use it to find actors",
+   "theirs": "the actor manager, with the live actors in a tree at +0x38; its author walked it in game and found 140 to 1,000 actors",
+   "status": "open",
+   "leaning": "theirs: a walk in game that returned named actors is stronger than a static reading that found no list",
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "path": "docs/FINDINGS.md"
+    }
+   ]
+  },
+  {
+   "id": "actor-vtable",
+   "subject": "main+0x4B4C460",
+   "ours": "player-actor: the Player vtable, at actor+0x00",
+   "theirs": "sloperina: the vtable of the Life component. Longshot v3.1.1: an actor vtable shared by other actors, so it also checks the resource name.",
+   "status": "open",
+   "leaning": "unsettled for the component; both projects agree the vtable alone does not identify Link",
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "path": "docs/FINDINGS.md"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "path": "host/hos_main.c"
+    }
+   ]
+  },
+  {
+   "id": "controlled-link",
+   "subject": "main+0x4C7E0D0",
+   "ours": "not described",
+   "theirs": "Longshot v3.1.1 calls it the actor manager in one file and a pouch singleton in another; sloperina uses it for changing equipment.",
+   "status": "open",
+   "leaning": null,
+   "sources": [
+    {
+     "project": "MagicBeanDev/Longshot",
+     "path": "host/oot_sprint.c"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "path": "host/hos_main.c"
+    },
+    {
+     "project": "PracticeROM/sloperina",
+     "path": "docs/FINDINGS.md"
+    }
+   ]
+  }
+ ],
+ "openChecks": [
+  "Walk the tree at [main+0x4E90D90]+0x38 once and see whether it yields named actors.",
+  "Read the first 8 bytes of Link's actor and of [[actor+0x270]+0x2B8] and see which one is main+0x4B4C460.",
+  "Watch DungeonRoom while crossing a dungeon door: when does it change, and does it differ per floor?",
+  "Watch the message window state through one conversation, one cutscene without text and one map change.",
+  "Record one capture across a load: is loading ever sent as true, or do samples only stop?",
+  "Compare facing with Atlas's yaw at one spot.",
+  "Is v3.1.1 output the same on Windows and Linux? Only the source was read."
+ ],
+ "notComparable": [
+  {
+   "project": "ItsNotRexed/Hookshot",
+   "reason": "the pinned file is a save editor catalogue; it gives no running-game location"
+  }
+ ],
+ "summary": {
+  "fields": 14,
+  "topics": 12,
+  "conflicts": 3,
+  "openChecks": 7,
+  "agreement": {
+   "agree": 6,
+   "different-convention": 1,
+   "not-found": 1,
+   "one-source": 4
+  }
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "live-observations",
+ "description": "What Longshot's live telemetry carries, where each value lives in the running game, and where sources disagree. Read from source files; no running game was observed.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "format",
+  "fields",
+  "slots",
+  "watchable",
+  "topics",
+  "conflicts",
+  "openChecks",
+  "notComparable",
+  "summary"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "format": {
+   "type": "object",
+   "required": [
+    "project",
+    "release",
+    "commit",
+    "pinnedCommitIsRelease",
+    "protocol",
+    "framing",
+    "sampleEvent",
+    "otherEvents",
+    "everyDefault",
+    "maxFlags",
+    "maxChanges",
+    "flagOrder",
+    "changeTypes",
+    "v42SameFields",
+    "releases"
+   ],
+   "properties": {
+    "project": {
+     "type": "string"
+    },
+    "release": {
+     "type": "string"
+    },
+    "commit": {
+     "type": "string"
+    },
+    "pinnedCommitIsRelease": {
+     "type": "boolean"
+    },
+    "protocol": {
+     "type": "integer"
+    },
+    "framing": {
+     "type": "string"
+    },
+    "sampleEvent": {
+     "type": "string"
+    },
+    "otherEvents": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "everyDefault": {
+     "type": "integer"
+    },
+    "maxFlags": {
+     "type": "integer"
+    },
+    "maxChanges": {
+     "type": "integer"
+    },
+    "flagOrder": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "changeTypes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "v42SameFields": {
+     "type": "boolean"
+    },
+    "releases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "tag",
+       "commit",
+       "sampler",
+       "description",
+       "sameSampler",
+       "sameDescription",
+       "eventName",
+       "note"
+      ],
+      "properties": {
+       "tag": {
+        "type": "string"
+       },
+       "commit": {
+        "type": "string"
+       },
+       "sampler": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "sameSampler": {
+        "type": "boolean"
+       },
+       "sameDescription": {
+        "type": "boolean"
+       },
+       "eventName": {
+        "type": "string",
+        "enum": [
+         "oot",
+         "game"
+        ]
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "field",
+     "key",
+     "hash",
+     "type",
+     "unit",
+     "meaning",
+     "note"
+    ],
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "key": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "hash": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "type": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "meaning": {
+      "type": "string"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "slots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "constant",
+     "mainOffset",
+     "ours",
+     "agrees"
+    ],
+    "properties": {
+     "constant": {
+      "type": "string"
+     },
+     "mainOffset": {
+      "type": "string"
+     },
+     "ours": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "agrees": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "watchable": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "hash",
+     "type"
+    ],
+    "properties": {
+     "key": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "hash": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "topics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "inStream",
+     "entry",
+     "agreement",
+     "reading",
+     "states",
+     "claims",
+     "note"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "inStream": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "entry": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "agreement": {
+      "type": "string",
+      "enum": [
+       "agree",
+       "different-convention",
+       "one-source",
+       "not-found"
+      ]
+     },
+     "reading": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "states": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "claims": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "project",
+        "path",
+        "claim"
+       ],
+       "properties": {
+        "project": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        },
+        "claim": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "conflicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "subject",
+     "ours",
+     "theirs",
+     "status",
+     "leaning",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "ours": {
+      "type": "string"
+     },
+     "theirs": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "settled"
+      ]
+     },
+     "leaning": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "project",
+        "path"
+       ],
+       "properties": {
+        "project": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "openChecks": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notComparable": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "reason"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "summary": {
+   "type": "object",
+   "required": [
+    "fields",
+    "topics",
+    "conflicts",
+    "openChecks",
+    "agreement"
+   ],
+   "properties": {
+    "fields": {
+     "type": "integer"
+    },
+    "topics": {
+     "type": "integer"
+    },
+    "conflicts": {
+     "type": "integer"
+    },
+    "openChecks": {
+     "type": "integer"
+    },
+    "agreement": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}
