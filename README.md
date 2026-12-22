@@ -85,6 +85,10 @@ Looking for something to verify in game? See [open questions](docs/open-question
 | Live telemetry: the Longshot stream, a read-only parser, and where values live in memory | [docs/live-observations.md](docs/live-observations.md) · [data/live-observations.json](data/live-observations.json) (`tools/telemetry.py`) |
 | Link's movement: rolls, hops, swimming, gliding, timing and input | [docs/player-motion.md](docs/player-motion.md) · [data/player-motion.json](data/player-motion.json) (`tools/build_player_motion.py`) |
 | Camera, animation, sound, effect and rendering names, and where they are used | [docs/presentation-systems.md](docs/presentation-systems.md) · [data/presentation-systems.json](data/presentation-systems.json) (`tools/build_presentation_systems.py`) |
+| Dungeon rooms, doors, locks, keys and switches, checked against community key counts | [docs/dungeon-routes.md](docs/dungeon-routes.md) · [data/dungeon-routes.json](data/dungeon-routes.json) (`tools/build_dungeon_routes.py`) |
+| World clock (also in the save), day and night, weather and water levels | [docs/world-state.md](docs/world-state.md) · [data/world-state.json](data/world-state.json) (`tools/build_world_state.py`) |
+| Minigames and fishing: prices, timers, score limits, prizes and records | [docs/minigame-rules.md](docs/minigame-rules.md) · [data/minigame-rules.json](data/minigame-rules.json) (`tools/build_minigame_rules.py`) |
+| How enemies notice, move, attack and die | [docs/enemy-behaviour.md](docs/enemy-behaviour.md) · [data/enemy-behaviour.json](data/enemy-behaviour.json) (`tools/build_enemy_behaviour.py`) |
 | How facts are provenanced: origin/verification/contributor axes, pinned source references, conflict history, exact identifier normalisation | [docs/evidence-model.md](docs/evidence-model.md) · [schemas/evidence-record.schema.json](schemas/evidence-record.schema.json) · `tools/evidence.py`, `tools/normalize_id.py` |
 
 Machine-readable files have JSON Schemas in [schemas/](schemas/) (one per `data/*.json`, plus `schemas/keys/` for the key files); `python3 tools/validate.py` checks every data file against them.
