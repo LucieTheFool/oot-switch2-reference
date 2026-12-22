@@ -1,0 +1,556 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "shop-stock",
+ "description": "Shelves, prices, discounts, stock limits and restocking of build 1.1.1, as stored in the data files. null means the file does not say; it never means zero.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "counts",
+  "linkProblems",
+  "restock",
+  "kindGates",
+  "keepers",
+  "shelves",
+  "maskFees",
+  "bottleBuyers",
+  "scrubs",
+  "talkSales",
+  "comparison"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "linkProblems": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "restock": {
+   "type": "object",
+   "required": [
+    "counterResetValue",
+    "counterResetSource",
+    "module",
+    "moduleResetTypes",
+    "reading"
+   ],
+   "properties": {
+    "counterResetValue": {
+     "type": "integer"
+    },
+    "counterResetSource": {
+     "type": "string"
+    },
+    "module": {
+     "type": "string"
+    },
+    "moduleResetTypes": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "reading": {
+     "type": "string"
+    }
+   }
+  },
+  "kindGates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kind",
+     "items",
+     "query",
+     "flag"
+    ],
+    "properties": {
+     "kind": {
+      "type": "integer"
+     },
+     "items": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "query": {
+      "type": "string"
+     },
+     "flag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "keepers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "id",
+     "actor",
+     "params",
+     "presence",
+     "shelves"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "actor": {
+      "type": "string"
+     },
+     "params": {
+      "type": "string"
+     },
+     "presence": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "flag",
+       "mustBe"
+      ],
+      "properties": {
+       "flag": {
+        "type": "string"
+       },
+       "mustBe": {
+        "type": "boolean"
+       }
+      }
+     },
+     "shelves": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "shelves": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "id",
+     "owner",
+     "ownerId",
+     "index",
+     "item",
+     "basePrice",
+     "offset",
+     "price",
+     "discounts",
+     "stock",
+     "releaseFlag",
+     "soldOutFlag",
+     "presence",
+     "counter",
+     "counterHash"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string"
+     },
+     "ownerId": {
+      "type": "string"
+     },
+     "index": {
+      "type": "integer"
+     },
+     "item": {
+      "type": "string"
+     },
+     "basePrice": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "offset": {
+      "type": "integer"
+     },
+     "price": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "discounts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "flag",
+        "offset",
+        "price"
+       ],
+       "properties": {
+        "flag": {
+         "type": "string"
+        },
+        "offset": {
+         "type": "integer"
+        },
+        "price": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "stock": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "releaseFlag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "soldOutFlag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "presence": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "flag",
+       "mustBe"
+      ],
+      "properties": {
+       "flag": {
+        "type": "string"
+       },
+       "mustBe": {
+        "type": "boolean"
+       }
+      }
+     },
+     "counter": {
+      "type": "string"
+     },
+     "counterHash": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "maskFees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "entry",
+     "price"
+    ],
+    "properties": {
+     "entry": {
+      "type": "string"
+     },
+     "price": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "bottleBuyers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "keeper",
+     "content",
+     "sellingPrice"
+    ],
+    "properties": {
+     "keeper": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "sellingPrice": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "scrubs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "id",
+     "actor",
+     "event",
+     "offers"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "actor": {
+      "type": "string"
+     },
+     "event": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "offers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "talkSales": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "chart",
+     "from",
+     "calls",
+     "item",
+     "offer",
+     "price"
+    ],
+    "properties": {
+     "chart": {
+      "type": "string"
+     },
+     "from": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "calls": {
+      "type": "string"
+     },
+     "item": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "offer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "price": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "comparison": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "clawshot",
+    "ootrr"
+   ],
+   "properties": {
+    "clawshot": {
+     "type": "object",
+     "required": [
+      "project",
+      "commit",
+      "path",
+      "records",
+      "differences"
+     ],
+     "properties": {
+      "project": {
+       "type": "string"
+      },
+      "commit": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "records": {
+       "type": "integer"
+      },
+      "differences": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "field",
+         "here",
+         "there"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "field": {
+          "type": "string"
+         },
+         "here": {
+          "type": [
+           "string",
+           "integer",
+           "null"
+          ]
+         },
+         "there": {
+          "type": [
+           "string",
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "ootrr": {
+     "type": "object",
+     "required": [
+      "project",
+      "commit",
+      "path",
+      "records",
+      "counters",
+      "placedShelvesCovered",
+      "differences",
+      "countersNotCovered"
+     ],
+     "properties": {
+      "project": {
+       "type": "string"
+      },
+      "commit": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "records": {
+       "type": "integer"
+      },
+      "counters": {
+       "type": "integer"
+      },
+      "placedShelvesCovered": {
+       "type": "integer"
+      },
+      "differences": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "field",
+         "here",
+         "there"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "field": {
+          "type": "string"
+         },
+         "here": {
+          "type": [
+           "string",
+           "integer",
+           "null"
+          ]
+         },
+         "there": {
+          "type": [
+           "string",
+           "integer",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "countersNotCovered": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
