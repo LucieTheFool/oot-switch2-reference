@@ -1,0 +1,239 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "actor-registry",
+ "description": "Every actor pack of the 1.1.1 data files: parent, inferred category, times placed and gameplay components; inherited parameters for the actors that take part in play.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "categoryBasis",
+  "summary",
+  "comparison",
+  "actors",
+  "details"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path",
+     "usedFor"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "usedFor": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "categoryBasis": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "object",
+   "required": [
+    "actorPacks",
+    "withParent",
+    "problems",
+    "categories",
+    "details"
+   ],
+   "properties": {
+    "actorPacks": {
+     "type": "integer"
+    },
+    "withParent": {
+     "type": "integer"
+    },
+    "problems": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "categories": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "details": {
+     "type": "integer"
+    }
+   }
+  },
+  "comparison": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "actors": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "parent",
+     "category",
+     "placed",
+     "gameplay"
+    ],
+    "properties": {
+     "parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "compendium",
+       "link",
+       "boss",
+       "mid-boss",
+       "enemy",
+       "npc",
+       "animal",
+       "equipment",
+       "item",
+       "terrain",
+       "object",
+       "cutscene",
+       "effect-or-sound",
+       "projectile",
+       "other"
+      ]
+     },
+     "placed": {
+      "type": "integer"
+     },
+     "gameplay": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "details": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "parents",
+     "maxLife",
+     "maxLifeFrom",
+     "affiliation",
+     "pouchCategory",
+     "attackFile",
+     "components",
+     "switchedOff"
+    ],
+    "properties": {
+     "parents": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "maxLife": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxLifeFrom": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "life-file",
+       "resource-database",
+       null
+      ]
+     },
+     "affiliation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "pouchCategory": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "attackFile": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "components": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "file"
+       ],
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "from": {
+         "type": "string"
+        },
+        "replaces": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "switchedOff": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}
