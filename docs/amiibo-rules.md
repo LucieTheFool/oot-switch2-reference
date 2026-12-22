@@ -15,12 +15,12 @@ This page holds no figure data and no way around the checks.
 
 | Matches by | Value | Reward | Items | Daily limit |
 |---|---|---|---:|---|
-| product number | `NumberingID_1277` | mask `Obj_Mask_Amiibo0` | not stated | no |
-| product number | `NumberingID_1279` | mask `Obj_Mask_Amiibo1` | not stated | no |
-| series | `AmiiboSeriesID09` | pickups | 3-5 | not recorded |
-| character | Link, Zelda, Ganon | pickups | 3-5 | not recorded |
+| product number | `NumberingID_1277` | mask `Obj_Mask_Amiibo0` | 1 | no |
+| product number | `NumberingID_1279` | mask `Obj_Mask_Amiibo1` | 1 | no |
+| series | `AmiiboSeriesID09` | pickups | 3-5 | yes, likely |
+| character | Link, Zelda, Ganon | pickups | 3-5 | yes, likely |
 
-These rows come from [items.json](../data/items.json). The reward file itself is not in the local copy used here, so they were **not checked again**. The first matching row in list order counts. The pickup list is in the data file.
+The rows of [items.json](../data/items.json) equal the game's own reward file. The first matching row in list order counts. The file switches the limit off for the two masks and says nothing for the other rows; that nothing means "on" is inferred. The pickup list with its weights is in the data file.
 
 ## Accepted or refused
 
@@ -65,7 +65,7 @@ Emulator settings that skip checks were left out on purpose.
 
 | Question | Needs |
 |---|---|
-| Daily limit of the series and character rows | the reward file, or two scans on one day |
+| Whether the series and character rows really have the daily limit | two scans on one day |
 | The hour the date changes, and the time zone | a scan just before and after midnight |
 | How weights become chances | the drawing code |
 | A second way a used-up scan can end | the code of that step |

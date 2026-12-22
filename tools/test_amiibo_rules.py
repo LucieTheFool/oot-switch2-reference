@@ -1,6 +1,6 @@
 """Synthetic tests for build_amiibo_rules.py: no game data, no figure data."""
 import unittest
-from build_amiibo_rules import build, charts, decide, key_rows, log_slot, rewards, same_figure, used_today
+from build_amiibo_rules import build, charts, check_rewards, decide, key_rows, log_slot, rewards, same_figure, used_today
 from romfs_extract import murmur3
 
 ONES = 2**64 - 1
@@ -67,8 +67,20 @@ class Build(unittest.TestCase):
         rows = [{'call': call, 'flow': 'F', 'from': ['E'], 'params': {'Actor': a, 'Num': 1}} for a in ('Pouch_Amiibo', {'argument': 'X'}, 'Item_Y')]
         self.assertEqual([g['item'] for g in charts(rows)['grants']], ['Pouch_Amiibo'])
 
+    @staticmethod
+    def setting(numbers=(3, 5), weight=2.0):
+        drops = lambda name, lo, hi, **x: {'DropActorInfo': [{'ActorNameShort': name, 'Probability': 1, **x}], 'MinNumberOfDropChance': lo, 'MaxNumberOfDropChance': hi}
+        return {'AmiiboDropActorSettingSet': [{'NumberingID': murmur3('NumberingID_12'), 'EnableDailyLimit': False, 'DropActorInfoList': drops('Obj_M', 1, 1)},
+                                              {'SeriesIDType': murmur3('S'), 'DropActorInfoList': drops('Obj_X', *numbers, BoostProbabilityRatio=weight)}]}
+
+    def test_reward_file_must_agree(self):
+        rows = check_rewards(rewards(self.ITEMS), self.setting())['rows']
+        self.assertEqual([(r['dailyLimit'], r['dailyLimitStated'], r['rolls']) for r in rows], [(False, True, '1-1'), (True, False, '3-5')])
+        for bad in (self.setting(numbers=(2, 5)), self.setting(weight=3.0), {'AmiiboDropActorSettingSet': []}):
+            with self.assertRaises(SystemExit): check_rewards(rewards(self.ITEMS), bad)
+
     def test_build(self):
-        d = build(self.KEYS, [], self.ITEMS)
+        d = build(self.KEYS, [], self.ITEMS, self.setting())
         self.assertEqual((d['counts']['rewardRows'], d['counts']['maskRewards'], d['confidence']), (2, 1, 'likely'))
 
 

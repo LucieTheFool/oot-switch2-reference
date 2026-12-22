@@ -3,7 +3,7 @@
     python tools/build_amiibo_rules.py --romfs DIR --extract PRIVATE_DIR [--out FILE]
 
 PRIVATE_DIR is what `tools/romfs_extract.py extract` wrote (events.json is used). The reward rows are taken from
-data/items.json. The scan rules in RULES were read by hand from the 1.1.1 program and are written down here,
+data/items.json and must equal the game's own reward file. The scan rules in RULES were read by hand from the 1.1.1 program and are written down here,
 not extracted. No figure data is read or needed. See docs/amiibo-rules.md.
 """
 import argparse, json, sys
@@ -16,6 +16,7 @@ from romfs import romfs_from
 from romfs_extract import murmur3, require_build
 
 KEY_LIST = 'GameData/GameDataList.Product.110.byml.zs'
+REWARD_FILE = 'Game/AmiiboSetting/AmiiboSetting.game__ui__AmiiboSetting.bgyml'
 LOG = 'AmiiboData.TouchLog'
 LOG_FIELDS = {'UIDHash': 'a hash that stands for one figure', 'NumberingID': 'product number', 'CharacterID': 'character', 'CharacterBaseID': 'character family',
               'Year': 'last use', 'Month': 'last use', 'Day': 'last use', 'Hour': 'last use', 'Minute': 'last use', 'Count': 'uses logged'}
@@ -36,12 +37,11 @@ RULES = [
     ('rolls', 'The number of items is drawn evenly between the row\'s minimum and maximum, at least one if the row lists anything.', 'program', 'reward start')]
 UNKNOWN = [
     ('dayStart', 'The hour at which a new day begins, and which time zone counts. The conversion code was not read.'),
-    ('dailyRows', 'Which switch in the reward file is the daily limit is inferred from its name and from how the code uses it.'),
+    ('dailyDefault', 'The series and character rows do not state EnableDailyLimit. That a missing switch means "on" is inferred: the mask rows write it only to turn it off.'),
     ('weights', 'How the listed weights become a chance. The drawing code was not read.'),
     ('specialResult', 'A further step can end a scan that is already used up in a different way. What that is was not found.'),
     ('messages', 'Which refusal text belongs to which refusal is inferred from the order of the names.'),
     ('dayChangeInGame', 'Whether game time matters. No file or code that was read ties the limit to it.'),
-    ('rewardFile', 'The reward file is not in the local copy used here, so its rows could not be checked again.'),
     ('thirdMask', 'Whether a third mask will come. Only leftover names exist.')]
 
 
@@ -112,12 +112,28 @@ def rewards(items):
     return {'source': 'data/items.json', 'rows': out, 'pickups': table['genericPickups']}
 
 
-def build(keys, rows, items):
+def check_rewards(r, setting):
+    """The rows of data/items.json must be those of the reward file, in its order. Adds what the file says on the daily limit."""
+    ours = [(row, v) for row in r['rows'] for v in row['values']]
+    theirs = setting['AmiiboDropActorSettingSet']
+    if len(ours) != len(theirs): raise SystemExit('the reward file has a different number of rows than data/items.json')
+    weights = [(p.split(' (')[0], float(p.split('x')[-1].rstrip(')'))) for p in r['pickups']]
+    for (row, value), t in zip(ours, theirs):
+        field = {'product number': 'NumberingID', 'series': 'SeriesIDType', 'character': 'CharacterBaseIDType'}[row['matchBy']]
+        d = t['DropActorInfoList']; lo, hi = d['MinNumberOfDropChance'], d['MaxNumberOfDropChance']
+        drops = [(x['ActorNameShort'], x['Probability'] * x.get('BoostProbabilityRatio', 1.0)) for x in d['DropActorInfo']]
+        want = [(i, 1.0) for i in row['items']] if row['items'] else weights
+        if t[field] != murmur3(value) or drops != want or (row['rolls'] or '1-1') != f'{lo}-{hi}': raise SystemExit(f'reward row {value} differs from the reward file')
+        row['rolls'], row['dailyLimit'] = f'{lo}-{hi}', t.get('EnableDailyLimit', True); row['dailyLimitStated'] = 'EnableDailyLimit' in t
+    return {**r, 'source': 'data/items.json, equal to the reward file'}
+
+
+def build(keys, rows, items, setting):
     log, single = key_rows(keys)
-    r, c = rewards(items), charts(rows)
+    r, c = check_rewards(rewards(items), setting), charts(rows)
     entries = {f['entries'] for f in log}
     return {'build': '1.1.1', 'buildId': BUILD_ID, 'confidence': 'likely',
-            'method': 'Keys and charts read from local data files; scan rules read from the 1.1.1 program; reward rows from data/items.json. Nothing was scanned. No figure data was used. null means not known.',
+            'method': 'Keys and charts read from local data files; scan rules read from the 1.1.1 program; reward rows from data/items.json, checked against the reward file. Nothing was scanned. No figure data was used. null means not known.',
             'counts': {'rewardRows': len(r['rows']), 'maskRewards': sum(x['pool'] == 'mask' for x in r['rows']), 'logEntries': entries.pop() if len(entries) == 1 else None,
                        'productNumbersNamed': len(next(f['values'] for f in log if f['key'].endswith('NumberingID')) or []) - 1, 'maskCheckCharts': len(c['maskChecks']), 'unknowns': len(UNKNOWN)},
             'rules': [{'id': i, 'rule': t, 'source': s, 'where': w} for i, t, s, w in RULES], 'cases': cases(), 'rewards': r, 'log': log, 'keys': single, 'charts': c,
@@ -130,7 +146,7 @@ def main():
     o = ap.parse_args()
     r = romfs_from(o.romfs); require_build(r)
     data = build(r.byml(KEY_LIST)['Data'], json.loads((Path(o.extract) / 'events.json').read_text(encoding='utf-8'))['rows'],
-                 json.loads((REPO / 'data' / 'items.json').read_text(encoding='utf-8')))
+                 json.loads((REPO / 'data' / 'items.json').read_text(encoding='utf-8')), r.byml(REWARD_FILE))
     Path(o.out).write_text(dump(data), encoding='utf-8', newline='\n')
     print(json.dumps(data['counts']))
 

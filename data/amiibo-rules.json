@@ -2,14 +2,14 @@
   "build": "1.1.1",
   "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
   "confidence": "likely",
-  "method": "Keys and charts read from local data files; scan rules read from the 1.1.1 program; reward rows from data/items.json. Nothing was scanned. No figure data was used. null means not known.",
+  "method": "Keys and charts read from local data files; scan rules read from the 1.1.1 program; reward rows from data/items.json, checked against the reward file. Nothing was scanned. No figure data was used. null means not known.",
   "counts": {
     "rewardRows": 4,
     "maskRewards": 2,
     "logEntries": 256,
     "productNumbersNamed": 30,
     "maskCheckCharts": 29,
-    "unknowns": 8
+    "unknowns": 7
   },
   "rules": [
     {"id": "unlock", "rule": "Scanning needs the option on and the amiibo button owned.", "source": "data", "where": "expression IsEnableUseAmiibo"},
@@ -32,8 +32,8 @@
     {"case": "limited and unlimited row both match, used today", "result": "accepted"}
   ],
   "rewards": {
-    "source": "data/items.json",
-    "rows": [{"matchBy": "product number", "values": ["NumberingID_1277"], "pool": "mask", "items": ["Obj_Mask_Amiibo0"], "rolls": null, "dailyLimit": false}, {"matchBy": "product number", "values": ["NumberingID_1279"], "pool": "mask", "items": ["Obj_Mask_Amiibo1"], "rolls": null, "dailyLimit": false}, {"matchBy": "series", "values": ["AmiiboSeriesID09"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": null}, {"matchBy": "character", "values": ["Link", "Zelda", "Ganon"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": null}],
+    "source": "data/items.json, equal to the reward file",
+    "rows": [{"matchBy": "product number", "values": ["NumberingID_1277"], "pool": "mask", "items": ["Obj_Mask_Amiibo0"], "rolls": "1-1", "dailyLimit": false, "dailyLimitStated": true}, {"matchBy": "product number", "values": ["NumberingID_1279"], "pool": "mask", "items": ["Obj_Mask_Amiibo1"], "rolls": "1-1", "dailyLimit": false, "dailyLimitStated": true}, {"matchBy": "series", "values": ["AmiiboSeriesID09"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": true, "dailyLimitStated": false}, {"matchBy": "character", "values": ["Link", "Zelda", "Ganon"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": true, "dailyLimitStated": false}],
     "pickups": ["Obj_Heart (weight x8)", "Obj_MagicJar_Small (x4)", "Obj_Bomb (x2)", "Obj_DekuSeed (x2)", "Obj_ArrowBundle_Small (x2)", "Obj_DekuStick (x2)", "Obj_DekuNut (x2)", "Obj_Bombchu (x2)", "Obj_ScrubBusinessSeed (x1)"]
   },
   "log": [
@@ -66,12 +66,11 @@
   },
   "unknown": [
     {"id": "dayStart", "text": "The hour at which a new day begins, and which time zone counts. The conversion code was not read."},
-    {"id": "dailyRows", "text": "Which switch in the reward file is the daily limit is inferred from its name and from how the code uses it."},
+    {"id": "dailyDefault", "text": "The series and character rows do not state EnableDailyLimit. That a missing switch means \"on\" is inferred: the mask rows write it only to turn it off."},
     {"id": "weights", "text": "How the listed weights become a chance. The drawing code was not read."},
     {"id": "specialResult", "text": "A further step can end a scan that is already used up in a different way. What that is was not found."},
     {"id": "messages", "text": "Which refusal text belongs to which refusal is inferred from the order of the names."},
     {"id": "dayChangeInGame", "text": "Whether game time matters. No file or code that was read ties the limit to it."},
-    {"id": "rewardFile", "text": "The reward file is not in the local copy used here, so its rows could not be checked again."},
     {"id": "thirdMask", "text": "Whether a third mask will come. Only leftover names exist."}
   ]
 }
