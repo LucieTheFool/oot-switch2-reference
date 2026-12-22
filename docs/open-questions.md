@@ -2,7 +2,7 @@
 
 [Machine-readable index](../data/open-questions.json) · Switch 2 remake, 1.1.1 (build E0F3CCFA…) · reference snapshot `119be6bef75d`.
 
-**51 research topics.** **6** Zelda Notes medal stats and **5** Hall statues have no mapped key; one other statue has a guessed key. Of **138** room-tagged chests, **3** raw u64 IDs appeared in one save (not three resolved open flags); **132** placements have named candidates and **6** do not. The small-key count, live room/floor, running clock and real-time day length, cutscene state, and dialogue-open state still need targeted checks.
+**51 research topics: 6 answered, 15 partly, 30 open.** What to play first is in [verification-delta.md](verification-delta.md). Since this page was written the files gave: the clock in the save, the bits behind reset values, the rule for every Hall statue, counters for two more medals, and how the six trap chests differ. Of **138** chests with a room, **132** are ordinary with a flag each and **6** are traps. Two medals, Hall Conqueror and amiibo Enthusiast, still have no key. Small-key counts, the length of a day and most live values still need the game.
 
 [First live checks](#first-live-checks) · [Zelda Notes and the Hall](#zelda-notes-and-the-hall) · [Third-party audit follow-ups](#third-party-audit-follow-ups) · [Checklist, rooms and progression](#checklist-rooms-and-progression) · [Equipment, enums and live object details](#equipment-enums-and-live-object-details) · [Save format, key identities and placement encoding](#save-format-key-identities-and-placement-encoding)
 
@@ -10,20 +10,23 @@ Confidence refers to the current lead, not to the unresolved claim: **likely** h
 
 For a pickup or event, capture a baseline, perform one action, read again, use the in-game save and check after reload. Use a neighboring object, second slot or idle run as a control. Record the build, port, typed key/value changes, and what happened on screen; share those facts, not saves or dumps. See the [save diff tool](save-diff-tool.md) and [live-memory notes](live-memory.md).
 
-The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,693 are per-editor rows, not unique IDs), plus the five Hall `keyName: null` rows. `sourceRows` selects the exact records by root-relative file and path: `*` expands an array, numeric strings select zero-based indices, and the final value must equal `equals`. Grouped rows keep their original evidence and identifiers in the linked data.
+The JSON also gives each question a `status`, the `answer` so far, and the `checks` that would settle the rest. It indexes all **10,889** existing `not found yet` or `guess` markers (10,693 are per-editor rows, not unique IDs), plus the five Hall `keyName: null` rows. `sourceRows` selects the exact records by root-relative file and path: `*` expands an array, numeric strings select zero-based indices, and the final value must equal `equals`. Grouped rows keep their original evidence and identifiers in the linked data.
 
 ## First live checks
 
 ### Small-key count and accounting
 
 - **Open:** The save key and owning struct for each dungeon's current count, total acquired, and first-key flag are not mapped.
+- **Check in the game:** V22 in [verification-delta.md](verification-delta.md)
 - **Evidence (likely):** The 1.1.1 reference has member candidates `SmallKeyNum` (`0x1AF87831`), `SmallKeyTotalNum` (`0x642F7364`), and `IsGetSmallKeyOnce` (`0x251D4C2A`). These are not full per-dungeon save hashes. Map/Compass/Boss Key Bools and small-key pickup placements are separate; no pickup/spend diff verifies the count.
 - **What would settle it:** In a dungeon with zero keys, capture before the first pickup, after that pickup, after opening a locked door, and after save/reload. Seek a +1/−1 current count, a +1-only total, and a first-pickup Bool. Repeat in another dungeon and keep the chest/door flags separate.
 - **Reference:** [grant-and-warp-paths.md](grant-and-warp-paths.md#3-dungeon-items) · [data/grant-and-warp-paths.json](../data/grant-and-warp-paths.json) · [rooms.md](rooms.md) · [data/areas.json](../data/areas.json) · [data/keys/dungeon-map-compass-keys.json](../data/keys/dungeon-map-compass-keys.json)
 
 ### Ordinary chest open state
 
-- **Open:** Which named Bools persist in vanilla, and what stores open state for the six room-tagged placements without a named candidate?
+- **Answer (part):** Ordinary chests: every one has its own `IsTreasureBoxOpen` flag with reset value 24, and saves with up to 176 set from 42 areas show that it survives an area change. The six placements without one are trap chests, a different actor; each has a flag of its own in its logic group. [chest-evidence.md](chest-evidence.md) · [reset-types.md](reset-types.md)
+- **Open:** Does an opened trap chest stay open after a reload, and what do the two 64-bit keys of a chest record?
+- **Check in the game:** V01, V04 in [verification-delta.md](verification-delta.md)
 - **Evidence (likely):** The room census saw 3/138 raw u64 placement IDs in one finished save; that is not three resolved open flags. The later OOTRR schema joins 132/138 placements to likely `IsTreasureBoxOpen.<decimal placement ID>` u32 Bools (all six unmatched IDs are in `chestAudit.roomPlacements`, including the three raw hits). One local Gerudo Valley chest diff saw `0x7001F17C` flip; Clawshot's tests are independent leads, not local vanilla confirmation.
 - **What would settle it:** Open one overworld and one ordinary dungeon chest on an unmodified build, then save/reload. Read the named Bool, raw u64 list and an unopened neighbor at every step. Repeat for the six unmatched placements separately; do not use event rewards as native open-state controls.
 - **Reference:** [randomizer-crossref.md](randomizer-crossref.md#chest-opened-flags) · [rooms.md](rooms.md#placed-objects-and-save-flags) · [data/randomizer-crossref.json](../data/randomizer-crossref.json) · [data/areas.json](../data/areas.json)
@@ -39,7 +42,9 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Running clock and real-time day length
 
-- **Open:** The live seconds/float location, its update and pause rules, `ClockwiseRatio` or equivalent speed, and the real seconds per game day remain unmeasured. The role of saved counters `0x3F8D9D86` and `0xCE97845E` is unresolved.
+- **Answer (part):** The save holds the clock: `0xEF10B80F` has the seconds since midnight and the moon phase. `0x3F8D9D86` counts the game minutes passed in the file, skipped time included. [world-state.md](world-state.md)
+- **Open:** How many real minutes a game day lasts, whether the clock runs in menus, houses and dungeons, and what `0xCE97845E` is for (it runs like play time).
+- **Check in the game:** V06, V24 in [verification-delta.md](verification-delta.md)
 - **Evidence (likely):** The 1.1.1 WorldMgr state/sub-clock is a pointer-read lead, with a wrap constant of 86,400 game seconds, not 86,400 wall seconds. No live run validated the layout. The save series shows the two UInts are not clean clock readouts; `Npc_TimeSignal.*` and `SimpleHourForMessage*` are leads outside those saves.
 - **What would settle it:** Poll the candidate clock, live hour/minute keys and a monotonic timer across midnight, first outdoors in the same area with no menus. Repeat in interiors, dungeons, the Temple of Time, menus, and before/after a time skip. Compare the saved UInts against idle, movement, pause and time-skip controls.
 - **Reference:** [time-of-day.md](time-of-day.md#open-questions-need-the-running-game) · [data/time-of-day.json](../data/time-of-day.json) · [data/keys/time-of-day.json](../data/keys/time-of-day.json) · [runtime-state-locations.md](runtime-state-locations.md#running-game-clock-time-of-day-day-counter) · [data/runtime-state-locations.json](../data/runtime-state-locations.json)
@@ -53,21 +58,26 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Current room and floor
 
-- **Open:** No live field has been shown to track the current dungeon room or floor. The scene component and its `0x1AF87831` member read have not been validated as location telemetry.
+- **Answer (part):** The save key `DungeonRoom` (`0x9B529F63`) is named as the current room, -1 outside a dungeon. No source has a floor. [live-observations.md](live-observations.md)
+- **Open:** Whether `DungeonRoom` matches the room Link stands in and when it changes at a door. No floor value is known.
+- **Check in the game:** V10, V26 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** `CurrentStage` works live and the current/previous area Ints are backed by save evidence; none is a room or floor. Per-room keys are progress proxies. The same member hash in the dungeon audit is a small-key-count lead, not proof of a room index.
 - **What would settle it:** Walk A→B→A on one floor, go up and back down, then pick up or spend a key while staying in one room. Correlate candidate cells with map tabs and room IDs while the stage stays fixed; use a stage transition as a separate control.
 - **Reference:** [rooms.md](rooms.md#open-questions) · [data/areas.json](../data/areas.json) · [data/keys/room-door-puzzle.json](../data/keys/room-door-puzzle.json) · [runtime-state-locations.md](runtime-state-locations.md#current-scene-room-and-floor-id) · [data/runtime-state-locations.json](../data/runtime-state-locations.json)
 
 ### Cutscene running flag and active event ID
 
-- **Open:** No live value has been confirmed for active cutscene, event index or the behavior of `SeqQueryIsEventRunning`.
+- **Answer (part):** Two community projects agree on a live value that is not 0 while an event runs. It is also set in conversations and map changes, so it does not single out cutscenes. [live-observations.md](live-observations.md)
+- **Open:** A value for cutscenes alone, the event index, and the behavior of `SeqQueryIsEventRunning`.
+- **Check in the game:** V26 in [verification-delta.md](verification-delta.md)
 - **Evidence (likely):** The 1.1.1 `EventMgr` fields `+0xB8` (bits 11 and 14) and `+0x3C/+0x40` are leads. `HavePlayedEvent.*` marks past events, not a currently running cutscene.
 - **What would settle it:** Poll before, during, and after a skippable cutscene, then compare a normal NPC conversation and an idle loading transition. Repeat skipping and watching to completion; separate request acceptance from active duration and teardown.
 - **Reference:** [runtime-state-locations.md](runtime-state-locations.md#cutscene--event-flow-running-state) · [data/runtime-state-locations.json](../data/runtime-state-locations.json) · [grant-and-warp-paths.md](grant-and-warp-paths.md) · [data/keys/cutscene-event-seen.json](../data/keys/cutscene-event-seen.json)
 
 ### Dialogue window open/closed state
 
-- **Open:** Neither a stable pointer chain to the dialogue window nor a UI-open value is confirmed.
+- **Answer (part):** One community project reads the message window's state live (`MessageDialog_00`: 2 to 6 while text or a choice is up, 12 closed). [live-observations.md](live-observations.md)
+- **Open:** Whether that window state holds on our side, through a conversation, a cutscene without text and a map change.
 - **Evidence (likely):** The 1.1.1 candidate window has message file/label buffers; they are not cleared by the setter, so a nonempty buffer is not an open flag.
 - **What would settle it:** Compare read-only samples at window open, line advance, close and idle, including reopening the same line. Include a cutscene without a text box; require the candidate to clear at close even when the message buffers remain populated.
 - **Reference:** [runtime-state-locations.md](runtime-state-locations.md#dialogue--talk-window-state-window_set_message) · [data/runtime-state-locations.json](../data/runtime-state-locations.json)
@@ -76,84 +86,107 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Quest Challenger medal
 
-- **Open:** No stat key or counting rule has been found.
+- **Answer (part):** Worked out, not stored: the number of the 20 main challenges whose `Step_` value is Complete (likely). [zelda-notes-medals.md](zelda-notes-medals.md)
+- **Open:** Whether the medal page shows exactly that number (runbook step S5d).
 - **Evidence (guess):** The visible tiers are 5/10/15/complete. Story and side-quest flags exist, but neither a counter nor the link to Threads of Time is established.
 - **What would settle it:** Record the medal before and after one completed side quest, such as frog choir, and a separate Threads of Time completion. Diff saves and read live counters; test repeat completion to distinguish a sum of flags from an incrementing total.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [threads-of-time.md](threads-of-time.md) · [data/threads-of-time.json](../data/threads-of-time.json)
 
 ### Traveler medal
 
-- **Open:** The visited-location tally or source of the displayed total has no mapped key.
+- **Answer (part):** Worked out, not stored: the number of true `IsVisitLocation` flags, 36 in all (likely). [zelda-notes-medals.md](zelda-notes-medals.md)
+- **Open:** Whether the medal page shows exactly that number, and when it changes.
+- **Check in the game:** V20 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** `0x73736CDE` reverted on returning to Kokiri Forest; it is the current area number, not visits. `0x37C3F735` is the previous area.
 - **What would settle it:** Enter a new location, return to an old one and re-enter the new one, then save/reload. Compare the displayed total to candidate counts and first-visit Bools, not just area numbers.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [rooms.md](rooms.md)
 
 ### Hero of Historic Battles medal
 
-- **Open:** No counter or rule distinguishes battles started, finished or won.
+- **Answer (part):** The counter is `0x9004BD5A` (likely): it rose from 2 to 3 when a third Boss Rush course was first cleared. [medal-evidence.md](medal-evidence.md)
+- **Open:** Whether a single battle or a repeated course raises `0x9004BD5A`.
+- **Check in the game:** V05 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The medal counts battles and Hall timer/statue fields exist; none is identified as this total.
 - **What would settle it:** Record the medal and diff live/save values after starting and abandoning one Hall fight, then finishing it and repeating the same fight. Compare any monotonic delta against changes in timer or statue state.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json)
 
 ### Explorer medal
 
-- **Open:** The map-completion numerator, denominator and whether it is a stored stat are unknown.
+- **Answer (part):** The counter is `0x15EA6AA2` (likely): it reads 0 to 100 and rises through a playthrough, like a percentage. [medal-evidence.md](medal-evidence.md)
+- **Open:** Whether `0x15EA6AA2` equals the percentage on the medal page, and whether entering or map reveal raises it.
+- **Check in the game:** V20 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** Zelda Notes shows a percentage; neither a matching field nor the area-versus-map-reveal interpretation is verified.
 - **What would settle it:** Compare first entry into a new area, revealing a room or map segment within an existing area, and revisiting both. Compare the display to live candidates and save diffs; allow for a value derived from flags.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/areas.json](../data/areas.json)
 
 ### amiibo Enthusiast medal
 
-- **Open:** No mapped total of amiibo uses or rule for attempts versus successful scans.
+- **Answer (part):** Each figure has its own use count in `AmiiboData.TouchLog`; no total is known. A figure with a daily limit works once per calendar date (likely). [amiibo-rules.md](amiibo-rules.md) · [medal-evidence.md](medal-evidence.md)
+- **Open:** Where the medal's total comes from, and whether a refused scan counts.
+- **Check in the game:** V14 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** Two reward-mask flags and the amiibo pouch stock key are known; an owned mask or stock change is not a use counter.
 - **What would settle it:** Record successful scans across sessions and unsuccessful repeat attempts separately; compare medal progress and live/save deltas. Include a successful scan that does not grant a new mask.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [items.md](items.md)
 
 ### Hall Conqueror medal
 
+- **Answer (part):** Still without a key. Two unnamed counters are left as candidates: `0xC0BE46BC` and `0xFD680ADA`. [medal-evidence.md](medal-evidence.md)
 - **Open:** The total or underlying set of earned Hall medals is unmapped.
+- **Check in the game:** V05 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The displayed tiers are 20/40/60/complete; related DreamWorld timer and statue keys do not identify the medal count.
 - **What would settle it:** Earn one new medal, then repeat the same result without earning another one. Check Zelda Notes, the Hall result screen and live/save diffs across both runs.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json)
 
-### Dodongo statue
+### Dodongo statue (answered)
 
-- **Open:** No defeat counter/key is bound to the ordinary Dodongo statue.
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_Dodongo` (`0x5E838E7D`). [medal-evidence.md](medal-evidence.md)
+- **Was open:** No defeat counter/key is bound to the ordinary Dodongo statue.
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** Baby Dodongo and King Dodongo have separate mappings; neither supplies evidence for the ordinary statue.
 - **What would settle it:** Defeat one ordinary Dodongo with the statue still locked and compare before/after counters, save/reload and Hall display. Do not kill a Baby or King Dodongo in the same sample.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
 
-### Flying Tile statue
+### Flying Tile statue (answered)
 
-- **Open:** The statue trigger and its key are not mapped.
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_CrazyFloorTile` (`0x7C087199`). [medal-evidence.md](medal-evidence.md)
+- **Was open:** The statue trigger and its key are not mapped.
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** There is no key for it in the Hall table; the table does not distinguish intercepting a tile from one breaking on its own.
 - **What would settle it:** Compare deliberately destroying one tile with letting one break without intervention; diff saves and live counters and check which action unlocks the statue.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
 
-### Tailpasaran statue
+### Tailpasaran statue (answered)
 
-- **Open:** The defeat key for this statue is unmapped.
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_Tailpasaran` (`0x122414F6`). [medal-evidence.md](medal-evidence.md)
+- **Was open:** The defeat key for this statue is unmapped.
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The Hall table has a separate unmapped Tailpasaran row; it does not tie it to another enemy's count.
 - **What would settle it:** Defeat one Tailpasaran without fighting another enemy, watch changed counters and save, then verify the statue after reload.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
 
-### Iron Knuckle statue
+### Iron Knuckle statue (answered)
 
-- **Open:** The non-Castle Iron Knuckle statue has no bound key.
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_IronKnuckle_Silver` (`0xBABAA2D1`). [medal-evidence.md](medal-evidence.md)
+- **Was open:** The non-Castle Iron Knuckle statue has no bound key.
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The Nabooru variant is already mapped as `0xA3490368`; that is not proof for either unmapped variant.
 - **What would settle it:** Defeat one standard Iron Knuckle outside the Castle, compare the counters and save, then check the ordinary and Castle statues separately.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
 
-### Iron Knuckle (Castle) statue
+### Iron Knuckle (Castle) statue (answered)
 
-- **Open:** The Castle statue and whether it has a separate counter remain unmapped.
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Two counters, `Enemy_IronKnuckle_White` (`0x7E07F076`) and `Enemy_IronKnuckle_Black` (`0x41670C47`), with one name plate that follows Black. [medal-evidence.md](medal-evidence.md)
+- **Was open:** The Castle statue and whether it has a separate counter remain unmapped.
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The Hall table lists it apart from the standard and Nabooru Iron Knuckles, but contains no bound key.
 - **What would settle it:** Defeat just the Castle version, diff the counters and save, and check both Iron Knuckle statues against the standard-fight control.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
 
-### False Door (Fire Temple) statue
+### False Door (Fire Temple) statue (answered)
 
-- **Open:** Does `0xDCB9F374` unlock this specific statue, or does a variant-specific key do it?
+- **Answer (settled by the files, not seen in play):** A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). `0xDCB9F374` opens the Fire Temple one; the Spirit Temple one has its own counter, `0xA6CB460A`. [medal-evidence.md](medal-evidence.md)
+- **Was open:** Does `0xDCB9F374` unlock this specific statue, or does a variant-specific key do it?
+- **Check in the game:** V21 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** `DefeatedEnemyNum.Enemy_TrickyDoor` is the candidate Int and was seen at zero; the assumed threshold of one has not been witnessed.
 - **What would settle it:** On a slot with the statue locked, destroy one false door in the Fire Temple, verify the +1 and statue appearing, and use a different door variant as a control if available.
 - **Reference:** [achievements.md](achievements.md) · [data/achievements.json](../data/achievements.json) · [data/keys/enemies-defeated-count.json](../data/keys/enemies-defeated-count.json)
@@ -197,7 +230,9 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Scripted or repeatable chest events
 
+- **Answer (part):** 742 community records were compared with the files and sorted into checks, repeats and doubles. Dampé's two race chests stay undecided. [location-checks.md](location-checks.md)
 - **Open:** Native per-box state, reward flags and event dependencies must be separated for minigames and scripted chests. Dampé's named Heart Piece placement `7277816997830770001` is not reconciled with goal chest `5534919361313859554`.
+- **Check in the game:** V04 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The audit has 54 chest placements in 36 events (one supposedly strippable placement untested). The Treasure Chest Game clear flag, Dampé variant/reward flags, Jabu-Jabu story steps and the Ice Cavern song sequence are separate from ordinary open-state evidence.
 - **What would settle it:** On vanilla, record first clear and repeat attempts for the Treasure Chest Game and Dampé, then diff after spawning a box, opening it, granting the item and reloading. For Jabu-Jabu and Ice Cavern, compare story state immediately before and after each event without changing other checks.
 - **Reference:** [randomizer-crossref.md](randomizer-crossref.md#chest-opened-flags) · [data/randomizer-crossref.json](../data/randomizer-crossref.json) · [data/keys/minigame.json](../data/keys/minigame.json)
@@ -222,7 +257,9 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Other catalog gaps: containers, entrances, shelves and rewards
 
+- **Answer (part):** Shelves: what counts is the sold counter, probably cleared each new day. Pots and other refilling objects have reset value 88. 109 loose rupees stay gone once taken. [shop-stock.md](shop-stock.md) · [reset-types.md](reset-types.md) · [location-checks.md](location-checks.md)
 - **Open:** Unmatched scans and retired rows, six unclassified entrance actors, 13 broken age fields, per-shelf persistence, and usefully persistent pot/rock/grass/loose-rupee flags remain open. The missing census binding for the Goron City spinning-pot Heart Piece does not establish another vanilla reward.
+- **Check in the game:** V02, V03 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** Catalogs provide placement and route candidates (including 96 shelf-counter names); the source placement/label joins are not proof of permanent completion. OOTRR accounts for the 36 existing Heart Piece IDs.
 - **What would settle it:** Buy twice from one shelf, leave/reload and compare its candidate counter to a neighbor; break or collect one object per class and test respawn and save persistence. Walk unresolved entrances at both ages and compare actual destinations; isolate the spinning-pot reward and match by grant rather than label.
 - **Reference:** [randomizer-crossref.md](randomizer-crossref.md#tracker-checklist-gaps) · [data/randomizer-crossref.json](../data/randomizer-crossref.json) · [data/keys64.json](../data/keys64.json)
@@ -253,6 +290,7 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 ### Checklist mappings not directly watched
 
 - **Open:** Four chest Heart Piece rows, two Lost Woods bean patches and the Desert Colossus patch still need watched flips. The adult-trade sequence (egg hatch and ten hand-ins) and Bunny Hood sale also need their own observed transitions.
+- **Check in the game:** V19 in [verification-delta.md](verification-delta.md)
 - **Evidence (likely):** The checklist reports 11 mappings by area elimination and 101 by third-party ID; the child trade supports owned-and-gone, but it does not prove every adult hand-in. The Gerudo Valley road Heart Piece logic binding is still flagged as a guess despite a local chest-open diff.
 - **What would settle it:** Save before and after each single action and check ownership, lost-item, location and reward state separately. For each elimination or ID candidate use one unopened neighbor or unused patch as a control; compare Heart Piece 35's pickup and chest-open flags independently.
 - **Reference:** [checklist.md](checklist.md#open-questions) · [data/checklist.json](../data/checklist.json) · [logic.md](logic.md#open-questions-need-the-game) · [data/logic.json](../data/logic.json)
@@ -287,6 +325,7 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Threads of Time display, order and silent steps
 
+- **Answer (part):** The Quest Challenger medal is read from the 20 main challenges, not from this list (likely). [zelda-notes-medals.md](zelda-notes-medals.md)
 - **Open:** The pause-menu ordering/grouping of entries and the meaning of step values without log text are unknown. Their relation to Quest Challenger is not proved.
 - **Evidence (guess):** The archive has 20 entry files; public guides list 13 headings. The reference records `hasText`, but event-flow string-table order is not execution order.
 - **What would settle it:** Record the pause menu before and after individual quests at different progression points. Compare step Enum transitions and medal progress and use episodes with no visible update to isolate silent hand-offs.
@@ -385,24 +424,28 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 
 ### Header revision and save dispatch
 
-- **Open:** What header word `0x002D80EB` and key `0x0179EC2D` mean, whether 1.0.0 differs, and how autosave timing and slot-folder selection work are unresolved.
+- **Answer (part):** After a save the timed autosave waits 1,800 updates (30 s at 60 updates a second). The header word is the version number the game passes when it creates the save. `0x0179EC2D` marks a list of 64-bit flags that fits every save file. [save-format.md](save-format.md)
+- **Open:** Whether 1.0.0 saves use another header word, and how the slot folder is chosen.
 - **Evidence (guess):** The header has a stable value in 1.1.1 samples. The reference has a rough autosave observation and candidate entry points, not the exact timer, slot-selection implementation or all header checks.
 - **What would settle it:** Generate clean manual and automatic saves across matching stages and two slots, on 1.0.0 and 1.1.1 where available. Log timestamps and the actual output folder, compare headers and changed records, and check that any timing result repeats with activity and idle controls.
 - **Reference:** [save-format.md](save-format.md#open-questions) · [data/save-format.json](../data/save-format.json) · [gamedata-container-path.md](gamedata-container-path.md#not-determined) · [data/gamedata-container-path.json](../data/gamedata-container-path.json)
 
 ### Unseen types, counters and object-list candidates
 
-- **Open:** The layouts of 11 unsampled type entries, meanings of five UInt64s and 15 unnamed Int64s, and the interpretation of Binary `0x70D7C5CB` are open. The older object-list hypothesis for `0x3339DF55` must now be tested against its likely song association.
+- **Answer (part):** All five UInt64 values have a role from the code: `0xEF10B80F` is the clock, `0x5CE8221A` the last wild horse, `0xB6CFD0D2` the visited area sections, `0xEE8002A0` probably the dungeon of the saved room, `0x5E776346` the last autosave trigger. [save-format.md](save-format.md) · [world-state.md](world-state.md)
+- **Open:** The layouts of 11 unsampled type entries, the unnamed Int64 values, and the Binary records `0x70D7C5CB` and `0x3339DF55`.
 - **Evidence (guess):** The record types with no save examples remain provisional. The object-list candidate has 8-byte entries and grows with play; the Scarecrow correction saw `0x3339DF55` appear when learning the song.
 - **What would settle it:** Find game-written examples of each missing type and check the section boundaries, length and encoding. Repeat one isolated counter action or object pickup at a time, test current vs historical effects, and use the separate song/timing tests for `0x3339DF55`.
 - **Reference:** [save-format.md](save-format.md#open-questions) · [data/save-format.json](../data/save-format.json) · [keys/scarecrow.md](keys/scarecrow.md) · [data/keys/scarecrow.json](../data/keys/scarecrow.json)
 
 ### GameDataList names, reset codes, ExtraByte and BoolExp
 
-- **Open:** GameDataList lacks names; meanings of reset codes, Bool64 `ExtraByte`, and the BoolExp opcode table still need evidence.
+- **Answer (part):** Reset values are sets of bits, one per event that clears a key. 24 survives an area change (confirmed from saves), 280 does not (likely). On 64-bit keys with value 88 the extra byte is the area number. [reset-types.md](reset-types.md) · [scene-objects.md](scene-objects.md)
+- **Open:** What clears 88, what bits 4, 6 and 7 react to, whether dying, a warp or a reload clears 280, and the BoolExp opcode table.
+- **Check in the game:** V02, V03 in [verification-delta.md](verification-delta.md)
 - **Evidence (guess):** The build 1.1.1 list enumerates 26,654 typed entries and 19 observed reset values; guesses such as 0 persistent, 8 new-game and 24 scene reset are not a reset matrix. OOTRR name leads are candidate preimages, not verified behavior.
 - **What would settle it:** For representative keys of each code, observe room exit, stage load, death, reload and new slot. Compare matched/unmatched Bool64 examples under the same pickup conditions. Change one known gate condition at a time for BoolExp; verify name candidates by exact hash plus an in-game flip.
-- **Reference:** [gamedatalist-facts.md](gamedatalist-facts.md#not-determined) · [data/gamedatalist-facts.json](../data/gamedatalist-facts.json) · [reset-types.md](reset-types.md#verification-needed) · [data/flag-groups.json](../data/flag-groups.json) · [key-name-leads.md](key-name-leads.md) · [data/key-name-leads.json](../data/key-name-leads.json)
+- **Reference:** [gamedatalist-facts.md](gamedatalist-facts.md#not-determined) · [data/gamedatalist-facts.json](../data/gamedatalist-facts.json) · [reset-types.md](reset-types.md#still-to-test-in-game) · [data/flag-groups.json](../data/flag-groups.json) · [key-name-leads.md](key-name-leads.md) · [data/key-name-leads.json](../data/key-name-leads.json)
 
 ### Instanced bits, 64-bit IDs and placement field mapping
 

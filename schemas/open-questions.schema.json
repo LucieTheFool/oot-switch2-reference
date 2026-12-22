@@ -123,7 +123,11 @@
           "verification",
           "sources",
           "sourceRows",
-          "cases"
+          "cases",
+          "status",
+          "answer",
+          "answeredBy",
+          "checks"
         ],
         "properties": {
           "id": {
@@ -213,6 +217,32 @@
                 }
               },
               "additionalProperties": false
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "partly answered",
+              "answered"
+            ]
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "answeredBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         },

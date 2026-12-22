@@ -1,0 +1,312 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "verification-delta",
+ "description": "Prioritized in-game checks for one tester. A plan, not results.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "status",
+  "ranking",
+  "minutesNote",
+  "tester",
+  "sittings",
+  "checks",
+  "questions"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "ranking": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "minutesNote": {
+   "type": "string"
+  },
+  "tester": {
+   "type": "object",
+   "required": [
+    "mainPort",
+    "alsoInstalled",
+    "files",
+    "liveMemory"
+   ],
+   "properties": {
+    "mainPort": {
+     "type": "string"
+    },
+    "alsoInstalled": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "files": {
+     "type": "string"
+    },
+    "liveMemory": {
+     "type": "string"
+    }
+   }
+  },
+  "sittings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "number",
+     "title",
+     "checks",
+     "file"
+    ],
+    "properties": {
+     "number": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "checks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "file": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "tier",
+     "minutes",
+     "port",
+     "portNote",
+     "save",
+     "bring",
+     "changesGame",
+     "needsHelper",
+     "question",
+     "why",
+     "steps",
+     "ifRight",
+     "ifWrong",
+     "settles",
+     "knownSoFar",
+     "watch",
+     "runbookStep",
+     "docs",
+     "confidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "tier": {
+      "type": "string",
+      "enum": [
+       "tracker",
+       "safety",
+       "many",
+       "curiosity"
+      ]
+     },
+     "minutes": {
+      "type": "integer"
+     },
+     "port": {
+      "type": "string",
+      "enum": [
+       "any",
+       "rekarina",
+       "hookshot",
+       "longshot"
+      ]
+     },
+     "portNote": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "save": {
+      "type": "string",
+      "enum": [
+       "finished",
+       "mid-game",
+       "new-game"
+      ]
+     },
+     "bring": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "changesGame": {
+      "type": "boolean"
+     },
+     "needsHelper": {
+      "type": "boolean"
+     },
+     "question": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ifRight": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ifWrong": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "settles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "knownSoFar": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "watch": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key",
+        "type",
+        "name",
+        "label"
+       ],
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "Bool",
+          "Int",
+          "UInt",
+          "Int64",
+          "UInt64",
+          "Bool64"
+         ]
+        },
+        "name": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "label": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "runbookStep": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "docs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "likely",
+       "guess"
+      ]
+     }
+    }
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "doc",
+     "question",
+     "handling",
+     "checks",
+     "note"
+    ],
+    "properties": {
+     "doc": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "handling": {
+      "type": "string",
+      "enum": [
+       "check",
+       "runbook",
+       "answered",
+       "not-now",
+       "needs-code",
+       "needs-developer-tool"
+      ]
+     },
+     "checks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -52,14 +52,20 @@
           "count": 3
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": [
+        "V22"
+      ]
     },
     {
       "id": "chest-open",
       "title": "Ordinary chest open state",
       "section": "First live checks",
       "confidence": "likely",
-      "unknown": "Which named Bools persist in vanilla, and what stores open state for the six room-tagged placements without a named candidate?",
+      "unknown": "Does an opened trap chest stay open after a reload, and what do the two 64-bit keys of a chest record?",
       "evidence": "The room census saw 3/138 raw u64 placement IDs in one finished save; that is not three resolved open flags. The later OOTRR schema joins 132/138 placements to likely `IsTreasureBoxOpen.<decimal placement ID>` u32 Bools (all six unmatched IDs are in `chestAudit.roomPlacements`, including the three raw hits). One local Gerudo Valley chest diff saw `0x7001F17C` flip; Clawshot's tests are independent leads, not local vanilla confirmation.",
       "verification": "Open one overworld and one ordinary dungeon chest on an unmodified build, then save/reload. Read the named Bool, raw u64 list and an unopened neighbor at every step. Repeat for the six unmatched placements separately; do not use event rewards as native open-state controls.",
       "sources": [
@@ -100,6 +106,16 @@
           "item": "InsideGanonCastle, room 12",
           "check": "No named candidate; raw ID present in the finished-save sample."
         }
+      ],
+      "status": "partly answered",
+      "answer": "Ordinary chests: every one has its own `IsTreasureBoxOpen` flag with reset value 24, and saves with up to 176 set from 42 areas show that it survives an area change. The six placements without one are trap chests, a different actor; each has a flag of its own in its logic group.",
+      "answeredBy": [
+        "docs/chest-evidence.md",
+        "docs/reset-types.md"
+      ],
+      "checks": [
+        "V01",
+        "V04"
       ]
     },
     {
@@ -107,7 +123,7 @@
       "title": "Running clock and real-time day length",
       "section": "First live checks",
       "confidence": "likely",
-      "unknown": "The live seconds/float location, its update and pause rules, `ClockwiseRatio` or equivalent speed, and the real seconds per game day remain unmeasured. The role of saved counters `0x3F8D9D86` and `0xCE97845E` is unresolved.",
+      "unknown": "How many real minutes a game day lasts, whether the clock runs in menus, houses and dungeons, and what `0xCE97845E` is for (it runs like play time).",
       "evidence": "The 1.1.1 WorldMgr state/sub-clock is a pointer-read lead, with a wrap constant of 86,400 game seconds, not 86,400 wall seconds. No live run validated the layout. The save series shows the two UInts are not clean clock readouts; `Npc_TimeSignal.*` and `SimpleHourForMessage*` are leads outside those saves.",
       "verification": "Poll the candidate clock, live hour/minute keys and a monotonic timer across midnight, first outdoors in the same area with no menus. Repeat in interiors, dungeons, the Temple of Time, menus, and before/after a time skip. Compare the saved UInts against idle, movement, pause and time-skip controls.",
       "sources": [
@@ -129,7 +145,16 @@
           "count": 3
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "The save holds the clock: `0xEF10B80F` has the seconds since midnight and the moon phase. `0x3F8D9D86` counts the game minutes passed in the file, skipped time included.",
+      "answeredBy": [
+        "docs/world-state.md"
+      ],
+      "checks": [
+        "V06",
+        "V24"
+      ]
     },
     {
       "id": "day-flags",
@@ -155,14 +180,18 @@
           "count": 4
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "room-floor",
       "title": "Current room and floor",
       "section": "First live checks",
       "confidence": "guess",
-      "unknown": "No live field has been shown to track the current dungeon room or floor. The scene component and its `0x1AF87831` member read have not been validated as location telemetry.",
+      "unknown": "Whether `DungeonRoom` matches the room Link stands in and when it changes at a door. No floor value is known.",
       "evidence": "`CurrentStage` works live and the current/previous area Ints are backed by save evidence; none is a room or floor. Per-room keys are progress proxies. The same member hash in the dungeon audit is a small-key-count lead, not proof of a room index.",
       "verification": "Walk A→B→A on one floor, go up and back down, then pick up or spend a key while staying in one room. Correlate candidate cells with map tabs and room IDs while the stage stays fixed; use a stage transition as a separate control.",
       "sources": [
@@ -173,14 +202,23 @@
         "data/runtime-state-locations.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "The save key `DungeonRoom` (`0x9B529F63`) is named as the current room, -1 outside a dungeon. No source has a floor.",
+      "answeredBy": [
+        "docs/live-observations.md"
+      ],
+      "checks": [
+        "V10",
+        "V26"
+      ]
     },
     {
       "id": "cutscene",
       "title": "Cutscene running flag and active event ID",
       "section": "First live checks",
       "confidence": "likely",
-      "unknown": "No live value has been confirmed for active cutscene, event index or the behavior of `SeqQueryIsEventRunning`.",
+      "unknown": "A value for cutscenes alone, the event index, and the behavior of `SeqQueryIsEventRunning`.",
       "evidence": "The 1.1.1 `EventMgr` fields `+0xB8` (bits 11 and 14) and `+0x3C/+0x40` are leads. `HavePlayedEvent.*` marks past events, not a currently running cutscene.",
       "verification": "Poll before, during, and after a skippable cutscene, then compare a normal NPC conversation and an idle loading transition. Repeat skipping and watching to completion; separate request acceptance from active duration and teardown.",
       "sources": [
@@ -190,14 +228,22 @@
         "data/keys/cutscene-event-seen.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Two community projects agree on a live value that is not 0 while an event runs. It is also set in conversations and map changes, so it does not single out cutscenes.",
+      "answeredBy": [
+        "docs/live-observations.md"
+      ],
+      "checks": [
+        "V26"
+      ]
     },
     {
       "id": "dialogue",
       "title": "Dialogue window open/closed state",
       "section": "First live checks",
       "confidence": "likely",
-      "unknown": "Neither a stable pointer chain to the dialogue window nor a UI-open value is confirmed.",
+      "unknown": "Whether that window state holds on our side, through a conversation, a cutscene without text and a map change.",
       "evidence": "The 1.1.1 candidate window has message file/label buffers; they are not cleared by the setter, so a nonempty buffer is not an open flag.",
       "verification": "Compare read-only samples at window open, line advance, close and idle, including reopening the same line. Include a cutscene without a text box; require the candidate to clear at close even when the message buffers remain populated.",
       "sources": [
@@ -205,14 +251,20 @@
         "data/runtime-state-locations.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "One community project reads the message window's state live (`MessageDialog_00`: 2 to 6 while text or a choice is up, 12 closed).",
+      "answeredBy": [
+        "docs/live-observations.md"
+      ],
+      "checks": []
     },
     {
       "id": "medal-quest-challenger",
       "title": "Quest Challenger medal",
       "section": "Zelda Notes and the Hall",
       "confidence": "guess",
-      "unknown": "No stat key or counting rule has been found.",
+      "unknown": "Whether the medal page shows exactly that number (runbook step S5d).",
       "evidence": "The visible tiers are 5/10/15/complete. Story and side-quest flags exist, but neither a counter nor the link to Threads of Time is established.",
       "verification": "Record the medal before and after one completed side quest, such as frog choir, and a separate Threads of Time completion. Diff saves and read live counters; test repeat completion to distinguish a sum of flags from an incrementing total.",
       "sources": [
@@ -233,14 +285,20 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Worked out, not stored: the number of the 20 main challenges whose `Step_` value is Complete (likely).",
+      "answeredBy": [
+        "docs/zelda-notes-medals.md"
+      ],
+      "checks": []
     },
     {
       "id": "medal-traveler",
       "title": "Traveler medal",
       "section": "Zelda Notes and the Hall",
       "confidence": "guess",
-      "unknown": "The visited-location tally or source of the displayed total has no mapped key.",
+      "unknown": "Whether the medal page shows exactly that number, and when it changes.",
       "evidence": "`0x73736CDE` reverted on returning to Kokiri Forest; it is the current area number, not visits. `0x37C3F735` is the previous area.",
       "verification": "Enter a new location, return to an old one and re-enter the new one, then save/reload. Compare the displayed total to candidate counts and first-visit Bools, not just area numbers.",
       "sources": [
@@ -260,14 +318,22 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Worked out, not stored: the number of true `IsVisitLocation` flags, 36 in all (likely).",
+      "answeredBy": [
+        "docs/zelda-notes-medals.md"
+      ],
+      "checks": [
+        "V20"
+      ]
     },
     {
       "id": "medal-battles",
       "title": "Hero of Historic Battles medal",
       "section": "Zelda Notes and the Hall",
       "confidence": "guess",
-      "unknown": "No counter or rule distinguishes battles started, finished or won.",
+      "unknown": "Whether a single battle or a repeated course raises `0x9004BD5A`.",
       "evidence": "The medal counts battles and Hall timer/statue fields exist; none is identified as this total.",
       "verification": "Record the medal and diff live/save values after starting and abandoning one Hall fight, then finishing it and repeating the same fight. Compare any monotonic delta against changes in timer or statue state.",
       "sources": [
@@ -286,14 +352,22 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "The counter is `0x9004BD5A` (likely): it rose from 2 to 3 when a third Boss Rush course was first cleared.",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V05"
+      ]
     },
     {
       "id": "medal-explorer",
       "title": "Explorer medal",
       "section": "Zelda Notes and the Hall",
       "confidence": "guess",
-      "unknown": "The map-completion numerator, denominator and whether it is a stored stat are unknown.",
+      "unknown": "Whether `0x15EA6AA2` equals the percentage on the medal page, and whether entering or map reveal raises it.",
       "evidence": "Zelda Notes shows a percentage; neither a matching field nor the area-versus-map-reveal interpretation is verified.",
       "verification": "Compare first entry into a new area, revealing a room or map segment within an existing area, and revisiting both. Compare the display to live candidates and save diffs; allow for a value derived from flags.",
       "sources": [
@@ -313,14 +387,22 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "The counter is `0x15EA6AA2` (likely): it reads 0 to 100 and rises through a playthrough, like a percentage.",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V20"
+      ]
     },
     {
       "id": "medal-amiibo",
       "title": "amiibo Enthusiast medal",
       "section": "Zelda Notes and the Hall",
       "confidence": "guess",
-      "unknown": "No mapped total of amiibo uses or rule for attempts versus successful scans.",
+      "unknown": "Where the medal's total comes from, and whether a refused scan counts.",
       "evidence": "Two reward-mask flags and the amiibo pouch stock key are known; an owned mask or stock change is not a use counter.",
       "verification": "Record successful scans across sessions and unsuccessful repeat attempts separately; compare medal progress and live/save deltas. Include a successful scan that does not grant a new mask.",
       "sources": [
@@ -340,7 +422,16 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Each figure has its own use count in `AmiiboData.TouchLog`; no total is known. A figure with a daily limit works once per calendar date (likely).",
+      "answeredBy": [
+        "docs/amiibo-rules.md",
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V14"
+      ]
     },
     {
       "id": "medal-hall",
@@ -366,7 +457,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": "Still without a key. Two unnamed counters are left as candidates: `0xC0BE46BC` and `0xFD680ADA`.",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V05"
+      ]
     },
     {
       "id": "hall-dodongo",
@@ -393,7 +492,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_Dodongo` (`0x5E838E7D`).",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "hall-flying-tile",
@@ -420,7 +527,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_CrazyFloorTile` (`0x7C087199`).",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "hall-tailpasaran",
@@ -447,7 +562,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_Tailpasaran` (`0x122414F6`).",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "hall-iron-knuckle",
@@ -474,7 +597,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Here `DefeatedEnemyNum.Enemy_IronKnuckle_Silver` (`0xBABAA2D1`).",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "hall-iron-knuckle-castle",
@@ -501,7 +632,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). Two counters, `Enemy_IronKnuckle_White` (`0x7E07F076`) and `Enemy_IronKnuckle_Black` (`0x41670C47`), with one name plate that follows Black.",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "hall-false-door",
@@ -537,7 +676,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "answered",
+      "answer": "A statue opens when that enemy's own kill counter is above 0 (likely; the game stores one such condition per statue). `0xDCB9F374` opens the Fire Temple one; the Spirit Temple one has its own counter, `0xA6CB460A`.",
+      "answeredBy": [
+        "docs/medal-evidence.md"
+      ],
+      "checks": [
+        "V21"
+      ]
     },
     {
       "id": "medal-runtime",
@@ -554,7 +701,11 @@
         "data/keys/zelda-notes-stats.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "editor-coverage",
@@ -606,7 +757,11 @@
           "count": 4
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "editor-account-options",
@@ -638,7 +793,11 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "editor-display",
@@ -654,7 +813,11 @@
         "docs/save-format.md"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "editor-progress",
@@ -669,7 +832,11 @@
         "data/save-editor-coverage.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "randomizer-special-chests",
@@ -696,7 +863,15 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "742 community records were compared with the files and sorted into checks, repeats and doubles. Dampé's two race chests stay undecided.",
+      "answeredBy": [
+        "docs/location-checks.md"
+      ],
+      "checks": [
+        "V04"
+      ]
     },
     {
       "id": "randomizer-skulltulas",
@@ -837,7 +1012,11 @@
           "item": "LW GS Above Theater",
           "check": "Verify the exact location and keys with the defeat/pickup/reload control above."
         }
-      ]
+      ],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "randomizer-locations",
@@ -853,7 +1032,18 @@
         "data/keys64.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Shelves: what counts is the sold counter, probably cleared each new day. Pots and other refilling objects have reset value 88. 109 loose rupees stay gone once taken.",
+      "answeredBy": [
+        "docs/shop-stock.md",
+        "docs/reset-types.md",
+        "docs/location-checks.md"
+      ],
+      "checks": [
+        "V02",
+        "V03"
+      ]
     },
     {
       "id": "randomizer-logic",
@@ -883,7 +1073,11 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "atlas-leads",
@@ -900,7 +1094,11 @@
         "data/keys/minigame.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "atlas-ports",
@@ -918,7 +1116,11 @@
         "docs/gamedata-functions.md"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "checklist-flips",
@@ -935,7 +1137,13 @@
         "data/logic.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": [
+        "V19"
+      ]
     },
     {
       "id": "completion-rules",
@@ -950,7 +1158,11 @@
         "data/checklist.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "logic-routes",
@@ -966,7 +1178,11 @@
         "docs/randomizer-crossref.md#logic-cross-reference"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "logic-maps",
@@ -1025,7 +1241,11 @@
           "count": 2
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "room-maps",
@@ -1042,7 +1262,11 @@
         "data/keys/room-door-puzzle.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "threads-layout",
@@ -1057,7 +1281,13 @@
         "data/threads-of-time.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": "The Quest Challenger medal is read from the 20 main challenges, not from this list (likely).",
+      "answeredBy": [
+        "docs/zelda-notes-medals.md"
+      ],
+      "checks": []
     },
     {
       "id": "threads-events",
@@ -1168,7 +1398,11 @@
           "item": "Broken Windmill, Dry Well",
           "check": "Separate the song from the Well sequence and Lens pickup to identify `BeforeBossRoom`, `step04`, `step05` and Complete."
         }
-      ]
+      ],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "scarecrow",
@@ -1186,7 +1420,11 @@
         "docs/threads-of-time.md#stir-the-scarecrows-soul"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "mask-state",
@@ -1205,7 +1443,11 @@
         "data/write-recipes.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "pouch-capacity",
@@ -1222,7 +1464,11 @@
         "data/grant-and-warp-paths.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "enum-guesses",
@@ -1262,7 +1508,11 @@
           "count": 8
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "editing-behavior",
@@ -1301,7 +1551,11 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "store-ports",
@@ -1329,7 +1583,11 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "player-object",
@@ -1346,7 +1604,11 @@
         "data/live-memory-emulators.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "pouch-event-runtime",
@@ -1416,7 +1678,11 @@
           "count": 3
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "container-acceptance",
@@ -1435,14 +1701,18 @@
         "data/write-recipes.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "container-version",
       "title": "Header revision and save dispatch",
       "section": "Save format, key identities and placement encoding",
       "confidence": "guess",
-      "unknown": "What header word `0x002D80EB` and key `0x0179EC2D` mean, whether 1.0.0 differs, and how autosave timing and slot-folder selection work are unresolved.",
+      "unknown": "Whether 1.0.0 saves use another header word, and how the slot folder is chosen.",
       "evidence": "The header has a stable value in 1.1.1 samples. The reference has a rough autosave observation and candidate entry points, not the exact timer, slot-selection implementation or all header checks.",
       "verification": "Generate clean manual and automatic saves across matching stages and two slots, on 1.0.0 and 1.1.1 where available. Log timestamps and the actual output folder, compare headers and changed records, and check that any timing result repeats with activity and idle controls.",
       "sources": [
@@ -1491,14 +1761,20 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "After a save the timed autosave waits 1,800 updates (30 s at 60 updates a second). The header word is the version number the game passes when it creates the save. `0x0179EC2D` marks a list of 64-bit flags that fits every save file.",
+      "answeredBy": [
+        "docs/save-format.md"
+      ],
+      "checks": []
     },
     {
       "id": "unknown-save-records",
       "title": "Unseen types, counters and object-list candidates",
       "section": "Save format, key identities and placement encoding",
       "confidence": "guess",
-      "unknown": "The layouts of 11 unsampled type entries, meanings of five UInt64s and 15 unnamed Int64s, and the interpretation of Binary `0x70D7C5CB` are open. The older object-list hypothesis for `0x3339DF55` must now be tested against its likely song association.",
+      "unknown": "The layouts of 11 unsampled type entries, the unnamed Int64 values, and the Binary records `0x70D7C5CB` and `0x3339DF55`.",
       "evidence": "The record types with no save examples remain provisional. The object-list candidate has 8-byte entries and grows with play; the Scarecrow correction saw `0x3339DF55` appear when learning the song.",
       "verification": "Find game-written examples of each missing type and check the section boundaries, length and encoding. Repeat one isolated counter action or object pickup at a time, test current vs historical effects, and use the separate song/timing tests for `0x3339DF55`.",
       "sources": [
@@ -1532,26 +1808,43 @@
           "count": 1
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "All five UInt64 values have a role from the code: `0xEF10B80F` is the clock, `0x5CE8221A` the last wild horse, `0xB6CFD0D2` the visited area sections, `0xEE8002A0` probably the dungeon of the saved room, `0x5E776346` the last autosave trigger.",
+      "answeredBy": [
+        "docs/save-format.md",
+        "docs/world-state.md"
+      ],
+      "checks": []
     },
     {
       "id": "key-list-reset",
       "title": "GameDataList names, reset codes, ExtraByte and BoolExp",
       "section": "Save format, key identities and placement encoding",
       "confidence": "guess",
-      "unknown": "GameDataList lacks names; meanings of reset codes, Bool64 `ExtraByte`, and the BoolExp opcode table still need evidence.",
+      "unknown": "What clears 88, what bits 4, 6 and 7 react to, whether dying, a warp or a reload clears 280, and the BoolExp opcode table.",
       "evidence": "The build 1.1.1 list enumerates 26,654 typed entries and 19 observed reset values; guesses such as 0 persistent, 8 new-game and 24 scene reset are not a reset matrix. OOTRR name leads are candidate preimages, not verified behavior.",
       "verification": "For representative keys of each code, observe room exit, stage load, death, reload and new slot. Compare matched/unmatched Bool64 examples under the same pickup conditions. Change one known gate condition at a time for BoolExp; verify name candidates by exact hash plus an in-game flip.",
       "sources": [
         "docs/gamedatalist-facts.md#not-determined",
         "data/gamedatalist-facts.json",
-        "docs/reset-types.md#verification-needed",
+        "docs/reset-types.md#still-to-test-in-game",
         "data/flag-groups.json",
         "docs/key-name-leads.md",
         "data/key-name-leads.json"
       ],
       "sourceRows": [],
-      "cases": []
+      "cases": [],
+      "status": "partly answered",
+      "answer": "Reset values are sets of bits, one per event that clears a key. 24 survives an area change (confirmed from saves), 280 does not (likely). On 64-bit keys with value 88 the extra byte is the area number.",
+      "answeredBy": [
+        "docs/reset-types.md",
+        "docs/scene-objects.md"
+      ],
+      "checks": [
+        "V02",
+        "V03"
+      ]
     },
     {
       "id": "placement-encoding",
@@ -1580,7 +1873,11 @@
           "count": 3
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     },
     {
       "id": "original-crosswalk",
@@ -1606,7 +1903,11 @@
           "count": 15
         }
       ],
-      "cases": []
+      "cases": [],
+      "status": "open",
+      "answer": null,
+      "answeredBy": [],
+      "checks": []
     }
   ],
   "thirdParty": [

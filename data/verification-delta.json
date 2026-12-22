@@ -1,0 +1,2092 @@
+{
+ "build": "1.1.1",
+ "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+ "status": "plan: nothing in this file was seen in the running game",
+ "ranking": [
+  "tracker or safety first",
+  "then what settles many records",
+  "curiosities last"
+ ],
+ "minutesNote": "Playing time for one person, estimated from the steps. Nobody has timed it. Travel in the game is included, play up to a check is not.",
+ "tester": {
+  "mainPort": "Rekarina 2.0.11",
+  "alsoInstalled": [
+   "Hookshot",
+   "Longshot"
+  ],
+  "files": "all slots finished",
+  "liveMemory": "layout confirmed on Rekarina 1.2.1 only; no check here except V26 reads memory"
+ },
+ "sittings": [
+  {
+   "number": 1,
+   "title": "The five that matter most",
+   "checks": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05"
+   ],
+   "file": "a finished file"
+  },
+  {
+   "number": 2,
+   "title": "Clock and dungeon openings",
+   "checks": [
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10"
+   ],
+   "file": "a finished file"
+  },
+  {
+   "number": 3,
+   "title": "Damage, counters, amiibo",
+   "checks": [
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15"
+   ],
+   "file": "a finished file"
+  },
+  {
+   "number": 4,
+   "title": "Three bosses (low priority)",
+   "checks": [
+    "V16",
+    "V17",
+    "V18"
+   ],
+   "file": "a finished file"
+  },
+  {
+   "number": 5,
+   "title": "Unfinished file",
+   "checks": [
+    "V19",
+    "V20",
+    "V21",
+    "V22"
+   ],
+   "file": "a file from the middle of the game"
+  },
+  {
+   "number": 6,
+   "title": "New game",
+   "checks": [
+    "V23",
+    "V24",
+    "V25"
+   ],
+   "file": "a new game; the play between the checks is not counted"
+  },
+  {
+   "number": 7,
+   "title": "Longshot only",
+   "checks": [
+    "V26"
+   ],
+   "file": "a finished file, with help from someone who can run scripts"
+  },
+  {
+   "number": 8,
+   "title": "Last: changes the game",
+   "checks": [
+    "V27"
+   ],
+   "file": "a copy you can lose; only together with runbook step 7"
+  }
+ ],
+ "checks": [
+  {
+   "id": "V01",
+   "title": "Trap chest next to an ordinary chest",
+   "tier": "tracker",
+   "minutes": 8,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "the gloves that lift the heavy block"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does an opened trap chest stay open, and does it look different from an ordinary one after a reload?",
+   "why": "Decides whether a tracker may count the six trap chests, and which saved value means \"opened\".",
+   "steps": [
+    "Go to the Gerudo Training Ground, to the room behind the heavy block with the row of chests. Save there: `take v01-a`.",
+    "Look at every chest: open, closed or missing. Write it down. The trap stands in the same room as ordinary chests and looks like one.",
+    "If one is closed, open it at good health; a trap may freeze or hurt you. Write down what it does and whether it gives anything. Save: `take v01-b`.",
+    "Leave the dungeon, come back and look. Then load the save, come back and look again. Try to open it once more. Save: `take v01-c`.",
+    "If none is closed here, do steps 1 to 4 in Ganon's Castle, Light Trial, first room: three of the six chests in the ring are traps."
+   ],
+   "ifRight": [
+    "An opened trap stays open after leaving and after loading, and cannot be opened again.",
+    "`trap: opened` turns true and stays; `trap: id` stays false. The saved room is 10 (Light Trial: 12)."
+   ],
+   "ifWrong": [
+    "The trap is closed again, or its value goes back to false: then a trap is no one-time check.",
+    "`trap: id` turns true by opening alone: then our two values are swapped."
+   ],
+   "settles": [
+    "data/chest-evidence.json: six traps",
+    "data/location-checks.json: traps",
+    "data/open-questions.json: chest-open"
+   ],
+   "knownSoFar": "In 33 local saves the two values are independent. 12 have the Training Ground trap \"opened\" without its id, 6 have the id without \"opened\". No ordinary chest has its id set in any of them. The id may mean destroyed instead of opened.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    },
+    {
+     "key": "0x8602C326",
+     "type": "Bool",
+     "name": "IsTreasureBoxOpen.3750231902048775592",
+     "label": "ordinary, Training Ground: opened"
+    },
+    {
+     "key": "0x43C7D0D9",
+     "type": "Bool",
+     "name": null,
+     "label": "trap, Training Ground: opened"
+    },
+    {
+     "key": "7881496104962067240",
+     "type": "Bool64",
+     "name": null,
+     "label": "trap, Training Ground: id"
+    },
+    {
+     "key": "0xE34EE9EA",
+     "type": "Bool",
+     "name": null,
+     "label": "trap 1, Light Trial: opened"
+    },
+    {
+     "key": "5732331492537302993",
+     "type": "Bool64",
+     "name": null,
+     "label": "trap 1, Light Trial: id"
+    },
+    {
+     "key": "0x8B299E2F",
+     "type": "Bool",
+     "name": null,
+     "label": "trap 2, Light Trial: opened"
+    },
+    {
+     "key": "11406545451127340703",
+     "type": "Bool64",
+     "name": null,
+     "label": "trap 2, Light Trial: id"
+    },
+    {
+     "key": "0x60B5375D",
+     "type": "Bool",
+     "name": null,
+     "label": "trap 3, Light Trial: opened"
+    },
+    {
+     "key": "17726220643880970879",
+     "type": "Bool64",
+     "name": null,
+     "label": "trap 3, Light Trial: id"
+    }
+   ],
+   "runbookStep": "S5e",
+   "docs": [
+    "chest-evidence.md",
+    "location-checks.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V02",
+   "title": "What brings pots and enemies back",
+   "tier": "many",
+   "minutes": 14,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Which of these brings back a broken pot (reset value 88) and a beaten enemy (280): the door, loading, a warp, dying?",
+   "why": "One rule for 2,444 refilling objects and 1,911 enemies. A tracker must not count anything that comes back.",
+   "steps": [
+    "Go to the Spirit Temple entrance hall. Four pots along the walls attack you (Flying Pots), others are ordinary. Break one of each and remember where they stood. Save: `take v02-broken`.",
+    "**Door:** walk out to the desert and straight back in. Which of the two is back? Save: `take v02-door`.",
+    "**Load:** break one of each again, save, go to the title screen, load. Come back and look. Save: `take v02-load`.",
+    "**Warp:** break one of each again, play a warp song, return on foot. Look. Save: `take v02-warp`.",
+    "**Death:** empty your fairy bottles. Break one of each again, let yourself be beaten, choose to continue, come back and look. Save: `take v02-death`."
+   ],
+   "ifRight": [
+    "The Flying Pot is back after the door. The ordinary pot is still broken after the door.",
+    "The setting's name says \"no item warp\", so a warp may leave the enemy beaten. Load and death are open: any answer is new.",
+    "Each Flying Pot raises its own counter by 1 and Monster's Bane by 0. The saved room is 0."
+   ],
+   "ifWrong": [
+    "The Flying Pot stays gone after the door: then 280 is not cleared by an area change.",
+    "The ordinary pot is back after one door: then 88 behaves like 280 here."
+   ],
+   "settles": [
+    "docs/reset-types.md: 88, 280",
+    "data/enemy-spawns.json: reset settings",
+    "data/scene-objects.json: SupplyObject",
+    "data/medal-evidence.json: Flying Pot"
+   ],
+   "knownSoFar": "Saves hold 280 values from one area only, and one save holds 88 values from two areas.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    },
+    {
+     "key": "0xE62BE826",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_FlyingPot",
+     "label": "Flying Pots beaten"
+    },
+    {
+     "key": "0xF7CB0EE2",
+     "type": "Int64",
+     "name": null,
+     "label": "Monster's Bane total"
+    },
+    {
+     "key": "418728388637525878",
+     "type": "Bool64",
+     "name": null,
+     "label": "Flying Pot 1: beaten"
+    },
+    {
+     "key": "3921371032252202099",
+     "type": "Bool64",
+     "name": null,
+     "label": "Flying Pot 2: beaten"
+    },
+    {
+     "key": "10240421721149013838",
+     "type": "Bool64",
+     "name": null,
+     "label": "Flying Pot 3: beaten"
+    },
+    {
+     "key": "17681039064778216430",
+     "type": "Bool64",
+     "name": null,
+     "label": "Flying Pot 4: beaten"
+    },
+    {
+     "key": "16244368682301461195",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 1: broken"
+    },
+    {
+     "key": "3030155917724115111",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 2: broken"
+    },
+    {
+     "key": "3892291898975768871",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 3: broken"
+    },
+    {
+     "key": "17137051788597509779",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 4: broken"
+    },
+    {
+     "key": "5871571106450718234",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 5: broken"
+    },
+    {
+     "key": "9856880919248647941",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 6: broken"
+    },
+    {
+     "key": "103563951645462556",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 7: broken"
+    },
+    {
+     "key": "14639467075158265290",
+     "type": "Bool64",
+     "name": null,
+     "label": "pot 8: broken"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "reset-types.md",
+    "enemy-spawns.md",
+    "scene-objects.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V03",
+   "title": "Shop: new day and shield price",
+   "tier": "tracker",
+   "minutes": 8,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is the sold count cleared on a new day, and does the child Market sell the Hylian Shield for 60?",
+   "why": "Settles 104 sold counters and the only price in the game that depends on the story.",
+   "steps": [
+    "Be a child. Go to the Bazaar in the Market. Read the Hylian Shield's price; do not buy it.",
+    "Throw one Deku Nut so you have room, then buy the 20-rupee nuts once. Save: `take v03-bought`.",
+    "Walk to Hyrule Field. Save: `take v03-field`.",
+    "Play the Sun's Song until it is morning again (twice from daytime). Save: `take v03-morning`.",
+    "Later, when you pass the Kakariko Bazaar as an adult, read the shield's price there."
+   ],
+   "ifRight": [
+    "Shield: 60 in the child Market, 80 in Kakariko.",
+    "`nuts sold today` goes up by 1, stays in the field, and is 0 in the morning."
+   ],
+   "ifWrong": [
+    "The count survives the night: then stock does not return on a new day.",
+    "It is already 0 in the field: then leaving clears it, not the day.",
+    "The shield costs 80 although the guard's value is true."
+   ],
+   "settles": [
+    "data/shop-stock.json: 104 counters, restock, one discount",
+    "docs/reset-types.md: bit 1"
+   ],
+   "knownSoFar": "One of 33 local saves has sold counts above 0 (4 and 1, both in this shop); in all others every count is 0. The guard's value is true in 30 of them.",
+   "watch": [
+    {
+     "key": "0x72F7915D",
+     "type": "Int",
+     "name": "Shop_SoldNum.Npc_Hylia_018_Shop_Child.5",
+     "label": "nuts sold today"
+    },
+    {
+     "key": "0x19898D14",
+     "type": "Bool",
+     "name": "Npc_Hylia_Soldier_003_GateOpen",
+     "label": "gate guard let you pass"
+    },
+    {
+     "key": "0xEF10B80F",
+     "type": "UInt64",
+     "name": null,
+     "label": "clock and moon phase"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "shop-stock.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V04",
+   "title": "Disputed chests in three places",
+   "tier": "tracker",
+   "minutes": 9,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Are these real one-time chests: Kokiri Forest (purple rupee), Goron City (green rupee) and the two of Dampé's race?",
+   "why": "They are part of why the fullest local save shows 176 of 184 chests. A tracker needs to know which to leave out.",
+   "steps": [
+    "Save anywhere: `take v04-a`, then `show V04 v04-a`. It says which of the four are open in your file. Only visit closed ones.",
+    "**Kokiri Forest:** the chest high up, above the scrub near the Lost Woods bridge. Can you reach it? Open it.",
+    "**Goron City:** the chest linked to the sign (one list calls it the prize for cutting the sign wrongly). Can you make it appear and open it?",
+    "**Graveyard, adult:** run Dampé's race once. Which rupee chest appears, and is it open or closed? Run it again: same chest, new chest or none?",
+    "Save: `take v04-b`. Load it and look at the last chest you opened."
+   ],
+   "ifRight": [
+    "Kokiri and Goron City: you can open them once, the value turns true, and they are still open after loading.",
+    "Dampé: only one of the two chests appears per race, depending on how you did."
+   ],
+   "ifWrong": [
+    "A chest cannot be reached or made to appear: leave it out of the total.",
+    "A chest gives its rupee again: it is a repeat prize, not a check."
+   ],
+   "settles": [
+    "data/location-checks.json: chests-in-dispute (4 records)"
+   ],
+   "knownSoFar": "Of 33 local saves, only 6 have the blue race chest open; none has any of the other three.",
+   "watch": [
+    {
+     "key": "0xE51565C5",
+     "type": "Bool",
+     "name": "IsTreasureBoxOpen.4349272251343787229",
+     "label": "Kokiri Forest, purple: opened"
+    },
+    {
+     "key": "0x9ECB3ABC",
+     "type": "Bool",
+     "name": "IsTreasureBoxOpen.9159710900681116662",
+     "label": "Goron City, green: opened"
+    },
+    {
+     "key": "0xCD9DA287",
+     "type": "Bool",
+     "name": "IsTreasureBoxOpen.234006393181394602",
+     "label": "Dampé's race, red: opened"
+    },
+    {
+     "key": "0x7FE6AC15",
+     "type": "Bool",
+     "name": "IsTreasureBoxOpen.4322670163630771947",
+     "label": "Dampé's race, blue: opened"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "location-checks.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V05",
+   "title": "One battle in the Hall, and four statues",
+   "tier": "tracker",
+   "minutes": 6,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does a single won battle raise the Hero of Historic Battles counter, and which Stalfos, Lizalfos and Dinolfos statues exist?",
+   "why": "Three unnamed counters are left for two medals. The statues decide four rows of a tracker's Hall list.",
+   "steps": [
+    "Photograph the Zelda Notes medal page. Go to the Hall of the Fallen Foes. Save: `take v05-a`.",
+    "Read the name plates: how many Stalfos, Lizalfos and Dinolfos statues are there, and what are they called?",
+    "Start one battle and give up. Save: `take v05-quit`.",
+    "Win the same battle once. Save: `take v05-win`. Photograph the medal page again."
+   ],
+   "ifRight": [
+    "Two Stalfos statues, one Lizalfos, one Dinolfos.",
+    "Giving up changes nothing. After the win, Monster's Bane is 1 or more higher and at least one of the three counters is up by 1."
+   ],
+   "ifWrong": [
+    "None of the three moves on a win: `0x9004BD5A` counts cleared courses, not battles.",
+    "Giving up raises one: it counts battles started.",
+    "No Dinolfos statue, or only one Stalfos: our list of 84 is wrong there."
+   ],
+   "settles": [
+    "data/medal-evidence.json: Hero of Historic Battles, Hall Conqueror, statues",
+    "data/achievements.json: four Hall rows"
+   ],
+   "knownSoFar": "`0x9004BD5A` went from 2 to 3 when a third Boss Rush course was cleared.",
+   "watch": [
+    {
+     "key": "0x9004BD5A",
+     "type": "Int64",
+     "name": null,
+     "label": "Hero of Historic Battles"
+    },
+    {
+     "key": "0xC0BE46BC",
+     "type": "Int64",
+     "name": null,
+     "label": "unnamed counter A"
+    },
+    {
+     "key": "0xFD680ADA",
+     "type": "Int64",
+     "name": null,
+     "label": "unnamed counter B"
+    },
+    {
+     "key": "0xF7CB0EE2",
+     "type": "Int64",
+     "name": null,
+     "label": "Monster's Bane total"
+    },
+    {
+     "key": "0xC102B496",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Stalfos",
+     "label": "Stalfos beaten"
+    },
+    {
+     "key": "0x8B5B9983",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Stalfos_Weak",
+     "label": "Stalfos (Forest Temple kind) beaten"
+    },
+    {
+     "key": "0x96751A0D",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Lizalfos",
+     "label": "Lizalfos (Spirit Temple kind) beaten"
+    },
+    {
+     "key": "0x8B842556",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Lizalfos",
+     "label": "Lizalfos (Dodongo's Cavern kind) beaten"
+    },
+    {
+     "key": "0xFE8353AF",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Dinolfos",
+     "label": "Dinolfos beaten"
+    },
+    {
+     "key": "0x45A18F7E",
+     "type": "Int",
+     "name": null,
+     "label": "statues still closed (game's count)"
+    }
+   ],
+   "runbookStep": "S5a",
+   "docs": [
+    "medal-evidence.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V06",
+   "title": "How fast the clock runs, and where it stops",
+   "tier": "many",
+   "minutes": 14,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "How long is a game day, and does the clock run in menus, houses and dungeons?",
+   "why": "Every hour in the tables (shops, people, fishing, races) becomes real minutes.",
+   "steps": [
+    "Use a stopwatch. Stand in Hyrule Field in the morning. Save: `take v06-0`.",
+    "**Field:** touch nothing for 3 minutes. Save: `take v06-field`.",
+    "**Menu:** open the pause menu for 3 minutes. Close it and save: `take v06-menu`.",
+    "**House:** enter a house. Save: `take v06-in`. Wait 3 minutes, save: `take v06-house`.",
+    "**Dungeon:** enter any dungeon. Save: `take v06-door`. Wait 3 minutes, save: `take v06-dungeon`."
+   ],
+   "ifRight": [
+    "Field: about 3 game hours (a day of 24 minutes) or 6 (a day of 12 minutes). Clock and passed minutes grow by the same amount.",
+    "Menu, house and dungeon: not known. Any clear answer settles it."
+   ],
+   "ifWrong": [
+    "The clock does not match the light outside, or stands still in the field.",
+    "Clock and passed minutes grow by different amounts."
+   ],
+   "settles": [
+    "data/world-state.json: clock",
+    "docs/time-of-day.md: length of a day",
+    "data/open-questions.json: clock"
+   ],
+   "knownSoFar": "Between neighbouring saves, clock and passed minutes grew equally in 27 of 27 pairs. The program allows 24 or 12 minutes for a day.",
+   "watch": [
+    {
+     "key": "0xEF10B80F",
+     "type": "UInt64",
+     "name": null,
+     "label": "clock and moon phase"
+    },
+    {
+     "key": "0x3F8D9D86",
+     "type": "UInt",
+     "name": null,
+     "label": "game minutes passed in this file"
+    }
+   ],
+   "runbookStep": "S4a",
+   "docs": [
+    "world-state.md",
+    "time-of-day.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V07",
+   "title": "Shadow Temple: a way past the locks",
+   "tier": "tracker",
+   "minutes": 9,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "Hover Boots",
+    "Longshot"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Can you get from the early silver rupee room to the ship side without a locked door?",
+   "why": "Decides whether six checks need no key or four.",
+   "steps": [
+    "Go to the room of the early silver rupee chest. Save: `take v07-a`.",
+    "Look for an opening, ledge or drop that is not a door. Follow it as far as it goes, without passing a locked door.",
+    "Save where you end: `take v07-b`. Try to come back the same way.",
+    "Note any item you needed (Hover Boots, Longshot)."
+   ],
+   "ifRight": [
+    "The two community lists are right: there is no usable way, and the saved room never becomes 27 or 17."
+   ],
+   "ifWrong": [
+    "You reach room 27 or 17: six checks can be done with fewer than 4 keys."
+   ],
+   "settles": [
+    "data/dungeon-routes.json: Shadow Temple rooms 17, 20, 21, 27"
+   ],
+   "knownSoFar": "The files join rooms 6, 27 and 17. Both community lists ask for 4 keys.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "dungeon-routes.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V08",
+   "title": "Bottom of the Well: up from the basement",
+   "tier": "tracker",
+   "minutes": 7,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Can you climb from the basement with the map chest into the locked inner room with the Gold Skulltula?",
+   "why": "Decides whether that Skulltula needs no key or two.",
+   "steps": [
+    "Be a child. Go down to the basement with the map chest. Save: `take v08-a`.",
+    "Look for a hole, ladder or climbable wall up to the inner east room. Try it.",
+    "Save where you end: `take v08-b`."
+   ],
+   "ifRight": [
+    "No way up: the saved room stays 9."
+   ],
+   "ifWrong": [
+    "You stand in room 4 without having used its door."
+   ],
+   "settles": [
+    "data/dungeon-routes.json: Bottom of the Well room 4"
+   ],
+   "knownSoFar": "The files join rooms 4 and 9. Both community lists ask for 2 keys.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "dungeon-routes.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V09",
+   "title": "Spirit Temple: statue room",
+   "tier": "tracker",
+   "minutes": 10,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is the high opening in the big statue room usable, and who can reach the two switches there?",
+   "why": "Decides the key count of six checks on which two community lists also disagree.",
+   "steps": [
+    "As an adult, stand in the big statue room. Save: `take v09-a`.",
+    "Look for an opening high up towards the room with four Flying Pots. Can you get through, either way? Save where you end: `take v09-b`.",
+    "Find the floor switch and the hammer switch in the statue room. From which side can you walk to each, and with which item?",
+    "As a child, can you reach either switch? Look only; no save needed."
+   ],
+   "ifRight": [
+    "The opening is out of reach: the saved room stays 7.",
+    "The hammer switch needs the hammer, so an adult."
+   ],
+   "ifWrong": [
+    "You reach room 30 from room 7 without a door.",
+    "A child can reach a switch that opens the adult side."
+   ],
+   "settles": [
+    "data/dungeon-routes.json: Spirit Temple rooms 7, 29, 31, 33"
+   ],
+   "knownSoFar": "The opening is 4.6 units high and missing from the game's own neighbour list, so probably no way.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "dungeon-routes.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V10",
+   "title": "Which value holds the dungeon room",
+   "tier": "many",
+   "minutes": 3,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does the saved room number match the room you stood in?",
+   "why": "If yes, a save alone tells the room, on every port and version.",
+   "steps": [
+    "No extra play. Run `show V10` on the saves of V01, V02, V07, V08 and V09, plus one made outdoors."
+   ],
+   "ifRight": [
+    "Training Ground chest room 10, Light Trial 12, Spirit Temple entrance hall 0 and statue room 7, silver rupee room 6, Well basement 9, outdoors -1."
+   ],
+   "ifWrong": [
+    "Any other number, or the room of the entrance each time."
+   ],
+   "settles": [
+    "data/live-observations.json: DungeonRoom",
+    "data/open-questions.json: room-floor",
+    "data/scene-objects.json: room numbers"
+   ],
+   "knownSoFar": "Local saves hold -1, 6, 7 and 25 here; which rooms they were made in was not noted.",
+   "watch": [
+    {
+     "key": "0x9B529F63",
+     "type": "Int",
+     "name": null,
+     "label": "dungeon room (-1 outside)"
+    }
+   ],
+   "runbookStep": "S1",
+   "docs": [
+    "live-observations.md",
+    "rooms.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V11",
+   "title": "Light arrow on a Stalfos",
+   "tier": "many",
+   "minutes": 6,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "Light Arrows",
+    "Master Sword"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does one light arrow destroy a Stalfos, while an ordinary arrow does 2 damage?",
+   "why": "Checks how the game applies its 27 exception rules.",
+   "steps": [
+    "Gerudo Training Ground, the room with the Stalfos (four in all). Hit one with a single light arrow while it is not guarding.",
+    "Shoot the next with ordinary arrows only. Count the arrows that hit until it falls.",
+    "Hit another with plain Master Sword swings only (no jump, no spin). Count the hits.",
+    "Do each twice if enough are left. No save needed."
+   ],
+   "ifRight": [
+    "Light arrow: gone in one hit (2 + 99 against 18 life).",
+    "Ordinary arrows: 9 hits. Master Sword: 9 hits."
+   ],
+   "ifWrong": [
+    "The light arrow needs more than one hit: \"+99\" is not an addition.",
+    "9 becomes another number: the damage code changes the result."
+   ],
+   "settles": [
+    "data/combat-damage.json: rule \"add\" (light arrow rows), Stalfos life"
+   ],
+   "knownSoFar": "The files give base 2, +99 and 18 life. The meaning of +99 is inferred from the developers' notes.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "combat-damage.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V12",
+   "title": "How fractions of damage are rounded",
+   "tier": "many",
+   "minutes": 6,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "Slingshot"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is 1.2 damage kept, rounded down or rounded up?",
+   "why": "The same rule applies to every half or three-quarter hit, including those on Link.",
+   "steps": [
+    "Be a child in Hyrule Field by day. Find a Peahat.",
+    "Hit its root (the part under it, the only spot that counts) with the slingshot only. Count the hits until it falls.",
+    "Repeat with a second one."
+   ],
+   "ifRight": [
+    "5 hits: fractions are kept. 6 hits: rounded down. 3 hits: rounded up. Each answer settles the question."
+   ],
+   "ifWrong": [
+    "Any other number: the Peahat's own code decides, and this enemy cannot answer it."
+   ],
+   "settles": [
+    "data/combat-damage.json: rounding, the x1.2 weak point"
+   ],
+   "knownSoFar": "Peahat: 6 life, factor 1.2 on the tail, slingshot base 1.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "combat-damage.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V13",
+   "title": "Scrubs and the Monster's Bane total",
+   "tier": "tracker",
+   "minutes": 8,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Do Deku Scrubs and Business Scrubs really not count for Monster's Bane?",
+   "why": "A tracker that adds up the kill counters shows too much.",
+   "steps": [
+    "Save: `take v13-a`.",
+    "As a child in the Deku Tree, beat one Deku Scrub and nothing else. Save: `take v13-deku`.",
+    "In the Lost Woods, beat one Business Scrub (hit it until it talks) and nothing else. Save: `take v13-business`.",
+    "Beat one ordinary Keese as a control. Save: `take v13-keese`.",
+    "No way back into the Deku Tree? Skip that part. The Flying Pot is answered by V02."
+   ],
+   "ifRight": [
+    "The scrub's own counter goes up by 1 each time and the total does not. The Keese raises the total by 1."
+   ],
+   "ifWrong": [
+    "The total goes up with a scrub: the rule is something else."
+   ],
+   "settles": [
+    "data/medal-evidence.json: what Monster's Bane leaves out"
+   ],
+   "knownSoFar": "Seen once each between local saves, together with other play.",
+   "watch": [
+    {
+     "key": "0xF7CB0EE2",
+     "type": "Int64",
+     "name": null,
+     "label": "Monster's Bane total"
+    },
+    {
+     "key": "0xAE3DDB40",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Scrub_Deku",
+     "label": "Deku Scrubs beaten"
+    },
+    {
+     "key": "0xB6362534",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Scrub_Deku_Brothers",
+     "label": "Deku Scrub brothers beaten"
+    },
+    {
+     "key": "0x16FA66F9",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Scrub_Business",
+     "label": "Business Scrubs beaten"
+    },
+    {
+     "key": "0xD1B8C5CD",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Scrub_Mad",
+     "label": "Mad Scrubs beaten"
+    },
+    {
+     "key": "0xE62BE826",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_FlyingPot",
+     "label": "Flying Pots beaten"
+    },
+    {
+     "key": "0xBC42404C",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Keese",
+     "label": "Keese beaten"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "medal-evidence.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V14",
+   "title": "Amiibo: once per day",
+   "tier": "tracker",
+   "minutes": 8,
+   "port": "any",
+   "portNote": "Whether Rekarina 2.0.11 can read a figure is not known here.",
+   "save": "finished",
+   "bring": [
+    "one Zelda amiibo that is not a mask figure"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is a Zelda figure refused the second time on the same date, and does a scan count for the amiibo medal?",
+   "why": "Settles the daily limit and may find the medal's missing counter.",
+   "steps": [
+    "Only with your own figure and a port that can read it. Otherwise mark it skipped.",
+    "Photograph the medal page. Save: `take v14-a`. Scan once. Save: `take v14-scan`.",
+    "Scan the same figure again at once. What does the game say? Save: `take v14-again`.",
+    "Photograph the medal page. Run `python tools/save_diff.py` on v14-a and v14-scan and keep the output.",
+    "Next calendar day: scan once more."
+   ],
+   "ifRight": [
+    "First scan gives items, the second is refused, the next day works again."
+   ],
+   "ifWrong": [
+    "The second scan works: that kind of figure has no daily limit."
+   ],
+   "settles": [
+    "data/amiibo-rules.json: daily limit rows",
+    "data/medal-evidence.json: amiibo Enthusiast",
+    "data/open-questions.json: medal-amiibo"
+   ],
+   "knownSoFar": "The reward file switches the limit off for the two mask figures only.",
+   "watch": [],
+   "runbookStep": "S5c",
+   "docs": [
+    "amiibo-rules.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V15",
+   "title": "Hearts at full health",
+   "tier": "curiosity",
+   "minutes": 4,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Do hearts from grass turn into green rupees when Link is at full health?",
+   "why": "Explains one blank condition in the drop tables.",
+   "steps": [
+    "At full health, cut about 40 clumps of grass. Count hearts and green rupees.",
+    "Lose at least one heart, cut about 40 again and count."
+   ],
+   "ifRight": [
+    "No hearts at full health, some when hurt."
+   ],
+   "ifWrong": [
+    "Hearts also drop at full health."
+   ],
+   "settles": [
+    "data/loot-tables.json: replacement without a condition"
+   ],
+   "knownSoFar": "The file turns a heart into a green rupee under a condition it leaves blank.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "loot-tables.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V16",
+   "title": "Twinrova left alone",
+   "tier": "curiosity",
+   "minutes": 12,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "How long does Twinrova stay down if you never hit her?",
+   "why": "Tells which of two readings of the stun times is right, for every boss.",
+   "steps": [
+    "Fight Twinrova in the Boss Rush or the Hall. Record the screen.",
+    "Stun her and do not hit her. In the video, measure from the moment she is down until she gets up.",
+    "Repeat once. Then hit her once right away and measure again."
+   ],
+   "ifRight": [
+    "Never hit: 635 frames, about 10.6 seconds if a second has 60 frames."
+   ],
+   "ifWrong": [
+    "About 6.4 seconds (385 frames): the later parts do not follow without a hit."
+   ],
+   "settles": [
+    "data/boss-mechanics.json: stunRule"
+   ],
+   "knownSoFar": "The files give 385, then 130, then 120.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "boss-mechanics.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V17",
+   "title": "Phantom Ganon off his horse",
+   "tier": "curiosity",
+   "minutes": 7,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "Bow"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does he leave the horse after exactly three hits?",
+   "why": "Confirms how the hit counter in his files starts.",
+   "steps": [
+    "Fight Phantom Ganon in the Boss Rush or the Hall. While he rides, count the arrows that hit.",
+    "Repeat with a slower pace."
+   ],
+   "ifRight": [
+    "Three hits, however long you wait between them."
+   ],
+   "ifWrong": [
+    "Another number, or it depends on time or damage."
+   ],
+   "settles": [
+    "data/boss-mechanics.json: Phantom Ganon"
+   ],
+   "knownSoFar": "The counter must reach 4 and starts the round at 1.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "boss-mechanics.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V18",
+   "title": "Dark Link's life",
+   "tier": "curiosity",
+   "minutes": 7,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [
+    "Master Sword"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does Dark Link have 12 life, or as much as you?",
+   "why": "Says whether his table entry can be trusted.",
+   "steps": [
+    "Fight Dark Link in the Boss Rush or the Hall with all your hearts. Use plain Master Sword swings only.",
+    "Count the hits that land until he falls.",
+    "If you have a file with fewer hearts, repeat there."
+   ],
+   "ifRight": [
+    "6 hits (2 damage each against 12 life), with any number of hearts."
+   ],
+   "ifWrong": [
+    "Many more hits with 20 hearts than with few: his life follows yours."
+   ],
+   "settles": [
+    "data/boss-mechanics.json: Dark Link"
+   ],
+   "knownSoFar": "The life file says 12; a class name hints that it follows Link.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "boss-mechanics.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V19",
+   "title": "A heart piece and its lifetime counter",
+   "tier": "tracker",
+   "minutes": 4,
+   "port": "any",
+   "portNote": null,
+   "save": "mid-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is `0x0E34C167` the number of heart pieces ever found?",
+   "why": "A tracker could show the total without checking 36 places.",
+   "steps": [
+    "Before a heart piece you do not have: save, `take v19-a`.",
+    "Take it and nothing else. Save: `take v19-b`.",
+    "On a finished file: save and `take v19-done`."
+   ],
+   "ifRight": [
+    "Up by 1 with the piece, also when the fourth piece makes a new heart. A finished file says 36."
+   ],
+   "ifWrong": [
+    "It drops when four pieces become a heart, or counts something else as well."
+   ],
+   "settles": [
+    "data/keys/other.json: 0x0E34C167",
+    "data/write-recipes.json: heart piece"
+   ],
+   "knownSoFar": "Local saves read 3, 35 or 36; every finished one reads 36.",
+   "watch": [
+    {
+     "key": "0x0E34C167",
+     "type": "Int",
+     "name": null,
+     "label": "heart pieces ever found"
+    },
+    {
+     "key": "0x51EC97B3",
+     "type": "Int",
+     "name": "PouchData.Obj_Heart_Piece.StockNum",
+     "label": "pieces held (0 to 3)"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "editing.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V20",
+   "title": "Explorer and Traveler",
+   "tier": "tracker",
+   "minutes": 7,
+   "port": "any",
+   "portNote": null,
+   "save": "mid-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is `0x15EA6AA2` the percentage that Zelda Notes shows for Explorer?",
+   "why": "A tracker could show both medals from the save alone.",
+   "steps": [
+    "Photograph the medal page. Save: `take v20-a`.",
+    "Go to one place you have never entered. Save: `take v20-b`. Photograph the page.",
+    "Reveal more of the map there. Save: `take v20-c`. Photograph the page."
+   ],
+   "ifRight": [
+    "The number in the save equals the percentage on the page each time.",
+    "Traveler goes up by 1 on arrival only."
+   ],
+   "ifWrong": [
+    "Page and save differ, or the page changes only later."
+   ],
+   "settles": [
+    "data/medal-evidence.json: Explorer",
+    "data/zelda-notes-medals.json: Traveler",
+    "data/open-questions.json: medal-explorer, medal-traveler"
+   ],
+   "knownSoFar": "Local saves read 0 to 100, rising through a playthrough. A finished file reads 100, so it cannot show the change.",
+   "watch": [
+    {
+     "key": "0x15EA6AA2",
+     "type": "Int64",
+     "name": null,
+     "label": "Explorer (percent?)"
+    }
+   ],
+   "runbookStep": "S5b",
+   "docs": [
+    "medal-evidence.md",
+    "zelda-notes-medals.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V21",
+   "title": "All Hall statues at once",
+   "tier": "tracker",
+   "minutes": 7,
+   "port": "any",
+   "portNote": null,
+   "save": "mid-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is a statue open exactly when that enemy's counter is above 0?",
+   "why": "Settles all 85 statue rules, including Stalfos, Lizalfos and Dinolfos.",
+   "steps": [
+    "Visit the Hall in a file with closed statues. Save there: `take v21-a`. Run `hall v21-a`.",
+    "Compare its list of closed statues with what you see. Look at Stalfos, Lizalfos and Dinolfos first.",
+    "If Dinolfos is closed: beat one, visit the Hall again, save: `take v21-b`."
+   ],
+   "ifRight": [
+    "The tool's count equals the game's count, and its list equals what you see.",
+    "One Dinolfos opens the Dinolfos statue."
+   ],
+   "ifWrong": [
+    "Counts differ, or a statue in the list is open."
+   ],
+   "settles": [
+    "data/medal-evidence.json: 85 statues",
+    "data/open-questions.json: hall-*"
+   ],
+   "knownSoFar": "In the five local saves where the game's count was up to date and not 0 or 84, both counts are 10.",
+   "watch": [
+    {
+     "key": "0x45A18F7E",
+     "type": "Int",
+     "name": null,
+     "label": "statues still closed (game's count)"
+    },
+    {
+     "key": "0xFE8353AF",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Dinolfos",
+     "label": "Dinolfos beaten"
+    },
+    {
+     "key": "0xC102B496",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Stalfos",
+     "label": "Stalfos beaten"
+    },
+    {
+     "key": "0x8B5B9983",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Stalfos_Weak",
+     "label": "Stalfos (Forest Temple kind) beaten"
+    },
+    {
+     "key": "0x96751A0D",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_Lizalfos",
+     "label": "Lizalfos (Spirit Temple kind) beaten"
+    },
+    {
+     "key": "0x8B842556",
+     "type": "Int",
+     "name": "DefeatedEnemyNum.Enemy_MiddleBoss_Lizalfos",
+     "label": "Lizalfos (Dodongo's Cavern kind) beaten"
+    },
+    {
+     "key": "0xE3A931BD",
+     "type": "Bool",
+     "name": "DreamWorld_DefeatStalfos",
+     "label": "Shadow Temple Stalfos beaten"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "medal-evidence.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V22",
+   "title": "Small keys in the save",
+   "tier": "tracker",
+   "minutes": 8,
+   "port": "any",
+   "portNote": null,
+   "save": "mid-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Which saved value counts the small keys of a dungeon?",
+   "why": "No tracker can show held keys yet.",
+   "steps": [
+    "In a dungeon with a key and a locked door left: save, `take v22-a`.",
+    "Take one small key and nothing else. Save: `take v22-key`.",
+    "Open one locked door. Save: `take v22-door`.",
+    "Run `python tools/save_diff.py` on each pair and keep both outputs."
+   ],
+   "ifRight": [
+    "One number goes up by 1 with the key and down by 1 at the door."
+   ],
+   "ifWrong": [
+    "No number does both: the count is stored in a packed form."
+   ],
+   "settles": [
+    "data/open-questions.json: small-keys",
+    "data/grant-and-warp-paths.json: dungeon items"
+   ],
+   "knownSoFar": null,
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "grant-and-warp-paths.md"
+   ],
+   "confidence": "guess"
+  },
+  {
+   "id": "V23",
+   "title": "The small stock in the first shop",
+   "tier": "tracker",
+   "minutes": 10,
+   "port": "any",
+   "portNote": null,
+   "save": "new-game",
+   "bring": [
+    "about 80 rupees"
+   ],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Are the limited goods in Kokiri Forest back the next day, and can the Deku Shield be bought twice?",
+   "why": "The only ordinary shelves with limited stock, and only before the Deku Tree.",
+   "steps": [
+    "New game, before you speak to the Deku Tree. Buy the 20-rupee nuts and the stick. Look: sold out? Save: `take v23-a`.",
+    "Buy the Deku Shield. Is it still on the shelf?",
+    "Wait until the next morning (the clock runs at this point), or note that it does not move. Look again. Save: `take v23-b`."
+   ],
+   "ifRight": [
+    "Nuts and stick sell out and are back the next day."
+   ],
+   "ifWrong": [
+    "They stay sold out, or never sell out."
+   ],
+   "settles": [
+    "data/shop-stock.json: limited shelves, the shield without a stock value"
+   ],
+   "knownSoFar": "Stock is 1 for nuts and stick; the shield's value is not set.",
+   "watch": [
+    {
+     "key": "0xEBE65265",
+     "type": "Int",
+     "name": "Shop_SoldNum.Npc_Kokiri_001_Shop_Child_ShortStock.2",
+     "label": "nuts sold"
+    },
+    {
+     "key": "0xB25CCBDA",
+     "type": "Int",
+     "name": "Shop_SoldNum.Npc_Kokiri_001_Shop_Child_ShortStock.6",
+     "label": "Deku Shields sold"
+    },
+    {
+     "key": "0x9F68E20F",
+     "type": "Int",
+     "name": "Shop_SoldNum.Npc_Kokiri_001_Shop_Child_ShortStock.7",
+     "label": "sticks sold"
+    },
+    {
+     "key": "0xEF10B80F",
+     "type": "UInt64",
+     "name": null,
+     "label": "clock and moon phase"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "shop-stock.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V24",
+   "title": "The clock that waits at 06:00",
+   "tier": "tracker",
+   "minutes": 9,
+   "port": "any",
+   "portNote": null,
+   "save": "new-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Does the clock stand at 06:00 until Kaepora has spoken in Hyrule Field, and at 15:00 until Impa's escort?",
+   "why": "Without this a tracker's clock looks broken in a new file.",
+   "steps": [
+    "New game, after the Deku Tree. Enter Hyrule Field, but keep away from the owl. Save: `take v24-a`. Wait 2 minutes. Save: `take v24-b`.",
+    "Speak to the owl. Save: `take v24-owl`. Wait 2 minutes. Save: `take v24-c`.",
+    "Before you meet Zelda, wait in the field until the light stops changing. Save: `take v24-stop`."
+   ],
+   "ifRight": [
+    "a and b: 06:00. After the owl it moves (about 07:00 first). The stop is at 15:00."
+   ],
+   "ifWrong": [
+    "The clock moves before the owl, or runs past 15:00."
+   ],
+   "settles": [
+    "data/world-state.json: when the clock runs (rows 2 and 4)",
+    "data/open-questions.json: clock"
+   ],
+   "knownSoFar": "Three early local saves have the switch off and stand at 06:00.",
+   "watch": [
+    {
+     "key": "0xEF10B80F",
+     "type": "UInt64",
+     "name": null,
+     "label": "clock and moon phase"
+    },
+    {
+     "key": "0x3F8D9D86",
+     "type": "UInt",
+     "name": null,
+     "label": "game minutes passed in this file"
+    },
+    {
+     "key": "0x804AEC99",
+     "type": "Bool",
+     "name": "HyruleField_ArriveEntrance",
+     "label": "owl has spoken"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "world-state.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V25",
+   "title": "The shield before the gate opens",
+   "tier": "curiosity",
+   "minutes": 3,
+   "port": "any",
+   "portNote": null,
+   "save": "new-game",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": false,
+   "question": "Is the Hylian Shield 80 in the child Market before the gate guard lets you pass?",
+   "why": "The other half of V03.",
+   "steps": [
+    "New game, before you show the letter to the guard at Kakariko's mountain gate. Read the price in the Market Bazaar. Save: `take v25-a`."
+   ],
+   "ifRight": [
+    "80, and the guard's value is false."
+   ],
+   "ifWrong": [
+    "60 already: the discount hangs on something else."
+   ],
+   "settles": [
+    "data/shop-stock.json: one discount"
+   ],
+   "knownSoFar": "One discount of 20 with this condition is in the shop file.",
+   "watch": [
+    {
+     "key": "0x19898D14",
+     "type": "Bool",
+     "name": "Npc_Hylia_Soldier_003_GateOpen",
+     "label": "gate guard let you pass"
+    }
+   ],
+   "runbookStep": null,
+   "docs": [
+    "shop-stock.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V26",
+   "title": "Longshot's live stream against a known room",
+   "tier": "many",
+   "minutes": 15,
+   "port": "longshot",
+   "portNote": "Longshot 3.x only. From 4.0.0 the event is called `game`. Hookshot and Rekarina do not have this stream.",
+   "save": "finished",
+   "bring": [],
+   "changesGame": false,
+   "needsHelper": true,
+   "question": "Does the stream report the right map, position and room?",
+   "why": "Then a live map can rely on it.",
+   "steps": [
+    "Start Longshot through its own `longshot_ctl.py launch`, subscribed to `oot` with the flag `0x9B529F63`. Write the stream to a file.",
+    "Stand still in the Spirit Temple entrance hall for 10 seconds. Walk to the next room and wait 10 seconds. Walk back.",
+    "Leave the temple. Open and close the pause menu. Talk to someone.",
+    "Run `python tools/telemetry.py` on the file."
+   ],
+   "ifRight": [
+    "Map `SpiritTemple`, room 0, then the next room's number, then 0 again, -1 outside.",
+    "In the hall x is between about -15 and 15 and y near 100. Nothing is sent in the pause menu; `event` is true while talking."
+   ],
+   "ifWrong": [
+    "The room lags behind the door, stays at the entrance, or the position is off."
+   ],
+   "settles": [
+    "data/live-observations.json: DungeonRoom, position, event, loading",
+    "data/open-questions.json: room-floor"
+   ],
+   "knownSoFar": "Read from Longshot's source only.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "live-observations.md"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "V27",
+   "title": "Four exits without a start position",
+   "tier": "safety",
+   "minutes": 20,
+   "port": "any",
+   "portNote": null,
+   "save": "finished",
+   "bring": [],
+   "changesGame": true,
+   "needsHelper": true,
+   "question": "What happens if you leave Jabu-Jabu's Belly or Hyrule Castle as an adult, or the Ice Cavern as a child?",
+   "why": "A warp tool that allows these could strand a player.",
+   "steps": [
+    "Copy the whole save folder first. You cannot get there in normal play: this needs a warp tool, so it waits for runbook step 7.",
+    "Do not save in between. Warp to each place in the wrong age and use the exit: Jabu-Jabu's Belly (adult), Hyrule Castle (adult), both Ice Cavern exits (child).",
+    "Note for each: normal arrival, wrong place, falling, black screen or crash. Close the game without saving after each."
+   ],
+   "ifRight": [
+    "Not known. The destination has no start with the name the exit asks for."
+   ],
+   "ifWrong": [
+    "A normal arrival: the game has a fallback, and the four warnings can go."
+   ],
+   "settles": [
+    "data/world-transitions.json: start-missing (4 directions)"
+   ],
+   "knownSoFar": "All other 176 directions name a start that exists.",
+   "watch": [],
+   "runbookStep": null,
+   "docs": [
+    "world-transitions.md"
+   ],
+   "confidence": "likely"
+  }
+ ],
+ "questions": [
+  {
+   "doc": "chest-evidence.md",
+   "question": "Does an opened trap stay open, and can it be opened again?",
+   "handling": "check",
+   "checks": [
+    "V01"
+   ],
+   "note": null
+  },
+  {
+   "doc": "chest-evidence.md",
+   "question": "What do a chest's two 64-bit keys record?",
+   "handling": "check",
+   "checks": [
+    "V01"
+   ],
+   "note": null
+  },
+  {
+   "doc": "reset-types.md",
+   "question": "What clears 88?",
+   "handling": "check",
+   "checks": [
+    "V02"
+   ],
+   "note": null
+  },
+  {
+   "doc": "reset-types.md",
+   "question": "Does dying, an item warp or a reload clear 280?",
+   "handling": "check",
+   "checks": [
+    "V02"
+   ],
+   "note": null
+  },
+  {
+   "doc": "reset-types.md",
+   "question": "What do bits 4 and 7 react to?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "enemy-spawns.md",
+   "question": "When does each enemy reset type fire?",
+   "handling": "check",
+   "checks": [
+    "V02"
+   ],
+   "note": "280 only; 25 and 24 are not tried"
+  },
+  {
+   "doc": "reset-types.md",
+   "question": "Does shop stock return on a new day?",
+   "handling": "check",
+   "checks": [
+    "V03",
+    "V23"
+   ],
+   "note": null
+  },
+  {
+   "doc": "shop-stock.md",
+   "question": "The shield price before and after the gate guard",
+   "handling": "check",
+   "checks": [
+    "V03",
+    "V25"
+   ],
+   "note": null
+  },
+  {
+   "doc": "shop-stock.md",
+   "question": "Can the early Deku Shield be bought twice?",
+   "handling": "check",
+   "checks": [
+    "V23"
+   ],
+   "note": null
+  },
+  {
+   "doc": "location-checks.md",
+   "question": "The disputed chests in three places",
+   "handling": "check",
+   "checks": [
+    "V04"
+   ],
+   "note": null
+  },
+  {
+   "doc": "location-checks.md",
+   "question": "Can the Gerudo Fortress and third Hyrule Field red rupee chests be opened?",
+   "handling": "check",
+   "checks": [
+    "V04"
+   ],
+   "note": "covered only if you pass them; both were opened in some local saves"
+  },
+  {
+   "doc": "location-checks.md",
+   "question": "The chest game's second prize",
+   "handling": "not-now",
+   "checks": [],
+   "note": "needs several paid games"
+  },
+  {
+   "doc": "location-checks.md",
+   "question": "24 gifts without a saved flag",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "medal-evidence.md",
+   "question": "What do the three battle counters count?",
+   "handling": "check",
+   "checks": [
+    "V05"
+   ],
+   "note": null
+  },
+  {
+   "doc": "medal-evidence.md",
+   "question": "Is Explorer a stored percentage?",
+   "handling": "check",
+   "checks": [
+    "V20"
+   ],
+   "note": null
+  },
+  {
+   "doc": "medal-evidence.md",
+   "question": "Does Monster's Bane leave out Flying Pots and scrubs?",
+   "handling": "check",
+   "checks": [
+    "V02",
+    "V13"
+   ],
+   "note": null
+  },
+  {
+   "doc": "medal-evidence.md",
+   "question": "Do the statues follow the kill counters?",
+   "handling": "check",
+   "checks": [
+    "V05",
+    "V21"
+   ],
+   "note": null
+  },
+  {
+   "doc": "medal-evidence.md",
+   "question": "Which statistic do bottle actions raise, and when does a medal appear?",
+   "handling": "not-now",
+   "checks": [],
+   "note": "one short of a tier is hard to arrange"
+  },
+  {
+   "doc": "zelda-notes-medals.md",
+   "question": "Quest Challenger: does it equal the 20 finished challenges?",
+   "handling": "runbook",
+   "checks": [],
+   "note": "step S5d, needs an unfinished file"
+  },
+  {
+   "doc": "zelda-notes-medals.md",
+   "question": "Traveler: does it equal the 36 visit flags?",
+   "handling": "check",
+   "checks": [
+    "V20"
+   ],
+   "note": null
+  },
+  {
+   "doc": "amiibo-rules.md",
+   "question": "Do the series and character figures have the daily limit?",
+   "handling": "check",
+   "checks": [
+    "V14"
+   ],
+   "note": null
+  },
+  {
+   "doc": "amiibo-rules.md",
+   "question": "At which hour does the date change?",
+   "handling": "not-now",
+   "checks": [],
+   "note": "a scan just before and after midnight"
+  },
+  {
+   "doc": "amiibo-rules.md",
+   "question": "How weights become chances; a second way a scan can end",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "world-state.md",
+   "question": "Real length of a day; does the clock run in menus, houses and dungeons?",
+   "handling": "check",
+   "checks": [
+    "V06"
+   ],
+   "note": null
+  },
+  {
+   "doc": "world-state.md",
+   "question": "The stops at 06:00 and 15:00",
+   "handling": "check",
+   "checks": [
+    "V24"
+   ],
+   "note": null
+  },
+  {
+   "doc": "world-state.md",
+   "question": "Do time ranges include their last hour? Which weather wins?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "time-of-day.md",
+   "question": "Is the clock in the save?",
+   "handling": "answered",
+   "checks": [],
+   "note": "yes: 0xEF10B80F, see world-state.md"
+  },
+  {
+   "doc": "time-of-day.md",
+   "question": "At which time do the 41 day and night flags flip?",
+   "handling": "runbook",
+   "checks": [],
+   "note": "step S4b"
+  },
+  {
+   "doc": "dungeon-routes.md",
+   "question": "Shadow room 27",
+   "handling": "check",
+   "checks": [
+    "V07"
+   ],
+   "note": null
+  },
+  {
+   "doc": "dungeon-routes.md",
+   "question": "Well rooms 4 and 9",
+   "handling": "check",
+   "checks": [
+    "V08"
+   ],
+   "note": null
+  },
+  {
+   "doc": "dungeon-routes.md",
+   "question": "Spirit Temple rooms 7 and 30, and the switches",
+   "handling": "check",
+   "checks": [
+    "V09"
+   ],
+   "note": null
+  },
+  {
+   "doc": "dungeon-routes.md",
+   "question": "The far side of 14 doors; water levels; fire walls",
+   "handling": "not-now",
+   "checks": [],
+   "note": "one dungeon walk each"
+  },
+  {
+   "doc": "live-observations.md",
+   "question": "When does the room value change, and does it tell floors apart?",
+   "handling": "check",
+   "checks": [
+    "V10",
+    "V26"
+   ],
+   "note": null
+  },
+  {
+   "doc": "live-observations.md",
+   "question": "Is `loading` ever sent? Does `event` follow talking?",
+   "handling": "check",
+   "checks": [
+    "V26"
+   ],
+   "note": null
+  },
+  {
+   "doc": "live-observations.md",
+   "question": "Actor tree, vtable, message window, facing against Atlas",
+   "handling": "needs-developer-tool",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "rooms.md",
+   "question": "Is there a current room value?",
+   "handling": "answered",
+   "checks": [],
+   "note": "0x9B529F63 (DungeonRoom), to be confirmed by V10"
+  },
+  {
+   "doc": "rooms.md",
+   "question": "Do the 132 chest flags last after a reload?",
+   "handling": "answered",
+   "checks": [],
+   "note": "saves show reset value 24 survives an area change, see reset-types.md"
+  },
+  {
+   "doc": "combat-damage.md",
+   "question": "Do the exception rules do what the notes say?",
+   "handling": "check",
+   "checks": [
+    "V11"
+   ],
+   "note": null
+  },
+  {
+   "doc": "combat-damage.md",
+   "question": "How are fractions rounded?",
+   "handling": "check",
+   "checks": [
+    "V12"
+   ],
+   "note": null
+  },
+  {
+   "doc": "combat-damage.md",
+   "question": "Do rules stack, and in what order? What does a use cost in durability?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "loot-tables.md",
+   "question": "Do hearts turn into rupees at full health?",
+   "handling": "check",
+   "checks": [
+    "V15"
+   ],
+   "note": null
+  },
+  {
+   "doc": "loot-tables.md",
+   "question": "Which entry wins when weights do not add up to 100?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": "counting hundreds of drops is not worth a sitting"
+  },
+  {
+   "doc": "boss-mechanics.md",
+   "question": "Twinrova never hit: 635 or 385 frames?",
+   "handling": "check",
+   "checks": [
+    "V16"
+   ],
+   "note": null
+  },
+  {
+   "doc": "boss-mechanics.md",
+   "question": "Phantom Ganon's three hits",
+   "handling": "check",
+   "checks": [
+    "V17"
+   ],
+   "note": null
+  },
+  {
+   "doc": "boss-mechanics.md",
+   "question": "Does Dark Link's life follow Link's?",
+   "handling": "check",
+   "checks": [
+    "V18"
+   ],
+   "note": null
+  },
+  {
+   "doc": "world-transitions.md",
+   "question": "The four exits without a start position",
+   "handling": "check",
+   "checks": [
+    "V27"
+   ],
+   "note": null
+  },
+  {
+   "doc": "world-transitions.md",
+   "question": "Does every exit work as listed?",
+   "handling": "not-now",
+   "checks": [],
+   "note": "ordinary play passes most of them"
+  },
+  {
+   "doc": "editing.md",
+   "question": "0x0E34C167, the lifetime count of heart pieces",
+   "handling": "check",
+   "checks": [
+    "V19"
+   ],
+   "note": null
+  },
+  {
+   "doc": "editing.md",
+   "question": "Which stored copy does the game use after an edit?",
+   "handling": "needs-developer-tool",
+   "checks": [],
+   "note": "runbook step 7"
+  },
+  {
+   "doc": "grant-and-warp-paths.md",
+   "question": "Which value counts small keys?",
+   "handling": "check",
+   "checks": [
+    "V22"
+   ],
+   "note": null
+  },
+  {
+   "doc": "minigame-rules.md",
+   "question": "Good fishing hours, shots per game, chance when digging",
+   "handling": "not-now",
+   "checks": [],
+   "note": "long samples, small gain"
+  },
+  {
+   "doc": "npc-quests.md",
+   "question": "Who moves when a schedule changes; two overlapping conditions",
+   "handling": "not-now",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "checklist.md",
+   "question": "Hand-ins, bean patches and four heart pieces not yet seen to flip",
+   "handling": "not-now",
+   "checks": [],
+   "note": "comes for free in any unfinished file: save before and after"
+  },
+  {
+   "doc": "threads-of-time.md",
+   "question": "Order of the entries in the pause menu",
+   "handling": "not-now",
+   "checks": [],
+   "note": "one photograph of the list answers it"
+  },
+  {
+   "doc": "runtime-state-locations.md",
+   "question": "Cutscene and dialogue state in memory",
+   "handling": "runbook",
+   "checks": [],
+   "note": "steps S2 and S3; the layout is confirmed on Rekarina 1.2.1 only"
+  },
+  {
+   "doc": "save-format.md",
+   "question": "Does the game accept a save with a wrong layout?",
+   "handling": "not-now",
+   "checks": [],
+   "note": "risks a save; runbook step 7 at the earliest"
+  },
+  {
+   "doc": "player-motion.md",
+   "question": "Speeds, gravity and stick thresholds",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "world-interactions.md",
+   "question": "Unit size of trigger volumes",
+   "handling": "needs-developer-tool",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "actor-registry.md",
+   "question": "Is every actor really used?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "event-graph.md",
+   "question": "Which flags does only the program read or write?",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "enemy-behaviour.md",
+   "question": "What the behaviour graphs do in play",
+   "handling": "needs-code",
+   "checks": [],
+   "note": null
+  },
+  {
+   "doc": "scarecrow-song.md",
+   "question": "Are fewer than 8 notes accepted?",
+   "handling": "not-now",
+   "checks": [],
+   "note": null
+  }
+ ]
+}
