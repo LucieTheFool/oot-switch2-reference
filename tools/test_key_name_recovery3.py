@@ -45,7 +45,7 @@ class Recovery3Tests(unittest.TestCase):
                 self.assertTrue(name.startswith("HavePlayedEvent."))
                 self.assertEqual(conf, "confirmed-by-reproduction")
             elif method == "key-list-order":  # settled later with the sort order of the game's list
-                self.assertEqual(conf, "confirmed-by-reproduction" if k3.is_struct_path(name) else "likely")
+                self.assertEqual(conf, "confirmed-by-reproduction" if "." in name else "likely")
             else:
                 self.assertEqual(conf, "likely")
                 self.assertFalse(k3.is_struct_path(name), name)
