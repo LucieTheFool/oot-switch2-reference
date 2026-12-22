@@ -1,0 +1,935 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dungeon-routes",
+  "description": "Rooms, doors, locks, keys and puzzle conditions of the 12 dungeons. Conditions nest all, any and not; see docs/dungeon-routes.md.",
+  "type": "object",
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "community": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "commit",
+          "path"
+        ]
+      }
+    },
+    "excluded": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "tests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "dungeons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "InsideTheDekuTree",
+              "DodongoCavern",
+              "InsideJabuJabuBelly",
+              "ForestTemple",
+              "FireTemple",
+              "WaterTemple",
+              "ShadowTemple",
+              "SpiritTemple",
+              "BottomOfTheWell",
+              "IceCavern",
+              "GerudoTrainingGround",
+              "InsideGanonCastle"
+            ]
+          },
+          "logicRegion": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "object"
+              ]
+            }
+          },
+          "entrances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "room": {
+                  "type": "integer"
+                },
+                "startNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "room",
+                "startNames"
+              ]
+            }
+          },
+          "saveValues": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "keys": {
+            "type": "object",
+            "properties": {
+              "small": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "room": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "actor",
+                    "room"
+                  ]
+                }
+              },
+              "boss": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "room": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "actor",
+                    "room"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "small",
+              "boss"
+            ]
+          },
+          "lockOrder": {
+            "type": "object",
+            "properties": {
+              "allCanBeOpened": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "canGetStuck": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "allCanBeOpened",
+              "canGetStuck"
+            ]
+          },
+          "roomKeys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "room": {
+                  "type": "integer"
+                },
+                "fewest": {
+                  "type": "integer"
+                },
+                "enough": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "room",
+                "fewest",
+                "enough"
+              ]
+            }
+          },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "rooms": {
+                  "type": "object",
+                  "properties": {
+                    "plus": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "minus": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "plus",
+                    "minus"
+                  ]
+                },
+                "how": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "entrance volumes",
+                    "one entrance volume",
+                    "entrance volume and own room",
+                    "inside one room",
+                    "by hand",
+                    null
+                  ]
+                },
+                "ownRoom": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "lock": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "enum": [
+                        "small",
+                        "boss"
+                      ]
+                    },
+                    "openFlag": {
+                      "type": "string"
+                    },
+                    "reset": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "openFlag",
+                    "reset"
+                  ]
+                },
+                "barred": {
+                  "type": "object",
+                  "properties": {
+                    "plus": {
+                      "type": [
+                        "boolean",
+                        "string",
+                        "object"
+                      ]
+                    },
+                    "minus": {
+                      "type": [
+                        "boolean",
+                        "string",
+                        "object"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "plus",
+                    "minus"
+                  ]
+                },
+                "module": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                },
+                "cage": {
+                  "type": "object",
+                  "properties": {
+                    "side": {
+                      "type": "string"
+                    },
+                    "cage": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "side",
+                    "cage",
+                    "why"
+                  ]
+                },
+                "hint": {
+                  "type": "object",
+                  "properties": {
+                    "side": {
+                      "type": "string"
+                    },
+                    "room": {
+                      "type": "integer"
+                    },
+                    "distance": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "side",
+                    "room",
+                    "distance"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "actor",
+                "pos",
+                "rooms",
+                "how",
+                "ownRoom",
+                "lock",
+                "barred",
+                "module"
+              ]
+            }
+          },
+          "ways": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "shaft"
+                  ]
+                },
+                "from": {
+                  "type": "integer"
+                },
+                "to": {
+                  "type": "integer"
+                },
+                "bothWays": {
+                  "type": "boolean"
+                },
+                "rise": {
+                  "type": "number"
+                },
+                "volumes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "from",
+                "to",
+                "bothWays",
+                "rise",
+                "volumes"
+              ]
+            }
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "room": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "open": {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "object"
+                  ]
+                },
+                "module": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "actor",
+                "pos",
+                "room",
+                "open",
+                "module"
+              ]
+            }
+          },
+          "switches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "drives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "actor",
+                "room",
+                "drives"
+              ]
+            }
+          },
+          "chests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "appears": {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "object"
+                  ]
+                },
+                "exists": {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "object"
+                  ]
+                },
+                "unlocked": {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "object"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "room"
+              ]
+            }
+          },
+          "flags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "setWhen": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "when": {
+                        "type": [
+                          "boolean",
+                          "string",
+                          "object"
+                        ]
+                      },
+                      "module": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "when",
+                      "module"
+                    ]
+                  }
+                },
+                "charts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "setWhen"
+              ]
+            }
+          },
+          "events": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "when": {
+                  "type": [
+                    "boolean",
+                    "string",
+                    "object"
+                  ]
+                }
+              },
+              "required": [
+                "event",
+                "when"
+              ]
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "room": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "files": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "clawshot": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "ootrr": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "agree",
+                    "community more",
+                    "community fewer",
+                    "room not joined",
+                    "no number"
+                  ]
+                },
+                "cause": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "filesWithNeighbours": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "resultWithNeighbours": {
+                  "type": "string",
+                  "enum": [
+                    "agree",
+                    "community more",
+                    "community fewer",
+                    "room not joined",
+                    "no number"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "room",
+                "files",
+                "clawshot",
+                "ootrr",
+                "result"
+              ]
+            }
+          },
+          "communityJoins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "type": "string",
+                  "enum": [
+                    "clawshot",
+                    "ootrr"
+                  ]
+                },
+                "parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "rooms": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "project",
+                "parts",
+                "rooms"
+              ]
+            }
+          },
+          "neighbours": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "pairs",
+              "sameAsWay",
+              "alsoDoor",
+              "onlyListed",
+              "waysNotListed",
+              "bothDirections",
+              "groupsDiffer",
+              "parts",
+              "roomKeys",
+              "lockOrder",
+              "newlyJoined"
+            ],
+            "properties": {
+              "pairs": {
+                "type": "integer"
+              },
+              "sameAsWay": {
+                "type": "integer"
+              },
+              "alsoDoor": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rooms": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "doors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "rooms",
+                    "doors"
+                  ]
+                }
+              },
+              "onlyListed": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "waysNotListed": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "bothDirections": {
+                "type": "boolean"
+              },
+              "groupsDiffer": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "room": {
+                      "type": "integer"
+                    },
+                    "stated": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "fromPairs": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "roomKeys": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "room": {
+                      "type": "integer"
+                    },
+                    "fewest": {
+                      "type": "integer"
+                    },
+                    "enough": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "room",
+                    "fewest",
+                    "enough"
+                  ]
+                }
+              },
+              "lockOrder": {
+                "type": "object",
+                "properties": {
+                  "allCanBeOpened": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "canGetStuck": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "newlyJoined": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "stage",
+          "logicRegion",
+          "coverage",
+          "entrances",
+          "saveValues",
+          "parts",
+          "keys",
+          "lockOrder",
+          "roomKeys",
+          "doors",
+          "ways",
+          "gates",
+          "switches",
+          "chests",
+          "flags",
+          "events",
+          "checks",
+          "communityJoins",
+          "neighbours"
+        ]
+      }
+    }
+  },
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "community",
+    "excluded",
+    "totals",
+    "tests",
+    "dungeons"
+  ]
+}

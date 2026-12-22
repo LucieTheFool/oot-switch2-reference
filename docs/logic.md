@@ -844,7 +844,7 @@ Where the rules deviate from the N64 game.
 
 ## Not covered
 
-- Dungeon interiors: each dungeon is a single region plus per-chest extras; the cleared macros (DodongoDone etc.) are coarse and used only for medals and bosses.
+- Dungeon interiors: each dungeon is a single region plus per-chest extras; the cleared macros (DodongoDone etc.) are coarse and used only for medals and bosses. Rooms, locks and keys are in [dungeon-routes.md](dungeon-routes.md); `dungeonRoutes` maps each region to its stage there.
 - Room keys (25 rows) have no logic entries.
 - Tricks, glitches and skips are not modelled (tricks: off).
 
