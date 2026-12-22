@@ -88,7 +88,9 @@ def byml(b):
         raise FormatError('not a BYML file')
     try:
         return _byml(b)
-    except (struct.error, IndexError) as e:
+    except FormatError:
+        raise
+    except (struct.error, IndexError, ValueError) as e:
         raise FormatError(f'damaged BYML: {e}') from None
 
 

@@ -1,0 +1,1003 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "field-reconciliation",
+ "description": "Save-field names and metadata checked against the game's own 1.1.1 key list and three public sources. Static evidence only.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "input",
+  "inventory",
+  "sources",
+  "nameOrder",
+  "candidates",
+  "conflicts",
+  "writtenNames",
+  "reset",
+  "referenceKeys",
+  "proposedChanges",
+  "remaining"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "input": {
+   "type": "object",
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    }
+   }
+  },
+  "inventory": {
+   "type": "object",
+   "required": [
+    "keys32",
+    "keys64",
+    "types",
+    "saveFile"
+   ],
+   "properties": {
+    "keys32": {
+     "type": "integer"
+    },
+    "keys64": {
+     "type": "integer"
+    },
+    "types": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "saveFile": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path",
+     "keys",
+     "keysNotInGameList",
+     "gameKeysMissing",
+     "type",
+     "reset",
+     "save",
+     "default",
+     "names"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "keys": {
+      "type": "integer"
+     },
+     "keysNotInGameList": {
+      "type": "integer"
+     },
+     "gameKeysMissing": {
+      "type": "integer"
+     },
+     "type": {
+      "type": "object",
+      "required": [
+       "compared",
+       "different"
+      ],
+      "properties": {
+       "compared": {
+        "type": "integer"
+       },
+       "different": {
+        "type": "integer"
+       }
+      }
+     },
+     "reset": {
+      "type": "object",
+      "required": [
+       "compared",
+       "different"
+      ],
+      "properties": {
+       "compared": {
+        "type": "integer"
+       },
+       "different": {
+        "type": "integer"
+       }
+      }
+     },
+     "save": {
+      "type": "object",
+      "required": [
+       "compared",
+       "different"
+      ],
+      "properties": {
+       "compared": {
+        "type": "integer"
+       },
+       "different": {
+        "type": "integer"
+       }
+      }
+     },
+     "default": {
+      "type": "object",
+      "required": [
+       "compared",
+       "different"
+      ],
+      "properties": {
+       "compared": {
+        "type": "integer"
+       },
+       "different": {
+        "type": "integer"
+       }
+      }
+     },
+     "names": {
+      "type": "object",
+      "required": [
+       "given",
+       "hashWrong",
+       "sameAsReference",
+       "different",
+       "newLabels"
+      ],
+      "properties": {
+       "given": {
+        "type": "integer"
+       },
+       "hashWrong": {
+        "type": "integer"
+       },
+       "sameAsReference": {
+        "type": "integer"
+       },
+       "different": {
+        "type": "integer"
+       },
+       "newLabels": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "nameOrder": {
+   "type": "object",
+   "required": [
+    "rule",
+    "namesTested",
+    "inOrder",
+    "outOfOrder"
+   ],
+   "properties": {
+    "rule": {
+     "type": "string"
+    },
+    "namesTested": {
+     "type": "integer"
+    },
+    "inOrder": {
+     "type": "integer"
+    },
+    "outOfOrder": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "candidates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "hash",
+     "type",
+     "saveFile",
+     "resetType",
+     "between",
+     "gapShare",
+     "labels",
+     "name"
+    ],
+    "properties": {
+     "hash": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "saveFile": {
+      "type": "integer"
+     },
+     "resetType": {
+      "type": "integer"
+     },
+     "between": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "gapShare": {
+      "type": "number"
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "from",
+        "verdict",
+        "checks"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "verdict": {
+         "type": "string",
+         "enum": [
+          "holds",
+          "collision",
+          "undecided"
+         ]
+        },
+        "checks": {
+         "type": "object",
+         "required": [
+          "hash",
+          "order",
+          "member",
+          "formula"
+         ],
+         "properties": {
+          "hash": {
+           "type": "boolean"
+          },
+          "order": {
+           "type": "string",
+           "enum": [
+            "fits",
+            "does not fit",
+            "no named neighbour"
+           ]
+          },
+          "member": {
+           "type": "string",
+           "enum": [
+            "matches",
+            "does not match",
+            "not a member"
+           ]
+          },
+          "formula": {
+           "type": "string",
+           "enum": [
+            "matches",
+            "does not match",
+            "does not apply"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "liveEvidence": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "conflicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "hash",
+     "type",
+     "saveFile",
+     "resetType",
+     "between",
+     "gapShare",
+     "labels",
+     "name"
+    ],
+    "properties": {
+     "hash": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "saveFile": {
+      "type": "integer"
+     },
+     "resetType": {
+      "type": "integer"
+     },
+     "between": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "gapShare": {
+      "type": "number"
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "from",
+        "verdict",
+        "checks"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "verdict": {
+         "type": "string",
+         "enum": [
+          "holds",
+          "collision",
+          "undecided"
+         ]
+        },
+        "checks": {
+         "type": "object",
+         "required": [
+          "hash",
+          "order",
+          "member",
+          "formula"
+         ],
+         "properties": {
+          "hash": {
+           "type": "boolean"
+          },
+          "order": {
+           "type": "string",
+           "enum": [
+            "fits",
+            "does not fit",
+            "no named neighbour"
+           ]
+          },
+          "member": {
+           "type": "string",
+           "enum": [
+            "matches",
+            "does not match",
+            "not a member"
+           ]
+          },
+          "formula": {
+           "type": "string",
+           "enum": [
+            "matches",
+            "does not match",
+            "does not apply"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "liveEvidence": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "writtenNames": {
+   "type": "object",
+   "required": [
+    "event charts",
+    "scenes",
+    "shortNamesOfUnnamedMembers",
+    "chanceMatchesExpected"
+   ],
+   "properties": {
+    "event charts": {
+     "type": "object",
+     "required": [
+      "strings",
+      "keyNames",
+      "forUnnamedKeys",
+      "againstReference",
+      "keyParameters"
+     ],
+     "properties": {
+      "strings": {
+       "type": "integer"
+      },
+      "keyNames": {
+       "type": "integer"
+      },
+      "forUnnamedKeys": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "againstReference": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "hash",
+         "written",
+         "reference"
+        ],
+        "properties": {
+         "hash": {
+          "type": "string"
+         },
+         "written": {
+          "type": "string"
+         },
+         "reference": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "keyParameters": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "parameter",
+         "strings",
+         "keyNames",
+         "notKeys"
+        ],
+        "properties": {
+         "parameter": {
+          "type": "string"
+         },
+         "strings": {
+          "type": "integer"
+         },
+         "keyNames": {
+          "type": "integer"
+         },
+         "notKeys": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "scenes": {
+     "type": "object",
+     "required": [
+      "strings",
+      "keyNames",
+      "forUnnamedKeys",
+      "againstReference",
+      "keyParameters"
+     ],
+     "properties": {
+      "strings": {
+       "type": "integer"
+      },
+      "keyNames": {
+       "type": "integer"
+      },
+      "forUnnamedKeys": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "againstReference": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "hash",
+         "written",
+         "reference"
+        ],
+        "properties": {
+         "hash": {
+          "type": "string"
+         },
+         "written": {
+          "type": "string"
+         },
+         "reference": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "keyParameters": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "parameter",
+         "strings",
+         "keyNames",
+         "notKeys"
+        ],
+        "properties": {
+         "parameter": {
+          "type": "string"
+         },
+         "strings": {
+          "type": "integer"
+         },
+         "keyNames": {
+          "type": "integer"
+         },
+         "notKeys": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "shortNamesOfUnnamedMembers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "struct",
+       "member",
+       "hash",
+       "type"
+      ],
+      "properties": {
+       "struct": {
+        "type": "string"
+       },
+       "member": {
+        "type": "string"
+       },
+       "hash": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "chanceMatchesExpected": {
+     "type": "number"
+    }
+   }
+  },
+  "reset": {
+   "type": "object",
+   "required": [
+    "values",
+    "bits"
+   ],
+   "properties": {
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "bits",
+       "keys32",
+       "keys64"
+      ],
+      "properties": {
+       "value": {
+        "type": "integer"
+       },
+       "bits": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "keys32": {
+        "type": "integer"
+       },
+       "keys64": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "bits": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "bit",
+       "keys32",
+       "keys64",
+       "resetBy"
+      ],
+      "properties": {
+       "bit": {
+        "type": "integer"
+       },
+       "keys32": {
+        "type": "integer"
+       },
+       "keys64": {
+        "type": "integer"
+       },
+       "resetBy": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "referenceKeys": {
+   "type": "object",
+   "required": [
+    "rows",
+    "distinctKeys",
+    "notInGameList",
+    "type",
+    "default",
+    "resetType",
+    "saveFile",
+    "defaultNumberStoredAsText",
+    "withoutName",
+    "namesOutOfOrder",
+    "keys64"
+   ],
+   "properties": {
+    "rows": {
+     "type": "integer"
+    },
+    "distinctKeys": {
+     "type": "integer"
+    },
+    "notInGameList": {
+     "type": "integer"
+    },
+    "type": {
+     "type": "object",
+     "required": [
+      "same",
+      "different",
+      "absent"
+     ],
+     "properties": {
+      "same": {
+       "type": "integer"
+      },
+      "different": {
+       "type": "integer"
+      },
+      "absent": {
+       "type": "integer"
+      }
+     }
+    },
+    "default": {
+     "type": "object",
+     "required": [
+      "same",
+      "different",
+      "absent"
+     ],
+     "properties": {
+      "same": {
+       "type": "integer"
+      },
+      "different": {
+       "type": "integer"
+      },
+      "absent": {
+       "type": "integer"
+      }
+     }
+    },
+    "resetType": {
+     "type": "object",
+     "required": [
+      "same",
+      "different",
+      "absent"
+     ],
+     "properties": {
+      "same": {
+       "type": "integer"
+      },
+      "different": {
+       "type": "integer"
+      },
+      "absent": {
+       "type": "integer"
+      }
+     }
+    },
+    "saveFile": {
+     "type": "object",
+     "required": [
+      "same",
+      "different",
+      "absent"
+     ],
+     "properties": {
+      "same": {
+       "type": "integer"
+      },
+      "different": {
+       "type": "integer"
+      },
+      "absent": {
+       "type": "integer"
+      }
+     }
+    },
+    "defaultNumberStoredAsText": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "withoutName": {
+     "type": "integer"
+    },
+    "namesOutOfOrder": {
+     "type": "integer"
+    },
+    "keys64": {
+     "type": "object",
+     "required": [
+      "rows",
+      "notInGameList"
+     ],
+     "properties": {
+      "rows": {
+       "type": "integer"
+      },
+      "notInGameList": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "proposedChanges": {
+   "type": "object",
+   "required": [
+    "correctNames",
+    "addNames",
+    "fillFields"
+   ],
+   "properties": {
+    "correctNames": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "hash",
+       "file",
+       "from",
+       "to"
+      ],
+      "properties": {
+       "hash": {
+        "type": "string"
+       },
+       "file": {
+        "type": "string"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "addNames": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "hash",
+       "type",
+       "name"
+      ],
+      "properties": {
+       "hash": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "fillFields": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "field",
+       "values"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "field": {
+        "type": "string"
+       },
+       "values": {
+        "type": "object",
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "remaining": {
+   "type": "object",
+   "required": [
+    "namedBefore",
+    "namedAfter",
+    "unnamed",
+    "byType",
+    "byStruct",
+    "smallerStructs"
+   ],
+   "properties": {
+    "namedBefore": {
+     "type": "integer"
+    },
+    "namedAfter": {
+     "type": "integer"
+    },
+    "unnamed": {
+     "type": "integer"
+    },
+    "byType": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "byStruct": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "struct",
+       "keys"
+      ],
+      "properties": {
+       "struct": {
+        "type": "string"
+       },
+       "keys": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "smallerStructs": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}
