@@ -1,0 +1,408 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Reference index: every dataset, page and shared field name",
+ "type": "object",
+ "required": [
+  "build",
+  "generator",
+  "credits",
+  "license",
+  "notice",
+  "counts",
+  "categories",
+  "origins",
+  "datasets",
+  "pages",
+  "fields"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "generator": {
+   "type": "string"
+  },
+  "credits": {
+   "type": "string"
+  },
+  "license": {
+   "type": "string"
+  },
+  "notice": {
+   "type": "string"
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "datasets",
+    "records",
+    "pages"
+   ],
+   "properties": {
+    "datasets": {
+     "type": "integer"
+    },
+    "records": {
+     "type": "integer"
+    },
+    "pages": {
+     "type": "integer"
+    }
+   }
+  },
+  "categories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "origins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "means"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "enum": [
+       "community",
+       "own-static",
+       "saves",
+       "in-game"
+      ]
+     },
+     "means": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "datasets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "category",
+     "about",
+     "detail",
+     "files",
+     "schema",
+     "doc",
+     "moreDocs",
+     "generator",
+     "updated",
+     "build",
+     "record",
+     "records",
+     "tables",
+     "keyFields",
+     "confidence",
+     "origin",
+     "sources",
+     "community",
+     "own",
+     "licence",
+     "withheld"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "about": {
+      "type": "string"
+     },
+     "detail": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "schema": {
+      "type": "string"
+     },
+     "doc": {
+      "type": "string"
+     },
+     "moreDocs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "generator": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated": {
+      "type": "string"
+     },
+     "build": {
+      "type": "string"
+     },
+     "record": {
+      "type": "string"
+     },
+     "records": {
+      "type": "integer"
+     },
+     "tables": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "path",
+        "record",
+        "records",
+        "id"
+       ],
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "record": {
+         "type": "string"
+        },
+        "records": {
+         "type": "integer"
+        },
+        "id": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "keyFields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "confidence": {
+      "type": "object",
+      "required": [
+       "stated",
+       "levels",
+       "note"
+      ],
+      "properties": {
+       "stated": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "levels": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer"
+        }
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "origin": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "community",
+        "own-static",
+        "saves",
+        "in-game"
+       ]
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "project",
+        "commit",
+        "license",
+        "terms",
+        "url",
+        "use"
+       ],
+       "properties": {
+        "project": {
+         "type": "string"
+        },
+        "commit": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "license": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "terms": {
+         "type": "string"
+        },
+        "url": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "use": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "community": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "own": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "withheld": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "field",
+        "onlyWhenMissing",
+        "why"
+       ],
+       "properties": {
+        "field": {
+         "type": "string"
+        },
+        "onlyWhenMissing": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "pages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "title",
+     "category",
+     "about"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "about": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "means",
+     "differs",
+     "usedBy"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "means": {
+      "type": "string"
+     },
+     "differs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "datasets",
+        "means"
+       ],
+       "properties": {
+        "datasets": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "means": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "usedBy": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5946 @@
+{
+ "build": "1.1.1",
+ "generator": "tools/build_reference_index.py",
+ "credits": "CREDITS.md",
+ "license": "LICENSE",
+ "notice": "This reference mixes our own research with community findings. Keep the credit and terms of each source; see CREDITS.md.",
+ "counts": {
+  "datasets": 70,
+  "records": 79707,
+  "pages": 78
+ },
+ "categories": [
+  {
+   "id": "save",
+   "title": "Save files and editing"
+  },
+  {
+   "id": "keys",
+   "title": "Save keys and their names"
+  },
+  {
+   "id": "checks",
+   "title": "Checks, logic and completion"
+  },
+  {
+   "id": "items",
+   "title": "Items, loot and shops"
+  },
+  {
+   "id": "world",
+   "title": "World, rooms and time"
+  },
+  {
+   "id": "actors",
+   "title": "Actors, enemies and combat"
+  },
+  {
+   "id": "quests",
+   "title": "Quests, events and minigames"
+  },
+  {
+   "id": "memory",
+   "title": "Running game and code"
+  },
+  {
+   "id": "project",
+   "title": "Sources, evidence and open work"
+  }
+ ],
+ "origins": [
+  {
+   "id": "community",
+   "means": "community"
+  },
+  {
+   "id": "own-static",
+   "means": "our own reading of the game files or code"
+  },
+  {
+   "id": "saves",
+   "means": "save files"
+  },
+  {
+   "id": "in-game",
+   "means": "seen in the running game"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "save-format",
+   "title": "Save file format",
+   "category": "save",
+   "about": "Header, sections, value types, key hashing and a round-trip test vector",
+   "detail": null,
+   "files": [
+    "data/save-format.json"
+   ],
+   "schema": "schemas/save-format.schema.json",
+   "doc": "docs/save-format.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-12",
+   "build": "1.1.1",
+   "record": "one port and where it keeps its saves",
+   "records": 5,
+   "tables": [
+    {
+     "path": "ports",
+     "record": "one port and where it keeps its saves",
+     "records": 5,
+     "id": "path"
+    },
+    {
+     "path": "openQuestions",
+     "record": "one open question",
+     "records": 7,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "ports",
+    "hashing",
+    "testVector"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 1,
+     "likely": 1,
+     "guess": 1
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "dazemc/bomb-flower",
+     "commit": null,
+     "license": "MIT",
+     "terms": "Keep the credit; read on 2026-12-12, no revision was noted",
+     "url": "https://github.com/dazemc/bomb-flower",
+     "use": "its field list, to cross-check hashes and types"
+    }
+   ],
+   "community": "Bomb Flower's independent field list confirmed the layout and corrected the type of two area keys to 32-bit.",
+   "own": "The layout, the hash rule and the test vector, read from saves and the game's key list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "write-recipes",
+   "title": "Safe editing",
+   "category": "save",
+   "about": "Which keys are safe to write, what must change with them, and the live-write rules",
+   "detail": null,
+   "files": [
+    "data/write-recipes.json"
+   ],
+   "schema": "schemas/write-recipes.schema.json",
+   "doc": "docs/editing.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one edit with every write it needs",
+   "records": 12,
+   "tables": [
+    {
+     "path": "recipes",
+     "record": "one edit with every write it needs",
+     "records": 12,
+     "id": "id"
+    },
+    {
+     "path": "liveRules",
+     "record": "one rule for writing live memory",
+     "records": 11,
+     "id": "id"
+    },
+    {
+     "path": "saveRules",
+     "record": "one rule for writing a save file",
+     "records": 6,
+     "id": "id"
+    },
+    {
+     "path": "keyClasses",
+     "record": "one group of keys by how safe it is",
+     "records": 5,
+     "id": "id"
+    },
+    {
+     "path": "invariants",
+     "record": "one thing that must stay true",
+     "records": 5,
+     "id": "content"
+    },
+    {
+     "path": "openQuestions",
+     "record": "one open question",
+     "records": 9,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 14,
+     "likely": 12,
+     "guess": 2
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "in-game"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Built from save comparisons and writes tried in the running game.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "equipment-and-dpad",
+   "title": "Equipment and D-pad",
+   "category": "save",
+   "about": "What is worn, what sits on the D-pad, and how to edit both",
+   "detail": null,
+   "files": [
+    "data/equipment-and-dpad.json"
+   ],
+   "schema": "schemas/equipment-and-dpad.schema.json",
+   "doc": "docs/equipment-and-dpad.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one save key",
+   "records": 21,
+   "tables": [
+    {
+     "path": "keys",
+     "record": "one save key",
+     "records": 21,
+     "id": "hash"
+    },
+    {
+     "path": "stringRows",
+     "record": "one item and the text stored for it",
+     "records": 30,
+     "id": "row"
+    },
+    {
+     "path": "recipes",
+     "record": "one edit",
+     "records": 10,
+     "id": "content"
+    },
+    {
+     "path": "functions",
+     "record": "one function in the program",
+     "records": 6,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "slot",
+    "row"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 8,
+     "likely": 24,
+     "guess": 5
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "19 progress files compared, plus a reading of the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "scarecrow-song",
+   "title": "Scarecrow's Song",
+   "category": "save",
+   "about": "The four song records, note numbers, timing data and an edit recipe",
+   "detail": null,
+   "files": [
+    "data/scarecrow-song.json"
+   ],
+   "schema": "schemas/scarecrow-song.schema.json",
+   "doc": "docs/scarecrow-song.md",
+   "moreDocs": [
+    "docs/keys/scarecrow.md"
+   ],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one save key",
+   "records": 4,
+   "tables": [
+    {
+     "path": "keys",
+     "record": "one save key",
+     "records": 4,
+     "id": "hash"
+    },
+    {
+     "path": "relatedProgressKeys",
+     "record": "one progress key of the scarecrows",
+     "records": 9,
+     "id": "hash"
+    },
+    {
+     "path": "openQuestions",
+     "record": "one open question",
+     "records": 4,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 2,
+     "likely": 2
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "19 saves compared (14 with the song), plus a reading of the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamedata-container-path",
+   "title": "How the game writes saves",
+   "category": "save",
+   "about": "Where the program builds, reads and commits each save file",
+   "detail": null,
+   "files": [
+    "data/gamedata-container-path.json"
+   ],
+   "schema": "schemas/gamedata-container-path.schema.json",
+   "doc": "docs/gamedata-container-path.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one save file",
+   "records": 4,
+   "tables": [
+    {
+     "path": "files",
+     "record": "one save file",
+     "records": 4,
+     "id": "content"
+    },
+    {
+     "path": "functions",
+     "record": "one function in the program",
+     "records": 15,
+     "id": "mainOffset"
+    },
+    {
+     "path": "crossChecks",
+     "record": "one comparison with real saves",
+     "records": 9,
+     "id": "item"
+    }
+   ],
+   "keyFields": [
+    "file",
+    "mainOffset"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 4,
+     "likely": 14,
+     "guess": 1
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "McSpazzy/gamedatalib",
+     "commit": null,
+     "license": "MIT",
+     "terms": "Keep the credit; no revision was noted",
+     "url": "https://github.com/McSpazzy/gamedatalib",
+     "use": "file layout, compared"
+    }
+   ],
+   "community": "The layout was compared with gamedatalib; its header size differs from ours.",
+   "own": "Read from the program and checked against 28 save files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "save-editor-coverage",
+   "title": "Public save editors compared",
+   "category": "save",
+   "about": "What public editors know that our key lists lack, and where they disagree",
+   "detail": null,
+   "files": [
+    "data/save-editor-coverage.json"
+   ],
+   "schema": "schemas/save-editor-coverage.schema.json",
+   "doc": "docs/save-editor-coverage.md",
+   "moreDocs": [],
+   "generator": "tools/save_editor_coverage.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one editor field that is also in our key lists",
+   "records": 2179,
+   "tables": [
+    {
+     "path": "editors.*.matched",
+     "record": "one editor field that is also in our key lists",
+     "records": 2179,
+     "id": "path"
+    },
+    {
+     "path": "editors.*.missing",
+     "record": "one editor field that is not in our key lists",
+     "records": 29601,
+     "id": "path"
+    },
+    {
+     "path": "editors.*.referenceConflicts",
+     "record": "one field where an editor and this reference disagree",
+     "records": 4,
+     "id": "hash"
+    },
+    {
+     "path": "keyLeads",
+     "record": "one name an editor offers for an unnamed key",
+     "records": 66,
+     "id": "hash"
+    },
+    {
+     "path": "crossEditorTypeNotes",
+     "record": "one field whose type the editors report differently",
+     "records": 6,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name",
+    "type"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 21163,
+     "guess": 10693
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Traiver/OOT-SW2SE",
+     "commit": "738bd1dd",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/Traiver/OOT-SW2SE",
+     "use": "field catalogue"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "field and flag lists"
+    },
+    {
+     "project": "ZhaowTao/oot-sw2-save",
+     "commit": "34f453c3",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/ZhaowTao/oot-sw2-save",
+     "use": "field dictionary"
+    }
+   ],
+   "community": "All field names and meanings listed per editor are the editors' own work.",
+   "own": "The comparison, and recomputing every name's hash.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": [
+    {
+     "field": "matched",
+     "onlyWhenMissing": "license",
+     "why": "this editor declares no licence, so its list is not handed on"
+    },
+    {
+     "field": "missing",
+     "onlyWhenMissing": "license",
+     "why": "this editor declares no licence, so its list is not handed on"
+    },
+    {
+     "field": "referenceConflicts",
+     "onlyWhenMissing": "license",
+     "why": "this editor declares no licence, so its list is not handed on"
+    },
+    {
+     "field": "editorMeaning",
+     "onlyWhenMissing": null,
+     "why": "the editors' own wording"
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "title": "Save keys by category",
+   "category": "keys",
+   "about": "Every identified 32-bit key: name, type, meaning, default and what clears it",
+   "detail": null,
+   "files": [
+    "data/keys/cutscene-event-seen.json",
+    "data/keys/dungeon-map-compass-keys.json",
+    "data/keys/enemies-defeated-count.json",
+    "data/keys/item-owned.json",
+    "data/keys/masks.json",
+    "data/keys/minigame.json",
+    "data/keys/other.json",
+    "data/keys/player-status.json",
+    "data/keys/pouch-contents.json",
+    "data/keys/quest-story-progress.json",
+    "data/keys/room-door-puzzle.json",
+    "data/keys/scarecrow.json",
+    "data/keys/shop.json",
+    "data/keys/time-of-day.json",
+    "data/keys/where-you-got-it.json",
+    "data/keys/zelda-notes-stats.json"
+   ],
+   "schema": "schemas/keys/key-category.schema.json",
+   "doc": "docs/keys/index.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one save key",
+   "records": 968,
+   "tables": [
+    {
+     "path": "*",
+     "record": "one save key",
+     "records": 968,
+     "id": "hash, #2 when it repeats"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name",
+    "drives"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 182,
+     "likely": 781,
+     "guess": 5
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static",
+    "in-game",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Traiver/OOT-SW2SE",
+     "commit": "738bd1dd",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/Traiver/OOT-SW2SE",
+     "use": "name leads"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "name leads"
+    },
+    {
+     "project": "ZhaowTao/oot-sw2-save",
+     "commit": "34f453c3",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/ZhaowTao/oot-sw2-save",
+     "use": "name leads"
+    },
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": null,
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "item and event findings"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": null,
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "one small-key name"
+    },
+    {
+     "project": "dazemc/bomb-flower",
+     "commit": null,
+     "license": "MIT",
+     "terms": "Keep the credit; read on 2026-12-12, no revision was noted",
+     "url": "https://github.com/dazemc/bomb-flower",
+     "use": "the type of two area keys"
+    }
+   ],
+   "community": "Names marked `editorLead` come from public save editors. Where Clawshot, OOTRR or Bomb Flower helped, the row's evidence says so.",
+   "own": "Meanings, defaults and evidence, from saves, the game's key list and play.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "keys64",
+   "title": "64-bit object flags",
+   "category": "keys",
+   "about": "Flags of placed objects: Gold Skulltulas and some heart pieces",
+   "detail": null,
+   "files": [
+    "data/keys64.json"
+   ],
+   "schema": "schemas/keys64.schema.json",
+   "doc": "docs/keys64.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-22",
+   "build": "1.1.1",
+   "record": "one 64-bit flag",
+   "records": 122,
+   "tables": [
+    {
+     "path": "*",
+     "record": "one 64-bit flag",
+     "records": 122,
+     "id": "key"
+    }
+   ],
+   "keyFields": [
+    "key",
+    "drives"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 15,
+     "likely": 107
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "in-game",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": null,
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "Skulltula placement IDs"
+    }
+   ],
+   "community": "Clawshot's placement IDs led to the flags that were not seen in play; each row says so.",
+   "own": "Flags seen set at pickup, and the check of every flag in saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "enums",
+   "title": "Allowed values",
+   "category": "keys",
+   "about": "Every value the 144 enum keys can hold: bottles, quest steps, options",
+   "detail": null,
+   "files": [
+    "data/enums.json"
+   ],
+   "schema": "schemas/enums.schema.json",
+   "doc": "docs/enums.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-30",
+   "build": "1.1.1",
+   "record": "one enum key with its values",
+   "records": 144,
+   "tables": [
+    {
+     "path": "enums",
+     "record": "one enum key with its values",
+     "records": 144,
+     "id": "hash"
+    },
+    {
+     "path": "textVocabularies.*.values",
+     "record": "one text id used by equipment keys",
+     "records": 47,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name",
+    "values"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 7,
+     "likely": 98,
+     "guess": 86
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game's key list; every value name's hash was recomputed.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "flag-groups",
+   "title": "Flag groups",
+   "category": "keys",
+   "about": "How many flags each group has, such as items, songs and events",
+   "detail": null,
+   "files": [
+    "data/flag-groups.json"
+   ],
+   "schema": "schemas/flag-groups.schema.json",
+   "doc": "docs/areas.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-22",
+   "build": "1.1.1",
+   "record": "one group of flags",
+   "records": 19,
+   "tables": [
+    {
+     "path": "*",
+     "record": "one group of flags",
+     "records": 19,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "count"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "likely: counted from key names"
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Counted from the identified keys.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "key-name-recovery",
+   "title": "Recovered key names, pass 1",
+   "category": "keys",
+   "about": "Names for 13,178 of 14,997 keys, each reproducing the hash exactly",
+   "detail": null,
+   "files": [
+    "data/key-name-recovery.json"
+   ],
+   "schema": "schemas/key-name-recovery.schema.json",
+   "doc": "docs/key-name-recovery.md",
+   "moreDocs": [],
+   "generator": "tools/key_name_recovery.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one key and its recovered name",
+   "records": 13178,
+   "tables": [
+    {
+     "path": "leads",
+     "record": "one key and its recovered name",
+     "records": 13178,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed-by-reproduction": 9234,
+     "likely": 3944
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "REALAZK/ootrr",
+     "commit": "1e9248f5",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: facts only, no code copied",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "public flag names, as candidates"
+    }
+   ],
+   "community": "Some candidate names were first published in OOTRR's flag list.",
+   "own": "The naming rules and the hash checks against the game's key list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "key-name-recovery-2",
+   "title": "Recovered key names, pass 2",
+   "category": "keys",
+   "about": "249 more names, and which name patterns do not work",
+   "detail": null,
+   "files": [
+    "data/key-name-recovery-2.json"
+   ],
+   "schema": "schemas/key-name-recovery-2.schema.json",
+   "doc": "docs/key-name-recovery-2.md",
+   "moreDocs": [],
+   "generator": "tools/key_name_recovery2.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one key and its recovered name",
+   "records": 249,
+   "tables": [
+    {
+     "path": "leads",
+     "record": "one key and its recovered name",
+     "records": 249,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed-by-reproduction": 249
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "The naming rules and the hash checks.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "key-name-recovery-3",
+   "title": "Recovered key names, pass 3",
+   "category": "keys",
+   "about": "107 more names; what is still unnamed",
+   "detail": null,
+   "files": [
+    "data/key-name-recovery-3.json"
+   ],
+   "schema": "schemas/key-name-recovery-3.schema.json",
+   "doc": "docs/key-name-recovery-3.md",
+   "moreDocs": [],
+   "generator": "tools/key_name_recovery3.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one key and its recovered name",
+   "records": 107,
+   "tables": [
+    {
+     "path": "leads",
+     "record": "one key and its recovered name",
+     "records": 107,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed-by-reproduction": 69,
+     "likely": 38
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "The naming rules and the hash checks.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "key-name-leads",
+   "title": "Names from OOTRR",
+   "category": "keys",
+   "about": "53 unnamed keys whose hash equals a public OOTRR flag name",
+   "detail": null,
+   "files": [
+    "data/key-name-leads.json"
+   ],
+   "schema": "schemas/key-name-leads.schema.json",
+   "doc": "docs/key-name-leads.md",
+   "moreDocs": [],
+   "generator": "tools/key_name_leads.py",
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one key and the name that fits it",
+   "records": 53,
+   "tables": [
+    {
+     "path": "leads",
+     "record": "one key and the name that fits it",
+     "records": 53,
+     "id": "hash"
+    },
+    {
+     "path": "gapFamilies",
+     "record": "one family of names we lack",
+     "records": 12,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "candidateName"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 53
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "REALAZK/ootrr",
+     "commit": "1e9248f5",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: facts only, no code copied",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "data/flag_names.tsv, 4,061 names"
+    }
+   ],
+   "community": "The names are OOTRR's.",
+   "own": "The hash match against our unnamed keys.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "key-name-leads-mods",
+   "title": "Names from mod notes",
+   "category": "keys",
+   "about": "Magic, rupee and pouch-limit key names published with mods",
+   "detail": null,
+   "files": [
+    "data/key-name-leads-mods.json"
+   ],
+   "schema": "schemas/key-name-leads-mods.schema.json",
+   "doc": "docs/key-name-leads-mods.md",
+   "moreDocs": [],
+   "generator": "tools/key_name_leads_mods.py",
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one key and the name that fits it",
+   "records": 13,
+   "tables": [
+    {
+     "path": "leads",
+     "record": "one key and the name that fits it",
+     "records": 13,
+     "id": "hash"
+    },
+    {
+     "path": "memberHashes",
+     "record": "one struct member name",
+     "records": 15,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed-by-reproduction": 23,
+     "likely": 5
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "GameBanana mod pages",
+     "commit": null,
+     "license": null,
+     "terms": "Each mod has its own terms; facts only, authors named per mod",
+     "url": "https://gamebanana.com/games/26242",
+     "use": "notes and files of the surveyed mods"
+    }
+   ],
+   "community": "The names come from the mods' notes and files.",
+   "own": "The hash match and the type check against the game's key list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "field-reconciliation",
+   "title": "Community field names checked",
+   "category": "keys",
+   "about": "Which community names for save fields hold, with eight corrections",
+   "detail": null,
+   "files": [
+    "data/field-reconciliation.json"
+   ],
+   "schema": "schemas/field-reconciliation.schema.json",
+   "doc": "docs/field-reconciliation.md",
+   "moreDocs": [],
+   "generator": "tools/build_field_reconciliation.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one key with competing names",
+   "records": 26,
+   "tables": [
+    {
+     "path": "conflicts",
+     "record": "one key with competing names",
+     "records": 26,
+     "id": "hash"
+    },
+    {
+     "path": "candidates",
+     "record": "one key with a proposed name",
+     "records": 21,
+     "id": "hash"
+    },
+    {
+     "path": "proposedChanges.*.*",
+     "record": "one proposed correction",
+     "records": 33,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "hash",
+    "labels"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "field list"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "field list"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "flag names"
+    }
+   ],
+   "community": "The competing names are from the three projects; each label names its source.",
+   "own": "The check against the game's own key list, its name order and local saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "placement-flag-derivation",
+   "title": "From object to save flag",
+   "category": "keys",
+   "about": "How a placed object's ID becomes its save key",
+   "detail": null,
+   "files": [
+    "data/placement-flag-derivation.json"
+   ],
+   "schema": "schemas/placement-flag-derivation.schema.json",
+   "doc": "docs/placement-flag-derivation.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one kind of flag and how its name is built",
+   "records": 10,
+   "tables": [
+    {
+     "path": "families",
+     "record": "one kind of flag and how its name is built",
+     "records": 10,
+     "id": "struct"
+    },
+    {
+     "path": "derivationRules",
+     "record": "one rule",
+     "records": 9,
+     "id": "id"
+    },
+    {
+     "path": "functions",
+     "record": "one function in the program",
+     "records": 10,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "struct",
+    "memberRule"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 2,
+     "confirmed-by-reproduction": 3,
+     "likely": 24
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "REALAZK/ootrr",
+     "commit": "1e9248f5",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: facts only, no code copied",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "public flag names, to test the rule"
+    },
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "fd03e78b",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "object IDs, to test the rule"
+    },
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "symbol names"
+    }
+   ],
+   "community": "OOTRR's flag names and both randomizers' object IDs tested the rule; some function names are Kabosune's.",
+   "own": "The rule itself, read from the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "placement-key-coverage",
+   "title": "Where the 64-bit keys come from",
+   "category": "keys",
+   "about": "Which of the 11,657 object flags belong to a placed object or to Master Quest",
+   "detail": null,
+   "files": [
+    "data/placement-key-coverage.json"
+   ],
+   "schema": "schemas/placement-key-coverage.schema.json",
+   "doc": "docs/placement-key-coverage.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one place that was searched",
+   "records": 10,
+   "tables": [
+    {
+     "path": "sourcesSearched",
+     "record": "one place that was searched",
+     "records": 10,
+     "id": "content"
+    },
+    {
+     "path": "explainedByArea",
+     "record": "one area and its key counts",
+     "records": 32,
+     "id": "path"
+    },
+    {
+     "path": "trackerClasses",
+     "record": "one group a tracker can use",
+     "records": 3,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "class",
+    "explainedKeys"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 9,
+     "guess": 1
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Counted from the area files and saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamedatalist-facts",
+   "title": "The game's key list",
+   "category": "keys",
+   "about": "Format and counts of the list that defines all 26,654 keys",
+   "detail": null,
+   "files": [
+    "data/gamedatalist-facts.json"
+   ],
+   "schema": "schemas/gamedatalist-facts.schema.json",
+   "doc": "docs/gamedatalist-facts.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one value type and its counts",
+   "records": 26,
+   "tables": [
+    {
+     "path": "perType",
+     "record": "one value type and its counts",
+     "records": 26,
+     "id": "path"
+    },
+    {
+     "path": "resetTypeTotals",
+     "record": "one reset value and how many keys use it",
+     "records": 19,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "perType",
+    "resetTypeTotals"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "confirmed: counted directly from the file"
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the maintainer's own copy; no names are inside the file.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamedatalist-record-formats",
+   "title": "Key list record formats",
+   "category": "keys",
+   "about": "Record layouts, expression codes and reset bits",
+   "detail": null,
+   "files": [
+    "data/gamedatalist-record-formats.json"
+   ],
+   "schema": "schemas/gamedatalist-record-formats.schema.json",
+   "doc": "docs/gamedatalist-record-formats.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one record type",
+   "records": 26,
+   "tables": [
+    {
+     "path": "recordLayouts",
+     "record": "one record type",
+     "records": 26,
+     "id": "path"
+    },
+    {
+     "path": "modsExamined",
+     "record": "one mod and what it changed in the list",
+     "records": 10,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "mod",
+    "recordLayouts"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 16,
+     "likely": 11,
+     "guess": 4
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "GameBanana mod pages",
+     "commit": null,
+     "license": null,
+     "terms": "Each mod has its own terms; facts only, authors named per mod",
+     "url": "https://gamebanana.com/games/26242",
+     "use": "17 modified key lists"
+    }
+   ],
+   "community": "The mods' changed lists showed which fields can be edited.",
+   "own": "The comparison with the unmodified list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamedata-key-tables",
+   "title": "Key tables in the program",
+   "category": "keys",
+   "about": "How the running program looks a key up",
+   "detail": null,
+   "files": [
+    "data/gamedata-key-tables.json"
+   ],
+   "schema": "schemas/gamedata-key-tables.schema.json",
+   "doc": "docs/gamedata-key-tables.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one table of values",
+   "records": 5,
+   "tables": [
+    {
+     "path": "tables",
+     "record": "one table of values",
+     "records": 5,
+     "id": "content"
+    },
+    {
+     "path": "otherTypeCounts",
+     "record": "one further value type",
+     "records": 21,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "type",
+    "count"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 5
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the program and compared with the key list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "oot-original-flag-crosswalk",
+   "title": "N64 flag names",
+   "category": "keys",
+   "about": "Original N64 flags matched by meaning to remake keys (53 of 364)",
+   "detail": null,
+   "files": [
+    "data/oot-original-flag-crosswalk.json"
+   ],
+   "schema": "schemas/oot-original-flag-crosswalk.schema.json",
+   "doc": "docs/oot-original-flag-crosswalk.md",
+   "moreDocs": [],
+   "generator": "tools/oot_flag_crosswalk.py",
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one N64 flag",
+   "records": 364,
+   "tables": [
+    {
+     "path": "rows",
+     "record": "one N64 flag",
+     "records": 364,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "name",
+    "ourKeys",
+    "hash64"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 38,
+     "guess": 15
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "zeldaret/oot",
+     "commit": "9c488d1f",
+     "license": null,
+     "terms": "No licence declared at this revision: reference for names and meanings only",
+     "url": "https://github.com/zeldaret/oot",
+     "use": "flag names and bit positions"
+    }
+   ],
+   "community": "Names and bit positions come from the N64 decompilation.",
+   "own": "The match by meaning. It says nothing about how the remake works inside.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "checklist",
+   "title": "100% checklist",
+   "category": "checks",
+   "about": "Every item and location with the save key that marks it done",
+   "detail": null,
+   "files": [
+    "data/checklist.json"
+   ],
+   "schema": "schemas/checklist.schema.json",
+   "doc": "docs/checklist.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one thing to find or do",
+   "records": 339,
+   "tables": [
+    {
+     "path": "entries",
+     "record": "one thing to find or do",
+     "records": 339,
+     "id": "id"
+    },
+    {
+     "path": "categories",
+     "record": "one checklist category",
+     "records": 21,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "keys",
+    "doneWhen"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 59,
+     "likely": 280
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "in-game",
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Checked against 12 save copies; rows marked confirmed were seen changing in play.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "location-checks",
+   "title": "Location checks",
+   "category": "checks",
+   "about": "742 community locations looked up in the game files, with reward and flag",
+   "detail": "Also lists checks a tracker does not have yet.",
+   "files": [
+    "data/location-checks.json"
+   ],
+   "schema": "schemas/location-checks.schema.json",
+   "doc": "docs/location-checks.md",
+   "moreDocs": [],
+   "generator": "tools/build_location_checks.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one location with its object, reward and save flag",
+   "records": 742,
+   "tables": [
+    {
+     "path": "records",
+     "record": "one location with its object, reward and save flag",
+     "records": 742,
+     "id": "id"
+    },
+    {
+     "path": "ootrrOnly",
+     "record": "one location only OOTRR has",
+     "records": 66,
+     "id": "name"
+    },
+    {
+     "path": "deltas",
+     "record": "one group of checks missing from the checklist",
+     "records": 10,
+     "id": "id"
+    },
+    {
+     "path": "trapChests",
+     "record": "one trap chest",
+     "records": 6,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "actor",
+    "reward",
+    "flag",
+    "checklist"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "community",
+    "own-static",
+    "saves"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "ae01d560dead9568befd1420af9fcf229ecf2361",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "the 742 records and their names"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "grades and further locations"
+    }
+   ],
+   "community": "The list of locations and their names are Clawshot's; grades are OOTRR's.",
+   "own": "Object, reward, flag and reset value from the game files, and how many saves hold the flag.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "logic",
+   "title": "Logic: what each check needs",
+   "category": "checks",
+   "about": "Region, age, items and songs per check, without tricks",
+   "detail": null,
+   "files": [
+    "data/logic.json"
+   ],
+   "schema": "schemas/logic.schema.json",
+   "doc": "docs/logic.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one check and what it needs",
+   "records": 313,
+   "tables": [
+    {
+     "path": "locations",
+     "record": "one check and what it needs",
+     "records": 313,
+     "id": "id"
+    },
+    {
+     "path": "regions",
+     "record": "one region and its exits",
+     "records": 33,
+     "id": "id"
+    },
+    {
+     "path": "atoms",
+     "record": "one test on the save",
+     "records": 119,
+     "id": "id"
+    },
+    {
+     "path": "macros",
+     "record": "one named combination of tests",
+     "records": 50,
+     "id": "id"
+    },
+    {
+     "path": "questChains",
+     "record": "one chain of quest steps",
+     "records": 7,
+     "id": "id"
+    },
+    {
+     "path": "remakeDifferences",
+     "record": "one difference from the N64 game",
+     "records": 12,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "needs"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 15,
+     "likely": 300,
+     "guess": 10
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "community"
+   ],
+   "sources": [],
+   "community": "Public remake guides and well-known rules of the original game; no project's logic was copied.",
+   "own": "The rules as written here, and the checks against saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "randomizer-crossref",
+   "title": "Randomizer locations",
+   "category": "checks",
+   "about": "OOTRR and Clawshot locations matched to save keys and logic",
+   "detail": null,
+   "files": [
+    "data/randomizer-crossref.json"
+   ],
+   "schema": "schemas/randomizer-crossref.schema.json",
+   "doc": "docs/randomizer-crossref.md",
+   "moreDocs": [],
+   "generator": "tools/randomizer_crossref.py",
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one location in one randomizer",
+   "records": 2324,
+   "tables": [
+    {
+     "path": "locations",
+     "record": "one location in one randomizer",
+     "records": 2324,
+     "id": "id+catalog"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "placementIds",
+    "flags",
+    "ourKeys"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 2315,
+     "guess": 9
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "REALAZK/ootrr",
+     "commit": "1e9248f5",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: facts only, no code copied",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "locations, flags and logic"
+    },
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "fd03e78b",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "locations, items and logic"
+    }
+   ],
+   "community": "Locations, names and logic are the two randomizers' work.",
+   "own": "The links to our keys, checklist and logic.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "hundo-gap-analysis",
+   "title": "What a 100% save adds",
+   "category": "checks",
+   "about": "Extra flags in a 100% save, more completion evidence, `fasttravel.sav`",
+   "detail": null,
+   "files": [
+    "data/hundo-gap-analysis.json"
+   ],
+   "schema": "schemas/hundo-gap-analysis.schema.json",
+   "doc": "docs/hundo-gap-analysis.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one possible addition to the checklist",
+   "records": 7,
+   "tables": [
+    {
+     "path": "checklistAdditions",
+     "record": "one possible addition to the checklist",
+     "records": 7,
+     "id": "id"
+    },
+    {
+     "path": "checklist.categories",
+     "record": "one checklist category, counted in two saves",
+     "records": 21,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 7
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "One 100% save compared with the maintainer's own.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": [
+    {
+     "field": "hundo",
+     "onlyWhenMissing": null,
+     "why": "a count from one person's save"
+    },
+    {
+     "field": "mine",
+     "onlyWhenMissing": null,
+     "why": "a count from one person's save"
+    }
+   ]
+  },
+  {
+   "id": "achievements",
+   "title": "Zelda Notes medals and Hall statues",
+   "category": "checks",
+   "about": "Medal counters, thresholds and the 83 Hall of the Fallen Foes keys",
+   "detail": null,
+   "files": [
+    "data/achievements.json"
+   ],
+   "schema": "schemas/achievements.schema.json",
+   "doc": "docs/achievements.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one medal",
+   "records": 21,
+   "tables": [
+    {
+     "path": "medals",
+     "record": "one medal",
+     "records": 21,
+     "id": "medal"
+    },
+    {
+     "path": "hallOfTheFallenFoes",
+     "record": "one statue in the Hall",
+     "records": 83,
+     "id": "statue"
+    }
+   ],
+   "keyFields": [
+    "medal",
+    "key",
+    "statue"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "each row has its own `status`, from \"verified in game\" to not found"
+   },
+   "origin": [
+    "in-game",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Counters watched in play and compared with the medal screen.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": [
+    {
+     "field": "exampleValue",
+     "onlyWhenMissing": null,
+     "why": "a value from one person's save"
+    }
+   ]
+  },
+  {
+   "id": "medal-evidence",
+   "title": "What raises the medals",
+   "category": "checks",
+   "about": "What moves each Zelda Notes counter, and when a Hall statue opens",
+   "detail": null,
+   "files": [
+    "data/medal-evidence.json"
+   ],
+   "schema": "schemas/medal-evidence.schema.json",
+   "doc": "docs/medal-evidence.md",
+   "moreDocs": [],
+   "generator": "tools/build_medal_evidence.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one medal with its counter and thresholds",
+   "records": 21,
+   "tables": [
+    {
+     "path": "medals",
+     "record": "one medal with its counter and thresholds",
+     "records": 21,
+     "id": "medal"
+    },
+    {
+     "path": "statues",
+     "record": "one Hall statue and the flag that opens it",
+     "records": 85,
+     "id": "flag"
+    },
+    {
+     "path": "chartActions",
+     "record": "one event step that raises a counter",
+     "records": 19,
+     "id": "content"
+    },
+    {
+     "path": "observed",
+     "record": "one thing seen by comparing saves",
+     "records": 6,
+     "id": "content"
+    },
+    {
+     "path": "wanted",
+     "record": "one test still needed in game",
+     "records": 7,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "medal",
+    "flag",
+    "key"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {
+     "likely": 6
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "one competing key name"
+    }
+   ],
+   "community": "One competing name for a key is kept and answered.",
+   "own": "Event files, tags and save comparisons.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "zelda-notes-medals",
+   "title": "Medals: how they are derived",
+   "category": "checks",
+   "about": "Quest Challenger, Traveler and more Hall keys, from the game files",
+   "detail": null,
+   "files": [
+    "data/zelda-notes-medals.json"
+   ],
+   "schema": "schemas/zelda-notes-medals.schema.json",
+   "doc": "docs/zelda-notes-medals.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one medal",
+   "records": 6,
+   "tables": [
+    {
+     "path": "medals",
+     "record": "one medal",
+     "records": 6,
+     "id": "medal"
+    },
+    {
+     "path": "unmappedInt64",
+     "record": "one counter without a known medal",
+     "records": 13,
+     "id": "key"
+    }
+   ],
+   "keyFields": [
+    "medal",
+    "key"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 4
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game files and compared with two saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "zelda-notes-recorder",
+   "title": "Zelda Notes recorder",
+   "category": "checks",
+   "about": "The 28 kinds of events the game reports to the app",
+   "detail": null,
+   "files": [
+    "data/zelda-notes-recorder.json"
+   ],
+   "schema": "schemas/zelda-notes-recorder.schema.json",
+   "doc": "docs/zelda-notes-recorder.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one place in the program that reports an event",
+   "records": 23,
+   "tables": [
+    {
+     "path": "recorder.writers",
+     "record": "one place in the program that reports an event",
+     "records": 23,
+     "id": "kind"
+    },
+    {
+     "path": "statsEnum.entries",
+     "record": "one statistic and its medal",
+     "records": 27,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "kind",
+    "medal",
+    "saveKey"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 24,
+     "guess": 13
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "items",
+   "title": "Items and equipment",
+   "category": "items",
+   "about": "Item names, save keys, bag sizes and amiibo masks",
+   "detail": null,
+   "files": [
+    "data/items.json"
+   ],
+   "schema": "schemas/items.schema.json",
+   "doc": "docs/items.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-30",
+   "build": "1.1.1",
+   "record": "one item or piece of equipment",
+   "records": 167,
+   "tables": [
+    {
+     "path": "entries",
+     "record": "one item or piece of equipment",
+     "records": 167,
+     "id": "internalName"
+    },
+    {
+     "path": "capacityGroups",
+     "record": "one bag or wallet and its sizes",
+     "records": 6,
+     "id": "content"
+    },
+    {
+     "path": "fixedMaximums",
+     "record": "one item with a fixed maximum",
+     "records": 3,
+     "id": "item"
+    }
+   ],
+   "keyFields": [
+    "internalName",
+    "keys"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 12,
+     "likely": 158
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game's item table and checked in saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "item-acquisition",
+   "title": "Getting and owning items",
+   "category": "items",
+   "about": "Owned, held and usable; upgrades and what a pickup does",
+   "detail": null,
+   "files": [
+    "data/item-acquisition.json"
+   ],
+   "schema": "schemas/item-acquisition.schema.json",
+   "doc": "docs/item-acquisition.md",
+   "moreDocs": [],
+   "generator": "tools/build_item_acquisition.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one item with its owned and held keys",
+   "records": 395,
+   "tables": [
+    {
+     "path": "items",
+     "record": "one item with its owned and held keys",
+     "records": 395,
+     "id": "item"
+    },
+    {
+     "path": "chartGrants",
+     "record": "one item an event gives",
+     "records": 53,
+     "id": "content"
+    },
+    {
+     "path": "chartEffects",
+     "record": "one event call that changes items",
+     "records": 7,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "item"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "ae01d560dead9568befd1420af9fcf229ecf2361",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "item names"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "item names"
+    },
+    {
+     "project": "ItsNotRexed/Hookshot",
+     "commit": "38b90dfe70abcd9e9a9c09d17b70808c16f0153d",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://github.com/ItsNotRexed/Hookshot",
+     "use": "item names"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot",
+     "use": "item names"
+    },
+    {
+     "project": "pixl27/ProjectReLink",
+     "commit": "54c76d55c8182a9eaca0db82a12c438842236038",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; the teleport table is generated from the owner's dump, not a public coordinate table",
+     "url": "https://github.com/pixl27/ProjectReLink",
+     "use": "item names"
+    }
+   ],
+   "community": "Five projects' item lists were compared by name.",
+   "own": "The table itself, from the game files, checked in 33 saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "loot-tables",
+   "title": "Loot and drops",
+   "category": "items",
+   "about": "Drop tables, drop rules and placed drops; the files hold no odds",
+   "detail": null,
+   "files": [
+    "data/loot-tables.json"
+   ],
+   "schema": "schemas/loot-tables.schema.json",
+   "doc": "docs/loot-tables.md",
+   "moreDocs": [],
+   "generator": "tools/build_loot_tables.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one drop table",
+   "records": 102,
+   "tables": [
+    {
+     "path": "tables",
+     "record": "one drop table",
+     "records": 102,
+     "id": "name"
+    },
+    {
+     "path": "subtables",
+     "record": "one part of a drop table",
+     "records": 80,
+     "id": "name"
+    },
+    {
+     "path": "actors",
+     "record": "one actor and what it can drop",
+     "records": 194,
+     "id": "actor"
+    },
+    {
+     "path": "placed",
+     "record": "one placed object with its own drop",
+     "records": 2667,
+     "id": "id+scene"
+    },
+    {
+     "path": "hashes",
+     "record": "one hash and its name",
+     "records": 41,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "name",
+    "actor",
+    "id"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "1.0.0 drop list, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "candidate names for hashes"
+    }
+   ],
+   "community": "Candidate names for some hashes.",
+   "own": "The tables, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "shop-stock",
+   "title": "Shops",
+   "category": "items",
+   "about": "Shelves, prices, discounts, stock limits and restocking",
+   "detail": null,
+   "files": [
+    "data/shop-stock.json"
+   ],
+   "schema": "schemas/shop-stock.schema.json",
+   "doc": "docs/shop-stock.md",
+   "moreDocs": [],
+   "generator": "tools/build_shop_stock.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one shelf in a shop",
+   "records": 128,
+   "tables": [
+    {
+     "path": "shelves",
+     "record": "one shelf in a shop",
+     "records": 128,
+     "id": "id"
+    },
+    {
+     "path": "keepers",
+     "record": "one shopkeeper",
+     "records": 20,
+     "id": "id"
+    },
+    {
+     "path": "scrubs",
+     "record": "one Business Scrub",
+     "records": 53,
+     "id": "id"
+    },
+    {
+     "path": "talkSales",
+     "record": "one sale made by talking",
+     "records": 93,
+     "id": "content"
+    },
+    {
+     "path": "bottleBuyers",
+     "record": "one bottle content and its buyer",
+     "records": 5,
+     "id": "content"
+    },
+    {
+     "path": "maskFees",
+     "record": "one mask fee",
+     "records": 4,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "item",
+    "price",
+    "soldOutFlag"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "ae01d560dead9568befd1420af9fcf229ecf2361",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "shop list, compared"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "shop list, compared"
+    }
+   ],
+   "community": "Both shop lists were compared with the result; they fill nothing in.",
+   "own": "The shelves and prices, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "amiibo-rules",
+   "title": "Amiibo",
+   "category": "items",
+   "about": "Rewards, refusals, the daily limit and the scan log",
+   "detail": null,
+   "files": [
+    "data/amiibo-rules.json"
+   ],
+   "schema": "schemas/amiibo-rules.schema.json",
+   "doc": "docs/amiibo-rules.md",
+   "moreDocs": [],
+   "generator": "tools/build_amiibo_rules.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one rule",
+   "records": 10,
+   "tables": [
+    {
+     "path": "rules",
+     "record": "one rule",
+     "records": 10,
+     "id": "id"
+    },
+    {
+     "path": "cases",
+     "record": "one outcome of a scan",
+     "records": 6,
+     "id": "content"
+    },
+    {
+     "path": "log",
+     "record": "one field of the scan log",
+     "records": 10,
+     "id": "hash"
+    },
+    {
+     "path": "keys",
+     "record": "one save key",
+     "records": 8,
+     "id": "hash"
+    },
+    {
+     "path": "unknown",
+     "record": "one thing not known",
+     "records": 7,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "hash",
+    "key"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "areas",
+   "title": "Areas and dungeon rooms",
+   "category": "world",
+   "about": "Stage names, area numbers, sub-locations and the rooms of 12 dungeons",
+   "detail": null,
+   "files": [
+    "data/areas.json"
+   ],
+   "schema": "schemas/areas.schema.json",
+   "doc": "docs/areas.md",
+   "moreDocs": [
+    "docs/rooms.md",
+    "docs/area-names.md"
+   ],
+   "generator": null,
+   "updated": "2026-11-30",
+   "build": "1.1.1",
+   "record": "one stage in the game files",
+   "records": 80,
+   "tables": [
+    {
+     "path": "bancStages",
+     "record": "one stage in the game files",
+     "records": 80,
+     "id": "id"
+    },
+    {
+     "path": "stages",
+     "record": "one stage name in the save",
+     "records": 58,
+     "id": "id"
+    },
+    {
+     "path": "areaGroups",
+     "record": "one group of stages",
+     "records": 18,
+     "id": "id"
+    },
+    {
+     "path": "areaIndex",
+     "record": "one area number",
+     "records": 31,
+     "id": "name"
+    },
+    {
+     "path": "dungeons.*.rooms",
+     "record": "one dungeon room",
+     "records": 274,
+     "id": "path"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "name",
+    "areaIndex",
+    "room"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 55,
+     "likely": 25
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "in-game"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game files, saves and the running game.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "scene-objects",
+   "title": "Placed objects",
+   "category": "world",
+   "about": "Chests, doors, enemies and other placed objects with ID, position and flag",
+   "detail": "6,621 further actors are only counted per scene.",
+   "files": [
+    "data/scene-objects.json"
+   ],
+   "schema": "schemas/scene-objects.schema.json",
+   "doc": "docs/scene-objects.md",
+   "moreDocs": [],
+   "generator": "tools/build_scene_objects.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one placed object",
+   "records": 7327,
+   "tables": [
+    {
+     "path": "scenes.*.objects.*.*.*",
+     "record": "one placed object",
+     "records": 7327,
+     "id": "path"
+    },
+    {
+     "path": "scenes",
+     "record": "one scene file",
+     "records": 160,
+     "id": "scene"
+    },
+    {
+     "path": "actors",
+     "record": "one actor and its respawn rule",
+     "records": 841,
+     "id": "actor"
+    },
+    {
+     "path": "existenceFlags",
+     "record": "one flag that decides whether objects exist",
+     "records": 474,
+     "id": "flag+negated"
+    },
+    {
+     "path": "repeatedIds",
+     "record": "one ID used in more than one scene file",
+     "records": 221,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "actor",
+    "scene",
+    "key"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "1.0.0 scene list, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how that list picks its rows"
+    }
+   ],
+   "community": "The public 1.0.0 scene list was compared row by row.",
+   "own": "All objects, from the scene files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "chest-evidence",
+   "title": "Dungeon chests",
+   "category": "world",
+   "about": "132 ordinary chests and 6 traps with room, item and open flag",
+   "detail": null,
+   "files": [
+    "data/chest-evidence.json"
+   ],
+   "schema": "schemas/chest-evidence.schema.json",
+   "doc": "docs/chest-evidence.md",
+   "moreDocs": [],
+   "generator": "tools/build_chest_evidence.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one dungeon chest",
+   "records": 138,
+   "tables": [
+    {
+     "path": "chests",
+     "record": "one dungeon chest",
+     "records": 138,
+     "id": "id"
+    },
+    {
+     "path": "actors",
+     "record": "one kind of chest",
+     "records": 10,
+     "id": "actor"
+    },
+    {
+     "path": "dungeonChestsWithoutRoomParameter",
+     "record": "one chest without a room number",
+     "records": 2,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "openFlag",
+    "item",
+    "room"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "chest rooms and contents, compared"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "trap list, compared"
+    }
+   ],
+   "community": "Rooms, contents and the six traps agree with the public lists.",
+   "own": "The table, from the scene files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "dungeon-routes",
+   "title": "Dungeon routes",
+   "category": "world",
+   "about": "Rooms, doors, locks, keys and switches, checked against known key counts",
+   "detail": null,
+   "files": [
+    "data/dungeon-routes.json"
+   ],
+   "schema": "schemas/dungeon-routes.schema.json",
+   "doc": "docs/dungeon-routes.md",
+   "moreDocs": [],
+   "generator": "tools/build_dungeon_routes.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one dungeon",
+   "records": 12,
+   "tables": [
+    {
+     "path": "dungeons",
+     "record": "one dungeon",
+     "records": 12,
+     "id": "stage"
+    },
+    {
+     "path": "dungeons.*.doors",
+     "record": "one door",
+     "records": 206,
+     "id": "id"
+    },
+    {
+     "path": "dungeons.*.ways",
+     "record": "one way between rooms",
+     "records": 78,
+     "id": "content"
+    },
+    {
+     "path": "dungeons.*.switches",
+     "record": "one switch",
+     "records": 110,
+     "id": "id"
+    },
+    {
+     "path": "dungeons.*.checks",
+     "record": "one check in a dungeon",
+     "records": 208,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "stage",
+    "id",
+    "room"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "ae01d560dead9568befd1420af9fcf229ecf2361",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "dungeon logic and key counts, compared"
+    },
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "dungeon logic and key counts, compared"
+    }
+   ],
+   "community": "Key counts and logic of both randomizers were used as a test.",
+   "own": "Rooms, doors and conditions, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "world-transitions",
+   "title": "Exits, entrances and grottos",
+   "category": "world",
+   "about": "Where every exit leads, start positions and event map changes",
+   "detail": null,
+   "files": [
+    "data/world-transitions.json"
+   ],
+   "schema": "schemas/world-transitions.schema.json",
+   "doc": "docs/world-transitions.md",
+   "moreDocs": [],
+   "generator": "tools/build_world_transitions.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one exit",
+   "records": 161,
+   "tables": [
+    {
+     "path": "exits",
+     "record": "one exit",
+     "records": 161,
+     "id": "id"
+    },
+    {
+     "path": "startPositions",
+     "record": "one start position",
+     "records": 519,
+     "id": "id"
+    },
+    {
+     "path": "eventMoves",
+     "record": "one map change made by an event",
+     "records": 152,
+     "id": "content"
+    },
+    {
+     "path": "grottos",
+     "record": "one grotto",
+     "records": 73,
+     "id": "map+exitId"
+    },
+    {
+     "path": "maps",
+     "record": "one map",
+     "records": 80,
+     "id": "id"
+    },
+    {
+     "path": "exitsWithoutDestination",
+     "record": "one exit without a destination",
+     "records": 6,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "era"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "warp and entrance lists, compared"
+    },
+    {
+     "project": "pixl27/ProjectReLink",
+     "commit": "54c76d55c8182a9eaca0db82a12c438842236038",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; the teleport table is generated from the owner's dump, not a public coordinate table",
+     "url": "https://github.com/pixl27/ProjectReLink",
+     "use": "teleport list, compared"
+    },
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "scene names, compared"
+    }
+   ],
+   "community": "Public warp and entrance lists were compared with the result.",
+   "own": "The table, from the scene and event files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "world-interactions",
+   "title": "Barriers, volumes and paths",
+   "category": "world",
+   "about": "Invisible walls, fall and restart zones, paths, talk and lock-on settings",
+   "detail": null,
+   "files": [
+    "data/world-interactions.json"
+   ],
+   "schema": "schemas/world-interactions.schema.json",
+   "doc": "docs/world-interactions.md",
+   "moreDocs": [],
+   "generator": "tools/build_world_interactions.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one actor and its interaction settings",
+   "records": 968,
+   "tables": [
+    {
+     "path": "actors",
+     "record": "one actor and its interaction settings",
+     "records": 968,
+     "id": "actor"
+    },
+    {
+     "path": "volumes",
+     "record": "one zone that reacts to Link",
+     "records": 247,
+     "id": "id"
+    },
+    {
+     "path": "rails",
+     "record": "one path",
+     "records": 629,
+     "id": "id"
+    },
+    {
+     "path": "settings",
+     "record": "one interaction setting",
+     "records": 674,
+     "id": "n"
+    },
+    {
+     "path": "barriers",
+     "record": "one kind of barrier",
+     "records": 50,
+     "id": "actor"
+    },
+    {
+     "path": "flaggedBarriers",
+     "record": "one barrier with a condition",
+     "records": 40,
+     "id": "id"
+    },
+    {
+     "path": "bossRanges",
+     "record": "one boss arena zone",
+     "records": 48,
+     "id": "name+map"
+    },
+    {
+     "path": "names",
+     "record": "one hash and its name",
+     "records": 64,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "actor",
+    "map"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "barrier and interaction lists, compared"
+    }
+   ],
+   "community": "Barriers and settings were compared by ID, shape and action.",
+   "own": "The tables, from the game files. No meshes are included.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "world-state",
+   "title": "Clock, weather and water",
+   "category": "world",
+   "about": "The world clock, day and night, weather and water levels",
+   "detail": null,
+   "files": [
+    "data/world-state.json"
+   ],
+   "schema": "schemas/world-state.schema.json",
+   "doc": "docs/world-state.md",
+   "moreDocs": [],
+   "generator": "tools/build_world_state.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one test on the time of day",
+   "records": 202,
+   "tables": [
+    {
+     "path": "timeChecks",
+     "record": "one test on the time of day",
+     "records": 202,
+     "id": "content"
+    },
+    {
+     "path": "timeSets",
+     "record": "one event that sets the time",
+     "records": 36,
+     "id": "content"
+    },
+    {
+     "path": "startingWeather",
+     "record": "one map's first weather",
+     "records": 80,
+     "id": "map"
+    },
+    {
+     "path": "weatherKinds",
+     "record": "one kind of weather",
+     "records": 12,
+     "id": "name"
+    },
+    {
+     "path": "weatherChanges",
+     "record": "one change of weather",
+     "records": 24,
+     "id": "content"
+    },
+    {
+     "path": "movingWater",
+     "record": "one water level that moves",
+     "records": 19,
+     "id": "content"
+    },
+    {
+     "path": "switchedWater",
+     "record": "one water level that is switched",
+     "records": 22,
+     "id": "content"
+    },
+    {
+     "path": "keyChanges",
+     "record": "one change to a world key",
+     "records": 42,
+     "id": "content"
+    },
+    {
+     "path": "unknown",
+     "record": "one thing not known",
+     "records": 8,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "map",
+    "key",
+    "kind"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "clock notes, tested"
+    }
+   ],
+   "community": "sloperina's note on the frozen early clock is reproduced; its open question is answered.",
+   "own": "The tables, from the game files, and the clock check in 33 saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "time-of-day",
+   "title": "Day, night and lighting hours",
+   "category": "world",
+   "about": "Day and night flags, sunrise and sunset per world, fishing hours",
+   "detail": null,
+   "files": [
+    "data/time-of-day.json"
+   ],
+   "schema": "schemas/time-of-day.schema.json",
+   "doc": "docs/time-of-day.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one fact about time",
+   "records": 16,
+   "tables": [
+    {
+     "path": "facts",
+     "record": "one fact about time",
+     "records": 16,
+     "id": "id"
+    },
+    {
+     "path": "sunMoonByWorld",
+     "record": "one world's sunrise and sunset",
+     "records": 53,
+     "id": "world"
+    },
+    {
+     "path": "unsavedClockKeys",
+     "record": "one clock key that is not saved",
+     "records": 12,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "world",
+    "hash"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 8,
+     "likely": 7,
+     "guess": 1
+    },
+    "note": null
+   },
+   "origin": [
+    "saves",
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "12 save copies and the game's data tables.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": [
+    {
+     "field": "flagStates",
+     "onlyWhenMissing": null,
+     "why": "play time and counters of the maintainer's own saves"
+    }
+   ]
+  },
+  {
+   "id": "actor-registry",
+   "title": "Every actor",
+   "category": "actors",
+   "about": "8,373 actors with parent and category; components and life for the relevant ones",
+   "detail": null,
+   "files": [
+    "data/actor-registry.json"
+   ],
+   "schema": "schemas/actor-registry.schema.json",
+   "doc": "docs/actor-registry.md",
+   "moreDocs": [],
+   "generator": "tools/build_actor_registry.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one actor",
+   "records": 8373,
+   "tables": [
+    {
+     "path": "actors",
+     "record": "one actor",
+     "records": 8373,
+     "id": "path"
+    },
+    {
+     "path": "details",
+     "record": "one actor's gameplay components and life",
+     "records": 1278,
+     "id": "path"
+    }
+   ],
+   "keyFields": [
+    "parent",
+    "category"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "1.0.0 actor statistics, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how that table picks its actors"
+    }
+   ],
+   "community": "The public 1.0.0 statistics were compared with the result.",
+   "own": "The table, from the game files, including inherited values the public table lacks.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "enemy-spawns",
+   "title": "Enemy placements",
+   "category": "actors",
+   "about": "Every placed enemy, what summons the rest, and respawn rules",
+   "detail": null,
+   "files": [
+    "data/enemy-spawns.json"
+   ],
+   "schema": "schemas/enemy-spawns.schema.json",
+   "doc": "docs/enemy-spawns.md",
+   "moreDocs": [],
+   "generator": "tools/build_enemy_spawns.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one placed enemy in one map and age",
+   "records": 1503,
+   "tables": [
+    {
+     "path": "placements",
+     "record": "one placed enemy in one map and age",
+     "records": 1503,
+     "id": "id+scene"
+    },
+    {
+     "path": "kinds",
+     "record": "one kind of enemy",
+     "records": 341,
+     "id": "actor"
+    },
+    {
+     "path": "summons",
+     "record": "one enemy that another one creates",
+     "records": 43,
+     "id": "content"
+    },
+    {
+     "path": "groups",
+     "record": "one group that appears together",
+     "records": 76,
+     "id": "id"
+    },
+    {
+     "path": "resetSettings",
+     "record": "one respawn setting",
+     "records": 6,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "actor",
+    "scene",
+    "age"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "enemy placements, compared"
+    },
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "spawning notes, tested"
+    },
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "enemy counts, compared"
+    }
+   ],
+   "community": "Placements and spawning notes were compared with the files.",
+   "own": "The table, from the scene files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "enemy-behaviour",
+   "title": "Enemy behaviour",
+   "category": "actors",
+   "about": "How enemies notice, move, attack and die",
+   "detail": null,
+   "files": [
+    "data/enemy-behaviour.json"
+   ],
+   "schema": "schemas/enemy-behaviour.schema.json",
+   "doc": "docs/enemy-behaviour.md",
+   "moreDocs": [],
+   "generator": "tools/build_enemy_behaviour.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one enemy",
+   "records": 342,
+   "tables": [
+    {
+     "path": "enemies",
+     "record": "one enemy",
+     "records": 342,
+     "id": "actor"
+    },
+    {
+     "path": "attackLists",
+     "record": "one list of attack choices",
+     "records": 75,
+     "id": "path"
+    },
+    {
+     "path": "graphs",
+     "record": "one behaviour file",
+     "records": 1384,
+     "id": "content"
+    },
+    {
+     "path": "verbNumbers",
+     "record": "one numbered action",
+     "records": 102,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "actor",
+    "graph"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "ootrando/ootrr",
+     "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "enemy names and action numbers, compared"
+    }
+   ],
+   "community": "Enemy names and action numbers were compared with OOTRR's.",
+   "own": "Senses, speeds, states and conditions, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "boss-mechanics",
+   "title": "Boss fights",
+   "category": "actors",
+   "about": "Stun windows, phases, scenes, flags and rematches of 18 fights",
+   "detail": null,
+   "files": [
+    "data/boss-mechanics.json"
+   ],
+   "schema": "schemas/boss-mechanics.schema.json",
+   "doc": "docs/boss-mechanics.md",
+   "moreDocs": [],
+   "generator": "tools/build_boss_mechanics.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one boss or mini-boss fight",
+   "records": 18,
+   "tables": [
+    {
+     "path": "fights",
+     "record": "one boss or mini-boss fight",
+     "records": 18,
+     "id": "id"
+    },
+    {
+     "path": "claims",
+     "record": "one community claim and the answer",
+     "records": 10,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "name",
+    "actors",
+    "phases"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "boss notes, tested, and its 32 boss records"
+    }
+   ],
+   "community": "Ten claims from the public boss notes were tested; both reported stun times are reproduced.",
+   "own": "Stun windows, phases and scenes, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "combat-damage",
+   "title": "Damage",
+   "category": "actors",
+   "about": "Weapon damage, resistances and exception rules",
+   "detail": null,
+   "files": [
+    "data/combat-damage.json"
+   ],
+   "schema": "schemas/combat-damage.schema.json",
+   "doc": "docs/combat-damage.md",
+   "moreDocs": [],
+   "generator": "tools/build_combat_damage.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one actor that can be hit",
+   "records": 697,
+   "tables": [
+    {
+     "path": "targets",
+     "record": "one actor that can be hit",
+     "records": 697,
+     "id": "path"
+    },
+    {
+     "path": "weapons",
+     "record": "one weapon",
+     "records": 54,
+     "id": "path"
+    },
+    {
+     "path": "attackSets",
+     "record": "one actor's attacks",
+     "records": 178,
+     "id": "path"
+    },
+    {
+     "path": "damageProfiles",
+     "record": "one set of resistances",
+     "records": 116,
+     "id": "path"
+    },
+    {
+     "path": "shooters",
+     "record": "one actor that shoots",
+     "records": 51,
+     "id": "path"
+    },
+    {
+     "path": "shields",
+     "record": "one shield",
+     "records": 4,
+     "id": "path"
+    },
+    {
+     "path": "names",
+     "record": "one hash and its name",
+     "records": 265,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "weapon",
+    "damageType",
+    "elements"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "damage tables and boss notes, compared; names for hashes"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "candidate names for hashes"
+    }
+   ],
+   "community": "Names for some hashes, and reported stun times.",
+   "own": "The tables, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "player-motion",
+   "title": "Link's movement",
+   "category": "actors",
+   "about": "Rolls, hops, swimming, gliding, timing and input",
+   "detail": null,
+   "files": [
+    "data/player-motion.json"
+   ],
+   "schema": "schemas/player-motion.schema.json",
+   "doc": "docs/player-motion.md",
+   "moreDocs": [],
+   "generator": "tools/build_player_motion.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one movement number",
+   "records": 97,
+   "tables": [
+    {
+     "path": "parameters",
+     "record": "one movement number",
+     "records": 97,
+     "id": "field"
+    },
+    {
+     "path": "measured",
+     "record": "one speed someone measured",
+     "records": 6,
+     "id": "path"
+    },
+    {
+     "path": "input",
+     "record": "one input rule",
+     "records": 8,
+     "id": "path"
+    },
+    {
+     "path": "unknown",
+     "record": "one thing not known",
+     "records": 8,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "field"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "measured speeds"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot",
+     "use": "input handling"
+    },
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "movement notes"
+    }
+   ],
+   "community": "The measured speeds are other people's measurements and are kept apart.",
+   "own": "The numbers from Link's parameter files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "presentation-systems",
+   "title": "Camera, animation and sound",
+   "category": "actors",
+   "about": "Camera, animation, sound, effect and rendering names and where they are used",
+   "detail": null,
+   "files": [
+    "data/presentation-systems.json"
+   ],
+   "schema": "schemas/presentation-systems.schema.json",
+   "doc": "docs/presentation-systems.md",
+   "moreDocs": [],
+   "generator": "tools/build_presentation_systems.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one camera mode",
+   "records": 50,
+   "tables": [
+    {
+     "path": "cameraModes",
+     "record": "one camera mode",
+     "records": 50,
+     "id": "mode"
+    },
+    {
+     "path": "components",
+     "record": "one component",
+     "records": 20,
+     "id": "content"
+    },
+    {
+     "path": "areaActors",
+     "record": "one actor that sets the look of an area",
+     "records": 17,
+     "id": "actor"
+    },
+    {
+     "path": "eventCalls",
+     "record": "one event call",
+     "records": 151,
+     "id": "content"
+    },
+    {
+     "path": "gameOptions",
+     "record": "one option",
+     "records": 18,
+     "id": "key"
+    },
+    {
+     "path": "engineDefaults",
+     "record": "one engine setting file",
+     "records": 32,
+     "id": "content"
+    },
+    {
+     "path": "scenes",
+     "record": "one map's lighting",
+     "records": 80,
+     "id": "path"
+    },
+    {
+     "path": "animationCommands",
+     "record": "one animation command",
+     "records": 283,
+     "id": "path"
+    },
+    {
+     "path": "logicNodes",
+     "record": "one logic node",
+     "records": 157,
+     "id": "content"
+    },
+    {
+     "path": "hashNames",
+     "record": "one hash and its name",
+     "records": 52,
+     "id": "name"
+    },
+    {
+     "path": "referenceChecks",
+     "record": "one community number that was checked",
+     "records": 18,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "mode",
+    "actor",
+    "call",
+    "key"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "camera and animation notes, compared"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot",
+     "use": "options, as an example"
+    }
+   ],
+   "community": "Camera numbers were compared; findings that need the running game are not repeated.",
+   "own": "Names and uses, from the game files. No sounds, models or animations.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "event-graph",
+   "title": "Events and quest steps",
+   "category": "quests",
+   "about": "All events, quest steps and saved expressions",
+   "detail": null,
+   "files": [
+    "data/event-graph.json"
+   ],
+   "schema": "schemas/event-graph.schema.json",
+   "doc": "docs/event-graph.md",
+   "moreDocs": [],
+   "generator": "tools/build_event_graph.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one event",
+   "records": 2380,
+   "tables": [
+    {
+     "path": "events",
+     "record": "one event",
+     "records": 2380,
+     "id": "path"
+    },
+    {
+     "path": "quests",
+     "record": "one quest with its steps",
+     "records": 45,
+     "id": "path"
+    },
+    {
+     "path": "expressions",
+     "record": "one saved expression",
+     "records": 884,
+     "id": "path"
+    }
+   ],
+   "keyFields": [
+    "chart",
+    "entry",
+    "steps"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "1.0.0 event list and rules, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how those lists were made"
+    }
+   ],
+   "community": "The public 1.0.0 event list was compared; all 2,497 of its flags were found.",
+   "own": "The graph, from the event and logic files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "event-graph-edges",
+   "title": "Who sets or checks what",
+   "category": "quests",
+   "about": "26,225 links: what checks, sets, plays, calls or requires each flag",
+   "detail": null,
+   "files": [
+    "data/event-graph-edges.json"
+   ],
+   "schema": "schemas/event-graph-edges.schema.json",
+   "doc": "docs/event-graph.md",
+   "moreDocs": [],
+   "generator": "tools/build_event_graph.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one link between two things",
+   "records": 26225,
+   "tables": [
+    {
+     "path": "edges",
+     "record": "one link between two things",
+     "records": 26225,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "from",
+    "kind",
+    "to"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "rules, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how those rules were made"
+    }
+   ],
+   "community": "Compared with the public 1.0.0 rules.",
+   "own": "The links, from the event and logic files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "event-graph-conditions",
+   "title": "Conditions of those links",
+   "category": "quests",
+   "about": "7,206 conditions used by the links",
+   "detail": null,
+   "files": [
+    "data/event-graph-conditions.json"
+   ],
+   "schema": "schemas/event-graph-conditions.schema.json",
+   "doc": "docs/event-graph.md",
+   "moreDocs": [],
+   "generator": "tools/build_event_graph.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one condition",
+   "records": 7206,
+   "tables": [
+    {
+     "path": "conditions",
+     "record": "one condition",
+     "records": 7206,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "node"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "rules, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how those rules were made"
+    }
+   ],
+   "community": "Compared with the public 1.0.0 rules.",
+   "own": "The conditions, from the event and logic files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "npc-quests",
+   "title": "NPC schedules and quests",
+   "category": "quests",
+   "about": "Where people are and when, and how quests move on",
+   "detail": null,
+   "files": [
+    "data/npc-quests.json"
+   ],
+   "schema": "schemas/npc-quests.schema.json",
+   "doc": "docs/npc-quests.md",
+   "moreDocs": [],
+   "generator": "tools/build_npc_quests.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one person",
+   "records": 444,
+   "tables": [
+    {
+     "path": "npcs",
+     "record": "one person",
+     "records": 444,
+     "id": "actor"
+    },
+    {
+     "path": "schedules",
+     "record": "one schedule",
+     "records": 502,
+     "id": "name"
+    },
+    {
+     "path": "quests",
+     "record": "one quest with its steps",
+     "records": 45,
+     "id": "quest"
+    }
+   ],
+   "keyFields": [
+    "actor",
+    "name",
+    "quest"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "ae01d560dead9568befd1420af9fcf229ecf2361",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "location list, compared by ID"
+    }
+   ],
+   "community": "No community location sits on an NPC's placement ID; that is what the comparison shows.",
+   "own": "Schedules and quest steps, from the game files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "npc-quests-choices",
+   "title": "Dialogue choices",
+   "category": "quests",
+   "about": "742 choices and what each answer leads to; no dialogue text",
+   "detail": null,
+   "files": [
+    "data/npc-quests-choices.json"
+   ],
+   "schema": "schemas/npc-quests-choices.schema.json",
+   "doc": "docs/npc-quests.md",
+   "moreDocs": [],
+   "generator": "tools/build_npc_quests.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one choice",
+   "records": 742,
+   "tables": [
+    {
+     "path": "choices",
+     "record": "one choice",
+     "records": 742,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "answers"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the event files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "threads-of-time",
+   "title": "Threads of Time log",
+   "category": "quests",
+   "about": "The 20 log entries with their quest keys, steps and events",
+   "detail": null,
+   "files": [
+    "data/threads-of-time.json"
+   ],
+   "schema": "schemas/threads-of-time.schema.json",
+   "doc": "docs/threads-of-time.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-30",
+   "build": "1.1.1",
+   "record": "one log entry",
+   "records": 20,
+   "tables": [
+    {
+     "path": "entries",
+     "record": "one log entry",
+     "records": 20,
+     "id": "id"
+    },
+    {
+     "path": "stepKeysWithoutEntry",
+     "record": "one quest key without a log entry",
+     "records": 24,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "hash"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 11,
+     "likely": 37,
+     "guess": 8
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the game files and checked in saves.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "minigame-rules",
+   "title": "Minigames and fishing",
+   "category": "quests",
+   "about": "Prices, timers, score limits, prizes and records",
+   "detail": null,
+   "files": [
+    "data/minigame-rules.json"
+   ],
+   "schema": "schemas/minigame-rules.schema.json",
+   "doc": "docs/minigame-rules.md",
+   "moreDocs": [],
+   "generator": "tools/build_minigame_rules.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one minigame",
+   "records": 16,
+   "tables": [
+    {
+     "path": "games",
+     "record": "one minigame",
+     "records": 16,
+     "id": "id"
+    },
+    {
+     "path": "chests",
+     "record": "one prize chest",
+     "records": 10,
+     "id": "event+item"
+    },
+    {
+     "path": "archeryPoints",
+     "record": "one archery target",
+     "records": 4,
+     "id": "actor"
+    },
+    {
+     "path": "unknown",
+     "record": "one thing not known",
+     "records": 4,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "prizes",
+    "keys"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "pedro-ggomes/oot-remake-easy-fishing",
+     "commit": "4b06708de1dc4f652f08588649d18edaa3c783f6",
+     "license": null,
+     "terms": "Licence not verified at the pinned revision; the mod alters numbers from vanilla -- use paths and field meanings only",
+     "url": "https://github.com/pedro-ggomes/oot-remake-easy-fishing",
+     "use": "which fishing numbers exist"
+    }
+   ],
+   "community": "The mod's notes showed where to look; its changed numbers are not used.",
+   "own": "The rules, from the event and parameter files.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "live-memory",
+   "title": "Reading live memory",
+   "category": "memory",
+   "about": "Attach to a port and read the save tables from the running game",
+   "detail": null,
+   "files": [
+    "data/live-memory.json"
+   ],
+   "schema": "schemas/live-memory.schema.json",
+   "doc": "docs/live-memory.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-11-30",
+   "build": "1.1.1",
+   "record": "one port and its process",
+   "records": 6,
+   "tables": [
+    {
+     "path": "games",
+     "record": "one port and its process",
+     "records": 6,
+     "id": "port"
+    },
+    {
+     "path": "tables",
+     "record": "one table in memory",
+     "records": 6,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "port",
+    "type",
+    "stride"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 12
+    },
+    "note": null
+   },
+   "origin": [
+    "in-game"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Read from the running game on each port.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "live-memory-emulators",
+   "title": "How Ocarina Atlas reads memory",
+   "category": "memory",
+   "about": "Its emulator and port backends, checked against our findings",
+   "detail": null,
+   "files": [
+    "data/live-memory-emulators.json"
+   ],
+   "schema": "schemas/live-memory-emulators.schema.json",
+   "doc": "docs/live-memory-emulators.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one emulator or port",
+   "records": 12,
+   "tables": [
+    {
+     "path": "backends",
+     "record": "one emulator or port",
+     "records": 12,
+     "id": "id"
+    },
+    {
+     "path": "hashCrosscheck",
+     "record": "one group of hashes compared",
+     "records": 9,
+     "id": "content"
+    },
+    {
+     "path": "uncataloguedU32Leads",
+     "record": "one key Atlas reads that we had not listed",
+     "records": 25,
+     "id": "hash"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "hash"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 46
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "antonioalvromero/Ocarina-Atlas",
+     "commit": "4ae9f3c985741be118a130aef1be7a85804070cd",
+     "license": "AGPL-3.0-or-later",
+     "terms": "AGPL: documented as facts only; no code copied into this reference",
+     "url": "https://github.com/antonioalvromero/Ocarina-Atlas",
+     "use": "backends, address models and player reads"
+    }
+   ],
+   "community": "The whole method is Ocarina-Atlas's.",
+   "own": "The comparison with our keys and addresses.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "live-observations",
+   "title": "Live telemetry",
+   "category": "memory",
+   "about": "The Longshot data stream, and where values live in memory",
+   "detail": null,
+   "files": [
+    "data/live-observations.json"
+   ],
+   "schema": "schemas/live-observations.schema.json",
+   "doc": "docs/live-observations.md",
+   "moreDocs": [],
+   "generator": "tools/build_live_observations.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one field of the stream",
+   "records": 14,
+   "tables": [
+    {
+     "path": "fields",
+     "record": "one field of the stream",
+     "records": 14,
+     "id": "field"
+    },
+    {
+     "path": "topics",
+     "record": "one subject with each project's claim",
+     "records": 12,
+     "id": "id"
+    },
+    {
+     "path": "conflicts",
+     "record": "one disagreement between projects",
+     "records": 3,
+     "id": "id"
+    },
+    {
+     "path": "watchable",
+     "record": "one key worth watching",
+     "records": 3,
+     "id": "hash"
+    },
+    {
+     "path": "slots",
+     "record": "one address slot",
+     "records": 3,
+     "id": "mainOffset"
+    }
+   ],
+   "keyFields": [
+    "field",
+    "hash",
+    "id"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "community",
+    "own-static"
+   ],
+   "sources": [
+    {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot",
+     "use": "the stream and its fields"
+    },
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "addresses"
+    },
+    {
+     "project": "antonioalvromero/Ocarina-Atlas",
+     "commit": "4ae9f3c985741be118a130aef1be7a85804070cd",
+     "license": "AGPL-3.0-or-later",
+     "terms": "AGPL: documented as facts only; no code copied into this reference",
+     "url": "https://github.com/antonioalvromero/Ocarina-Atlas",
+     "use": "addresses"
+    }
+   ],
+   "community": "The stream is Longshot's; addresses come from three projects and disagreements are kept.",
+   "own": "The read-only parser and the comparison. Nothing was measured live.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "runtime-state-locations",
+   "title": "Where live state sits",
+   "category": "memory",
+   "about": "Addresses for player, scene, event, dialogue and clock state",
+   "detail": null,
+   "files": [
+    "data/runtime-state-locations.json"
+   ],
+   "schema": "schemas/runtime-state-locations.schema.json",
+   "doc": "docs/runtime-state-locations.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one thing to read, with its address path",
+   "records": 10,
+   "tables": [
+    {
+     "path": "entries",
+     "record": "one thing to read, with its address path",
+     "records": 10,
+     "id": "id"
+    },
+    {
+     "path": "globals",
+     "record": "one global pointer",
+     "records": 6,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 6
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "symbol names"
+    },
+    {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; no code copied into this reference",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot",
+     "use": "address of the event state"
+    },
+    {
+     "project": "PracticeROM/sloperina",
+     "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+     "license": "GPL-3.0",
+     "terms": "GPL: documented as facts only; check each section's build and evidence labels",
+     "url": "https://github.com/PracticeROM/sloperina",
+     "use": "address of the event state"
+    }
+   ],
+   "community": "Kabosune's symbol names were the starting point; Longshot and sloperina found where the running event is.",
+   "own": "The address paths, read from the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamedata-functions",
+   "title": "Published function addresses",
+   "category": "memory",
+   "about": "Community addresses for reading keys, pouch and dungeon items, per build",
+   "detail": null,
+   "files": [
+    "data/gamedata-functions.json"
+   ],
+   "schema": "schemas/gamedata-functions.schema.json",
+   "doc": "docs/gamedata-functions.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one function",
+   "records": 25,
+   "tables": [
+    {
+     "path": "functions",
+     "record": "one function",
+     "records": 25,
+     "id": "name"
+    },
+    {
+     "path": "globals",
+     "record": "one global pointer",
+     "records": 3,
+     "id": "name"
+    },
+    {
+     "path": "builds",
+     "record": "one game build",
+     "records": 2,
+     "id": "content"
+    },
+    {
+     "path": "crossChecks",
+     "record": "one comparison with our own findings",
+     "records": 3,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "name"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 28
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "address notes and symbol files"
+    }
+   ],
+   "community": "All addresses are Kabosune's.",
+   "own": "Three cross-checks with our own reading.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "grant-and-warp-paths",
+   "title": "Item, event and warp calls",
+   "category": "memory",
+   "about": "What the program calls to give items, start events and warp",
+   "detail": null,
+   "files": [
+    "data/grant-and-warp-paths.json"
+   ],
+   "schema": "schemas/grant-and-warp-paths.schema.json",
+   "doc": "docs/grant-and-warp-paths.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one function in the program",
+   "records": 27,
+   "tables": [
+    {
+     "path": "functions",
+     "record": "one function in the program",
+     "records": 27,
+     "id": "name"
+    },
+    {
+     "path": "slots",
+     "record": "one address slot",
+     "records": 4,
+     "id": "name"
+    },
+    {
+     "path": "threading",
+     "record": "one call and whether it is safe to use",
+     "records": 6,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "name",
+    "mainOffset"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 34,
+     "guess": 3
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "symbol names"
+    }
+   ],
+   "community": "Kabosune's symbol names were the starting point.",
+   "own": "Arguments and call order, read from the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "mod-offsets-verification",
+   "title": "Mod addresses checked",
+   "category": "memory",
+   "about": "Cheat GUI and Wayfarer addresses compared with our own copy",
+   "detail": null,
+   "files": [
+    "data/mod-offsets-verification.json"
+   ],
+   "schema": "schemas/mod-offsets-verification.schema.json",
+   "doc": "docs/mod-offsets-verification.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one published address and the verdict",
+   "records": 18,
+   "tables": [
+    {
+     "path": "entries",
+     "record": "one published address and the verdict",
+     "records": 18,
+     "id": "id"
+    },
+    {
+     "path": "hookSites",
+     "record": "one place a mod changes",
+     "records": 17,
+     "id": "mainOffset"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "mainOffset"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 12,
+     "likely": 22,
+     "guess": 1
+    },
+    "note": null
+   },
+   "origin": [
+    "community",
+    "own-static"
+   ],
+   "sources": [
+    {
+     "project": "GameBanana mod pages",
+     "commit": null,
+     "license": null,
+     "terms": "Each mod has its own terms; facts only, authors named per mod",
+     "url": "https://gamebanana.com/games/26242",
+     "use": "notes of mods 747391 and 743877"
+    },
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "symbol names, compared"
+    }
+   ],
+   "community": "The addresses are the mod authors'.",
+   "own": "The check of each one in the program.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "remake-extract",
+   "title": "Reading your own game files",
+   "category": "memory",
+   "about": "File formats, the extraction tool, and what changed since version 1.0.0",
+   "detail": null,
+   "files": [
+    "data/remake-extract.json"
+   ],
+   "schema": "schemas/remake-extract.schema.json",
+   "doc": "docs/remake-extract.md",
+   "moreDocs": [],
+   "generator": "tools/romfs_extract.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one folder of game files with its checksum",
+   "records": 12,
+   "tables": [
+    {
+     "path": "inputs",
+     "record": "one folder of game files with its checksum",
+     "records": 12,
+     "id": "path"
+    }
+   ],
+   "keyFields": [
+    "inputs",
+    "comparison"
+   ],
+   "confidence": {
+    "stated": "likely",
+    "levels": {},
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "tustin2121/OoT26-docs",
+     "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+     "license": null,
+     "terms": "No licence grant found in the pinned tree: reference for names and meanings only, not permission to redistribute code or extracted data",
+     "url": "https://github.com/tustin2121/OoT26-docs",
+     "use": "1.0.0 tables, compared"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "how those tables were made"
+    }
+   ],
+   "community": "The public 1.0.0 tables were the baseline.",
+   "own": "The parsers and the comparison.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "source-registry",
+   "title": "Source list",
+   "category": "project",
+   "about": "Every community file used, with revision, link and licence",
+   "detail": null,
+   "files": [
+    "data/source-registry.json"
+   ],
+   "schema": "schemas/source-registry.schema.json",
+   "doc": "docs/source-registry.md",
+   "moreDocs": [],
+   "generator": "tools/build_source_registry.py",
+   "updated": "2026-12-21",
+   "build": "1.1.1",
+   "record": "one community file",
+   "records": 74,
+   "tables": [
+    {
+     "path": "rows",
+     "record": "one community file",
+     "records": 74,
+     "id": "citation"
+    },
+    {
+     "path": "projects",
+     "record": "one community project",
+     "records": 11,
+     "id": "name"
+    }
+   ],
+   "keyFields": [
+    "citation",
+    "project",
+    "commit",
+    "path"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "not a game fact: a list of sources"
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [],
+   "community": "The projects listed are the authors of the cited work.",
+   "own": "The review and the list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "open-questions",
+   "title": "Open questions",
+   "category": "project",
+   "about": "51 things nobody has settled yet, with what to test",
+   "detail": null,
+   "files": [
+    "data/open-questions.json"
+   ],
+   "schema": "schemas/open-questions.schema.json",
+   "doc": "docs/open-questions.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one open question",
+   "records": 51,
+   "tables": [
+    {
+     "path": "questions",
+     "record": "one open question",
+     "records": 51,
+     "id": "id"
+    },
+    {
+     "path": "thirdParty",
+     "record": "one project that was reviewed",
+     "records": 8,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "section"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 15,
+     "guess": 36
+    },
+    "note": null
+   },
+   "origin": [
+    "own-static",
+    "saves",
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "Kabosune/oot-remake-modding",
+     "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+     "license": "MIT with attribution requirements",
+     "terms": "Attribution required",
+     "url": "https://github.com/Kabosune/oot-remake-modding",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "REALAZK/ootrr",
+     "commit": "1e9248f5",
+     "license": "GPL-3.0-or-later",
+     "terms": "GPL: facts only, no code copied",
+     "url": "https://github.com/ootrando/ootrr",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "hiKareeem/Clawshot",
+     "commit": "fd03e78b",
+     "license": "MIT with attribution requirements (NOTICE)",
+     "terms": "Attribution required; check NOTICE for upstream terms",
+     "url": "https://github.com/hiKareeem/Clawshot",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "Traiver/OOT-SW2SE",
+     "commit": "738bd1dd",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/Traiver/OOT-SW2SE",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "ZhaowTao/oot-sw2-save",
+     "commit": "34f453c3",
+     "license": "MIT",
+     "terms": "Keep the credit",
+     "url": "https://github.com/ZhaowTao/oot-sw2-save",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "mrissaoussama/oot26-save-editor",
+     "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+     "license": null,
+     "terms": "No licence declared at this revision; generated metadata carries absolute local paths that must be redacted before sharing",
+     "url": "https://github.com/mrissaoussama/oot26-save-editor",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "antonioalvromero/Ocarina-Atlas",
+     "commit": "4ae9f3c985741be118a130aef1be7a85804070cd",
+     "license": "AGPL-3.0-or-later",
+     "terms": "AGPL: documented as facts only; no code copied into this reference",
+     "url": "https://github.com/antonioalvromero/Ocarina-Atlas",
+     "use": "reviewed for open points"
+    },
+    {
+     "project": "zeldaret/oot",
+     "commit": "9c488d1f",
+     "license": null,
+     "terms": "No licence declared at this revision: reference for names and meanings only",
+     "url": "https://github.com/zeldaret/oot",
+     "use": "reviewed for open points"
+    }
+   ],
+   "community": "Some questions come from claims in the reviewed projects.",
+   "own": "The list and the proposed tests.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "ingame-results-template",
+   "title": "In-game test session",
+   "category": "project",
+   "about": "Ordered steps, a checklist and an empty results form",
+   "detail": null,
+   "files": [
+    "data/ingame-results-template.json"
+   ],
+   "schema": "schemas/ingame-results-template.schema.json",
+   "doc": "docs/ingame-runbook.md",
+   "moreDocs": [
+    "docs/ingame-runbook-checklist.md"
+   ],
+   "generator": null,
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one step of the session, not filled in",
+   "records": 14,
+   "tables": [
+    {
+     "path": "steps",
+     "record": "one step of the session, not filled in",
+     "records": 14,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "status"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "no facts: an empty form"
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "Written for the test session.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "gamebanana-mods-survey",
+   "title": "Mods survey",
+   "category": "project",
+   "about": "284 mods sorted by how much game data they touch",
+   "detail": null,
+   "files": [
+    "data/gamebanana-mods-survey.json"
+   ],
+   "schema": "schemas/gamebanana-mods-survey.schema.json",
+   "doc": "docs/gamebanana-mods-survey.md",
+   "moreDocs": [],
+   "generator": null,
+   "updated": "2026-12-16",
+   "build": "1.1.1",
+   "record": "one mod",
+   "records": 284,
+   "tables": [
+    {
+     "path": "mods",
+     "record": "one mod",
+     "records": 284,
+     "id": "id"
+    },
+    {
+     "path": "nameLeads",
+     "record": "one key name found in a mod",
+     "records": 13,
+     "id": "hash"
+    },
+    {
+     "path": "offsets",
+     "record": "one address found in a mod",
+     "records": 11,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "id",
+    "hash"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "confirmed": 1,
+     "confirmed-by-reproduction": 13,
+     "likely": 8,
+     "guess": 2
+    },
+    "note": null
+   },
+   "origin": [
+    "community"
+   ],
+   "sources": [
+    {
+     "project": "GameBanana mod pages",
+     "commit": null,
+     "license": null,
+     "terms": "Each mod has its own terms; facts only, authors named per mod",
+     "url": "https://gamebanana.com/games/26242",
+     "use": "listing, notes and file types"
+    }
+   ],
+   "community": "The mods and their notes; every author is named.",
+   "own": "The sorting and the hash checks.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  }
+ ],
+ "pages": [
+  {
+   "path": "docs/reset-types.md",
+   "title": "What clears a key",
+   "category": "keys",
+   "about": "Area change, new day or title screen, with evidence from saves"
+  },
+  {
+   "path": "docs/save-diff-tool.md",
+   "title": "Compare two saves",
+   "category": "save",
+   "about": "`tools/save_diff.py` lists what changed and drafts the evidence"
+  },
+  {
+   "path": "docs/imhex-pattern.md",
+   "title": "ImHex pattern",
+   "category": "save",
+   "about": "Open any save in the ImHex hex editor ([pattern files](tools/imhex/README.md))"
+  },
+  {
+   "path": "docs/ainb.md",
+   "title": "Logic file format",
+   "category": "quests",
+   "about": "How `.ainb` logic, AI and sequence files are built, with a parser"
+  },
+  {
+   "path": "docs/evidence-model.md",
+   "title": "Evidence rules",
+   "category": "project",
+   "about": "How a fact is sourced, checked and kept when sources disagree ([schema](schemas/evidence-record.schema.json))"
+  },
+  {
+   "path": "docs/external-references.md",
+   "title": "Community projects",
+   "category": "project",
+   "about": "Public projects on the same formats, and how they compare with us"
+  },
+  {
+   "path": "docs/contributing.md",
+   "title": "How to contribute",
+   "category": "project",
+   "about": "Report a mistake, what evidence is needed, how credit works, how to run the checks"
+  },
+  {
+   "path": "docs/reference-index.md",
+   "title": "Full index",
+   "category": "project",
+   "about": "Every dataset in detail, the field dictionary, lookup and export"
+  }
+ ],
+ "fields": [
+  {
+   "name": "id",
+   "means": "On placed objects: the placement ID, an exact unsigned 64-bit number written as decimal text. Never read it as a floating-point number.",
+   "differs": [
+    {
+     "datasets": [
+      "checklist",
+      "logic",
+      "threads-of-time",
+      "areas"
+     ],
+     "means": "a short name made up here, such as `heart_pieces.035` or a stage name"
+    },
+    {
+     "datasets": [
+      "randomizer-crossref"
+     ],
+     "means": "the randomizer's own location name; placement IDs are in `placementIds`"
+    },
+    {
+     "datasets": [
+      "npc-quests-choices"
+     ],
+     "means": "a running number inside this file"
+    },
+    {
+     "datasets": [
+      "gamebanana-mods-survey"
+     ],
+     "means": "the GameBanana mod number"
+    },
+    {
+     "datasets": [
+      "open-questions",
+      "amiibo-rules",
+      "minigame-rules",
+      "live-memory-emulators",
+      "flag-groups",
+      "hundo-gap-analysis",
+      "mod-offsets-verification",
+      "runtime-state-locations",
+      "time-of-day",
+      "write-recipes"
+     ],
+     "means": "a short name for the row"
+    },
+    {
+     "datasets": [
+      "boss-mechanics",
+      "location-checks",
+      "world-transitions"
+     ],
+     "means": "a placement ID on objects, a short name on fights, groups of checks and maps"
+    }
+   ],
+   "usedBy": [
+    "amiibo-rules",
+    "areas",
+    "boss-mechanics",
+    "checklist",
+    "chest-evidence",
+    "dungeon-routes",
+    "enemy-spawns",
+    "enums",
+    "equipment-and-dpad",
+    "flag-groups",
+    "gamebanana-mods-survey",
+    "grant-and-warp-paths",
+    "hundo-gap-analysis",
+    "ingame-results-template",
+    "live-memory-emulators",
+    "live-observations",
+    "location-checks",
+    "logic",
+    "loot-tables",
+    "minigame-rules",
+    "mod-offsets-verification",
+    "npc-quests",
+    "npc-quests-choices",
+    "open-questions",
+    "placement-flag-derivation",
+    "placement-key-coverage",
+    "randomizer-crossref",
+    "runtime-state-locations",
+    "save-format",
+    "scarecrow-song",
+    "scene-objects",
+    "shop-stock",
+    "threads-of-time",
+    "time-of-day",
+    "world-interactions",
+    "world-state",
+    "world-transitions",
+    "write-recipes",
+    "zelda-notes-recorder"
+   ]
+  },
+  {
+   "name": "hash",
+   "means": "The 32-bit save key as `0x` and 8 hex digits: Murmur3 x86_32, seed 0, of the key name.",
+   "differs": [
+    {
+     "datasets": [
+      "loot-tables",
+      "combat-damage",
+      "enemy-spawns"
+     ],
+     "means": "the same kind of hash as a plain number, usually of a parameter value and not of a save key"
+    },
+    {
+     "datasets": [
+      "amiibo-rules"
+     ],
+     "means": "in the scan log, the hash of a member name"
+    }
+   ],
+   "usedBy": [
+    "amiibo-rules",
+    "areas",
+    "checklist",
+    "chest-evidence",
+    "combat-damage",
+    "enemy-spawns",
+    "enums",
+    "equipment-and-dpad",
+    "field-reconciliation",
+    "gamebanana-mods-survey",
+    "grant-and-warp-paths",
+    "items",
+    "key-name-leads",
+    "key-name-leads-mods",
+    "key-name-recovery",
+    "key-name-recovery-2",
+    "key-name-recovery-3",
+    "keys",
+    "live-memory-emulators",
+    "live-observations",
+    "logic",
+    "loot-tables",
+    "placement-flag-derivation",
+    "player-motion",
+    "randomizer-crossref",
+    "save-editor-coverage",
+    "save-format",
+    "scarecrow-song",
+    "threads-of-time",
+    "time-of-day",
+    "world-interactions",
+    "world-state",
+    "write-recipes"
+   ]
+  },
+  {
+   "name": "key",
+   "means": "A save key: a 32-bit hash, a 64-bit flag (`0x` and 16 hex digits) or a key name.",
+   "differs": [
+    {
+     "datasets": [
+      "scene-objects",
+      "chest-evidence"
+     ],
+     "means": "the **reset value** of the save key made from the ID, or `None`; the key itself is in `openFlag` for chests"
+    },
+    {
+     "datasets": [
+      "dungeon-routes"
+     ],
+     "means": "the kind of dungeon key a door needs: `small` or `boss`"
+    },
+    {
+     "datasets": [
+      "player-motion"
+     ],
+     "means": "the number of a button action"
+    },
+    {
+     "datasets": [
+      "combat-damage",
+      "enemy-behaviour"
+     ],
+     "means": "a name inside the actor's own files"
+    },
+    {
+     "datasets": [
+      "boss-mechanics"
+     ],
+     "means": "a name in the boss's own working memory, which is not saved"
+    }
+   ],
+   "usedBy": [
+    "achievements",
+    "amiibo-rules",
+    "boss-mechanics",
+    "checklist",
+    "chest-evidence",
+    "combat-damage",
+    "dungeon-routes",
+    "enemy-behaviour",
+    "equipment-and-dpad",
+    "hundo-gap-analysis",
+    "item-acquisition",
+    "keys64",
+    "live-memory",
+    "live-observations",
+    "location-checks",
+    "logic",
+    "medal-evidence",
+    "minigame-rules",
+    "npc-quests",
+    "player-motion",
+    "presentation-systems",
+    "scarecrow-song",
+    "scene-objects",
+    "threads-of-time",
+    "world-state",
+    "write-recipes",
+    "zelda-notes-medals"
+   ]
+  },
+  {
+   "name": "keyXor2",
+   "means": "The same as `key` in the object tables, for the second save key made from the ID with bit 1 flipped (`id xor 2`).",
+   "differs": [],
+   "usedBy": [
+    "chest-evidence",
+    "scene-objects"
+   ]
+  },
+  {
+   "name": "name",
+   "means": "The key's name when it is known. A name counts as recovered only when it reproduces the hash.",
+   "differs": [
+    {
+     "datasets": [
+      "checklist",
+      "location-checks",
+      "randomizer-crossref"
+     ],
+     "means": "a place or item name for people; in the last two it is the randomizer's"
+    },
+    {
+     "datasets": [
+      "areas",
+      "loot-tables"
+     ],
+     "means": "the game's internal name"
+    }
+   ],
+   "usedBy": [
+    "achievements",
+    "areas",
+    "boss-mechanics",
+    "checklist",
+    "chest-evidence",
+    "enemy-behaviour",
+    "enemy-spawns",
+    "enums",
+    "equipment-and-dpad",
+    "event-graph-edges",
+    "field-reconciliation",
+    "gamebanana-mods-survey",
+    "gamedata-functions",
+    "gamedatalist-record-formats",
+    "grant-and-warp-paths",
+    "items",
+    "key-name-leads-mods",
+    "key-name-recovery",
+    "key-name-recovery-2",
+    "key-name-recovery-3",
+    "keys",
+    "live-memory-emulators",
+    "location-checks",
+    "logic",
+    "loot-tables",
+    "npc-quests",
+    "oot-original-flag-crosswalk",
+    "placement-flag-derivation",
+    "player-motion",
+    "presentation-systems",
+    "randomizer-crossref",
+    "runtime-state-locations",
+    "save-editor-coverage",
+    "save-format",
+    "scarecrow-song",
+    "source-registry",
+    "threads-of-time",
+    "time-of-day",
+    "world-interactions",
+    "world-state",
+    "world-transitions",
+    "zelda-notes-recorder"
+   ]
+  },
+  {
+   "name": "flag",
+   "means": "The name of a yes/no save key.",
+   "differs": [
+    {
+     "datasets": [
+      "location-checks"
+     ],
+     "means": "an object with the key, how its name is built (`form`), its reset value and whether it survives an area change"
+    },
+    {
+     "datasets": [
+      "randomizer-crossref"
+     ],
+     "means": "an object with the flag and its role in the randomizer's logic"
+    }
+   ],
+   "usedBy": [
+    "enemy-spawns",
+    "location-checks",
+    "logic",
+    "loot-tables",
+    "medal-evidence",
+    "npc-quests",
+    "npc-quests-choices",
+    "randomizer-crossref",
+    "scene-objects",
+    "shop-stock",
+    "world-interactions",
+    "world-transitions"
+   ]
+  },
+  {
+   "name": "actor",
+   "means": "The game's internal actor name, the same in every dataset. One actor usually has many placements.",
+   "differs": [],
+   "usedBy": [
+    "boss-mechanics",
+    "chest-evidence",
+    "combat-damage",
+    "dungeon-routes",
+    "enemy-behaviour",
+    "enemy-spawns",
+    "event-graph",
+    "location-checks",
+    "loot-tables",
+    "minigame-rules",
+    "npc-quests",
+    "presentation-systems",
+    "save-editor-coverage",
+    "scene-objects",
+    "shop-stock",
+    "world-interactions",
+    "world-state"
+   ]
+  },
+  {
+   "name": "scene",
+   "means": "A scene file, with age and layer in its name: `BottomOfTheWell_Dynamic`.",
+   "differs": [],
+   "usedBy": [
+    "boss-mechanics",
+    "enemy-spawns",
+    "live-memory-emulators",
+    "location-checks",
+    "loot-tables",
+    "npc-quests",
+    "save-editor-coverage",
+    "scene-objects"
+   ]
+  },
+  {
+   "name": "map",
+   "means": "A map without age or layer: `BottomOfTheWell`.",
+   "differs": [],
+   "usedBy": [
+    "enemy-spawns",
+    "minigame-rules",
+    "randomizer-crossref",
+    "world-interactions",
+    "world-state",
+    "world-transitions"
+   ]
+  },
+  {
+   "name": "stage",
+   "means": "A stage as the area list names it. In dungeon tables it is the dungeon.",
+   "differs": [],
+   "usedBy": [
+    "chest-evidence",
+    "dungeon-routes",
+    "scene-objects"
+   ]
+  },
+  {
+   "name": "room",
+   "means": "The dungeon room number, counted from 0. The number inside a logic file's name is **not** this number.",
+   "differs": [],
+   "usedBy": [
+    "areas",
+    "chest-evidence",
+    "dungeon-routes",
+    "enemy-spawns",
+    "randomizer-crossref",
+    "scene-objects"
+   ]
+  },
+  {
+   "name": "resetType",
+   "means": "What clears the key, as a set of bits. 24 survives an area change, 280 does not. See docs/reset-types.md.",
+   "differs": [],
+   "usedBy": [
+    "amiibo-rules",
+    "areas",
+    "enemy-spawns",
+    "enums",
+    "field-reconciliation",
+    "keys",
+    "write-recipes"
+   ]
+  },
+  {
+   "name": "reset",
+   "means": "Short form of `resetType`.",
+   "differs": [
+    {
+     "datasets": [
+      "enemy-spawns"
+     ],
+     "means": "an object: the respawn setting with the reset values it leads to"
+    },
+    {
+     "datasets": [
+      "field-reconciliation"
+     ],
+     "means": "how many reset values were compared with another project"
+    }
+   ],
+   "usedBy": [
+    "dungeon-routes",
+    "enemy-spawns",
+    "field-reconciliation",
+    "location-checks",
+    "medal-evidence",
+    "minigame-rules",
+    "randomizer-crossref"
+   ]
+  },
+  {
+   "name": "confidence",
+   "means": "`confirmed`, `likely` or `guess`; see README.md. At the top of a file it holds for every record that has none of its own.",
+   "differs": [
+    {
+     "datasets": [
+      "gamebanana-mods-survey",
+      "key-name-leads-mods",
+      "placement-flag-derivation"
+     ],
+     "means": "also `confirmed-by-reproduction`: the name reproduces the hash exactly. That says the name is right, not that anyone saw what it does"
+    }
+   ],
+   "usedBy": [
+    "actor-registry",
+    "amiibo-rules",
+    "areas",
+    "boss-mechanics",
+    "checklist",
+    "chest-evidence",
+    "combat-damage",
+    "dungeon-routes",
+    "enemy-behaviour",
+    "enemy-spawns",
+    "enums",
+    "equipment-and-dpad",
+    "event-graph",
+    "event-graph-conditions",
+    "event-graph-edges",
+    "field-reconciliation",
+    "gamebanana-mods-survey",
+    "gamedata-container-path",
+    "gamedata-functions",
+    "gamedata-key-tables",
+    "gamedatalist-record-formats",
+    "grant-and-warp-paths",
+    "hundo-gap-analysis",
+    "item-acquisition",
+    "items",
+    "key-name-leads",
+    "key-name-leads-mods",
+    "key-name-recovery",
+    "key-name-recovery-2",
+    "key-name-recovery-3",
+    "keys",
+    "keys64",
+    "live-memory",
+    "live-memory-emulators",
+    "live-observations",
+    "location-checks",
+    "logic",
+    "loot-tables",
+    "medal-evidence",
+    "minigame-rules",
+    "mod-offsets-verification",
+    "npc-quests",
+    "npc-quests-choices",
+    "oot-original-flag-crosswalk",
+    "open-questions",
+    "placement-flag-derivation",
+    "placement-key-coverage",
+    "player-motion",
+    "presentation-systems",
+    "randomizer-crossref",
+    "remake-extract",
+    "runtime-state-locations",
+    "save-editor-coverage",
+    "save-format",
+    "scarecrow-song",
+    "scene-objects",
+    "shop-stock",
+    "threads-of-time",
+    "time-of-day",
+    "world-interactions",
+    "world-state",
+    "world-transitions",
+    "write-recipes",
+    "zelda-notes-medals",
+    "zelda-notes-recorder"
+   ]
+  },
+  {
+   "name": "status",
+   "means": "How far one row got. It is not the confidence scale.",
+   "differs": [
+    {
+     "datasets": [
+      "achievements"
+     ],
+     "means": "used in place of confidence: `verified in game` and similar"
+    },
+    {
+     "datasets": [
+      "ingame-results-template"
+     ],
+     "means": "whether a test step was done"
+    }
+   ],
+   "usedBy": [
+    "achievements",
+    "areas",
+    "combat-damage",
+    "ingame-results-template",
+    "items",
+    "live-observations",
+    "logic",
+    "player-motion",
+    "runtime-state-locations",
+    "zelda-notes-medals",
+    "zelda-notes-recorder"
+   ]
+  },
+  {
+   "name": "evidence",
+   "means": "One line saying how the row is known.",
+   "differs": [],
+   "usedBy": [
+    "achievements",
+    "areas",
+    "boss-mechanics",
+    "checklist",
+    "enums",
+    "equipment-and-dpad",
+    "gamebanana-mods-survey",
+    "gamedata-container-path",
+    "gamedata-functions",
+    "gamedata-key-tables",
+    "gamedatalist-record-formats",
+    "grant-and-warp-paths",
+    "hundo-gap-analysis",
+    "items",
+    "key-name-leads",
+    "key-name-leads-mods",
+    "keys",
+    "keys64",
+    "live-memory",
+    "live-memory-emulators",
+    "logic",
+    "mod-offsets-verification",
+    "oot-original-flag-crosswalk",
+    "open-questions",
+    "placement-flag-derivation",
+    "randomizer-crossref",
+    "runtime-state-locations",
+    "save-editor-coverage",
+    "save-format",
+    "scarecrow-song",
+    "threads-of-time",
+    "time-of-day",
+    "world-state",
+    "write-recipes",
+    "zelda-notes-medals",
+    "zelda-notes-recorder"
+   ]
+  },
+  {
+   "name": "type",
+   "means": "The value type of a save key: Bool, Int, UInt, Enum and so on.",
+   "differs": [
+    {
+     "datasets": [
+      "world-interactions"
+     ],
+     "means": "the shape or kind of a zone or path"
+    },
+    {
+     "datasets": [
+      "combat-damage",
+      "loot-tables"
+     ],
+     "means": "the kind of weapon or drop"
+    },
+    {
+     "datasets": [
+      "presentation-systems"
+     ],
+     "means": "the kind of camera, area or effect"
+    }
+   ],
+   "usedBy": [
+    "achievements",
+    "amiibo-rules",
+    "areas",
+    "checklist",
+    "combat-damage",
+    "enums",
+    "equipment-and-dpad",
+    "field-reconciliation",
+    "gamebanana-mods-survey",
+    "gamedata-container-path",
+    "gamedata-key-tables",
+    "hundo-gap-analysis",
+    "items",
+    "key-name-leads",
+    "key-name-leads-mods",
+    "keys",
+    "live-memory",
+    "live-memory-emulators",
+    "live-observations",
+    "logic",
+    "loot-tables",
+    "medal-evidence",
+    "minigame-rules",
+    "placement-flag-derivation",
+    "presentation-systems",
+    "randomizer-crossref",
+    "runtime-state-locations",
+    "save-editor-coverage",
+    "save-format",
+    "scarecrow-song",
+    "scene-objects",
+    "threads-of-time",
+    "time-of-day",
+    "world-interactions",
+    "world-state",
+    "write-recipes",
+    "zelda-notes-medals"
+   ]
+  },
+  {
+   "name": "saveFile",
+   "means": "Which save file holds the key: 0 `progress.sav`, 1 `option.sav`, 2 `caption.sav`, 3 `account.sav`, -1 not saved.",
+   "differs": [],
+   "usedBy": [
+    "amiibo-rules",
+    "enums",
+    "equipment-and-dpad",
+    "field-reconciliation",
+    "keys",
+    "randomizer-crossref",
+    "write-recipes"
+   ]
+  },
+  {
+   "name": "logic",
+   "means": "The logic files that use the object, by name.",
+   "differs": [
+    {
+     "datasets": [
+      "scene-objects"
+     ],
+     "means": "positions in the file's own `logicModules` list; lookup and export print the names"
+    },
+    {
+     "datasets": [
+      "randomizer-crossref"
+     ],
+     "means": "the randomizer's own requirement rules"
+    },
+    {
+     "datasets": [
+      "enemy-behaviour"
+     ],
+     "means": "how conditions are joined: `And` or `Or`"
+    }
+   ],
+   "usedBy": [
+    "chest-evidence",
+    "enemy-behaviour",
+    "enemy-spawns",
+    "npc-quests",
+    "presentation-systems",
+    "randomizer-crossref",
+    "scene-objects",
+    "world-interactions",
+    "world-transitions"
+   ]
+  },
+  {
+   "name": "savesSet",
+   "means": "In how many local saves the flag is set. It shows a state, not when or why it was set.",
+   "differs": [],
+   "usedBy": [
+    "location-checks"
+   ]
+  },
+  {
+   "name": "item",
+   "means": "The game's internal item name.",
+   "differs": [],
+   "usedBy": [
+    "actor-registry",
+    "amiibo-rules",
+    "chest-evidence",
+    "gamedata-container-path",
+    "item-acquisition",
+    "items",
+    "logic",
+    "loot-tables",
+    "minigame-rules",
+    "mod-offsets-verification",
+    "open-questions",
+    "shop-stock"
+   ]
+  },
+  {
+   "name": "reward",
+   "means": "The internal name of what the location gives, from the game files.",
+   "differs": [],
+   "usedBy": [
+    "location-checks"
+   ]
+  },
+  {
+   "name": "communityReward",
+   "means": "The reward as the community project lists it, kept next to `reward` for comparison.",
+   "differs": [],
+   "usedBy": [
+    "location-checks"
+   ]
+  },
+  {
+   "name": "age",
+   "means": "Which Link it is for: child, adult or both.",
+   "differs": [],
+   "usedBy": [
+    "enemy-spawns",
+    "gamedatalist-record-formats",
+    "live-memory-emulators",
+    "location-checks",
+    "logic",
+    "npc-quests",
+    "randomizer-crossref"
+   ]
+  },
+  {
+   "name": "era",
+   "means": "Which version of the map: child, adult or any.",
+   "differs": [],
+   "usedBy": [
+    "areas",
+    "scene-objects",
+    "world-transitions"
+   ]
+  },
+  {
+   "name": "commit",
+   "means": "The exact revision of a community project that was read.",
+   "differs": [],
+   "usedBy": [
+    "actor-registry",
+    "boss-mechanics",
+    "combat-damage",
+    "dungeon-routes",
+    "enemy-behaviour",
+    "field-reconciliation",
+    "gamedata-functions",
+    "item-acquisition",
+    "live-memory-emulators",
+    "live-observations",
+    "location-checks",
+    "loot-tables",
+    "minigame-rules",
+    "player-motion",
+    "presentation-systems",
+    "randomizer-crossref",
+    "remake-extract",
+    "save-editor-coverage",
+    "shop-stock",
+    "source-registry",
+    "world-interactions",
+    "world-state",
+    "world-transitions"
+   ]
+  },
+  {
+   "name": "unknown",
+   "means": "Something the source does not settle. Unknown is never the same as no or zero.",
+   "differs": [],
+   "usedBy": [
+    "amiibo-rules",
+    "enemy-spawns",
+    "event-graph-conditions",
+    "event-graph-edges",
+    "medal-evidence",
+    "minigame-rules",
+    "npc-quests",
+    "npc-quests-choices",
+    "open-questions",
+    "player-motion",
+    "save-format",
+    "scarecrow-song",
+    "scene-objects",
+    "world-state"
+   ]
+  }
+ ]
+}

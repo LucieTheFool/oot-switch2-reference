@@ -1,0 +1,1247 @@
+# What a person has to say about each dataset. tools/build_reference_index.py adds the rest
+# (counts, build, confidence, revisions, licences) and stops when a dataset or page has no block here.
+#
+# [dataset.<file name without .json>]
+#   title, category, about   the row in README.md; keep `about` under 110 characters
+#   detail                   optional, for docs/reference-index.md
+#   tables                   where the records are = what one record is; the first one is the main table.
+#                            Steps are divided by dots, * means every entry. "*" alone is a file that is a list.
+#   columns                  names for tables that store plain rows
+#   keyFields                the fields to join or search on
+#   origin                   community, own-static (game files or code), saves, in-game
+#   sources                  "project: what was used"; projects are listed under [project]
+#   mentions                 projects the data names without using them, with the reason
+#   community, own           what others found, and what was added or tested here
+#   rating                   needed when the data has no confidence field
+#   withhold                 fields the export leaves out, with the reason
+#   doc, generator, updated  generator is left out when the file is kept by hand
+
+[category]
+save = "Save files and editing"
+keys = "Save keys and their names"
+checks = "Checks, logic and completion"
+items = "Items, loot and shops"
+world = "World, rooms and time"
+actors = "Actors, enemies and combat"
+quests = "Quests, events and minigames"
+memory = "Running game and code"
+project = "Sources, evidence and open work"
+
+# ---- projects. Revision, licence and terms come from data/source-registry.json unless given here.
+
+[project.atlas]
+name = "antonioalvromero/Ocarina-Atlas"
+[project.clawshot]
+name = "hiKareeem/Clawshot"
+[project.clawshot-older]
+name = "hiKareeem/Clawshot"
+commit = "fd03e78b"
+[project.clawshot-undated]  # cited before revisions were noted
+name = "hiKareeem/Clawshot"
+commit = ""
+[project.ootrr-undated]
+name = "ootrando/ootrr"
+commit = ""
+[project.gamedatalib]
+name = "McSpazzy/gamedatalib"
+license = "MIT"
+terms = "Keep the credit; no revision was noted"
+url = "https://github.com/McSpazzy/gamedatalib"
+[project.hookshot]
+name = "ItsNotRexed/Hookshot"
+called = "ItsNotRexed/Hookshot"  # the short name is also an item and a port
+[project.kabosune]
+name = "Kabosune/oot-remake-modding"
+[project.longshot]
+name = "MagicBeanDev/Longshot"
+called = "MagicBeanDev/Longshot"
+[project.oot26-docs]
+name = "tustin2121/OoT26-docs"
+[project.ootrr]
+name = "ootrando/ootrr"
+[project.ootrr-older]
+name = "REALAZK/ootrr"
+commit = "1e9248f5"
+license = "GPL-3.0-or-later"
+terms = "GPL: facts only, no code copied"
+url = "https://github.com/ootrando/ootrr"
+[project.relink]
+name = "pixl27/ProjectReLink"
+[project.save-editor]
+name = "mrissaoussama/oot26-save-editor"
+[project.sloperina]
+name = "PracticeROM/sloperina"
+[project.easy-fishing]
+name = "pedro-ggomes/oot-remake-easy-fishing"
+[project.sw2se]
+name = "Traiver/OOT-SW2SE"
+commit = "738bd1dd"
+license = "MIT"
+terms = "Keep the credit"
+url = "https://github.com/Traiver/OOT-SW2SE"
+[project.oot-sw2-save]
+name = "ZhaowTao/oot-sw2-save"
+commit = "34f453c3"
+license = "MIT"
+terms = "Keep the credit"
+url = "https://github.com/ZhaowTao/oot-sw2-save"
+[project.bomb-flower]
+name = "dazemc/bomb-flower"
+called = "dazemc/bomb-flower"  # also a plant in the game
+license = "MIT"
+terms = "Keep the credit; read on 2026-12-12, no revision was noted"
+url = "https://github.com/dazemc/bomb-flower"
+[project.zeldaret]
+name = "zeldaret/oot"
+called = "zeldaret"
+commit = "9c488d1f"
+terms = "No licence declared at this revision: reference for names and meanings only"
+url = "https://github.com/zeldaret/oot"
+[project.gamebanana]
+name = "GameBanana mod pages"
+terms = "Each mod has its own terms; facts only, authors named per mod"
+url = "https://gamebanana.com/games/26242"
+
+# ---- save files and editing
+
+[dataset.save-format]
+title = "Save file format"
+category = "save"
+about = "Header, sections, value types, key hashing and a round-trip test vector"
+tables = { ports = "one port and where it keeps its saves", openQuestions = "one open question" }
+keyFields = ["ports", "hashing", "testVector"]
+origin = ["saves", "own-static", "community"]
+sources = ["bomb-flower: its field list, to cross-check hashes and types"]
+community = "Bomb Flower's independent field list confirmed the layout and corrected the type of two area keys to 32-bit."
+own = "The layout, the hash rule and the test vector, read from saves and the game's key list."
+doc = "docs/save-format.md"
+updated = "2026-12-12"
+
+[dataset.write-recipes]
+title = "Safe editing"
+category = "save"
+about = "Which keys are safe to write, what must change with them, and the live-write rules"
+tables = { recipes = "one edit with every write it needs", liveRules = "one rule for writing live memory", saveRules = "one rule for writing a save file", keyClasses = "one group of keys by how safe it is", invariants = "one thing that must stay true", openQuestions = "one open question" }
+keyFields = ["id"]
+origin = ["saves", "in-game"]
+own = "Built from save comparisons and writes tried in the running game."
+doc = "docs/editing.md"
+updated = "2026-12-16"
+
+[dataset.equipment-and-dpad]
+title = "Equipment and D-pad"
+category = "save"
+about = "What is worn, what sits on the D-pad, and how to edit both"
+tables = { keys = "one save key", stringRows = "one item and the text stored for it", recipes = "one edit", functions = "one function in the program" }
+keyFields = ["hash", "slot", "row"]
+origin = ["saves", "own-static"]
+own = "19 progress files compared, plus a reading of the program."
+doc = "docs/equipment-and-dpad.md"
+updated = "2026-12-16"
+
+[dataset.scarecrow-song]
+title = "Scarecrow's Song"
+category = "save"
+about = "The four song records, note numbers, timing data and an edit recipe"
+tables = { keys = "one save key", relatedProgressKeys = "one progress key of the scarecrows", openQuestions = "one open question" }
+keyFields = ["hash", "name"]
+origin = ["saves", "own-static"]
+own = "19 saves compared (14 with the song), plus a reading of the program."
+doc = "docs/scarecrow-song.md"
+docs = ["docs/keys/scarecrow.md"]
+updated = "2026-12-16"
+
+[dataset.gamedata-container-path]
+title = "How the game writes saves"
+category = "save"
+about = "Where the program builds, reads and commits each save file"
+tables = { files = "one save file", functions = "one function in the program", crossChecks = "one comparison with real saves" }
+keyFields = ["file", "mainOffset"]
+origin = ["own-static", "saves", "community"]
+sources = ["gamedatalib: file layout, compared"]
+community = "The layout was compared with gamedatalib; its header size differs from ours."
+own = "Read from the program and checked against 28 save files."
+doc = "docs/gamedata-container-path.md"
+updated = "2026-12-16"
+
+[dataset.save-editor-coverage]
+title = "Public save editors compared"
+category = "save"
+about = "What public editors know that our key lists lack, and where they disagree"
+tables = { "editors.*.matched" = "one editor field that is also in our key lists", "editors.*.missing" = "one editor field that is not in our key lists", "editors.*.referenceConflicts" = "one field where an editor and this reference disagree", keyLeads = "one name an editor offers for an unnamed key", crossEditorTypeNotes = "one field whose type the editors report differently" }
+keyFields = ["hash", "name", "type"]
+origin = ["community"]
+sources = ["sw2se: field catalogue", "save-editor: field and flag lists", "oot-sw2-save: field dictionary"]
+community = "All field names and meanings listed per editor are the editors' own work."
+own = "The comparison, and recomputing every name's hash."
+withhold = [
+  { field = "matched", when_null = "license", why = "this editor declares no licence, so its list is not handed on" },
+  { field = "missing", when_null = "license", why = "this editor declares no licence, so its list is not handed on" },
+  { field = "referenceConflicts", when_null = "license", why = "this editor declares no licence, so its list is not handed on" },
+  { field = "editorMeaning", why = "the editors' own wording" },
+]
+doc = "docs/save-editor-coverage.md"
+generator = "tools/save_editor_coverage.py"
+updated = "2026-12-22"
+
+# ---- save keys and their names
+
+[dataset.keys]
+title = "Save keys by category"
+category = "keys"
+about = "Every identified 32-bit key: name, type, meaning, default and what clears it"
+files = "data/keys/*.json"
+schema = "schemas/keys/key-category.schema.json"
+tables = { "*" = "one save key" }
+keyFields = ["hash", "name", "drives"]
+origin = ["saves", "own-static", "in-game", "community"]
+sources = ["sw2se: name leads", "save-editor: name leads", "oot-sw2-save: name leads", "clawshot-undated: item and event findings", "ootrr-undated: one small-key name", "bomb-flower: the type of two area keys"]
+community = "Names marked `editorLead` come from public save editors. Where Clawshot, OOTRR or Bomb Flower helped, the row's evidence says so."
+own = "Meanings, defaults and evidence, from saves, the game's key list and play."
+doc = "docs/keys/index.md"
+updated = "2026-12-22"
+
+[dataset.keys64]
+title = "64-bit object flags"
+category = "keys"
+about = "Flags of placed objects: Gold Skulltulas and some heart pieces"
+tables = { "*" = "one 64-bit flag" }
+keyFields = ["key", "drives"]
+origin = ["saves", "in-game", "community"]
+sources = ["clawshot-undated: Skulltula placement IDs"]
+community = "Clawshot's placement IDs led to the flags that were not seen in play; each row says so."
+own = "Flags seen set at pickup, and the check of every flag in saves."
+doc = "docs/keys64.md"
+updated = "2026-11-22"
+
+[dataset.enums]
+title = "Allowed values"
+category = "keys"
+about = "Every value the 144 enum keys can hold: bottles, quest steps, options"
+tables = { enums = "one enum key with its values", "textVocabularies.*.values" = "one text id used by equipment keys" }
+keyFields = ["hash", "name", "values"]
+origin = ["own-static", "saves"]
+own = "Read from the game's key list; every value name's hash was recomputed."
+doc = "docs/enums.md"
+updated = "2026-11-30"
+
+[dataset.flag-groups]
+title = "Flag groups"
+category = "keys"
+about = "How many flags each group has, such as items, songs and events"
+tables = { "*" = "one group of flags" }
+keyFields = ["id", "count"]
+origin = ["own-static"]
+rating = "likely: counted from key names"
+own = "Counted from the identified keys."
+doc = "docs/areas.md"
+updated = "2026-11-22"
+
+[dataset.key-name-recovery]
+title = "Recovered key names, pass 1"
+category = "keys"
+about = "Names for 13,178 of 14,997 keys, each reproducing the hash exactly"
+tables = { leads = "one key and its recovered name" }
+columns = { leads = ["hash", "name", "family", "method", "confidence"] }
+keyFields = ["hash", "name"]
+origin = ["own-static", "community"]
+sources = ["ootrr-older: public flag names, as candidates"]
+community = "Some candidate names were first published in OOTRR's flag list."
+own = "The naming rules and the hash checks against the game's key list."
+doc = "docs/key-name-recovery.md"
+generator = "tools/key_name_recovery.py"
+updated = "2026-12-22"
+
+[dataset.key-name-recovery-2]
+title = "Recovered key names, pass 2"
+category = "keys"
+about = "249 more names, and which name patterns do not work"
+tables = { leads = "one key and its recovered name" }
+columns = { leads = ["hash", "name", "family", "method", "confidence"] }
+keyFields = ["hash", "name"]
+origin = ["own-static"]
+own = "The naming rules and the hash checks."
+doc = "docs/key-name-recovery-2.md"
+generator = "tools/key_name_recovery2.py"
+updated = "2026-12-22"
+
+[dataset.key-name-recovery-3]
+title = "Recovered key names, pass 3"
+category = "keys"
+about = "107 more names; what is still unnamed"
+tables = { leads = "one key and its recovered name" }
+columns = { leads = ["hash", "name", "family", "method", "confidence"] }
+keyFields = ["hash", "name"]
+origin = ["own-static"]
+own = "The naming rules and the hash checks."
+doc = "docs/key-name-recovery-3.md"
+generator = "tools/key_name_recovery3.py"
+updated = "2026-12-22"
+
+[dataset.key-name-leads]
+title = "Names from OOTRR"
+category = "keys"
+about = "53 unnamed keys whose hash equals a public OOTRR flag name"
+tables = { leads = "one key and the name that fits it", gapFamilies = "one family of names we lack" }
+keyFields = ["hash", "candidateName"]
+origin = ["community"]
+sources = ["ootrr-older: data/flag_names.tsv, 4,061 names"]
+community = "The names are OOTRR's."
+own = "The hash match against our unnamed keys."
+doc = "docs/key-name-leads.md"
+generator = "tools/key_name_leads.py"
+updated = "2026-12-16"
+
+[dataset.key-name-leads-mods]
+title = "Names from mod notes"
+category = "keys"
+about = "Magic, rupee and pouch-limit key names published with mods"
+tables = { leads = "one key and the name that fits it", memberHashes = "one struct member name" }
+keyFields = ["hash", "name"]
+origin = ["community"]
+sources = ["gamebanana: notes and files of the surveyed mods"]
+community = "The names come from the mods' notes and files."
+own = "The hash match and the type check against the game's key list."
+doc = "docs/key-name-leads-mods.md"
+generator = "tools/key_name_leads_mods.py"
+updated = "2026-12-16"
+
+[dataset.field-reconciliation]
+title = "Community field names checked"
+category = "keys"
+about = "Which community names for save fields hold, with eight corrections"
+tables = { conflicts = "one key with competing names", candidates = "one key with a proposed name", "proposedChanges.*.*" = "one proposed correction" }
+keyFields = ["hash", "labels"]
+origin = ["own-static", "saves", "community"]
+sources = ["sloperina: field list", "save-editor: field list", "ootrr: flag names"]
+community = "The competing names are from the three projects; each label names its source."
+own = "The check against the game's own key list, its name order and local saves."
+doc = "docs/field-reconciliation.md"
+generator = "tools/build_field_reconciliation.py"
+updated = "2026-12-22"
+
+[dataset.placement-flag-derivation]
+title = "From object to save flag"
+category = "keys"
+about = "How a placed object's ID becomes its save key"
+tables = { families = "one kind of flag and how its name is built", derivationRules = "one rule", functions = "one function in the program" }
+keyFields = ["struct", "memberRule"]
+origin = ["own-static", "community"]
+sources = ["ootrr-older: public flag names, to test the rule", "clawshot-older: object IDs, to test the rule", "kabosune: symbol names"]
+community = "OOTRR's flag names and both randomizers' object IDs tested the rule; some function names are Kabosune's."
+own = "The rule itself, read from the program."
+doc = "docs/placement-flag-derivation.md"
+updated = "2026-12-16"
+
+[dataset.placement-key-coverage]
+title = "Where the 64-bit keys come from"
+category = "keys"
+about = "Which of the 11,657 object flags belong to a placed object or to Master Quest"
+tables = { sourcesSearched = "one place that was searched", explainedByArea = "one area and its key counts", trackerClasses = "one group a tracker can use" }
+keyFields = ["class", "explainedKeys"]
+origin = ["own-static", "saves"]
+own = "Counted from the area files and saves."
+doc = "docs/placement-key-coverage.md"
+updated = "2026-12-16"
+
+[dataset.gamedatalist-facts]
+title = "The game's key list"
+category = "keys"
+about = "Format and counts of the list that defines all 26,654 keys"
+tables = { perType = "one value type and its counts", resetTypeTotals = "one reset value and how many keys use it" }
+keyFields = ["perType", "resetTypeTotals"]
+origin = ["own-static"]
+rating = "confirmed: counted directly from the file"
+own = "Read from the maintainer's own copy; no names are inside the file."
+doc = "docs/gamedatalist-facts.md"
+updated = "2026-12-16"
+
+[dataset.gamedatalist-record-formats]
+title = "Key list record formats"
+category = "keys"
+about = "Record layouts, expression codes and reset bits"
+tables = { recordLayouts = "one record type", modsExamined = "one mod and what it changed in the list" }
+keyFields = ["mod", "recordLayouts"]
+origin = ["own-static", "community"]
+sources = ["gamebanana: 17 modified key lists"]
+community = "The mods' changed lists showed which fields can be edited."
+own = "The comparison with the unmodified list."
+doc = "docs/gamedatalist-record-formats.md"
+updated = "2026-12-22"
+
+[dataset.gamedata-key-tables]
+title = "Key tables in the program"
+category = "keys"
+about = "How the running program looks a key up"
+tables = { tables = "one table of values", otherTypeCounts = "one further value type" }
+keyFields = ["type", "count"]
+origin = ["own-static"]
+mentions = { kabosune = "one open question about its offsets" }
+own = "Read from the program and compared with the key list."
+doc = "docs/gamedata-key-tables.md"
+updated = "2026-12-16"
+
+[dataset.oot-original-flag-crosswalk]
+title = "N64 flag names"
+category = "keys"
+about = "Original N64 flags matched by meaning to remake keys (53 of 364)"
+tables = { rows = "one N64 flag" }
+keyFields = ["name", "ourKeys", "hash64"]
+origin = ["community"]
+sources = ["zeldaret: flag names and bit positions"]
+community = "Names and bit positions come from the N64 decompilation."
+own = "The match by meaning. It says nothing about how the remake works inside."
+doc = "docs/oot-original-flag-crosswalk.md"
+generator = "tools/oot_flag_crosswalk.py"
+updated = "2026-12-16"
+
+# ---- checks, logic and completion
+
+[dataset.checklist]
+title = "100% checklist"
+category = "checks"
+about = "Every item and location with the save key that marks it done"
+tables = { entries = "one thing to find or do", categories = "one checklist category" }
+keyFields = ["id", "keys", "doneWhen"]
+origin = ["saves", "in-game", "own-static"]
+own = "Checked against 12 save copies; rows marked confirmed were seen changing in play."
+doc = "docs/checklist.md"
+updated = "2026-12-16"
+
+[dataset.location-checks]
+title = "Location checks"
+category = "checks"
+about = "742 community locations looked up in the game files, with reward and flag"
+detail = "Also lists checks a tracker does not have yet."
+tables = { records = "one location with its object, reward and save flag", ootrrOnly = "one location only OOTRR has", deltas = "one group of checks missing from the checklist", trapChests = "one trap chest" }
+keyFields = ["id", "actor", "reward", "flag", "checklist"]
+origin = ["community", "own-static", "saves"]
+sources = ["clawshot: the 742 records and their names", "ootrr: grades and further locations"]
+community = "The list of locations and their names are Clawshot's; grades are OOTRR's."
+own = "Object, reward, flag and reset value from the game files, and how many saves hold the flag."
+doc = "docs/location-checks.md"
+generator = "tools/build_location_checks.py"
+updated = "2026-12-22"
+
+[dataset.logic]
+title = "Logic: what each check needs"
+category = "checks"
+about = "Region, age, items and songs per check, without tricks"
+tables = { locations = "one check and what it needs", regions = "one region and its exits", atoms = "one test on the save", macros = "one named combination of tests", questChains = "one chain of quest steps", remakeDifferences = "one difference from the N64 game" }
+keyFields = ["id", "needs"]
+origin = ["saves", "community"]
+sources = []
+community = "Public remake guides and well-known rules of the original game; no project's logic was copied."
+own = "The rules as written here, and the checks against saves."
+doc = "docs/logic.md"
+updated = "2026-12-22"
+
+[dataset.randomizer-crossref]
+title = "Randomizer locations"
+category = "checks"
+about = "OOTRR and Clawshot locations matched to save keys and logic"
+tables = { locations = "one location in one randomizer" }
+keyFields = ["id", "placementIds", "flags", "ourKeys"]
+origin = ["community"]
+sources = ["ootrr-older: locations, flags and logic", "clawshot-older: locations, items and logic"]
+community = "Locations, names and logic are the two randomizers' work."
+own = "The links to our keys, checklist and logic."
+doc = "docs/randomizer-crossref.md"
+generator = "tools/randomizer_crossref.py"
+updated = "2026-12-16"
+
+[dataset.hundo-gap-analysis]
+title = "What a 100% save adds"
+category = "checks"
+about = "Extra flags in a 100% save, more completion evidence, `fasttravel.sav`"
+tables = { checklistAdditions = "one possible addition to the checklist", "checklist.categories" = "one checklist category, counted in two saves" }
+keyFields = ["id"]
+origin = ["saves", "own-static"]
+own = "One 100% save compared with the maintainer's own."
+withhold = [
+  { field = "hundo", why = "a count from one person's save" },
+  { field = "mine", why = "a count from one person's save" },
+]
+doc = "docs/hundo-gap-analysis.md"
+updated = "2026-12-16"
+
+[dataset.achievements]
+title = "Zelda Notes medals and Hall statues"
+category = "checks"
+about = "Medal counters, thresholds and the 83 Hall of the Fallen Foes keys"
+tables = { medals = "one medal", hallOfTheFallenFoes = "one statue in the Hall" }
+keyFields = ["medal", "key", "statue"]
+origin = ["in-game", "saves"]
+rating = "each row has its own `status`, from \"verified in game\" to not found"
+own = "Counters watched in play and compared with the medal screen."
+withhold = [{ field = "exampleValue", why = "a value from one person's save" }]
+doc = "docs/achievements.md"
+updated = "2026-12-16"
+
+[dataset.medal-evidence]
+title = "What raises the medals"
+category = "checks"
+about = "What moves each Zelda Notes counter, and when a Hall statue opens"
+tables = { medals = "one medal with its counter and thresholds", statues = "one Hall statue and the flag that opens it", chartActions = "one event step that raises a counter", observed = "one thing seen by comparing saves", wanted = "one test still needed in game" }
+keyFields = ["medal", "flag", "key"]
+origin = ["own-static", "saves", "community"]
+sources = ["save-editor: one competing key name"]
+community = "One competing name for a key is kept and answered."
+own = "Event files, tags and save comparisons."
+doc = "docs/medal-evidence.md"
+generator = "tools/build_medal_evidence.py"
+updated = "2026-12-22"
+
+[dataset.zelda-notes-medals]
+title = "Medals: how they are derived"
+category = "checks"
+about = "Quest Challenger, Traveler and more Hall keys, from the game files"
+tables = { medals = "one medal", unmappedInt64 = "one counter without a known medal" }
+keyFields = ["medal", "key"]
+origin = ["own-static", "saves"]
+own = "Read from the game files and compared with two saves."
+doc = "docs/zelda-notes-medals.md"
+updated = "2026-12-22"
+
+[dataset.zelda-notes-recorder]
+title = "Zelda Notes recorder"
+category = "checks"
+about = "The 28 kinds of events the game reports to the app"
+tables = { "recorder.writers" = "one place in the program that reports an event", "statsEnum.entries" = "one statistic and its medal" }
+keyFields = ["kind", "medal", "saveKey"]
+origin = ["own-static"]
+own = "Read from the program."
+doc = "docs/zelda-notes-recorder.md"
+updated = "2026-12-16"
+
+# ---- items, loot and shops
+
+[dataset.items]
+title = "Items and equipment"
+category = "items"
+about = "Item names, save keys, bag sizes and amiibo masks"
+tables = { entries = "one item or piece of equipment", capacityGroups = "one bag or wallet and its sizes", fixedMaximums = "one item with a fixed maximum" }
+keyFields = ["internalName", "keys"]
+origin = ["own-static", "saves"]
+own = "Read from the game's item table and checked in saves."
+doc = "docs/items.md"
+updated = "2026-11-30"
+
+[dataset.item-acquisition]
+title = "Getting and owning items"
+category = "items"
+about = "Owned, held and usable; upgrades and what a pickup does"
+tables = { items = "one item with its owned and held keys", chartGrants = "one item an event gives", chartEffects = "one event call that changes items" }
+keyFields = ["item"]
+origin = ["own-static", "saves", "community"]
+sources = ["clawshot: item names", "ootrr: item names", "hookshot: item names", "longshot: item names", "relink: item names"]
+community = "Five projects' item lists were compared by name."
+own = "The table itself, from the game files, checked in 33 saves."
+doc = "docs/item-acquisition.md"
+generator = "tools/build_item_acquisition.py"
+updated = "2026-12-22"
+
+[dataset.loot-tables]
+title = "Loot and drops"
+category = "items"
+about = "Drop tables, drop rules and placed drops; the files hold no odds"
+tables = { tables = "one drop table", subtables = "one part of a drop table", actors = "one actor and what it can drop", placed = "one placed object with its own drop", hashes = "one hash and its name" }
+keyFields = ["name", "actor", "id"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: 1.0.0 drop list, compared", "save-editor: candidate names for hashes"]
+community = "Candidate names for some hashes."
+own = "The tables, from the game files."
+doc = "docs/loot-tables.md"
+generator = "tools/build_loot_tables.py"
+updated = "2026-12-22"
+
+[dataset.shop-stock]
+title = "Shops"
+category = "items"
+about = "Shelves, prices, discounts, stock limits and restocking"
+tables = { shelves = "one shelf in a shop", keepers = "one shopkeeper", scrubs = "one Business Scrub", talkSales = "one sale made by talking", bottleBuyers = "one bottle content and its buyer", maskFees = "one mask fee" }
+keyFields = ["id", "item", "price", "soldOutFlag"]
+origin = ["own-static", "community"]
+sources = ["clawshot: shop list, compared", "ootrr: shop list, compared"]
+community = "Both shop lists were compared with the result; they fill nothing in."
+own = "The shelves and prices, from the game files."
+doc = "docs/shop-stock.md"
+generator = "tools/build_shop_stock.py"
+updated = "2026-12-22"
+
+[dataset.amiibo-rules]
+title = "Amiibo"
+category = "items"
+about = "Rewards, refusals, the daily limit and the scan log"
+tables = { rules = "one rule", cases = "one outcome of a scan", log = "one field of the scan log", keys = "one save key", unknown = "one thing not known" }
+keyFields = ["id", "hash", "key"]
+origin = ["own-static"]
+own = "Read from the game files."
+doc = "docs/amiibo-rules.md"
+generator = "tools/build_amiibo_rules.py"
+updated = "2026-12-22"
+
+# ---- world, rooms and time
+
+[dataset.areas]
+title = "Areas and dungeon rooms"
+category = "world"
+about = "Stage names, area numbers, sub-locations and the rooms of 12 dungeons"
+tables = { bancStages = "one stage in the game files", stages = "one stage name in the save", areaGroups = "one group of stages", areaIndex = "one area number", "dungeons.*.rooms" = "one dungeon room" }
+keyFields = ["id", "name", "areaIndex", "room"]
+origin = ["own-static", "saves", "in-game"]
+own = "Read from the game files, saves and the running game."
+doc = "docs/areas.md"
+docs = ["docs/rooms.md", "docs/area-names.md"]
+updated = "2026-11-30"
+
+[dataset.scene-objects]
+title = "Placed objects"
+category = "world"
+about = "Chests, doors, enemies and other placed objects with ID, position and flag"
+detail = "6,621 further actors are only counted per scene."
+tables = { "scenes.*.objects.*.*.*" = "one placed object", scenes = "one scene file", actors = "one actor and its respawn rule", existenceFlags = "one flag that decides whether objects exist", repeatedIds = "one ID used in more than one scene file" }
+keyFields = ["id", "actor", "scene", "key"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: 1.0.0 scene list, compared", "save-editor: how that list picks its rows"]
+community = "The public 1.0.0 scene list was compared row by row."
+own = "All objects, from the scene files."
+doc = "docs/scene-objects.md"
+generator = "tools/build_scene_objects.py"
+updated = "2026-12-22"
+
+[dataset.chest-evidence]
+title = "Dungeon chests"
+category = "world"
+about = "132 ordinary chests and 6 traps with room, item and open flag"
+tables = { chests = "one dungeon chest", actors = "one kind of chest", dungeonChestsWithoutRoomParameter = "one chest without a room number" }
+keyFields = ["id", "openFlag", "item", "room"]
+origin = ["own-static", "saves", "community"]
+sources = ["oot26-docs: chest rooms and contents, compared", "ootrr: trap list, compared"]
+community = "Rooms, contents and the six traps agree with the public lists."
+own = "The table, from the scene files."
+doc = "docs/chest-evidence.md"
+generator = "tools/build_chest_evidence.py"
+updated = "2026-12-22"
+
+[dataset.dungeon-routes]
+title = "Dungeon routes"
+category = "world"
+about = "Rooms, doors, locks, keys and switches, checked against known key counts"
+tables = { dungeons = "one dungeon", "dungeons.*.doors" = "one door", "dungeons.*.ways" = "one way between rooms", "dungeons.*.switches" = "one switch", "dungeons.*.checks" = "one check in a dungeon" }
+keyFields = ["stage", "id", "room"]
+origin = ["own-static", "community"]
+sources = ["clawshot: dungeon logic and key counts, compared", "ootrr: dungeon logic and key counts, compared"]
+community = "Key counts and logic of both randomizers were used as a test."
+own = "Rooms, doors and conditions, from the game files."
+doc = "docs/dungeon-routes.md"
+generator = "tools/build_dungeon_routes.py"
+updated = "2026-12-22"
+
+[dataset.world-transitions]
+title = "Exits, entrances and grottos"
+category = "world"
+about = "Where every exit leads, start positions and event map changes"
+tables = { exits = "one exit", startPositions = "one start position", eventMoves = "one map change made by an event", grottos = "one grotto", maps = "one map", exitsWithoutDestination = "one exit without a destination" }
+keyFields = ["id", "era"]
+origin = ["own-static", "community"]
+sources = ["sloperina: warp and entrance lists, compared", "relink: teleport list, compared", "oot26-docs: scene names, compared"]
+community = "Public warp and entrance lists were compared with the result."
+own = "The table, from the scene and event files."
+doc = "docs/world-transitions.md"
+generator = "tools/build_world_transitions.py"
+updated = "2026-12-22"
+
+[dataset.world-interactions]
+title = "Barriers, volumes and paths"
+category = "world"
+about = "Invisible walls, fall and restart zones, paths, talk and lock-on settings"
+tables = { actors = "one actor and its interaction settings", volumes = "one zone that reacts to Link", rails = "one path", settings = "one interaction setting", barriers = "one kind of barrier", flaggedBarriers = "one barrier with a condition", bossRanges = "one boss arena zone", names = "one hash and its name" }
+keyFields = ["id", "actor", "map"]
+origin = ["own-static", "community"]
+sources = ["sloperina: barrier and interaction lists, compared"]
+community = "Barriers and settings were compared by ID, shape and action."
+own = "The tables, from the game files. No meshes are included."
+doc = "docs/world-interactions.md"
+generator = "tools/build_world_interactions.py"
+updated = "2026-12-22"
+
+[dataset.world-state]
+title = "Clock, weather and water"
+category = "world"
+about = "The world clock, day and night, weather and water levels"
+tables = { timeChecks = "one test on the time of day", timeSets = "one event that sets the time", startingWeather = "one map's first weather", weatherKinds = "one kind of weather", weatherChanges = "one change of weather", movingWater = "one water level that moves", switchedWater = "one water level that is switched", keyChanges = "one change to a world key", unknown = "one thing not known" }
+keyFields = ["map", "key", "kind"]
+origin = ["own-static", "saves", "community"]
+sources = ["sloperina: clock notes, tested"]
+community = "sloperina's note on the frozen early clock is reproduced; its open question is answered."
+own = "The tables, from the game files, and the clock check in 33 saves."
+doc = "docs/world-state.md"
+generator = "tools/build_world_state.py"
+updated = "2026-12-22"
+
+[dataset.time-of-day]
+title = "Day, night and lighting hours"
+category = "world"
+about = "Day and night flags, sunrise and sunset per world, fishing hours"
+tables = { facts = "one fact about time", sunMoonByWorld = "one world's sunrise and sunset", unsavedClockKeys = "one clock key that is not saved" }
+keyFields = ["id", "world", "hash"]
+origin = ["saves", "own-static"]
+own = "12 save copies and the game's data tables."
+withhold = [{ field = "flagStates", why = "play time and counters of the maintainer's own saves" }]
+doc = "docs/time-of-day.md"
+updated = "2026-12-22"
+
+# ---- actors, enemies and combat
+
+[dataset.actor-registry]
+title = "Every actor"
+category = "actors"
+about = "8,373 actors with parent and category; components and life for the relevant ones"
+tables = { actors = "one actor", details = "one actor's gameplay components and life" }
+keyFields = ["parent", "category"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: 1.0.0 actor statistics, compared", "save-editor: how that table picks its actors"]
+community = "The public 1.0.0 statistics were compared with the result."
+own = "The table, from the game files, including inherited values the public table lacks."
+doc = "docs/actor-registry.md"
+generator = "tools/build_actor_registry.py"
+updated = "2026-12-22"
+
+[dataset.enemy-spawns]
+title = "Enemy placements"
+category = "actors"
+about = "Every placed enemy, what summons the rest, and respawn rules"
+tables = { placements = "one placed enemy in one map and age", kinds = "one kind of enemy", summons = "one enemy that another one creates", groups = "one group that appears together", resetSettings = "one respawn setting" }
+keyFields = ["id", "actor", "scene", "age"]
+origin = ["own-static", "community"]
+sources = ["ootrr: enemy placements, compared", "kabosune: spawning notes, tested", "oot26-docs: enemy counts, compared"]
+community = "Placements and spawning notes were compared with the files."
+own = "The table, from the scene files."
+doc = "docs/enemy-spawns.md"
+generator = "tools/build_enemy_spawns.py"
+updated = "2026-12-22"
+
+[dataset.enemy-behaviour]
+title = "Enemy behaviour"
+category = "actors"
+about = "How enemies notice, move, attack and die"
+tables = { enemies = "one enemy", attackLists = "one list of attack choices", graphs = "one behaviour file", verbNumbers = "one numbered action" }
+keyFields = ["actor", "graph"]
+origin = ["own-static", "community"]
+sources = ["ootrr: enemy names and action numbers, compared"]
+community = "Enemy names and action numbers were compared with OOTRR's."
+own = "Senses, speeds, states and conditions, from the game files."
+doc = "docs/enemy-behaviour.md"
+generator = "tools/build_enemy_behaviour.py"
+updated = "2026-12-22"
+
+[dataset.boss-mechanics]
+title = "Boss fights"
+category = "actors"
+about = "Stun windows, phases, scenes, flags and rematches of 18 fights"
+tables = { fights = "one boss or mini-boss fight", claims = "one community claim and the answer" }
+keyFields = ["id", "name", "actors", "phases"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: boss notes, tested, and its 32 boss records"]
+community = "Ten claims from the public boss notes were tested; both reported stun times are reproduced."
+own = "Stun windows, phases and scenes, from the game files."
+doc = "docs/boss-mechanics.md"
+generator = "tools/build_boss_mechanics.py"
+updated = "2026-12-22"
+
+[dataset.combat-damage]
+title = "Damage"
+category = "actors"
+about = "Weapon damage, resistances and exception rules"
+tables = { targets = "one actor that can be hit", weapons = "one weapon", attackSets = "one actor's attacks", damageProfiles = "one set of resistances", shooters = "one actor that shoots", shields = "one shield", names = "one hash and its name" }
+keyFields = ["weapon", "damageType", "elements"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: damage tables and boss notes, compared; names for hashes", "save-editor: candidate names for hashes"]
+community = "Names for some hashes, and reported stun times."
+own = "The tables, from the game files."
+doc = "docs/combat-damage.md"
+generator = "tools/build_combat_damage.py"
+updated = "2026-12-22"
+
+[dataset.player-motion]
+title = "Link's movement"
+category = "actors"
+about = "Rolls, hops, swimming, gliding, timing and input"
+tables = { parameters = "one movement number", measured = "one speed someone measured", input = "one input rule", unknown = "one thing not known" }
+keyFields = ["field"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: measured speeds", "longshot: input handling", "sloperina: movement notes"]
+community = "The measured speeds are other people's measurements and are kept apart."
+own = "The numbers from Link's parameter files."
+doc = "docs/player-motion.md"
+generator = "tools/build_player_motion.py"
+updated = "2026-12-22"
+
+[dataset.presentation-systems]
+title = "Camera, animation and sound"
+category = "actors"
+about = "Camera, animation, sound, effect and rendering names and where they are used"
+tables = { cameraModes = "one camera mode", components = "one component", areaActors = "one actor that sets the look of an area", eventCalls = "one event call", gameOptions = "one option", engineDefaults = "one engine setting file", scenes = "one map's lighting", animationCommands = "one animation command", logicNodes = "one logic node", hashNames = "one hash and its name", referenceChecks = "one community number that was checked" }
+keyFields = ["mode", "actor", "call", "key"]
+origin = ["own-static", "community"]
+sources = ["kabosune: camera and animation notes, compared", "longshot: options, as an example"]
+community = "Camera numbers were compared; findings that need the running game are not repeated."
+own = "Names and uses, from the game files. No sounds, models or animations."
+doc = "docs/presentation-systems.md"
+generator = "tools/build_presentation_systems.py"
+updated = "2026-12-22"
+
+# ---- quests, events and minigames
+
+[dataset.event-graph]
+title = "Events and quest steps"
+category = "quests"
+about = "All events, quest steps and saved expressions"
+tables = { events = "one event", quests = "one quest with its steps", expressions = "one saved expression" }
+keyFields = ["chart", "entry", "steps"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: 1.0.0 event list and rules, compared", "save-editor: how those lists were made"]
+community = "The public 1.0.0 event list was compared; all 2,497 of its flags were found."
+own = "The graph, from the event and logic files."
+doc = "docs/event-graph.md"
+generator = "tools/build_event_graph.py"
+updated = "2026-12-22"
+
+[dataset.event-graph-edges]
+title = "Who sets or checks what"
+category = "quests"
+about = "26,225 links: what checks, sets, plays, calls or requires each flag"
+tables = { edges = "one link between two things" }
+columns = { edges = ["from", "kind", "to", "via", "when", "details"] }
+keyFields = ["from", "kind", "to"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: rules, compared", "save-editor: how those rules were made"]
+community = "Compared with the public 1.0.0 rules."
+own = "The links, from the event and logic files."
+doc = "docs/event-graph.md"
+generator = "tools/build_event_graph.py"
+updated = "2026-12-22"
+
+[dataset.event-graph-conditions]
+title = "Conditions of those links"
+category = "quests"
+about = "7,206 conditions used by the links"
+tables = { conditions = "one condition" }
+keyFields = ["node"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: rules, compared", "save-editor: how those rules were made"]
+community = "Compared with the public 1.0.0 rules."
+own = "The conditions, from the event and logic files."
+doc = "docs/event-graph.md"
+generator = "tools/build_event_graph.py"
+updated = "2026-12-22"
+
+[dataset.npc-quests]
+title = "NPC schedules and quests"
+category = "quests"
+about = "Where people are and when, and how quests move on"
+tables = { npcs = "one person", schedules = "one schedule", quests = "one quest with its steps" }
+keyFields = ["actor", "name", "quest"]
+origin = ["own-static", "community"]
+sources = ["clawshot: location list, compared by ID"]
+community = "No community location sits on an NPC's placement ID; that is what the comparison shows."
+own = "Schedules and quest steps, from the game files."
+doc = "docs/npc-quests.md"
+generator = "tools/build_npc_quests.py"
+updated = "2026-12-22"
+
+[dataset.npc-quests-choices]
+title = "Dialogue choices"
+category = "quests"
+about = "742 choices and what each answer leads to; no dialogue text"
+tables = { choices = "one choice" }
+keyFields = ["id", "answers"]
+origin = ["own-static"]
+own = "Read from the event files."
+doc = "docs/npc-quests.md"
+generator = "tools/build_npc_quests.py"
+updated = "2026-12-22"
+
+[dataset.threads-of-time]
+title = "Threads of Time log"
+category = "quests"
+about = "The 20 log entries with their quest keys, steps and events"
+tables = { entries = "one log entry", stepKeysWithoutEntry = "one quest key without a log entry" }
+keyFields = ["id", "hash"]
+origin = ["own-static", "saves"]
+own = "Read from the game files and checked in saves."
+doc = "docs/threads-of-time.md"
+updated = "2026-11-30"
+
+[dataset.minigame-rules]
+title = "Minigames and fishing"
+category = "quests"
+about = "Prices, timers, score limits, prizes and records"
+tables = { games = "one minigame", chests = "one prize chest", archeryPoints = "one archery target", unknown = "one thing not known" }
+keyFields = ["id", "prizes", "keys"]
+origin = ["own-static", "saves", "community"]
+sources = ["easy-fishing: which fishing numbers exist"]
+community = "The mod's notes showed where to look; its changed numbers are not used."
+own = "The rules, from the event and parameter files."
+doc = "docs/minigame-rules.md"
+generator = "tools/build_minigame_rules.py"
+updated = "2026-12-22"
+
+# ---- running game and code
+
+[dataset.live-memory]
+title = "Reading live memory"
+category = "memory"
+about = "Attach to a port and read the save tables from the running game"
+tables = { games = "one port and its process", tables = "one table in memory" }
+keyFields = ["port", "type", "stride"]
+origin = ["in-game"]
+own = "Read from the running game on each port."
+doc = "docs/live-memory.md"
+updated = "2026-11-30"
+
+[dataset.live-memory-emulators]
+title = "How Ocarina Atlas reads memory"
+category = "memory"
+about = "Its emulator and port backends, checked against our findings"
+tables = { backends = "one emulator or port", hashCrosscheck = "one group of hashes compared", uncataloguedU32Leads = "one key Atlas reads that we had not listed" }
+keyFields = ["id", "hash"]
+origin = ["community"]
+sources = ["atlas: backends, address models and player reads"]
+community = "The whole method is Ocarina-Atlas's."
+own = "The comparison with our keys and addresses."
+doc = "docs/live-memory-emulators.md"
+updated = "2026-12-16"
+
+[dataset.live-observations]
+title = "Live telemetry"
+category = "memory"
+about = "The Longshot data stream, and where values live in memory"
+tables = { fields = "one field of the stream", topics = "one subject with each project's claim", conflicts = "one disagreement between projects", watchable = "one key worth watching", slots = "one address slot" }
+keyFields = ["field", "hash", "id"]
+origin = ["community", "own-static"]
+sources = ["longshot: the stream and its fields", "sloperina: addresses", "atlas: addresses"]
+mentions = { hookshot = "only noted as not comparable" }
+community = "The stream is Longshot's; addresses come from three projects and disagreements are kept."
+own = "The read-only parser and the comparison. Nothing was measured live."
+doc = "docs/live-observations.md"
+generator = "tools/build_live_observations.py"
+updated = "2026-12-22"
+
+[dataset.runtime-state-locations]
+title = "Where live state sits"
+category = "memory"
+about = "Addresses for player, scene, event, dialogue and clock state"
+tables = { entries = "one thing to read, with its address path", globals = "one global pointer" }
+keyFields = ["id", "name"]
+origin = ["own-static", "community"]
+sources = ["kabosune: symbol names", "longshot: address of the event state", "sloperina: address of the event state"]
+community = "Kabosune's symbol names were the starting point; Longshot and sloperina found where the running event is."
+own = "The address paths, read from the program."
+doc = "docs/runtime-state-locations.md"
+updated = "2026-12-22"
+
+[dataset.gamedata-functions]
+title = "Published function addresses"
+category = "memory"
+about = "Community addresses for reading keys, pouch and dungeon items, per build"
+tables = { functions = "one function", globals = "one global pointer", builds = "one game build", crossChecks = "one comparison with our own findings" }
+keyFields = ["name"]
+origin = ["community"]
+sources = ["kabosune: address notes and symbol files"]
+mentions = { sloperina = "part of the name of one of Kabosune's note files" }
+community = "All addresses are Kabosune's."
+own = "Three cross-checks with our own reading."
+doc = "docs/gamedata-functions.md"
+updated = "2026-12-16"
+
+[dataset.grant-and-warp-paths]
+title = "Item, event and warp calls"
+category = "memory"
+about = "What the program calls to give items, start events and warp"
+tables = { functions = "one function in the program", slots = "one address slot", threading = "one call and whether it is safe to use" }
+keyFields = ["name", "mainOffset"]
+origin = ["own-static", "community"]
+sources = ["kabosune: symbol names"]
+community = "Kabosune's symbol names were the starting point."
+own = "Arguments and call order, read from the program."
+doc = "docs/grant-and-warp-paths.md"
+updated = "2026-12-16"
+
+[dataset.mod-offsets-verification]
+title = "Mod addresses checked"
+category = "memory"
+about = "Cheat GUI and Wayfarer addresses compared with our own copy"
+tables = { entries = "one published address and the verdict", hookSites = "one place a mod changes" }
+keyFields = ["id", "mainOffset"]
+origin = ["community", "own-static"]
+sources = ["gamebanana: notes of mods 747391 and 743877", "kabosune: symbol names, compared"]
+community = "The addresses are the mod authors'."
+own = "The check of each one in the program."
+doc = "docs/mod-offsets-verification.md"
+updated = "2026-12-16"
+
+[dataset.remake-extract]
+title = "Reading your own game files"
+category = "memory"
+about = "File formats, the extraction tool, and what changed since version 1.0.0"
+tables = { inputs = "one folder of game files with its checksum" }
+keyFields = ["inputs", "comparison"]
+origin = ["own-static", "community"]
+sources = ["oot26-docs: 1.0.0 tables, compared", "save-editor: how those tables were made"]
+community = "The public 1.0.0 tables were the baseline."
+own = "The parsers and the comparison."
+doc = "docs/remake-extract.md"
+generator = "tools/romfs_extract.py"
+updated = "2026-12-22"
+
+# ---- sources, evidence and open work
+
+[dataset.source-registry]
+title = "Source list"
+category = "project"
+about = "Every community file used, with revision, link and licence"
+tables = { rows = "one community file", projects = "one community project" }
+keyFields = ["citation", "project", "commit", "path"]
+origin = ["community"]
+sources = []
+rating = "not a game fact: a list of sources"
+community = "The projects listed are the authors of the cited work."
+own = "The review and the list."
+doc = "docs/source-registry.md"
+generator = "tools/build_source_registry.py"
+updated = "2026-12-21"
+
+[dataset.open-questions]
+title = "Open questions"
+category = "project"
+about = "51 things nobody has settled yet, with what to test"
+tables = { questions = "one open question", thirdParty = "one project that was reviewed" }
+keyFields = ["id", "section"]
+origin = ["own-static", "saves", "community"]
+sources = ["kabosune: reviewed for open points", "ootrr-older: reviewed for open points", "clawshot-older: reviewed for open points", "sw2se: reviewed for open points", "oot-sw2-save: reviewed for open points", "save-editor: reviewed for open points", "atlas: reviewed for open points", "zeldaret: reviewed for open points"]
+community = "Some questions come from claims in the reviewed projects."
+own = "The list and the proposed tests."
+doc = "docs/open-questions.md"
+updated = "2026-12-22"
+
+[dataset.ingame-results-template]
+title = "In-game test session"
+category = "project"
+about = "Ordered steps, a checklist and an empty results form"
+tables = { steps = "one step of the session, not filled in" }
+keyFields = ["id", "status"]
+origin = ["own-static"]
+rating = "no facts: an empty form"
+own = "Written for the test session."
+doc = "docs/ingame-runbook.md"
+docs = ["docs/ingame-runbook-checklist.md"]
+updated = "2026-12-22"
+
+[dataset.gamebanana-mods-survey]
+title = "Mods survey"
+category = "project"
+about = "284 mods sorted by how much game data they touch"
+tables = { mods = "one mod", nameLeads = "one key name found in a mod", offsets = "one address found in a mod" }
+keyFields = ["id", "hash"]
+origin = ["community"]
+sources = ["gamebanana: listing, notes and file types"]
+mentions = { kabosune = "listed as a tool mods use", clawshot = "listed as a source of mods", ootrr = "listed as a mod" }
+community = "The mods and their notes; every author is named."
+own = "The sorting and the hash checks."
+doc = "docs/gamebanana-mods-survey.md"
+updated = "2026-12-16"
+
+# ---- pages without a dataset
+
+[page."docs/reset-types.md"]
+title = "What clears a key"
+category = "keys"
+about = "Area change, new day or title screen, with evidence from saves"
+[page."docs/save-diff-tool.md"]
+title = "Compare two saves"
+category = "save"
+about = "`tools/save_diff.py` lists what changed and drafts the evidence"
+[page."docs/imhex-pattern.md"]
+title = "ImHex pattern"
+category = "save"
+about = "Open any save in the ImHex hex editor ([pattern files](tools/imhex/README.md))"
+[page."docs/ainb.md"]
+title = "Logic file format"
+category = "quests"
+about = "How `.ainb` logic, AI and sequence files are built, with a parser"
+[page."docs/evidence-model.md"]
+title = "Evidence rules"
+category = "project"
+about = "How a fact is sourced, checked and kept when sources disagree ([schema](schemas/evidence-record.schema.json))"
+[page."docs/external-references.md"]
+title = "Community projects"
+category = "project"
+about = "Public projects on the same formats, and how they compare with us"
+[page."docs/contributing.md"]
+title = "How to contribute"
+category = "project"
+about = "Report a mistake, what evidence is needed, how credit works, how to run the checks"
+[page."docs/reference-index.md"]
+title = "Full index"
+category = "project"
+about = "Every dataset in detail, the field dictionary, lookup and export"
+
+# ---- field dictionary. `where` lists datasets that use the same name for something else.
+
+[[field]]
+name = "id"
+means = "On placed objects: the placement ID, an exact unsigned 64-bit number written as decimal text. Never read it as a floating-point number."
+where = [
+  { in = ["checklist", "logic", "threads-of-time", "areas"], means = "a short name made up here, such as `heart_pieces.035` or a stage name" },
+  { in = ["randomizer-crossref"], means = "the randomizer's own location name; placement IDs are in `placementIds`" },
+  { in = ["npc-quests-choices"], means = "a running number inside this file" },
+  { in = ["gamebanana-mods-survey"], means = "the GameBanana mod number" },
+  { in = ["open-questions", "amiibo-rules", "minigame-rules", "live-memory-emulators", "flag-groups", "hundo-gap-analysis", "mod-offsets-verification", "runtime-state-locations", "time-of-day", "write-recipes"], means = "a short name for the row" },
+  { in = ["boss-mechanics", "location-checks", "world-transitions"], means = "a placement ID on objects, a short name on fights, groups of checks and maps" },
+]
+
+[[field]]
+name = "hash"
+means = "The 32-bit save key as `0x` and 8 hex digits: Murmur3 x86_32, seed 0, of the key name."
+where = [
+  { in = ["loot-tables", "combat-damage", "enemy-spawns"], means = "the same kind of hash as a plain number, usually of a parameter value and not of a save key" },
+  { in = ["amiibo-rules"], means = "in the scan log, the hash of a member name" },
+]
+
+[[field]]
+name = "key"
+means = "A save key: a 32-bit hash, a 64-bit flag (`0x` and 16 hex digits) or a key name."
+where = [
+  { in = ["scene-objects", "chest-evidence"], means = "the **reset value** of the save key made from the ID, or `None`; the key itself is in `openFlag` for chests" },
+  { in = ["dungeon-routes"], means = "the kind of dungeon key a door needs: `small` or `boss`" },
+  { in = ["player-motion"], means = "the number of a button action" },
+  { in = ["combat-damage", "enemy-behaviour"], means = "a name inside the actor's own files" },
+  { in = ["boss-mechanics"], means = "a name in the boss's own working memory, which is not saved" },
+]
+
+[[field]]
+name = "keyXor2"
+means = "The same as `key` in the object tables, for the second save key made from the ID with bit 1 flipped (`id xor 2`)."
+
+[[field]]
+name = "name"
+means = "The key's name when it is known. A name counts as recovered only when it reproduces the hash."
+where = [
+  { in = ["checklist", "location-checks", "randomizer-crossref"], means = "a place or item name for people; in the last two it is the randomizer's" },
+  { in = ["areas", "loot-tables"], means = "the game's internal name" },
+]
+
+[[field]]
+name = "flag"
+means = "The name of a yes/no save key."
+where = [
+  { in = ["location-checks"], means = "an object with the key, how its name is built (`form`), its reset value and whether it survives an area change" },
+  { in = ["randomizer-crossref"], means = "an object with the flag and its role in the randomizer's logic" },
+]
+
+[[field]]
+name = "actor"
+means = "The game's internal actor name, the same in every dataset. One actor usually has many placements."
+
+[[field]]
+name = "scene"
+means = "A scene file, with age and layer in its name: `BottomOfTheWell_Dynamic`."
+
+[[field]]
+name = "map"
+means = "A map without age or layer: `BottomOfTheWell`."
+
+[[field]]
+name = "stage"
+means = "A stage as the area list names it. In dungeon tables it is the dungeon."
+
+[[field]]
+name = "room"
+means = "The dungeon room number, counted from 0. The number inside a logic file's name is **not** this number."
+
+[[field]]
+name = "resetType"
+means = "What clears the key, as a set of bits. 24 survives an area change, 280 does not. See docs/reset-types.md."
+
+[[field]]
+name = "reset"
+means = "Short form of `resetType`."
+where = [
+  { in = ["enemy-spawns"], means = "an object: the respawn setting with the reset values it leads to" },
+  { in = ["field-reconciliation"], means = "how many reset values were compared with another project" },
+]
+
+[[field]]
+name = "confidence"
+means = "`confirmed`, `likely` or `guess`; see README.md. At the top of a file it holds for every record that has none of its own."
+where = [
+  { in = ["gamebanana-mods-survey", "key-name-leads-mods", "placement-flag-derivation"], means = "also `confirmed-by-reproduction`: the name reproduces the hash exactly. That says the name is right, not that anyone saw what it does" },
+]
+
+[[field]]
+name = "status"
+means = "How far one row got. It is not the confidence scale."
+where = [
+  { in = ["achievements"], means = "used in place of confidence: `verified in game` and similar" },
+  { in = ["ingame-results-template"], means = "whether a test step was done" },
+]
+
+[[field]]
+name = "evidence"
+means = "One line saying how the row is known."
+
+[[field]]
+name = "type"
+means = "The value type of a save key: Bool, Int, UInt, Enum and so on."
+where = [
+  { in = ["world-interactions"], means = "the shape or kind of a zone or path" },
+  { in = ["combat-damage", "loot-tables"], means = "the kind of weapon or drop" },
+  { in = ["presentation-systems"], means = "the kind of camera, area or effect" },
+]
+
+[[field]]
+name = "saveFile"
+means = "Which save file holds the key: 0 `progress.sav`, 1 `option.sav`, 2 `caption.sav`, 3 `account.sav`, -1 not saved."
+
+[[field]]
+name = "logic"
+means = "The logic files that use the object, by name."
+where = [
+  { in = ["scene-objects"], means = "positions in the file's own `logicModules` list; lookup and export print the names" },
+  { in = ["randomizer-crossref"], means = "the randomizer's own requirement rules" },
+  { in = ["enemy-behaviour"], means = "how conditions are joined: `And` or `Or`" },
+]
+
+[[field]]
+name = "savesSet"
+means = "In how many local saves the flag is set. It shows a state, not when or why it was set."
+
+[[field]]
+name = "item"
+means = "The game's internal item name."
+
+[[field]]
+name = "reward"
+means = "The internal name of what the location gives, from the game files."
+
+[[field]]
+name = "communityReward"
+means = "The reward as the community project lists it, kept next to `reward` for comparison."
+
+[[field]]
+name = "age"
+means = "Which Link it is for: child, adult or both."
+
+[[field]]
+name = "era"
+means = "Which version of the map: child, adult or any."
+
+[[field]]
+name = "commit"
+means = "The exact revision of a community project that was read."
+
+[[field]]
+name = "unknown"
+means = "Something the source does not settle. Unknown is never the same as no or zero."
