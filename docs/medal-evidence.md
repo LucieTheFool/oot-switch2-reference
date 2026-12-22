@@ -77,3 +77,5 @@ One save editor labels `0x0B7F5726` as `L.pvr`. The hash fits, but the live obse
 ## Still to be seen in game
 
 `wanted` in the data file lists seven short observations for the open in-game session, each with the keys to watch and what it would settle. The two most useful: win **one single** Hall rematch while watching the three keys above, and stop one short of a tier to see when the medal appears.
+
+**Versions read:** the save editor is [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/oot_flags_db.json) at `fe630bb3`.

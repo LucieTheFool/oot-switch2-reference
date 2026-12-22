@@ -225,6 +225,8 @@ class Attribution(unittest.TestCase):
         guide = {"name": "Guide", "url": None, "aliases": ["Guide"], "reason": "web page"}
         r = repo(unpinned=[guide], credits=f"| [one](https://github.com/ann/one) | {SHA[:8]} | MIT |\n| Guide |")
         self.assertEqual((errors(r), gaps(r)), ([], [("no pinned revision", "Guide")]))
+        dated = repo(unpinned=[dict(guide, revision="archived 2026-11-08")], credits=f"| [one](https://github.com/ann/one) | {SHA[:8]} | MIT |\n| Guide |")
+        self.assertEqual(gaps(dated), [])
 
 
 class Privacy(unittest.TestCase):

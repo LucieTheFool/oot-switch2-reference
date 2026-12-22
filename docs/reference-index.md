@@ -107,7 +107,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 **Licence for all of them:** our own work is [MIT](../LICENSE). Facts from others keep the credit and terms of their project, named in each entry and in [CREDITS](../CREDITS.md).
 
 <!-- generated: datasets -->
-72 datasets with 79,868 main records. All are for build 1.1.1 unless a row says otherwise.
+72 datasets with 79,873 main records. All are for build 1.1.1 unless a row says otherwise.
 
 ### Save files and editing
 
@@ -971,7 +971,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 
 `source-registry` · Every community file used, with revision, link and licence.
 
-- **Records:** 121; each is one community file. Also: one community project (16).
+- **Records:** 126; each is one community file. Also: one community project (16).
 - **Key fields:** `citation`, `project`, `commit`, `path`
 - **Confidence:** not a game fact: a list of sources
 - **Read:** [source-registry.md](source-registry.md) · [source-registry.json](../data/source-registry.json) · [schema](../schemas/source-registry.schema.json) · [`tools/build_source_registry.py`](../tools/build_source_registry.py)

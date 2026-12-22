@@ -40,14 +40,14 @@ This page is the credit index.
 Where two revisions are listed, older pages were built from the older one. Each doc and data
 file carries its own pin.
 
-### Used without a pinned revision
+### Web pages and other sources
 
-These are open gaps. A web page or an unrecorded revision cannot be checked again as it was.
+Which version of each was used is in [docs/source-registry.md](docs/source-registry.md).
 
 | Source | Used for | Terms |
 |---|---|---|
-| Zelda Central | numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers ([keys64.json](data/keys64.json)) | web guide, not stated |
-| VGC | dungeon Skulltula lists, a second check of the same matches ([keys64.json](data/keys64.json)) | web guide, not stated |
+| [Zelda Central](https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/) | numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers ([keys64.json](data/keys64.json)) | web guide, not stated |
+| [VGC](https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/) | dungeon Skulltula lists, a second check of the same matches ([keys64.json](data/keys64.json)) | web guide, not stated |
 | [zootr-nx — TurtIeSocks](https://github.com/TurtIeSocks/zootr-nx) | reads the play time key with the same meaning ([zelda-notes-stats.json](data/keys/zelda-notes-stats.json)) | MIT when cited; GPL-3.0-or-later since 2026-12-03 |
 | [ZeldaMods wiki, AINB page](https://epd.zeldamods.org/wiki/AINB) | general description of the format, used as a guide ([ainb](docs/ainb.md)) | not stated |
 | [GameBanana](https://gamebanana.com) mod pages | names, offsets and record formats from mod notes; authors and links per mod are in [gamebanana-mods-survey](docs/gamebanana-mods-survey.md), the names in [key-name-leads-mods](docs/key-name-leads-mods.md) | differ per mod |

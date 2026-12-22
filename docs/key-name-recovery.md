@@ -114,3 +114,5 @@ Strings: the install's data files were read the same way as the key list, decomp
 - confirmed-by-reproduction means the hash is reproduced by the stated rule, not that a save has shown the key's behaviour.
 - `top-level-*` names are dictionary matches on 32 bits; treat as likely. About 7 of the 3,701 token matches and about 10 of the 243 affix matches are expected to be coincidences.
 - Per-placement names embed the placement id in the key name; the ids are public only as part of these key names.
+
+**Versions read:** [ootrando/ootrr](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flag_names.tsv) at `ac516908`.

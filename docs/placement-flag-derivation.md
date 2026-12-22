@@ -101,3 +101,5 @@ Example (reproduces a key seen in play): placement id `15856256242099990922` in 
 - Where ActorInit's +0x88 u64 is written from the Banc record (Hash vs a derived value): expected Hash, not traced end to end.
 - Single (unpaired) Bool64bitKey entries (2,895 of 11,657 keys) and IsGoBackHome/IsPlantedMagicBean ids that are not in the 64-bit table: origin unknown.
 - Pots, grass, rupee and heart-piece pickup flags: no per-id named family found; heart pieces use explicit hashes (R8), others probably the 64-bit table only.
+
+**Versions read:** [ootrando/ootrr](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flag_names.tsv) at `ac516908`, which holds the 4,061 names counted here; [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/src/clawshot/data/locations.toml) at `fd03e78b`; [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml) at `df9c4268` for labels.

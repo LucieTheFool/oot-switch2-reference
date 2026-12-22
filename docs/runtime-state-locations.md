@@ -255,3 +255,5 @@ Chain:
 ## Not determined
 
 - Our own check of the actor list, the message window and the running event; and the floor number. Next step: one live session with a cutscene and a talk.
+
+**Versions read:** [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml) at `df9c4268`; [PracticeROM/sloperina](https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/docs/FINDINGS.md) at `0459b7a2`.

@@ -131,3 +131,5 @@ Full walkthrough, including testing with a known save: the [re-derive guide](htt
 - Where do the Float, UInt and Vector3 stores live, and do they use the same copy pattern?
 - Do game versions other than 1.1.1 use the same strides?
 - The store and the save keep a copy of the clock in `0xEF10B80F` that did not move during a minute of live play. The running clock is in the WorldMgr ([runtime-state-locations.md](runtime-state-locations.md)).
+
+**Versions read:** Atlas is [antonioalvromero/Ocarina-Atlas](https://github.com/antonioalvromero/Ocarina-Atlas/blob/4ae9f3c985741be118a130aef1be7a85804070cd/src/lib/lichii/memory-reader.ts) at `4ae9f3c9`.

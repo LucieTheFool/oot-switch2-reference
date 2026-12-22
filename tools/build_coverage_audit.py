@@ -795,7 +795,7 @@ def attribution(repo):
     for u in reg.get("unpinned", []):
         if not any(a in credits for a in u["aliases"]):
             errors.append({"check": "credit", "file": "CREDITS.md", "project": u["name"], "detail": "no row in CREDITS.md"})
-        gaps.append({"check": "no pinned revision", "project": u["name"], "detail": u["reason"], "file": ", ".join(
+        if not u.get("revision"): gaps.append({"check": "no pinned revision", "project": u["name"], "detail": u["reason"], "file": ", ".join(
             f for f, t in repo.text("docs/", "data/", skip=("data/source-registry.json", "docs/source-registry.md"))
             if any(a in t for a in u["aliases"]))[:400]})
     # citation numbers

@@ -1021,6 +1021,7 @@ tables = { checks = "one check to do in the game" }
 keyFields = ["id"]
 origin = ["own-static", "saves"]
 rating = "no facts: a plan of what to check"
+mentions = { longshot = "one check uses its live stream" }
 own = "The checks, their order and what each one would settle."
 doc = "docs/verification-delta.md"
 generator = "tools/build_verification_delta.py"

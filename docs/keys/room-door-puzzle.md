@@ -35,3 +35,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | WaterTemple_Room18_GetSmallKey | 0x588AB25F | Bool | owned: Small Key 5 (Water Temple) | likely |
 | WaterTemple_Room20_GetSmallKey | 0x0EC96F6D | Bool | owned: Small Key 6 (Water Temple) | likely |
 | WaterTemple_Room21_GetSmallKey | 0x177ADC78 | Bool | owned: Small Key 7 (Water Temple) | likely |
+
+**Versions read:** [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/src/clawshot/data/locations.toml) at `fd03e78b`. Every row that cites one of these was found in it again on 2026-12-22.

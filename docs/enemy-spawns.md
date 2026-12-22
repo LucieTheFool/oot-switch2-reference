@@ -94,7 +94,7 @@ OOTRR's respawn notes agree except for three kinds it calls always respawning: t
 ## Not known
 
 - When each reset type fires: leaving the map, warping with an item, saving, a game over, or a full day. This needs an in-game check: defeat one enemy of each setting and try each way out.
-- Whether Stalchildren only come at night. A community tester saw them at night as a child; the setting has no time field.
+- Whether Stalchildren only come at night. [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/enemy-spawning.md) at `df9c4268` tried a changed version in the game and saw them in Hyrule Field at night as a child; the setting has no time field.
 - How the spawners pick a place, and what the 32-bit `OverrideTerritoryCheckType` style values mean.
 - 14 Gold Skulltula ids are used in two scene files each (`sharedIds`). They share one save key, so probably count once.
 

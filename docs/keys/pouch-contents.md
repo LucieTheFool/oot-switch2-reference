@@ -90,3 +90,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | PouchData.Item_Prescription.StockNum | 0x897CF7EB | Int | adult_trade.prescription_turned_in | likely |
 | PouchData.Item_EyeballFrog.StockNum | 0x919EA324 | Int | adult_trade.eyeball_frog_turned_in | likely |
 | PouchData.Item_EyeDrop.StockNum | 0x5C41A6B1 | Int | adult_trade.worlds_finest_eye_drops_turned_in | likely |
+
+**Versions read:** [Miragui/NX2navi-Trainer](https://github.com/Miragui/NX2navi-Trainer/blob/24005436d4506f6016510920c9b310f8b508f04c/NX2navi_Trainer.py) at `24005436`; [ootrando/ootrr](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flags.json) at `ac516908` (the "ootrr flag table", for the matching `IsGet` names). Every row that cites one of these was found in it again on 2026-12-22.

@@ -100,3 +100,5 @@ The pointer variables sit in the data area and the functions in code, with call 
 - No offset here has been tried on a running game by us.
 - The pack's author credits some names to disassembly and others to a contributor's findings; we did not separate them.
 - The Atlas-vs-pack GameDataMgr offsets differ and the Atlas build is unnamed (see above).
+
+**Versions read:** the pack's summary of sloperina is in its [sloperina findings page](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/sloperina-findings.md); sloperina itself was read at [PracticeROM/sloperina](https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/docs/FINDINGS.md) at `0459b7a2`. Atlas is [antonioalvromero/Ocarina-Atlas](https://github.com/antonioalvromero/Ocarina-Atlas/blob/4ae9f3c985741be118a130aef1be7a85804070cd/src/lib/lichii/memory-reader.ts) at `4ae9f3c9`.

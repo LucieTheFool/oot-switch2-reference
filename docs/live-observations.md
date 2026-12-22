@@ -96,3 +96,5 @@ The existing file was not changed. Hookshot is not compared: its pinned file is 
 - Same output on Windows and Linux?
 
 Rebuild: `python tools/build_live_observations.py --longshot <clone> --sources <pinned copies>`. It stops if a quoted fact is no longer in its source, a key name does not match its hash, or a slot differs from ours.
+
+**Versions read:** [ItsNotRexed/Hookshot](https://github.com/ItsNotRexed/Hookshot/blob/38b90dfe70abcd9e9a9c09d17b70808c16f0153d/nx2/saveedit/oot_catalog.py) at `38b90dfe` was read and gives no location in the running game.

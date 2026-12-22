@@ -20,3 +20,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | HavePlayedEvent.Dm_SpiritTemple_BossOut | 0x9C48FB26 | Bool | dungeons.spirit_temple | likely |
 | HavePlayedEvent.Dm_WaterTemple_BossOut | 0x65F3BA2E | Bool | dungeons.water_temple | likely |
 | HavePlayedEvent.Get_StoneOfWater_JabuJabuEat | 0xFB7C9B2C |  | bottles.rutos_letter_shown | likely |
+
+**Versions read:** [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/03-game-data.md) at `fd03e78b`. Every row that cites one of these was found in it again on 2026-12-22.

@@ -360,26 +360,38 @@ SUPPLEMENT = [
      "lib", _INFERRED),
     (1047, "MagicBeanDev/Longshot", "09cbdd979eacfbd0c83e27fad7e50380985af02d", "2026-11-19",
      "docs/control.md", "stream description of release v3.0.0, compared with the later ones"),
+    (1048, "Kabosune/oot-remake-modding", _KABOSUNE, "2026-12-06",
+     "symbols/e0f3ccfa.toml", None),
+    (1049, "Kabosune/oot-remake-modding", _KABOSUNE, "2026-12-06",
+     "docs/warps.md", None),
+    (1050, "hiKareeem/Clawshot", _CLAW_OLD, "2026-12-15",
+     "plans/03-game-data.md", None),
+    (1051, "ootrando/ootrr", _OOTRR, "2026-12-21",
+     "data/flags.json", None),
+    (1052, "Kabosune/oot-remake-modding", _KABOSUNE, "2026-12-06",
+     "docs/sloperina-findings.md", None),
 ]
 
-# Sources without a commit to pin: web pages, or a repository whose revision was
-# not written down when it was used. They stay listed as open gaps.
+# Sources without a registry row: web pages, or one constant. "revision" says which version was
+# used (a date, an archived copy, a page version). Without it the source is an open gap.
 UNPINNED = [
     {
         "name": "Zelda Central",
-        "url": None,
+        "url": "https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/",
         "license": None,
         "usedFor": "numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers",
         "aliases": ["Zelda Central"],
-        "reason": "web guide; address and date were not recorded",
+        "reason": "web guide; the date is in our own notes",
+        "revision": "read 2026-11-10; archived copy of 2026-11-08: https://web.archive.org/web/20261108023738/https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/",
     },
     {
         "name": "VGC",
-        "url": None,
+        "url": "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/",
         "license": None,
         "usedFor": "dungeon Skulltula lists, used as a second check of the same matches",
         "aliases": ["VGC"],
-        "reason": "web guide; address and date were not recorded",
+        "reason": "web guide; the address was worked out afterwards, used before 2026-11-22",
+        "revision": "archived copy of 2026-11-17: https://web.archive.org/web/20261117060527/https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/",
     },
     {
         "name": "zootr-nx (TurtIeSocks)",
@@ -387,7 +399,8 @@ UNPINNED = [
         "license": "MIT until 2026-12-03, GPL-3.0-or-later since",
         "usedFor": "reads the play time key as PLAY_TIME, the same meaning as ours",
         "aliases": ["zootr-nx"],
-        "reason": "the revision was not recorded; it was cited on 2026-11-29, before the licence change",
+        "reason": "one constant; the commit was worked out from the line number cited, which fits 2026-11-19 to 2026-11-23 only",
+        "revision": "commit eabd0ec3cfc2893f33e4036923d283afd67552bf, crates/zootr/src/sweep/night.rs line 142",
     },
     {
         "name": "ZeldaMods wiki, AINB page",
@@ -395,7 +408,8 @@ UNPINNED = [
         "license": None,
         "usedFor": "general description of the AINB file format for older games, used as a guide",
         "aliases": ["epd.zeldamods.org"],
-        "reason": "wiki page; the revision was not recorded",
+        "reason": "wiki page; the newest version when it was read on 2026-12-22",
+        "revision": "page version 162 of 2026-11-09",
     },
     {
         "name": "GameBanana mod pages",
@@ -404,7 +418,8 @@ UNPINNED = [
         "usedFor": "names, offsets and record formats read from mod notes; every mod has its own row "
                    "with author and link in data/gamebanana-mods-survey.json",
         "aliases": ["gamebanana.com"],
-        "reason": "downloads have dates but no commits; terms differ per mod",
+        "reason": "mod pages have dates but no commits; terms differ per mod",
+        "revision": "listing of 2026-12-16; every mod row has its link and the date of its last update",
     },
 ]
 

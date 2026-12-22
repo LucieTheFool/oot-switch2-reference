@@ -144,3 +144,5 @@ The [Scarecrow's Song songbook flag](scarecrow.md) is listed with its related ke
 | IsGet.Weapon_Sword_Giant | 0x1E824EFA | Bool | owned: Giant's Knife | likely |
 | IsGet.Weapon_Sword_Kokiri | 0x405D8A0F | Bool | owned: Kokiri Sword | confirmed |
 | IsGet.Weapon_Sword_Master | 0x7AE38E5B | Bool | owned: Master Sword | confirmed |
+
+**Versions read:** [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/03-game-data.md) at `fd03e78b`; [ootrando/ootrr](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flags.json) at `ac516908` (the "ootrr flag table"). Every row that cites one of these was found in it again on 2026-12-22.

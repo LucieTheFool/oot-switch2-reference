@@ -17,3 +17,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsAfterSell_Mask_Bunny | 0x7D3ACD77 |  | masks.bunny_hood_sold | likely |
 | Get_StoneOfWater_TalkedZoraAboutRutoLetter | 0x118FF3F1 |  | bottles.rutos_letter_shown | likely |
 | GerudoFortress_Meet_FourCarpenter_NumOfCarpenterHelped | 0x290A6222 |  | mini_bosses.gerudo_guards_carpenter_cells | confirmed |
+
+**Versions read:** [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/03-game-data.md) at `fd03e78b`. Every row that cites one of these was found in it again on 2026-12-22.

@@ -218,3 +218,5 @@ Licences on GameBanana pages: CC BY-NC-ND 4.0 (224), License & Permissions All R
 - 175 mods in Textures/Models/Audio were not downloaded; classified LOW from category only.
 - Four large tool mods (>30 MB) were not fully inspected except 747391 and 738810.
 - Mods were not run; no executables were opened.
+
+**Versions read:** the projects in the last table are named because mods link to them; nothing on this page is taken from them. What other pages took comes from [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) at `df9c4268`, [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9) at `fd03e78b` and [ootrando/ootrr](https://github.com/ootrando/ootrr/tree/ac51690817cffe63d3fb201b8ed88cdb935753e0) at `ac516908`.

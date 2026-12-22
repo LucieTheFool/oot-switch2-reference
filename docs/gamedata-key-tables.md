@@ -55,3 +55,5 @@ No key-name table exists. The module has about 100,000 ASCII strings (about 83,8
 - How the instanced stores (container +0x68/+0x128/+0x2A8) map bits to instances.
 - How the 64-bit Bool64bitKey hashes are derived.
 - The container's offset from GameDataMgr (Kabosune and Atlas still disagree).
+
+**Versions read:** the two offsets that disagree come from [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml) at `df9c4268` and [antonioalvromero/Ocarina-Atlas](https://github.com/antonioalvromero/Ocarina-Atlas/blob/4ae9f3c985741be118a130aef1be7a85804070cd/src/lib/lichii/memory-reader.ts) at `4ae9f3c9`.

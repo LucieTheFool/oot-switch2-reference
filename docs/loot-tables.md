@@ -102,3 +102,5 @@ python tools/build_loot_tables.py --romfs DIR --extract PRIVATE_DIR
 ```
 
 Sources: [tustin2121/OoT26-docs](https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data/1.0.0/drops.json) for the comparison; [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/tools/build_drops.py) for candidate names, each checked here by hashing. Its label `ArrowOrSeed` is not the hashed name; `ArrowOrDekuSeed` is. Chest behaviour: [PracticeROM/sloperina](https://github.com/PracticeROM/sloperina) `docs/FINDINGS.md`.
+
+**Versions read:** sloperina is [PracticeROM/sloperina](https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/docs/FINDINGS.md) at `0459b7a2`.

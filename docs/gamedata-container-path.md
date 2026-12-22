@@ -110,3 +110,5 @@ No checksum covers any field. Repair routines exist (strings `SeqOneShotRepairSa
 | 0x3032330 | save state machine | temporary vs file-index save |
 | 0x3032580 / 0x3032910 | begin write / begin read | |
 | 0x3761820 | mark buffer ready | |
+
+**Versions read:** [McSpazzy/gamedatalib](https://github.com/McSpazzy/gamedatalib/tree/7a285d63a281819b3a51568eb5ef1c68fee959fc) at `7a285d63`. That version was worked out from dates afterwards.

@@ -47,3 +47,5 @@ Still no row is `confirmed` in the repo's save-diff sense. For the 27 top-level 
 ## Reproduction
 
 `python tools/key_name_recovery3.py [--write-private]` rebuilds the json from the private key list in about 80 seconds (15 processes). `--control SEED` prints the random-target hit count for the top-level rule. `--write-private` fills the names into the private full table (back it up first); names written by this script earlier are ignored on re-runs, so the report is stable. Pass-2 names must already be in the private table.
+
+**Versions read:** 15 names of the method `key-list-order` were found by others and only checked here: 14 by [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/oot_flags_db.json) at `fe630bb3`, and `0xB7B11284` by [PracticeROM/sloperina](https://github.com/PracticeROM/sloperina/blob/0459b7a2bff5e0aa4fe44173436730cfab6d11b6/data/gamedata_fields.json) at `0459b7a2`. The sixteenth replaced a chance match ([field-reconciliation.md](field-reconciliation.md)).

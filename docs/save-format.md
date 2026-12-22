@@ -244,3 +244,5 @@ AutoSaveMgr's update is `main+0x32762B0` (constructor `main+0xECFC80`, object si
 - The 15 unnamed progress Int64 counters, the payload types of the option event-log records, and the contents of the four small option id lists.
 - Whether Binary `0x70D7C5CB` (8-byte entries) and `0x3339DF55` (8-byte pairs) are persistent object lists.
 - Longshot, NX2navi and ReLink save paths were taken from a tracker's reader, not re-checked.
+
+**Versions read:** [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower/blob/fc0ec7e261662bff644cce0741973831e80d1566/docs/SAVE-FORMAT.md) at `fc0ec7e2`.

@@ -126,3 +126,5 @@
 | 0xFBBC2D490276C68E | Goron City (gold_skulltulas.053) | likely |
 | 0xFCD7F04DCF755E8E | Death Mountain Crater (gold_skulltulas.025) | likely |
 | 0xFF11593A22778E7E | Heart Container (Phantom Ganon) (heart_containers.heart_container_phantom_ganon) | likely |
+
+**Versions read:** [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/src/clawshot/data/locations.toml) at `fd03e78b`. Every row that cites one of these was found in it again on 2026-12-22. The two web guides are listed with their dates in [source-registry.md](source-registry.md).

@@ -248,6 +248,10 @@
           },
           "reason": {
             "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "description": "Date, archived copy or page version that was used. Absent = open gap."
           }
         }
       }

@@ -531,3 +531,5 @@ Names come from the program's string table and the layout files, values from dat
 - Value tables behind `FieldMapPattern` / `FieldMiniMapPattern` (index or name).
 - Which save cells, if any, record open state for the six room-tagged chests without a named match, and whether the 132 named candidates persist after saving and reloading on an unmodified game.
 - Inside the Deku Tree, the room keys use letters, so none are assigned to a room.
+
+**Versions read:** [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower/blob/fc0ec7e261662bff644cce0741973831e80d1566/assets/schema/gamedata_110.json) at `fc0ec7e2`; [ootrando/ootrr](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flag_names.tsv) at `ac516908`.

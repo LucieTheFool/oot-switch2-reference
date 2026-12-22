@@ -4,7 +4,7 @@
     "version": "1.1.1",
     "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348"
   },
-  "method": "Static analysis only (disassembler + decompiler on the maintainer's own 1.1.1 main module, 185,387 functions, third-party symbol pack labels applied). Nothing was run or hooked. Every row is likely or guess, never confirmed.",
+  "method": "Static analysis only (disassembler + decompiler on the maintainer's own 1.1.1 main module, 185,387 functions, symbol pack labels of Kabosune/oot-remake-modding at df9c4268 applied). Nothing was run or hooked. Every row is likely or guess, never confirmed.",
   "offsetRule": "mainOffset = offset into main (pack address - 0x80020000). Valid for build 1.1.1 only.",
   "slots": [
     {

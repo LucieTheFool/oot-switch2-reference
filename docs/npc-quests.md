@@ -114,3 +114,5 @@ python tools/build_npc_quests.py --romfs DIR --extract PRIVATE_DIR --community L
 ```
 
 It also reads the published `data/event-graph*.json`. Without `--community`, `comparison` is `null`.
+
+**Versions read:** [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/event-flow.md) at `df9c4268`.

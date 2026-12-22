@@ -6,7 +6,7 @@
  "notice": "This reference mixes our own research with community findings. Keep the credit and terms of each source; see CREDITS.md.",
  "counts": {
   "datasets": 72,
-  "records": 79868,
+  "records": 79873,
   "pages": 80
  },
  "categories": [
@@ -4795,12 +4795,12 @@
    "updated": "2026-12-21",
    "build": "1.1.1",
    "record": "one community file",
-   "records": 121,
+   "records": 126,
    "tables": [
     {
      "path": "rows",
      "record": "one community file",
-     "records": 121,
+     "records": 126,
      "id": "citation"
     },
     {

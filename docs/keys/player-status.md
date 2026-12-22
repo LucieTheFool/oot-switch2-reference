@@ -19,3 +19,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | PlayerStatus.MP | 0x76B18200 | Int | Magic (meter units) | likely |
 | PlayerStatus.MPMax | 0x12D63A97 | Int | Magic meter (meter units) | likely |
 | PlayerStatus.MaxLife | 0xFBE01DA1 | Int | maxHearts (value × 0.25) | confirmed |
+
+**Versions read:** [Traiver/OOT-SW2SE](https://github.com/Traiver/OOT-SW2SE/blob/738bd1dd1736e7754ae3358301f67bb88bf1f448/editor.html) at `738bd1dd`. Every row that cites one of these was found in it again on 2026-12-22.

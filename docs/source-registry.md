@@ -10,7 +10,7 @@ This is the deterministic project/source list behind [CREDITS.md](../CREDITS.md)
 
 ## Exclusions
 
-The citation index has 140 rows in total. 121 rows are listed below; 19 rows are excluded:
+The citation index has 145 rows in total. 126 rows are listed below; 19 rows are excluded:
 
 - This repository's own rows: 5 (counted as self, not credited as external sources).
 - N64-era sources: 14 rows across 5 repositories, consulted for naming, expected relationships and tests only -- not remake IDs, offsets or numeric balance:
@@ -49,7 +49,7 @@ Findings from this project are used in this reference; each doc and data file ca
 - Terms: Attribution required
 - Build: the pinned revision is not mapped to a release or data version
 
-Pinned files (7 citations):
+Pinned files (10 citations):
 
 | # | File | Pinned revision | Commit date | Evidence | Notes |
 |---|------|-----------------|-------------|----------|-------|
@@ -60,6 +60,9 @@ Pinned files (7 citations):
 | 102 | [docs/event-flow.md](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/event-flow.md) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | documentation |  |
 | 103 | [docs/ragdoll-and-animation.md](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/ragdoll-and-animation.md) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | documentation |  |
 | 105 | [docs/structures.md](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/structures.md) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | documentation |  |
+| 1048 | [symbols/e0f3ccfa.toml](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | data-extract |  |
+| 1049 | [docs/warps.md](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/warps.md) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | documentation |  |
+| 1052 | [docs/sloperina-findings.md](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/sloperina-findings.md) | [`df9c4268`](https://github.com/Kabosune/oot-remake-modding/tree/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498) | 2026-12-06 | documentation |  |
 
 ### Longshot -- MagicBeanDev (`MagicBeanDev/Longshot`)
 
@@ -227,7 +230,7 @@ Findings from this project are used in this reference; each doc and data file ca
 - Terms: Attribution required; check NOTICE for upstream terms
 - Build: the pinned revision is not mapped to a release or data version
 
-Pinned files (12 citations):
+Pinned files (13 citations):
 
 | # | File | Pinned revision | Commit date | Evidence | Notes |
 |---|------|-----------------|-------------|----------|-------|
@@ -243,6 +246,7 @@ Pinned files (12 citations):
 | 1013 | [docs](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9/docs) | [`fd03e78b`](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9) | 2026-12-15 | directory |  |
 | 1014 | [plans/rounds](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/rounds) | [`fd03e78b`](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9) | 2026-12-15 | directory |  |
 | 1015 | [src/clawshot](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9/src/clawshot) | [`fd03e78b`](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9) | 2026-12-15 | directory |  |
+| 1050 | [plans/03-game-data.md](https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/03-game-data.md) | [`fd03e78b`](https://github.com/hiKareeem/Clawshot/tree/fd03e78b53b9551232503e2f7afe4f94764240a9) | 2026-12-15 | documentation |  |
 
 ### oot26-save-editor -- mrissaoussama (`mrissaoussama/oot26-save-editor`)
 
@@ -282,7 +286,7 @@ Findings from this project are used in this reference; each doc and data file ca
 - Terms: GPL: documented as facts only; the current licence is GPL-3.0-or-later, not the early MIT release
 - Build: the pinned revision is not mapped to a release or data version
 
-Pinned files (18 citations):
+Pinned files (19 citations):
 
 | # | File | Pinned revision | Commit date | Evidence | Notes |
 |---|------|-----------------|-------------|----------|-------|
@@ -304,6 +308,7 @@ Pinned files (18 citations):
 | 1008 | [data/logic/World](https://github.com/ootrando/ootrr/tree/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/logic/World) | [`ac516908`](https://github.com/ootrando/ootrr/tree/ac51690817cffe63d3fb201b8ed88cdb935753e0) | 2026-12-21 | directory |  |
 | 1010 | [NOTICE](https://github.com/ootrando/ootrr/blob/1e9248f5dd603374b5c87fa4083cedf6d0e87263/NOTICE) | [`1e9248f5`](https://github.com/ootrando/ootrr/tree/1e9248f5dd603374b5c87fa4083cedf6d0e87263) | 2026-12-16 | license | cited as REALAZK/ootrr, the repository's earlier address |
 | 1011 | [data](https://github.com/ootrando/ootrr/tree/1e9248f5dd603374b5c87fa4083cedf6d0e87263/data) | [`1e9248f5`](https://github.com/ootrando/ootrr/tree/1e9248f5dd603374b5c87fa4083cedf6d0e87263) | 2026-12-16 | directory | cited as REALAZK/ootrr, the repository's earlier address |
+| 1051 | [data/flags.json](https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flags.json) | [`ac516908`](https://github.com/ootrando/ootrr/tree/ac51690817cffe63d3fb201b8ed88cdb935753e0) | 2026-12-21 | data-extract |  |
 
 ### oot-remake-easy-fishing -- pedro-ggomes (`pedro-ggomes/oot-remake-easy-fishing`)
 
@@ -369,15 +374,15 @@ Pinned files (16 citations):
 | 113 | [docs/info/mirrors/FINDINGS.mdx](https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mirrors/FINDINGS.mdx) | [`4466f1a1`](https://github.com/tustin2121/OoT26-docs/tree/4466f1a18c955d4e9af4e2b178c8b798f6464495) | 2026-12-21 | documentation | docs/info/mirrors/FINDINGS.mdx mirrors the original sloperina findings page -- the mirror is not independent confirmation Mirrors citation 181 -- same content as the origin row, not an independent confirmation. |
 | 1016 | [src/data](https://github.com/tustin2121/OoT26-docs/tree/4466f1a18c955d4e9af4e2b178c8b798f6464495/src/data) | [`4466f1a1`](https://github.com/tustin2121/OoT26-docs/tree/4466f1a18c955d4e9af4e2b178c8b798f6464495) | 2026-12-21 | directory |  |
 
-## Sources without a pinned revision
+## Web pages and other sources without a commit row
 
-These were used, but there is no commit to point at. They are open gaps: whoever re-checks one should replace it with a pinned source.
+The version column says which date, archived copy or page version was used. A source without one is an open gap.
 
-| Source | Used for | Licence | Why there is no pin |
-|---|---|---|---|
-| [GameBanana mod pages](https://gamebanana.com) | names, offsets and record formats read from mod notes; every mod has its own row with author and link in data/gamebanana-mods-survey.json | not stated | downloads have dates but no commits; terms differ per mod |
-| VGC | dungeon Skulltula lists, used as a second check of the same matches | not stated | web guide; address and date were not recorded |
-| Zelda Central | numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers | not stated | web guide; address and date were not recorded |
-| [ZeldaMods wiki, AINB page](https://epd.zeldamods.org/wiki/AINB) | general description of the AINB file format for older games, used as a guide | not stated | wiki page; the revision was not recorded |
-| [zootr-nx (TurtIeSocks)](https://github.com/TurtIeSocks/zootr-nx) | reads the play time key as PLAY_TIME, the same meaning as ours | MIT until 2026-12-03, GPL-3.0-or-later since | the revision was not recorded; it was cited on 2026-11-29, before the licence change |
+| Source | Used for | Licence | Version | Note |
+|---|---|---|---|---|
+| [GameBanana mod pages](https://gamebanana.com) | names, offsets and record formats read from mod notes; every mod has its own row with author and link in data/gamebanana-mods-survey.json | not stated | listing of 2026-12-16; every mod row has its link and the date of its last update | mod pages have dates but no commits; terms differ per mod |
+| [VGC](https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/) | dungeon Skulltula lists, used as a second check of the same matches | not stated | archived copy of 2026-11-17: https://web.archive.org/web/20261117060527/https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/ | web guide; the address was worked out afterwards, used before 2026-11-22 |
+| [Zelda Central](https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/) | numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers | not stated | read 2026-11-10; archived copy of 2026-11-08: https://web.archive.org/web/20261108023738/https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/ | web guide; the date is in our own notes |
+| [ZeldaMods wiki, AINB page](https://epd.zeldamods.org/wiki/AINB) | general description of the AINB file format for older games, used as a guide | not stated | page version 162 of 2026-11-09 | wiki page; the newest version when it was read on 2026-12-22 |
+| [zootr-nx (TurtIeSocks)](https://github.com/TurtIeSocks/zootr-nx) | reads the play time key as PLAY_TIME, the same meaning as ours | MIT until 2026-12-03, GPL-3.0-or-later since | commit eabd0ec3cfc2893f33e4036923d283afd67552bf, crates/zootr/src/sweep/night.rs line 142 | one constant; the commit was worked out from the line number cited, which fits 2026-11-19 to 2026-11-23 only |
 

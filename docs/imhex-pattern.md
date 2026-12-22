@@ -49,3 +49,5 @@ Total size 1,024 bytes in all 3 files — confirmed. It has no GameData magic, r
 
 - README row: `| [docs/imhex-pattern.md](docs/imhex-pattern.md) | ImHex pattern for all GameData saves + fasttravel.sav (headless-verified against save_diff), field comparison with gamedatalib |`
 - CHANGELOG: `Added tools/imhex/oot_gamedata.hexpat (own ImHex pattern for progress/option/caption/account and the FTVR fast-travel file), tools/imhex/check_pattern.py and docs/imhex-pattern.md.`
+
+**Versions read:** [McSpazzy/gamedatalib](https://github.com/McSpazzy/gamedatalib/tree/7a285d63a281819b3a51568eb5ef1c68fee959fc) at `7a285d63`. That version was worked out from dates afterwards.

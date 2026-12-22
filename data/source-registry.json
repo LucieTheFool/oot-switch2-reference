@@ -21,7 +21,7 @@
       "selfRows": 5
     },
     "generatedBy": "tools/build_source_registry.py",
-    "includedRows": 121,
+    "includedRows": 126,
     "sharedOriginGroups": [
       [
         75,
@@ -36,8 +36,8 @@
         181
       ]
     ],
-    "supplementRows": 47,
-    "totalInputRows": 140
+    "supplementRows": 52,
+    "totalInputRows": 145
   },
   "projects": {
     "ItsNotRexed/Hookshot": {
@@ -1879,6 +1879,76 @@
       "scope": null,
       "sharedOrigin": null,
       "useRestriction": null
+    },
+    {
+      "build": null,
+      "citation": 1048,
+      "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+      "commitDate": "2026-12-06",
+      "evidenceType": "data-extract",
+      "notes": null,
+      "path": "symbols/e0f3ccfa.toml",
+      "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml",
+      "project": "Kabosune/oot-remake-modding",
+      "scope": null,
+      "sharedOrigin": null,
+      "useRestriction": null
+    },
+    {
+      "build": null,
+      "citation": 1049,
+      "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+      "commitDate": "2026-12-06",
+      "evidenceType": "documentation",
+      "notes": null,
+      "path": "docs/warps.md",
+      "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/warps.md",
+      "project": "Kabosune/oot-remake-modding",
+      "scope": null,
+      "sharedOrigin": null,
+      "useRestriction": null
+    },
+    {
+      "build": null,
+      "citation": 1050,
+      "commit": "fd03e78b53b9551232503e2f7afe4f94764240a9",
+      "commitDate": "2026-12-15",
+      "evidenceType": "documentation",
+      "notes": null,
+      "path": "plans/03-game-data.md",
+      "permalink": "https://github.com/hiKareeem/Clawshot/blob/fd03e78b53b9551232503e2f7afe4f94764240a9/plans/03-game-data.md",
+      "project": "hiKareeem/Clawshot",
+      "scope": null,
+      "sharedOrigin": null,
+      "useRestriction": null
+    },
+    {
+      "build": null,
+      "citation": 1051,
+      "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+      "commitDate": "2026-12-21",
+      "evidenceType": "data-extract",
+      "notes": null,
+      "path": "data/flags.json",
+      "permalink": "https://github.com/ootrando/ootrr/blob/ac51690817cffe63d3fb201b8ed88cdb935753e0/data/flags.json",
+      "project": "ootrando/ootrr",
+      "scope": null,
+      "sharedOrigin": null,
+      "useRestriction": null
+    },
+    {
+      "build": null,
+      "citation": 1052,
+      "commit": "df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498",
+      "commitDate": "2026-12-06",
+      "evidenceType": "documentation",
+      "notes": null,
+      "path": "docs/sloperina-findings.md",
+      "permalink": "https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/docs/sloperina-findings.md",
+      "project": "Kabosune/oot-remake-modding",
+      "scope": null,
+      "sharedOrigin": null,
+      "useRestriction": null
     }
   ],
   "unpinned": [
@@ -1888,7 +1958,8 @@
       ],
       "license": null,
       "name": "GameBanana mod pages",
-      "reason": "downloads have dates but no commits; terms differ per mod",
+      "reason": "mod pages have dates but no commits; terms differ per mod",
+      "revision": "listing of 2026-12-16; every mod row has its link and the date of its last update",
       "url": "https://gamebanana.com",
       "usedFor": "names, offsets and record formats read from mod notes; every mod has its own row with author and link in data/gamebanana-mods-survey.json"
     },
@@ -1898,8 +1969,9 @@
       ],
       "license": null,
       "name": "VGC",
-      "reason": "web guide; address and date were not recorded",
-      "url": null,
+      "reason": "web guide; the address was worked out afterwards, used before 2026-11-22",
+      "revision": "archived copy of 2026-11-17: https://web.archive.org/web/20261117060527/https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/",
+      "url": "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-switch-2-all-gold-skulltula-locations-and-which-have-moved/",
       "usedFor": "dungeon Skulltula lists, used as a second check of the same matches"
     },
     {
@@ -1908,8 +1980,9 @@
       ],
       "license": null,
       "name": "Zelda Central",
-      "reason": "web guide; address and date were not recorded",
-      "url": null,
+      "reason": "web guide; the date is in our own notes",
+      "revision": "read 2026-11-10; archived copy of 2026-11-08: https://web.archive.org/web/20261108023738/https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/",
+      "url": "https://zeldacentral.com/games/ocarina-of-time-remake/gold-skulltula-locations/",
       "usedFor": "numbered Gold Skulltula guide, used to match 64-bit flags to checklist numbers"
     },
     {
@@ -1918,7 +1991,8 @@
       ],
       "license": null,
       "name": "ZeldaMods wiki, AINB page",
-      "reason": "wiki page; the revision was not recorded",
+      "reason": "wiki page; the newest version when it was read on 2026-12-22",
+      "revision": "page version 162 of 2026-11-09",
       "url": "https://epd.zeldamods.org/wiki/AINB",
       "usedFor": "general description of the AINB file format for older games, used as a guide"
     },
@@ -1928,7 +2002,8 @@
       ],
       "license": "MIT until 2026-12-03, GPL-3.0-or-later since",
       "name": "zootr-nx (TurtIeSocks)",
-      "reason": "the revision was not recorded; it was cited on 2026-11-29, before the licence change",
+      "reason": "one constant; the commit was worked out from the line number cited, which fits 2026-11-19 to 2026-11-23 only",
+      "revision": "commit eabd0ec3cfc2893f33e4036923d283afd67552bf, crates/zootr/src/sweep/night.rs line 142",
       "url": "https://github.com/TurtIeSocks/zootr-nx",
       "usedFor": "reads the play time key as PLAY_TIME, the same meaning as ours"
     }

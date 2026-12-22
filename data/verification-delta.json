@@ -1540,7 +1540,7 @@
     "data/live-observations.json: DungeonRoom, position, event, loading",
     "data/open-questions.json: room-floor"
    ],
-   "knownSoFar": "Read from Longshot's source only.",
+   "knownSoFar": "Read from Longshot's source only, MagicBeanDev/Longshot at a2dc5385 (v3.1.1).",
    "watch": [],
    "runbookStep": null,
    "docs": [

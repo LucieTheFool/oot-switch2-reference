@@ -50,3 +50,5 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | IsGoBackHome.8522707406357413244 | 0x9EFB8684 | Bool | went false when night turned to day; probably a night-only NPC or enemy | guess |
 | IsGoBackHome.15631459349116850702 | 0xD417FA52 | Bool | went false when night turned to day; probably a night-only NPC or enemy | guess |
 | IsGoBackHome.6669767470086328598 | 0xD5BECBBD | Bool | went false when night turned to day; probably a night-only NPC or enemy | guess |
+
+**Versions read:** [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/blob/fe630bb3539c88c5525d3e37bc36bd0c203e2815/oot_flags_db.json) at `fe630bb3`; [Traiver/OOT-SW2SE](https://github.com/Traiver/OOT-SW2SE/blob/738bd1dd1736e7754ae3358301f67bb88bf1f448/editor.html) at `738bd1dd`; [ZhaowTao/oot-sw2-save](https://github.com/ZhaowTao/oot-sw2-save/blob/34f453c37968f88354eec5c3340cfe646c5398e8/ootsw2/data/fields.json) at `34f453c3`. Every row that cites one of these was found in it again on 2026-12-22.

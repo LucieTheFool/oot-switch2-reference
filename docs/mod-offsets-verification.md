@@ -112,3 +112,5 @@ Result: **likely** that Atlas's GDM pointer offset is not the GameDataMgr in 1.1
 - The exact meaning of `0xBCC100` beyond its code shape, and `0x595CF0`'s decompile.
 - The Atlas GameDataMgr offset's real target.
 - Slot assignments of the three movement sites beyond the notes' wording.
+
+**Versions read:** the Kabosune labels are from [Kabosune/oot-remake-modding](https://github.com/Kabosune/oot-remake-modding/blob/df9c4268eb29b29ef2f9cfd42ee64fdb73a7d498/symbols/e0f3ccfa.toml) at `df9c4268`.

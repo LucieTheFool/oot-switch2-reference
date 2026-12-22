@@ -209,17 +209,18 @@ def render(doc):
         lines.extend(_project_block(key, meta, projects[key], proj_rows))
 
     if doc.get("unpinned"):
-        lines.append("## Sources without a pinned revision")
+        lines.append("## Web pages and other sources without a commit row")
         lines.append("")
-        lines.append("These were used, but there is no commit to point at. They are open "
-                     "gaps: whoever re-checks one should replace it with a pinned source.")
+        lines.append("The version column says which date, archived copy or page version was used. "
+                     "A source without one is an open gap.")
         lines.append("")
-        lines.append("| Source | Used for | Licence | Why there is no pin |")
-        lines.append("|---|---|---|---|")
+        lines.append("| Source | Used for | Licence | Version | Note |")
+        lines.append("|---|---|---|---|---|")
         for u in doc["unpinned"]:
             name = "[{}]({})".format(_cell(u["name"]), u["url"]) if u["url"] else _cell(u["name"])
-            lines.append("| {} | {} | {} | {} |".format(
-                name, _cell(u["usedFor"]), _cell(u["license"] or "not stated"), _cell(u["reason"])))
+            lines.append("| {} | {} | {} | {} | {} |".format(
+                name, _cell(u["usedFor"]), _cell(u["license"] or "not stated"),
+                _cell(u.get("revision") or "unknown"), _cell(u["reason"])))
         lines.append("")
     return "\n".join(lines) + "\n"
 
