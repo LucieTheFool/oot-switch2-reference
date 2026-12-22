@@ -19,6 +19,7 @@ One-page version of [ingame-runbook.md](ingame-runbook.md); the runbook has the 
 | 5b | one new place | sample before / on arrival / on the notes screen | one `IsVisitLocation.<Place>` false to true; `0x15EA6AA2` | Traveler +1; Explorer unknown |
 | 5c | one amiibo scan (skip if impossible) | `--dump Int64,Int` before/after | changed keys; amiibo masks | no known key |
 | 5d | one challenge | before/after | `Step_<Challenge>` and Quest Challenger count | Step becomes `0x4C0A63F4`, count +1 |
+| 5e | Training Ground room 10: open the ordinary chest, then the trap, then reload | copy `progress.sav` at each stage; `tools/save_diff.py` | `0x8602C326` (ordinary), `0x43C7D0D9` (trap), the four 64-bit keys | ordinary true and stays; trap unknown |
 | 6 | one fast-travel unlock (if the build has it) | copy save folder before/after; `python -c` one-liner from the runbook; `tools/save_diff.py` on progress.sav | `fasttravel.sav` count and hashes | `FTVR`, v1, n, hashes; or not written |
 | 7a | LATER, trainer grant module | `P --engine-hearts --watch 0.5 --mark` | engine Life/MaxLife, HUD | +4 quarter hearts, holds 10 s |
 | 7b | LATER, trainer grant module | label before/after/pickup | both copies of `CurrentRupee`, HUD | HUD shows value; pickup continues |

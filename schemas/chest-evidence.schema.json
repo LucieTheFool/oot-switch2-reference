@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chest-evidence",
+  "description": "The 138 dungeon chests with a room index: ordinary or trap, save keys, contents and triggers.",
+  "type": "object",
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "checked": {
+            "type": "integer"
+          },
+          "agrees": {
+            "type": "integer"
+          },
+          "differs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "checked",
+          "agrees",
+          "differs"
+        ]
+      }
+    },
+    "onlyInSource": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "trapLogicRulesInSource": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source",
+        "rows"
+      ]
+    },
+    "trapActor": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "maxLife": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "attackPower": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "damageElements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "hash": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "hash",
+              "name"
+            ]
+          }
+        },
+        "dropTable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "probability": {
+                "type": "number"
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "actor",
+              "probability",
+              "count"
+            ]
+          }
+        }
+      },
+      "required": [
+        "actor",
+        "maxLife",
+        "attackPower",
+        "damageElements",
+        "dropTable"
+      ]
+    },
+    "dungeonChestsWithoutRoomParameter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "static",
+              "dynamic"
+            ]
+          },
+          "room": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "roomFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string",
+            "enum": [
+              "ordinary",
+              "trap"
+            ]
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "respawnPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "openFlag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hash of IsTreasureBoxOpen.<id>; null when the key list has no such flag."
+          },
+          "key": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "keyXor2": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item actor the placement names; null when it names none."
+          },
+          "onlyWith": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item is replaced by `otherwise` unless this is owned (read from the parameter names)."
+          },
+          "otherwise": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "getEvent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linkedEvents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Events of the event objects that point at this chest."
+          },
+          "logic": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trapState": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "module": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "module"
+              ]
+            },
+            "description": "Trap chests only: the Bool owned by the trap logic."
+          },
+          "rawIdInFinishedSave": {
+            "type": "boolean"
+          },
+          "communityName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "stage",
+          "layer",
+          "room",
+          "roomFrom",
+          "actor",
+          "class",
+          "pos",
+          "respawnPolicy",
+          "openFlag",
+          "key",
+          "keyXor2",
+          "item",
+          "linkedEvents",
+          "logic"
+        ]
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "actor",
+          "class",
+          "objects"
+        ]
+      }
+    },
+    "chests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "static",
+              "dynamic"
+            ]
+          },
+          "room": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "roomFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string",
+            "enum": [
+              "ordinary",
+              "trap"
+            ]
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "respawnPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "openFlag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hash of IsTreasureBoxOpen.<id>; null when the key list has no such flag."
+          },
+          "key": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "keyXor2": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item actor the placement names; null when it names none."
+          },
+          "onlyWith": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item is replaced by `otherwise` unless this is owned (read from the parameter names)."
+          },
+          "otherwise": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "getEvent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linkedEvents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Events of the event objects that point at this chest."
+          },
+          "logic": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trapState": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "hash": {
+                  "type": "string"
+                },
+                "module": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "hash",
+                "module"
+              ]
+            },
+            "description": "Trap chests only: the Bool owned by the trap logic."
+          },
+          "rawIdInFinishedSave": {
+            "type": "boolean"
+          },
+          "communityName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "stage",
+          "layer",
+          "room",
+          "roomFrom",
+          "actor",
+          "class",
+          "pos",
+          "respawnPolicy",
+          "openFlag",
+          "key",
+          "keyXor2",
+          "item",
+          "linkedEvents",
+          "logic"
+        ]
+      }
+    }
+  },
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "totals",
+    "checks",
+    "onlyInSource",
+    "trapLogicRulesInSource",
+    "trapActor",
+    "dungeonChestsWithoutRoomParameter",
+    "actors",
+    "chests"
+  ]
+}
