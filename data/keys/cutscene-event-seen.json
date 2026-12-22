@@ -1040,8 +1040,8 @@
     "default": false,
     "resetType": 8,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "HavePlayedEvent.Dm_FairyFountain_Din or Din's Fire owned. Slot_05: the only fountain event played is Din's, and it has Din's Fire + a magic meter (MPMax 240), matching the checklist",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log, 2026-11-20: turned true at the Death Mountain summit fountain, together with the Step_Meet_GreatFairy steps, the magic meter and Din's Fire. Slot_05 agrees: the only fountain event played there is Din's, and it has Din's Fire and a magic meter (MPMax 240).",
     "drives": [
       "great_fairies.death_mountain_summit_magic_meter_dins_fire"
     ],

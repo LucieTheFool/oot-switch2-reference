@@ -852,8 +852,8 @@
     "default": 0,
     "resetType": 32,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log, 2026-11-19: 0→1 when the mask was bought, 1→0 while it is worn and back to 1 when taken off, and 1→0 at the sale to the Skull Kid in the Lost Woods. Writes: Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
     "usedBy": [
       "grant"
     ]
@@ -2467,8 +2467,8 @@
     "default": 0,
     "resetType": 32,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log, 2026-11-19: 0→1 when the mask was bought, 1→0 while it is worn and back to 1 when taken off, and 1→0 at the sale to the guard at Kakariko's gate. Writes: Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
     "usedBy": [
       "grant"
     ]
@@ -3082,8 +3082,8 @@
     "default": 0,
     "resetType": 32,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log, 2026-11-19: 0→1 when the mask was bought, 1→0 while it is worn and back to 1 when taken off, and 1→0 at the sale to the boy in the graveyard. Writes: Give-all test on Hookshot, 2026-11-17: written live through the store (both copies) and read back. Individually checked in game 2026-11-17 (user): granting fills the inventory screen but does not equip to the D-pad - the previously equipped mask stays until equipped manually. The equipped-mask state is a separate record (RE pending, P5 equipment objects). [2026-11-17] The grant also writes the pickup event listed in also[] — the event that grants the item's in-game effect, not just the inventory flag. Added after in-game testing showed the item flag alone leaves it in the inventory without its effect. Event key confirmed in the save catalog and the Cross-Platform Cheat Tools crossref. [pending: in-game]",
     "usedBy": [
       "grant"
     ]

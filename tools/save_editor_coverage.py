@@ -81,6 +81,13 @@ def reference_index():
         if path.endswith('.json') and path != 'data/keys/index.json':
             for row in at_base(path):
                 add(32, row['hash'], path, row)
+    known_at_base = set(refs)
+    # Keys registered after the snapshot count as known too. Names and leads stay as they were at the snapshot.
+    for path in sorted(Path('data/keys').glob('*.json')):
+        if path.stem != 'index':
+            for row in json.loads(path.read_text(encoding='utf-8')):
+                if hex_key(int(row['hash'], 16)) not in known_at_base:
+                    add(32, row['hash'], path.as_posix(), row)
     for row in at_base('data/keys64.json'):
         add(64, row['key'], 'data/keys64.json', row)
 

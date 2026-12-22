@@ -17,9 +17,9 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | PouchData.Armor_Child_Mask_Bunny.StockNum | 0x7E607033 | Int | held count: Bunny Hood | likely |
 | PouchData.Armor_Child_Mask_Gerudo.StockNum | 0x0E94A8DF | Int | held count: Gerudo Mask | likely |
 | PouchData.Armor_Child_Mask_Goron.StockNum | 0xFC508DA7 | Int | held count: Goron Mask | likely |
-| PouchData.Armor_Child_Mask_Keaton.StockNum | 0xB5C10899 | Int | held count: Keaton Mask | likely |
-| PouchData.Armor_Child_Mask_Skull.StockNum | 0x47B2D775 | Int | held count: Skull Mask | likely |
-| PouchData.Armor_Child_Mask_Spooky.StockNum | 0xF046629E | Int | held count: Spooky Mask | likely |
+| PouchData.Armor_Child_Mask_Keaton.StockNum | 0xB5C10899 | Int | held count: Keaton Mask | confirmed |
+| PouchData.Armor_Child_Mask_Skull.StockNum | 0x47B2D775 | Int | held count: Skull Mask | confirmed |
+| PouchData.Armor_Child_Mask_Spooky.StockNum | 0xF046629E | Int | held count: Spooky Mask | confirmed |
 | PouchData.Armor_Child_Mask_Truth.StockNum | 0x96459CD3 | Int | held count: Mask of Truth | likely |
 | PouchData.Armor_Child_Mask_Zora.StockNum | 0x924E9A46 | Int | held count: Zora Mask | likely |
 | PouchData.Armor_GlassTruth.StockNum | 0x49D1C374 | Int | held count: Lens of Truth | confirmed |

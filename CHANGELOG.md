@@ -4,6 +4,10 @@ Dated entries, newest first. Every entry applies to game version 1.1.1 (Switch 2
 unless stated. Format: what changed in the facts, not in the tooling, unless marked *(tooling)*.
 Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning)).
 
+## 2026-12-22
+
+- Keys: nine moved from likely to confirmed on recorded save diffs: the Gohma, King Dodongo and Gold Skulltula kill counters, the Death Mountain fountain event and its quest step, the Poe Collector quest step, and the held counts of the Keaton, Skull and Spooky Masks (which also drop to 0 while the mask is worn). Added the lifetime heart piece counter `0x0E34C167` (likely, no name known).
+
 ## 2026-12-21
 
 - *(tooling)* Evidence model: provenance schema (`schemas/evidence-record.schema.json`) with registry-linked attribution checks (`tools/evidence.py`) — origin/verification/contributor axes, pinned source references, conflict history and explicit legacy gaps — plus lossless unsigned ID normalisation (`tools/normalize_id.py`). All existing data files pass `tools/validate.py` unchanged. Documented in [docs/evidence-model.md](docs/evidence-model.md).

@@ -170,7 +170,7 @@ The JSON indexes all **10,889** existing `not found yet` or `guess` markers (10,
 ### Save-editor IDs, aliases and storage
 
 - **Open:** Most unbound editor rows need a name, section, storage location or behavior; several existing matches also carry guesses. The 14 small-key aliases with hash mismatches and the four conflict records cannot substitute for a verified field.
-- **Evidence (guess):** The three pinned editors contribute 11,890 distinct u32 and 4,872 distinct u64 IDs absent from the comparison baseline and 66 leads on existing entries. Per-editor rows can repeat IDs. Some metadata leaves persistence unspecified; 4,994 printable placement labels did not reproduce their IDs under FNV-1a64.
+- **Evidence (guess):** The three pinned editors contribute 11,889 distinct u32 and 4,872 distinct u64 IDs absent from the comparison baseline and 66 leads on existing entries. Per-editor rows can repeat IDs. Some metadata leaves persistence unspecified; 4,994 printable placement labels did not reproduce their IDs under FNV-1a64.
 - **What would settle it:** Start with a named lead and one isolated in-game action, diff the correct save sections and live cells, then reload. Require repeatable behavior and exact hashing before assigning a name. For `referenceConflicts` (`0x0B7F5726`, `0x2BB74CC4`, `0x7A5B9537`, `0x7BA3C368`), check the type plus behavior even if both spellings hash to the ID.
 - **Reference:** [save-editor-coverage.md](save-editor-coverage.md#method-and-limits) · [data/save-editor-coverage.json](../data/save-editor-coverage.json)
 

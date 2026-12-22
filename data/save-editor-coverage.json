@@ -2,11 +2,11 @@
   "gameVersion": "1.1.1",
   "comparisonBase": "cb1d0ad634622a84cb7ec7f9afa8bee2dbc6f3d9",
   "referenceCounts": {
-    "u32": 966,
+    "u32": 967,
     "u64": 122
   },
   "distinctMissingCounts": {
-    "u32": 11890,
+    "u32": 11889,
     "u64": 4872
   },
   "crossEditorTypeNotes": [
@@ -825,17 +825,17 @@
       "excludedNonSave": {},
       "counts": {
         "editorFields": 11939,
-        "matched": 859,
-        "missingFromReference": 11080,
+        "matched": 860,
+        "missingFromReference": 11079,
         "referenceFieldsAbsentFromEditor": 229,
         "matchedByWidth": {
-          "u32": 859,
+          "u32": 860,
           "u64": 0
         },
         "missingByScope": {
           "caption.sav": 13,
           "option.sav": 1,
-          "progress.sav": 11066
+          "progress.sav": 11065
         },
         "missing64Bit": 0,
         "unverifiedNames": 0
@@ -877,6 +877,7 @@
         {"hash": "0x0B7F5726", "name": null, "type": "Int64", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "referenceFiles": ["data/keys/zelda-notes-stats.json"]},
         {"hash": "0x0C7A5FD0", "name": "PouchData.Item_Medal_Spirit.StockNum", "type": "Int", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": "Item stock read by the inventory controls.", "verifiedNames": ["PouchData.Item_Medal_Spirit.StockNum"], "nameInterpretation": "Item quantity in the pouch.", "referenceFiles": ["data/keys/pouch-contents.json", "data/items.json"]},
         {"hash": "0x0DCDD8ED", "name": "HavePlayedEvent.Dm_FireTemple_0017", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "verifiedNames": ["HavePlayedEvent.Dm_FireTemple_0017"], "nameInterpretation": "Tracks prior playback of the named event or interaction.", "referenceFiles": ["data/keys/cutscene-event-seen.json"]},
+        {"hash": "0x0E34C167", "name": null, "type": "Int", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "referenceFiles": ["data/keys/other.json"]},
         {"hash": "0x0E6264C7", "name": "IsGet.Item_Token_Gerudo", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": "Item acquisition flag used by inventory registration.", "verifiedNames": ["IsGet.Item_Token_Gerudo"], "nameInterpretation": "Item acquisition flag.", "referenceFiles": ["data/keys/item-owned.json", "data/items.json"]},
         {"hash": "0x0E94A8DF", "name": "PouchData.Armor_Child_Mask_Gerudo.StockNum", "type": "Int", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": "Item stock read by the inventory controls.", "verifiedNames": ["PouchData.Armor_Child_Mask_Gerudo.StockNum"], "nameInterpretation": "Item quantity in the pouch.", "referenceFiles": ["data/keys/pouch-contents.json", "data/items.json"]},
         {"hash": "0x0EA180A0", "name": null, "type": "Bool", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "referenceFiles": ["data/keys/time-of-day.json"]},
@@ -2336,7 +2337,6 @@
         {"hash": "0x0E2B68A2", "name": null, "type": "Bool", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null},
         {"hash": "0x0E335526", "name": "HavePlayedNaviBalloonMessage.type237", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "verifiedNames": ["HavePlayedNaviBalloonMessage.type237"], "nameInterpretation": "Tracks prior playback of the named event or interaction."},
         {"hash": "0x0E33FE37", "name": null, "type": "Bool", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null},
-        {"hash": "0x0E34C167", "name": null, "type": "Int", "file": "progress.sav", "confidence": "guess", "evidence": "editor.html#catalog.fields", "editorMeaning": null},
         {"hash": "0x0E370313", "name": "Npc_Dream_FirstTalk_Rematch", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "verifiedNames": ["Npc_Dream_FirstTalk_Rematch"]},
         {"hash": "0x0E3DAD8A", "name": "HaveTalked_Special.Npc_Goron_Medigoron_Adult_Talk_Event26", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "verifiedNames": ["HaveTalked_Special.Npc_Goron_Medigoron_Adult_Talk_Event26"], "nameInterpretation": "Tracks whether the named conversation occurred."},
         {"hash": "0x0E44B8DD", "name": "HavePlayedNaviBalloonMessage.type502", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "editor.html#catalog.fields", "editorMeaning": null, "verifiedNames": ["HavePlayedNaviBalloonMessage.type502"], "nameInterpretation": "Tracks prior playback of the named event or interaction."},
@@ -12795,18 +12795,18 @@
       },
       "counts": {
         "editorFields": 17850,
-        "matched": 1088,
-        "missingFromReference": 16762,
+        "matched": 1089,
+        "missingFromReference": 16761,
         "referenceFieldsAbsentFromEditor": 0,
         "matchedByWidth": {
-          "u32": 966,
+          "u32": 967,
           "u64": 122
         },
         "missingByScope": {
           "account.sav": 2,
           "caption.sav": 46,
           "option.sav": 46,
-          "progress.sav": 15938,
+          "progress.sav": 15937,
           "unspecified": 730
         },
         "missing64Bit": 4872,
@@ -12854,6 +12854,7 @@
         {"hash": "0x0B7F5726", "name": "L.pvr", "type": "Int64", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["L.pvr"], "editorDefault": 0, "referenceFiles": ["data/keys/zelda-notes-stats.json"]},
         {"hash": "0x0C7A5FD0", "name": "PouchData.Item_Medal_Spirit.StockNum", "type": "Int", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["PouchData.Item_Medal_Spirit.StockNum"], "nameInterpretation": "Item quantity in the pouch.", "editorDefault": 0, "referenceFiles": ["data/keys/pouch-contents.json", "data/items.json"]},
         {"hash": "0x0DCDD8ED", "name": "HavePlayedEvent.Dm_FireTemple_0017", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["HavePlayedEvent.Dm_FireTemple_0017"], "nameInterpretation": "Tracks prior playback of the named event or interaction.", "editorDefault": false, "referenceFiles": ["data/keys/cutscene-event-seen.json"]},
+        {"hash": "0x0E34C167", "name": null, "type": "Int", "file": "progress.sav", "confidence": "guess", "evidence": "oot_flags_db.json", "editorMeaning": null, "editorDefault": 0, "referenceFiles": ["data/keys/other.json"]},
         {"hash": "0x0E6264C7", "name": "IsGet.Item_Token_Gerudo", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["IsGet.Item_Token_Gerudo"], "nameInterpretation": "Item acquisition flag.", "editorDefault": false, "referenceFiles": ["data/keys/item-owned.json", "data/items.json"]},
         {"hash": "0x0E94A8DF", "name": "PouchData.Armor_Child_Mask_Gerudo.StockNum", "type": "Int", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["PouchData.Armor_Child_Mask_Gerudo.StockNum"], "nameInterpretation": "Item quantity in the pouch.", "editorDefault": 0, "referenceFiles": ["data/keys/pouch-contents.json", "data/items.json"]},
         {"hash": "0x0EA180A0", "name": "IsGoBackHome.11271556320072678979", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["IsGoBackHome.11271556320072678979"], "editorDefault": false, "placementHint": {"actor": "Npc_Hylia_006_Child", "scene": "Market_Child_Static"}, "referenceFiles": ["data/keys/time-of-day.json"]},
@@ -14578,7 +14579,6 @@
         {"hash": "0x0E2B68A2", "name": null, "type": "Bool", "file": "progress.sav", "confidence": "guess", "evidence": "oot_flags_db.json", "editorMeaning": null, "editorDefault": false},
         {"hash": "0x0E335526", "name": "HavePlayedNaviBalloonMessage.type237", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["HavePlayedNaviBalloonMessage.type237"], "nameInterpretation": "Tracks prior playback of the named event or interaction.", "editorDefault": false},
         {"hash": "0x0E33FE37", "name": null, "type": "Bool", "file": "progress.sav", "confidence": "guess", "evidence": "oot_flags_db.json", "editorMeaning": null, "editorDefault": false},
-        {"hash": "0x0E34C167", "name": null, "type": "Int", "file": "progress.sav", "confidence": "guess", "evidence": "oot_flags_db.json", "editorMeaning": null, "editorDefault": 0},
         {"hash": "0x0E370313", "name": "Npc_Dream_FirstTalk_Rematch", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["Npc_Dream_FirstTalk_Rematch"], "editorDefault": false},
         {"hash": "0x0E3DAD8A", "name": "HaveTalked_Special.Npc_Goron_Medigoron_Adult_Talk_Event26", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["HaveTalked_Special.Npc_Goron_Medigoron_Adult_Talk_Event26"], "nameInterpretation": "Tracks whether the named conversation occurred.", "editorDefault": false},
         {"hash": "0x0E44B8DD", "name": "HavePlayedNaviBalloonMessage.type502", "type": "Bool", "file": "progress.sav", "confidence": "likely", "evidence": "oot_flags_db.json", "editorMeaning": null, "verifiedNames": ["HavePlayedNaviBalloonMessage.type502"], "nameInterpretation": "Tracks prior playback of the named event or interaction.", "editorDefault": false},
@@ -30680,7 +30680,7 @@
         "editorFields": 1991,
         "matched": 230,
         "missingFromReference": 1761,
-        "referenceFieldsAbsentFromEditor": 858,
+        "referenceFieldsAbsentFromEditor": 859,
         "matchedByWidth": {
           "u32": 230,
           "u64": 0

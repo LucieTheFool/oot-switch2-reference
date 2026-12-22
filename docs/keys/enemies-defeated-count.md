@@ -8,10 +8,10 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | DefeatedEnemyNum.Enemy_DeadHand | 0x5E1801C3 | Int | mini_bosses.dead_hand | likely |
 | DefeatedEnemyNum.Enemy_DungeonBoss_Barinade | 0x725379E3 | Int | bosses.barinade, heart_containers.heart_container_barinade | likely |
 | DefeatedEnemyNum.Enemy_DungeonBoss_BongoBongo | 0xB4396BB4 | Int | bosses.bongo, heart_containers.heart_container_bongo | likely |
-| DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo | 0x1DA458D0 | Int | bosses.king_dodongo, heart_containers.heart_container_king_dodongo | likely |
+| DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo | 0x1DA458D0 | Int | bosses.king_dodongo, heart_containers.heart_container_king_dodongo | confirmed |
 | DefeatedEnemyNum.Enemy_DungeonBoss_Ganon | 0x6D834709 | Int | bosses.ganon, dungeons.ganons_castle | likely |
 | DefeatedEnemyNum.Enemy_DungeonBoss_Ganondorf | 0xE349F29F | Int | bosses.ganondorf | likely |
-| DefeatedEnemyNum.Enemy_DungeonBoss_Gohma | 0xEE850AD3 | Int | bosses.gohma | likely |
+| DefeatedEnemyNum.Enemy_DungeonBoss_Gohma | 0xEE850AD3 | Int | bosses.gohma | confirmed |
 | DefeatedEnemyNum.Enemy_DungeonBoss_Morpha | 0x88461890 | Int | bosses.morpha, heart_containers.heart_container_morpha | likely |
 | DefeatedEnemyNum.Enemy_DungeonBoss_PhantomGanon | 0xC9175B2A | Int | bosses.phantom_ganon, heart_containers.heart_container_phantom_ganon | likely |
 | DefeatedEnemyNum.Enemy_DungeonBoss_Twinrova | 0x76EB9D9E | Int | bosses.twinrova, heart_containers.heart_container_twinrova | likely |
@@ -29,7 +29,7 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | DefeatedEnemyNum.Enemy_MiddleBoss_IronKnuckle_Nabooru | 0xA3490368 | Int | mini_bosses.iron_knuckle_nabooru | likely |
 | DefeatedEnemyNum.Enemy_MiddleBoss_Poe_Meg | 0x1381A973 | Int | mini_bosses.poe_sisters | likely |
 | DefeatedEnemyNum.Enemy_Moblin_Club | 0x7FA0D226 | Int | mini_bosses.great_moblin | likely |
-| DefeatedEnemyNum.Enemy_Skulltula_Gold | 0x080C4764 |  |  |  |
+| DefeatedEnemyNum.Enemy_Skulltula_Gold | 0x080C4764 | Int | Gold Skulltulas killed | confirmed |
 | DefeatedEnemyNum.Enemy_Wolfos_White | 0x38B6203F | Int | mini_bosses.white_wolfos | likely |
 | DefeatedEnemyNum.Enemy_SkullKid | 0x56AA5977 | Int | hall_of_fallen_foes.skull_kid | confirmed |
 | DefeatedEnemyNum.Enemy_Scrub_Deku | 0xAE3DDB40 | Int | hall_of_fallen_foes.deku_scrub | confirmed |

@@ -41,8 +41,8 @@
     "usedBy": [
       "recipe-candidate:gold_skulltulas"
     ],
-    "confidence": "likely",
-    "evidence": "GameDataList entry: type=Int, default=0, resetType=type24"
+    "confidence": "confirmed",
+    "evidence": "Rekarina session, 2026-11-19 change log: +1 at each Gold Skulltula collected, together with the token count and that Skulltula's own 64-bit flag."
   },
   {
     "hash": "0x0882BFEE",
@@ -197,8 +197,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Dodongo ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "confidence": "confirmed",
+    "evidence": "Rekarina session, 2026-11-19 change log: 0→1 in the same window as King Dodongo's heart container. The HaveDefeatedEnemy_* bools stay false after a kill.",
     "drives": [
       "bosses.king_dodongo",
       "heart_containers.heart_container_king_dodongo"
@@ -1939,8 +1939,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Kill counter DefeatedEnemyNum.Enemy_DungeonBoss_Gohma ≥ 1 (the HaveDefeatedEnemy_* bools stay false after a kill)",
+    "confidence": "confirmed",
+    "evidence": "Rekarina session, 2026-11-19 change log: 0→1 in the same window as Gohma's defeat flag and heart container. The HaveDefeatedEnemy_* bools stay false after a kill.",
     "drives": [
       "bosses.gohma"
     ],

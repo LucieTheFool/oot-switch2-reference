@@ -17,8 +17,8 @@ Every key we know something about, grouped by kind. Unnamed keys show our own la
 | Scarecrow | 4 | [doc](scarecrow.md) | [data](../../data/keys/scarecrow.json) |
 | Shop | 1 | [doc](shop.md) | [data](../../data/keys/shop.json) |
 | Time of day | 45 | [doc](time-of-day.md) | [data](../../data/keys/time-of-day.json) |
-| Other | 61 | [doc](other.md) | [data](../../data/keys/other.json) |
+| Other | 62 | [doc](other.md) | [data](../../data/keys/other.json) |
 | Where you got it | 14 | [doc](where-you-got-it.md) | [data](../../data/keys/where-you-got-it.json) |
 | Zelda Notes stats (medals) | 13 | [doc](zelda-notes-stats.md) | [data](../../data/keys/zelda-notes-stats.json) |
 
-All 967 keys, machine-readable: [data/keys/index.json](../../data/keys/index.json).
+All 968 keys, machine-readable: [data/keys/index.json](../../data/keys/index.json).

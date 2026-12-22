@@ -60,8 +60,8 @@
     "default": 1471695344,
     "resetType": 8,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Quest step enum Step_Meet_GreatFairy = Complete (steps: GoToTopOfMountain → GoToFountain → GetFairyBreath → GoToHyruleCastle)",
+    "confidence": "confirmed",
+    "evidence": "Rekarina change log, 2026-11-20: at the Death Mountain summit fountain it went GoToTopOfMountain → GoToFountain → GetFairyBreath → GoToHyruleCastle, together with HavePlayedEvent.Dm_FairyFountain_Din. It then stays GoToHyruleCastle: all six slots still read that after four fountains, so do not wait for Complete.",
     "drives": [
       "side_quests.to_the_great_fairy"
     ],
@@ -78,8 +78,8 @@
     "default": 1471695344,
     "resetType": 8,
     "saveFile": 0,
-    "confidence": "likely",
-    "evidence": "Clawshot (MIT, github.com/hiKareeem/Clawshot): the Poe Collector's bottle is given when quest SubEvent_GhostShop completes (five Big Poes in the remake); its saved step is Step_SubEvent_GhostShop.",
+    "confidence": "confirmed",
+    "evidence": "In-game save diff, 2026-11-20: stayed Playing while Poes were sold and turned to Complete in the snapshot after the 10th sale. The bottle was already held before the first snapshot, so the number of sales that gives it was not seen. The link to the Poe Collector's bottle comes from Clawshot (MIT, github.com/hiKareeem/Clawshot).",
     "drives": [
       "bottles.poe_collector_bottle"
     ],

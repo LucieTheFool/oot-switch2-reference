@@ -67,4 +67,5 @@ The [Scarecrow's Song note array and timing data](scarecrow.md) are listed with 
 | *Big Poe points sold (counter)* | 0x40772671 |  | big_poes, big_poes.001, big_poes.002 | confirmed |
 | *Conversations (all)* | 0x578AD591 | Int64 | every conversation, +1 per talk (People Spoken To counts only new NPCs) | likely |
 | *Current area number* | 0x73736CDE | Int | number of the area Link is in; changes on area transitions (looked like Places Visited at first) | likely |
+| *Heart pieces found (lifetime)* | 0x0E34C167 | Int | heart pieces ever obtained; never goes back down when four make a container | likely |
 | *Previous area number* | 0x37C3F735 | Int | set to the area you came from on each transition (-1 at load) | likely |

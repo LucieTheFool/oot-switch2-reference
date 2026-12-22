@@ -1,5 +1,5 @@
 {
-  "count": 967,
+  "count": 968,
   "files": {
     "cutscene-event-seen": {
       "category": "Cutscene / event seen",
@@ -27,7 +27,7 @@
     },
     "other": {
       "category": "Unknown",
-      "count": 61
+      "count": 62
     },
     "player-status": {
       "category": "Player status",

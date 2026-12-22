@@ -970,5 +970,18 @@
       "checklist",
       "grant"
     ]
+  },
+  {
+    "hash": "0x0E34C167",
+    "label": "Heart pieces found (lifetime)",
+    "type": "Int",
+    "meaning": "heart pieces ever obtained; never goes back down when four make a container",
+    "confidence": "likely",
+    "evidence": "Rekarina change log, 2026-11-19: +1 at three recorded heart piece pickups (1→2, 3→4, 6→7), while the held count PouchData.Obj_Heart_Piece.StockNum went back to 0 at each container. No name known. A write has not been tried in game.",
+    "usedBy": [
+      "grant"
+    ],
+    "resetType": 8,
+    "default": 0
   }
 ]
