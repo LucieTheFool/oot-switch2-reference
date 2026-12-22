@@ -1,0 +1,719 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "player-motion",
+ "description": "Link's movement, input and riding numbers as the 1.1.1 files state them, with community measurements beside them. Missing values are null; nothing was measured in game here.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "files",
+  "sources",
+  "timing",
+  "parameters",
+  "measured",
+  "behaviour",
+  "input",
+  "horse",
+  "notVanilla",
+  "unknown",
+  "summary"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "files": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "string",
+     "object"
+    ],
+    "additionalProperties": {
+     "type": "string"
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "timing": {
+   "type": "object",
+   "required": [
+    "step",
+    "frameFields",
+    "conversions"
+   ],
+   "properties": {
+    "step": {
+     "type": "object",
+     "required": [
+      "value",
+      "origin",
+      "source",
+      "status",
+      "effect"
+     ],
+     "properties": {
+      "value": {
+       "type": "string"
+      },
+      "origin": {
+       "type": "string"
+      },
+      "source": {
+       "type": "object",
+       "required": [
+        "project",
+        "commit",
+        "path"
+       ],
+       "properties": {
+        "project": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        }
+       }
+      },
+      "status": {
+       "type": "string"
+      },
+      "effect": {
+       "type": "string"
+      }
+     }
+    },
+    "frameFields": {
+     "type": "string"
+    },
+    "conversions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "from",
+       "to",
+       "rule"
+      ],
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "rule": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "parameters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "mode",
+     "field",
+     "source",
+     "adult",
+     "child",
+     "unit"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string"
+     },
+     "field": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "adult": {
+      "type": [
+       "number",
+       "string",
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "number"
+      }
+     },
+     "child": {
+      "type": [
+       "number",
+       "string",
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "number"
+      }
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "m/s",
+       "m/s^2",
+       "m/frame",
+       "deg",
+       "deg/s",
+       "frames",
+       null
+      ]
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "measured": {
+   "type": "object",
+   "required": [
+    "source",
+    "unit",
+    "build",
+    "frameRate",
+    "rows",
+    "otherReports"
+   ],
+   "properties": {
+    "source": {
+     "type": "object",
+     "required": [
+      "project",
+      "commit",
+      "path"
+     ],
+     "properties": {
+      "project": {
+       "type": "string"
+      },
+      "commit": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     }
+    },
+    "unit": {
+     "type": "string"
+    },
+    "build": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "frameRate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "movement",
+       "adult",
+       "child",
+       "field",
+       "relation",
+       "adultMinusField",
+       "childMinusField"
+      ],
+      "properties": {
+       "movement": {
+        "type": "string"
+       },
+       "adult": {
+        "type": "number"
+       },
+       "child": {
+        "type": "number"
+       },
+       "field": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "relation": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "adultMinusField": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "childMinusField": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "otherReports": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "source",
+       "movement",
+       "low",
+       "high",
+       "note"
+      ],
+      "properties": {
+       "source": {
+        "type": "object",
+        "required": [
+         "project",
+         "commit",
+         "path"
+        ],
+        "properties": {
+         "project": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         },
+         "path": {
+          "type": "string"
+         }
+        }
+       },
+       "movement": {
+        "type": "string"
+       },
+       "low": {
+        "type": "number"
+       },
+       "high": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "behaviour": {
+   "type": "object",
+   "required": [
+    "actions",
+    "sameForBothAges"
+   ],
+   "properties": {
+    "actions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sameForBothAges": {
+     "type": "boolean"
+    }
+   }
+  },
+  "input": {
+   "type": "object",
+   "required": [
+    "ride",
+    "virtualKeys",
+    "virtualKeyNames",
+    "virtualKeyReason",
+    "buttonLayout",
+    "buttonLayoutReason",
+    "optionNames",
+    "options"
+   ],
+   "properties": {
+    "ride": {
+     "type": "object",
+     "required": [
+      "file",
+      "node",
+      "values"
+     ],
+     "properties": {
+      "file": {
+       "type": "string"
+      },
+      "node": {
+       "type": "integer"
+      },
+      "values": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "virtualKeys": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "key",
+       "held",
+       "pressed"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "key": {
+        "type": "integer"
+       },
+       "held": {
+        "type": "integer"
+       },
+       "pressed": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "virtualKeyNames": {
+     "type": "null"
+    },
+    "virtualKeyReason": {
+     "type": "string"
+    },
+    "buttonLayout": {
+     "type": "null"
+    },
+    "buttonLayoutReason": {
+     "type": "string"
+    },
+    "optionNames": {
+     "type": "string"
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "row",
+       "option",
+       "control",
+       "choices",
+       "shownWhen"
+      ],
+      "properties": {
+       "row": {
+        "type": "integer"
+       },
+       "option": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "required": [
+         "name",
+         "hash"
+        ],
+        "properties": {
+         "name": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hash": {
+          "type": "string"
+         }
+        }
+       },
+       "control": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "required": [
+         "name",
+         "hash"
+        ],
+        "properties": {
+         "name": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "hash": {
+          "type": "string"
+         }
+        }
+       },
+       "choices": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "name",
+          "hash"
+         ],
+         "properties": {
+          "name": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "hash": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "shownWhen": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "horse": {
+   "type": "object",
+   "required": [
+    "eponaMeasured",
+    "eponaPower",
+    "eponaSet",
+    "setsFittingMeasurements",
+    "eponaReason",
+    "unit",
+    "gearSets",
+    "jumpHeight"
+   ],
+   "properties": {
+    "eponaMeasured": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "gait",
+       "low",
+       "high"
+      ],
+      "properties": {
+       "gait": {
+        "type": "string"
+       },
+       "low": {
+        "type": "number"
+       },
+       "high": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "eponaPower": {
+     "type": "string"
+    },
+    "eponaSet": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "setsFittingMeasurements": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "eponaReason": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "gearSets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "set",
+       "linear",
+       "angular"
+      ],
+      "properties": {
+       "set": {
+        "type": "integer"
+       },
+       "linear": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "angular": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "jumpHeight": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "hash",
+       "value"
+      ],
+      "properties": {
+       "name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "hash": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "notVanilla": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "what",
+     "source",
+     "fact",
+     "numbers"
+    ],
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "required": [
+       "project",
+       "commit",
+       "path"
+      ],
+      "properties": {
+       "project": {
+        "type": "string"
+       },
+       "commit": {
+        "type": "string"
+       },
+       "path": {
+        "type": "string"
+       }
+      }
+     },
+     "fact": {
+      "type": "string"
+     },
+     "numbers": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "unknown": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  }
+ }
+}

@@ -1,0 +1,934 @@
+{
+ "build": "1.1.1",
+ "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+ "confidence": "likely",
+ "method": "Read from the parameter and behaviour files of a local 1.1.1 copy with parents merged in. Nothing was measured in game here.",
+ "files": {
+  "player": {
+   "adult": "Player/PlayerGameParam/Player.game__player__PlayerGameParam.bgyml",
+   "child": "Player/PlayerGameParam/Player_Child.game__player__PlayerGameParam.bgyml"
+  },
+  "climb": {
+   "adult": "GameParameter/CctComponentPlayerClimbParam/Player.game__physics__CctComponentPlayerClimbParam.bgyml",
+   "child": "GameParameter/CctComponentPlayerClimbParam/Player_Child.game__physics__CctComponentPlayerClimbParam.bgyml"
+  },
+  "controller": {
+   "adult": "Phive/CharacterControllerParam/Player.phive__CharacterControllerParam.bgyml",
+   "child": "Phive/CharacterControllerParam/Player_Child.phive__CharacterControllerParam.bgyml"
+  },
+  "options": "Pack/Bootup.Nin_Ounce_NVN2.pack.zs:UI/OptionSetTable/OptionSetTable.game__ui__OptionSetTable.bgyml",
+  "horse": "GameParameter/HorseGlobalParam/Default.game__horse__HorseGlobalParam.bgyml",
+  "epona": "Component/HorseParam/Animal_Epona.game__component__HorseParam.bgyml"
+ },
+ "sources": [
+  {
+   "project": "tustin2121/OoT26-docs",
+   "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+   "path": "docs/info/mechanics/links-speed.mdx"
+  },
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "host/oot_sprint.c"
+  },
+  {
+   "project": "MagicBeanDev/Longshot",
+   "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+   "path": "docs/dev/reference/input.md"
+  },
+  {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "docs/FINDINGS.md"
+  }
+ ],
+ "timing": {
+  "step": {
+   "value": "1/60 s of game time per frame",
+   "origin": "community",
+   "source": {
+    "project": "PracticeROM/sloperina",
+    "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+    "path": "docs/FINDINGS.md"
+   },
+   "status": "measured by its author on the unmodified game; not checked here",
+   "effect": "below 60 frames per second the game runs in slow motion, so speeds per real second drop with the frame rate"
+  },
+  "frameFields": "A field ending in Frame counts frames; its length in seconds assumes 60 per second.",
+  "conversions": [
+   {
+    "from": "m/frame",
+    "to": "m/s",
+    "rule": "multiply by frames per second"
+   },
+   {
+    "from": "frames",
+    "to": "s",
+    "rule": "divide by frames per second"
+   }
+  ]
+ },
+ "parameters": [
+  {"mode": "body", "field": "PlayerHeight", "source": "player", "adult": 1.68, "child": 1.17, "unit": null},
+  {"mode": "body", "field": "PlayerCrouchHeight", "source": "player", "adult": null, "child": 0.8, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "body", "field": "CctRadius", "source": "player", "adult": 0.35, "child": 0.23, "unit": null},
+  {"mode": "body", "field": "PlayerStepHeight", "source": "player", "adult": 0.45, "child": 0.35, "unit": null},
+  {"mode": "ground", "field": "GroundSpeedScale", "source": "player", "adult": 1.0, "child": 1.0, "unit": null},
+  {"mode": "ground", "field": "SpeedZeroThreshold", "source": "player", "adult": null, "child": 0.5, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "ground", "field": "SteadyAccelerationUpperVel", "source": "player", "adult": 0.4, "child": 0.4, "unit": null},
+  {"mode": "ground", "field": "UnsteadyAccelerationLowerVel", "source": "player", "adult": 2.0, "child": 2.0, "unit": null},
+  {"mode": "ground", "field": "MovingOnIceFrame", "source": "player", "adult": 60.0, "child": 60.0, "unit": "frames"},
+  {"mode": "ground", "field": "MaxSlopeAngle", "source": "controller", "adult": 74.9, "child": 74.9, "unit": null},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitType", "source": "controller", "adult": "Acceleration", "child": "Acceleration", "unit": null},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitAccelerationParam.LimitAngleDeg", "source": "controller", "adult": 50.0, "child": 50.0, "unit": "deg"},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitAccelerationParam.SlipVelocityAttn", "source": "controller", "adult": 0.894, "child": 0.894, "unit": null},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitAccelerationParam.SpeedRecoveryRatio", "source": "controller", "adult": 0.025, "child": 0.025, "unit": null},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitConstVelocityParam.LimitAngleDegStart", "source": "controller", "adult": 50.0, "child": 50.0, "unit": "deg"},
+  {"mode": "ground", "field": "MoveStateParam.PlayerOnGround.SlopeLimitConstVelocityParam.SlipSpeedAdd", "source": "controller", "adult": 0.4, "child": 0.4, "unit": null},
+  {"mode": "roll", "field": "RollingMaxSpeed", "source": "player", "adult": 6.75, "child": 5.625, "unit": null},
+  {"mode": "roll", "field": "LockOnRollingMaxSpeed", "source": "player", "adult": 6.75, "child": 5.625, "unit": null},
+  {"mode": "roll", "field": "RollingMaxSpeedHeavy", "source": "player", "adult": 3.375, "child": 2.8125, "unit": null},
+  {"mode": "roll", "field": "LockOnRollingMaxSpeedHeavy", "source": "player", "adult": 3.375, "child": 2.8125, "unit": null},
+  {"mode": "roll", "field": "RollingMinSpeedHeavy", "source": "player", "adult": 3.0, "child": 3.0, "unit": null},
+  {"mode": "roll", "field": "RollingTurnStep", "source": "player", "adult": 50.0, "child": 50.0, "unit": null},
+  {"mode": "targeting-hops", "field": "FrontStepSpeed", "source": "player", "adult": 6.5, "child": 6.4, "unit": null},
+  {"mode": "targeting-hops", "field": "FrontStepSpeedInWater", "source": "player", "adult": 6.5, "child": 6.5, "unit": null},
+  {"mode": "targeting-hops", "field": "FrontStepHeight", "source": "player", "adult": 0.56, "child": 0.56, "unit": null},
+  {"mode": "targeting-hops", "field": "FrontStepGravityScale", "source": "player", "adult": 0.7, "child": 0.7, "unit": null},
+  {"mode": "targeting-hops", "field": "SideStepSpeed", "source": "player", "adult": 6.6, "child": 6.6, "unit": null},
+  {"mode": "targeting-hops", "field": "SideStepSpeedInWater", "source": "player", "adult": 6.6, "child": 6.6, "unit": null},
+  {"mode": "targeting-hops", "field": "SideStepHeight", "source": "player", "adult": 0.4, "child": 0.4, "unit": null},
+  {"mode": "targeting-hops", "field": "SideStepGravityScale", "source": "player", "adult": 0.7, "child": 0.7, "unit": null},
+  {"mode": "targeting-hops", "field": "BackStepSpeed", "source": "player", "adult": 6.8, "child": 6.8, "unit": null},
+  {"mode": "targeting-hops", "field": "BackStepSpeedInWater", "source": "player", "adult": 6.8, "child": 6.8, "unit": null},
+  {"mode": "targeting-hops", "field": "BackStepHeight", "source": "player", "adult": 0.4, "child": 0.4, "unit": null},
+  {"mode": "targeting-hops", "field": "BackStepGravityScale", "source": "player", "adult": 0.8, "child": 0.8, "unit": null},
+  {"mode": "targeting-hops", "field": "BackFlipSpeed", "source": "player", "adult": 6.8, "child": 6.8, "unit": null},
+  {"mode": "targeting-hops", "field": "BackFlipSpeedInWater", "source": "player", "adult": 6.8, "child": 6.8, "unit": null},
+  {"mode": "targeting-hops", "field": "BackFlipHeight", "source": "player", "adult": 0.35, "child": 0.35, "unit": null},
+  {"mode": "targeting-hops", "field": "BackFlipGravityScale", "source": "player", "adult": 0.8, "child": 0.8, "unit": null},
+  {"mode": "jump-and-fall", "field": "JumpHeight", "source": "player", "adult": 0.7, "child": 0.7, "unit": null},
+  {"mode": "jump-and-fall", "field": "JumpGravityScale", "source": "player", "adult": 0.55, "child": 0.55, "unit": null},
+  {"mode": "jump-and-fall", "field": "JumpMaxInitSpeed", "source": "player", "adult": null, "child": 4.5, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "jump-and-fall", "field": "StepJumpForwardSpeedMaxMps", "source": "player", "adult": 1.7, "child": 1.7, "unit": "m/s"},
+  {"mode": "jump-and-fall", "field": "StepJumpOfsHeight", "source": "player", "adult": 0.4, "child": 0.4, "unit": null},
+  {"mode": "jump-and-fall", "field": "ChangeToFallCliffHeight", "source": "player", "adult": 0.52, "child": 0.52, "unit": null},
+  {"mode": "jump-and-fall", "field": "InvalidFallTime", "source": "player", "adult": 4.0, "child": 4.0, "unit": null},
+  {"mode": "jump-and-fall", "field": "LargeLandHeight", "source": "player", "adult": 5.0, "child": 5.0, "unit": null},
+  {"mode": "jump-and-fall", "field": "HoverBootsFloatingTime", "source": "player", "adult": 84.0, "child": 84.0, "unit": null},
+  {"mode": "jump-and-fall", "field": "HoverBootsFloatingTimeAfterJump", "source": "player", "adult": 42.0, "child": 42.0, "unit": null},
+  {"mode": "jump-and-fall", "field": "HoverBootsAccel", "source": "player", "adult": 0.1, "child": 0.1, "unit": null},
+  {"mode": "jump-and-fall", "field": "GravityScale", "source": "controller", "adult": 1.0, "child": 1.0, "unit": null},
+  {"mode": "cucco-glide", "field": "CuccoGlideGravityScale", "source": "player", "adult": 0.25, "child": 0.25, "unit": null},
+  {"mode": "cucco-glide", "field": "CuccoGlideMaxFallSpeedMps", "source": "player", "adult": 1.7, "child": 1.7, "unit": "m/s"},
+  {"mode": "cucco-glide", "field": "CuccoGlideMaxInitialSpeedMps", "source": "player", "adult": 5.5, "child": 5.5, "unit": "m/s"},
+  {"mode": "cucco-glide", "field": "CuccoGlideMaxSpeedMps", "source": "player", "adult": 5.5, "child": 5.5, "unit": "m/s"},
+  {"mode": "cucco-glide", "field": "CuccoGlideAccelerationMps2", "source": "player", "adult": 10.0, "child": 10.0, "unit": "m/s^2"},
+  {"mode": "cucco-glide", "field": "CuccoGlideDeaccelerationMps2", "source": "player", "adult": 3.0, "child": 3.0, "unit": "m/s^2"},
+  {"mode": "cucco-glide", "field": "CuccoGlideTurnSpeedDps", "source": "player", "adult": 5.0, "child": 5.0, "unit": "deg/s"},
+  {"mode": "swim", "field": "SwimMaxSpeedMps", "source": "player", "adult": null, "child": 3.3, "unit": "m/s", "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "SwimDashSpeedMps", "source": "player", "adult": 5.0, "child": 5.0, "unit": "m/s"},
+  {"mode": "swim", "field": "SwimDashTime", "source": "player", "adult": 53.0, "child": 53.0, "unit": null},
+  {"mode": "swim", "field": "SwimDashTurnStep", "source": "player", "adult": 110.0, "child": 110.0, "unit": null},
+  {"mode": "swim", "field": "SwimTurnStepMax", "source": "player", "adult": 450.0, "child": 450.0, "unit": null},
+  {"mode": "swim", "field": "SwimMaxUpSppedMps", "source": "player", "adult": 1.8, "child": 1.8, "unit": "m/s"},
+  {"mode": "swim", "field": "SwimMaxDownSppedMps", "source": "player", "adult": 2.1, "child": 2.1, "unit": "m/s"},
+  {"mode": "swim", "field": "SwimDiveSpeedMinMps", "source": "player", "adult": 1.0, "child": 1.0, "unit": "m/s"},
+  {"mode": "swim", "field": "SwimDiveSpeedMaxMps", "source": "player", "adult": 3.0, "child": 3.0, "unit": "m/s"},
+  {"mode": "swim", "field": "SwimVerticalDashSpeed", "source": "player", "adult": 2.75, "child": 2.75, "unit": null},
+  {"mode": "swim", "field": "SwimVerticalDashAcc", "source": "player", "adult": 0.25, "child": 0.3, "unit": null},
+  {"mode": "swim", "field": "SwimVerticalDashDec", "source": "player", "adult": 0.15, "child": 0.1, "unit": null},
+  {"mode": "swim", "field": "SwimSpeedMpsFollowStream", "source": "player", "adult": null, "child": 0.75, "unit": "m/s", "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "SwimDashSpeedMpsFollowStream", "source": "player", "adult": null, "child": 1.5, "unit": "m/s", "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "SwimDashSpeedMpsReverseStream", "source": "player", "adult": null, "child": 4.0, "unit": "m/s", "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "SwimStartClamberHeight", "source": "player", "adult": 0.6, "child": 0.6, "unit": null},
+  {"mode": "swim", "field": "UnderWaterStartClamberHeight", "source": "player", "adult": null, "child": 1.0, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "WaterSurfaceSwimHeight", "source": "player", "adult": null, "child": 1.0, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "swim", "field": "WaterSurfaceSwimRiseHeight", "source": "player", "adult": 1.55, "child": 1.1, "unit": null},
+  {"mode": "swim", "field": "FloatEffectiveHeight", "source": "player", "adult": 1.3, "child": 0.8, "unit": null},
+  {"mode": "climb-and-ledge", "field": "LadderStepHeight", "source": "climb", "adult": 0.375, "child": 0.375, "unit": null},
+  {"mode": "climb-and-ledge", "field": "UpStartApproachDeltaMinMps", "source": "climb", "adult": 1.0, "child": 1.0, "unit": "m/s"},
+  {"mode": "climb-and-ledge", "field": "UpStartApproachDeltaMaxMps", "source": "climb", "adult": 2.9, "child": 2.9, "unit": "m/s"},
+  {"mode": "climb-and-ledge", "field": "ReviseMoveScaleXZClimbDown", "source": "climb", "adult": 1.0, "child": 2.4, "unit": null},
+  {"mode": "climb-and-ledge", "field": "ClimbSlipStartFastVelThreshold", "source": "player", "adult": -30.0, "child": -30.0, "unit": null},
+  {"mode": "climb-and-ledge", "field": "ClimbSlipStartFrame", "source": "player", "adult": 0.0, "child": 0.0, "unit": "frames"},
+  {"mode": "climb-and-ledge", "field": "ClimbSpeedRateChaseRate", "source": "player", "adult": 0.01, "child": 0.01, "unit": null},
+  {"mode": "climb-and-ledge", "field": "StartClamberHeight", "source": "player", "adult": null, "child": 0.69, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "climb-and-ledge", "field": "StartStepJumpFootClamberHeight", "source": "player", "adult": 0.44, "child": 0.34, "unit": null},
+  {"mode": "climb-and-ledge", "field": "StartJumpClamberHeight", "source": "player", "adult": null, "child": 0.99, "unit": null, "reason": "not stated for adult; the program's default is unknown"},
+  {"mode": "climb-and-ledge", "field": "StartJumpCliffHoldHeight", "source": "player", "adult": 2.19, "child": 1.39, "unit": null},
+  {"mode": "climb-and-ledge", "field": "StartJumpCliffHoldLimitHeight", "source": "player", "adult": 2.81, "child": 2.01, "unit": null},
+  {"mode": "climb-and-ledge", "field": "DelayClamberFrame", "source": "player", "adult": 22.0, "child": 22.0, "unit": "frames"},
+  {"mode": "climb-and-ledge", "field": "DelayClamberFrameSlip", "source": "player", "adult": 28.0, "child": 28.0, "unit": "frames"},
+  {"mode": "input-timing", "field": "LiftFailMoveStickLength", "source": "player", "adult": 0.8, "child": 0.8, "unit": null},
+  {"mode": "input-timing", "field": "UseItemTriggerPreInputTime", "source": "player", "adult": 15.0, "child": 15.0, "unit": null},
+  {"mode": "input-timing", "field": "AfterThrowInvalidPreInputTime", "source": "player", "adult": 21.0, "child": 21.0, "unit": null},
+  {"mode": "aim-sensitivity", "field": "ControlShieldSensitivity", "source": "player", "adult": [0.7, 0.85, 1.0, 1.15, 1.3], "child": [0.7, 0.85, 1.0, 1.15, 1.3], "unit": null},
+  {"mode": "aim-sensitivity", "field": "SensitivityLat", "source": "player", "adult": [1.2, 1.6, 2.0, 2.4, 3.0], "child": [1.2, 1.6, 2.0, 2.4, 3.0], "unit": null},
+  {"mode": "aim-sensitivity", "field": "SensitivityLat2LngRatio", "source": "player", "adult": 1.78, "child": 1.78, "unit": null}
+ ],
+ "measured": {
+  "source": {
+   "project": "tustin2121/OoT26-docs",
+   "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+   "path": "docs/info/mechanics/links-speed.mdx"
+  },
+  "unit": "m/s",
+  "build": null,
+  "frameRate": null,
+  "rows": [
+   {
+    "movement": "walking",
+    "adult": 5.2,
+    "child": 4.3,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "running",
+    "adult": 6.3,
+    "child": 5.3,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "rolling",
+    "adult": 6.6,
+    "child": 5.5,
+    "field": "RollingMaxSpeed",
+    "relation": "maximum",
+    "adultMinusField": -0.15,
+    "childMinusField": -0.125
+   },
+   {
+    "movement": "targeting forward hop",
+    "adult": 6.5,
+    "child": 6.35,
+    "field": "FrontStepSpeed",
+    "relation": "speed",
+    "adultMinusField": 0.0,
+    "childMinusField": -0.05
+   },
+   {
+    "movement": "targeting backward walk",
+    "adult": 3.55,
+    "child": 3.6,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "targeting side walk",
+    "adult": 3.55,
+    "child": 3.6,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "swimming",
+    "adult": 3.6,
+    "child": 3.2,
+    "field": "SwimMaxSpeedMps",
+    "relation": "maximum",
+    "adultMinusField": null,
+    "childMinusField": -0.1
+   },
+   {
+    "movement": "swimming dash",
+    "adult": 5.0,
+    "child": 4.99,
+    "field": "SwimDashSpeedMps",
+    "relation": "speed",
+    "adultMinusField": 0.0,
+    "childMinusField": -0.01
+   },
+   {
+    "movement": "jump impulse",
+    "adult": 4.1,
+    "child": 4.1,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "terminal velocity",
+    "adult": -60.0,
+    "child": -60.0,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "climb speed",
+    "adult": 1.3,
+    "child": 1.0,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   },
+   {
+    "movement": "climb hop impulse",
+    "adult": 7.7,
+    "child": 5.8,
+    "field": null,
+    "relation": null,
+    "adultMinusField": null,
+    "childMinusField": null
+   }
+  ],
+  "otherReports": [
+   {
+    "source": {
+     "project": "MagicBeanDev/Longshot",
+     "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+     "path": "host/oot_sprint.c"
+    },
+    "movement": "running",
+    "low": 4.5,
+    "high": 5.3,
+    "note": "a code comment: 4.5 for the child, up to 5.3; lower than the page above. Neither gives its frame rate, so the difference is not explained."
+   }
+  ]
+ },
+ "behaviour": {
+  "actions": [
+   "animalglide",
+   "backflip",
+   "basicattack",
+   "bootschange",
+   "breakfrozen",
+   "charge",
+   "chargeattack",
+   "clamber",
+   "cliffhold",
+   "cliffholdjump",
+   "climb",
+   "climbladder",
+   "crawl",
+   "crouchguard",
+   "debugmove",
+   "dodgeattack",
+   "fall",
+   "fishing",
+   "getoff",
+   "grabpushpull",
+   "guardjustrepelled",
+   "hookshotshoot",
+   "jump",
+   "jumpattack",
+   "land",
+   "ldamagestandup",
+   "lockonmove",
+   "lockonwait",
+   "opendoor",
+   "playmusic",
+   "prelift",
+   "putobject",
+   "rangedattack",
+   "reactionattackcollide",
+   "reactionchargeshoot",
+   "reactioncombust",
+   "reactioncrouchguard",
+   "reactionfrozen",
+   "reactionguard",
+   "reactionguardbeam",
+   "reactionguardbreak",
+   "reactionguardfaile",
+   "reactiongust",
+   "reactionhugehit",
+   "reactionlanddamage",
+   "reactionmediumhit",
+   "reactionnayruloveguard",
+   "reactionnayruloveguardbreak",
+   "reactionparalyze",
+   "reactionpreabyss",
+   "reactionpredie",
+   "reactionpreevent",
+   "reactionrestraintrideonenemy",
+   "reactionrestraintrideonplayer",
+   "reactionrestraintrideonsword",
+   "reactionsleepparalysis",
+   "reactionsmallhit",
+   "reactionstronggust",
+   "reactionweakgust",
+   "releaserestraint",
+   "ride",
+   "ridejump",
+   "rolling",
+   "showitem",
+   "sidestep",
+   "slide",
+   "slideland",
+   "slippingdown",
+   "stepon",
+   "swim",
+   "throwobject",
+   "usedinfire",
+   "useemptybottle",
+   "useitem",
+   "usenayrulove",
+   "usescrubbusinessseed",
+   "usewarpitem",
+   "wait",
+   "walk",
+   "walkbeforeride",
+   "waterdive"
+  ],
+  "sameForBothAges": true
+ },
+ "input": {
+  "ride": {
+   "file": "AI/Player.action.ride.module.ainb",
+   "node": 2,
+   "values": {
+    "AccelerateinputThreshold": 0.8,
+    "DecelerateInputThreshold": -0.95,
+    "MoveBackInputThreshold": 0.3,
+    "StopInputFrames": 10.0,
+    "TurnStickXInputThreshold": 0.25
+   }
+  },
+  "virtualKeys": [
+   {
+    "file": "AI/Player.action.grabpushpull.module.ainb",
+    "key": 4,
+    "held": 1,
+    "pressed": 0
+   },
+   {
+    "file": "AI/Player.sub.action.hookshot.module.ainb",
+    "key": 5,
+    "held": 0,
+    "pressed": 2
+   },
+   {
+    "file": "AI/Player.sub.action.hookshot.module.ainb",
+    "key": 18,
+    "held": 6,
+    "pressed": 1
+   }
+  ],
+  "virtualKeyNames": null,
+  "virtualKeyReason": "the files give the key only as a number; the list that ties numbers to actions or buttons is in the program",
+  "buttonLayout": null,
+  "buttonLayoutReason": "no button table, dead zone or walk/run stick threshold was found in the files read",
+  "options": [
+   {
+    "row": 0,
+    "option": null,
+    "control": {
+     "name": "Button",
+     "hash": "0x13191BE4"
+    },
+    "choices": [
+     {
+      "name": "UseAmiibo",
+      "hash": "0x99EBBD72"
+     },
+     {
+      "name": null,
+      "hash": "0x27D1528D"
+     }
+    ],
+    "shownWhen": null
+   },
+   {
+    "row": 1,
+    "option": {
+     "name": "ZeldaNoteState",
+     "hash": "0x369AE881"
+    },
+    "control": {
+     "name": "Button",
+     "hash": "0x13191BE4"
+    },
+    "choices": [
+     {
+      "name": null,
+      "hash": "0xE9DB6CEE"
+     },
+     {
+      "name": null,
+      "hash": "0x474F7DDA"
+     }
+    ],
+    "shownWhen": "UI_IsNeedOptionZeldaNotesButton"
+   },
+   {
+    "row": 3,
+    "option": {
+     "name": null,
+     "hash": "0xDD849F22"
+    },
+    "control": null,
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 4,
+    "option": {
+     "name": null,
+     "hash": "0x8C5522FC"
+    },
+    "control": null,
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 5,
+    "option": {
+     "name": null,
+     "hash": "0x0AE99F60"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "VerySlow",
+      "hash": "0x0C415B69"
+     },
+     {
+      "name": "Slow",
+      "hash": "0xFBE02251"
+     },
+     {
+      "name": "Normal",
+      "hash": "0x390B012D"
+     },
+     {
+      "name": "Fast",
+      "hash": "0x18CA6654"
+     },
+     {
+      "name": "VeryFast",
+      "hash": "0xA7B47B7B"
+     }
+    ],
+    "shownWhen": null
+   },
+   {
+    "row": 6,
+    "option": {
+     "name": null,
+     "hash": "0xA3F5862F"
+    },
+    "control": null,
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 7,
+    "option": {
+     "name": null,
+     "hash": "0xC713C7DA"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "Hold",
+      "hash": "0x60FC6939"
+     },
+     {
+      "name": "Switch",
+      "hash": "0x212DC0E7"
+     }
+    ],
+    "shownWhen": null
+   },
+   {
+    "row": 9,
+    "option": {
+     "name": null,
+     "hash": "0x3B0FC63F"
+    },
+    "control": {
+     "name": "Toggle",
+     "hash": "0xBCBE684C"
+    },
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 10,
+    "option": {
+     "name": "OcarinaSongEstimateMode",
+     "hash": "0xD607FB6D"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "Disable",
+      "hash": "0xA87363E6"
+     },
+     {
+      "name": "Instrument",
+      "hash": "0x51245F02"
+     },
+     {
+      "name": "Voice",
+      "hash": "0x456117B6"
+     }
+    ],
+    "shownWhen": "OptionData.IsGetOcarinaFromAllSaveData"
+   },
+   {
+    "row": 11,
+    "option": {
+     "name": "OcarinaKeyAssign",
+     "hash": "0x02B4D56E"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "Game",
+      "hash": "0xA3DB7114"
+     },
+     {
+      "name": "Performance",
+      "hash": "0xDB209AAF"
+     }
+    ],
+    "shownWhen": "OptionData.IsGetOcarinaFromAllSaveData"
+   },
+   {
+    "row": 13,
+    "option": {
+     "name": "DisplayMode",
+     "hash": "0xAF497892"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "Normal",
+      "hash": "0x390B012D"
+     },
+     {
+      "name": "Pro",
+      "hash": "0xD4B93848"
+     },
+     {
+      "name": "ProMaster",
+      "hash": "0xBFAE48CB"
+     }
+    ],
+    "shownWhen": null
+   },
+   {
+    "row": 14,
+    "option": {
+     "name": null,
+     "hash": "0xC587A7B1"
+    },
+    "control": {
+     "name": "Toggle",
+     "hash": "0xBCBE684C"
+    },
+    "choices": [],
+    "shownWhen": "OptionData.IsNeedToDisplayTextRuby"
+   },
+   {
+    "row": 15,
+    "option": {
+     "name": "VoiceSubtitle",
+     "hash": "0x393669EF"
+    },
+    "control": null,
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 16,
+    "option": {
+     "name": null,
+     "hash": "0x4AC6A8AB"
+    },
+    "control": null,
+    "choices": [],
+    "shownWhen": null
+   },
+   {
+    "row": 18,
+    "option": {
+     "name": "VoiceLanguage",
+     "hash": "0x74B1EDD9"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "Japanese",
+      "hash": "0x69B014CE"
+     },
+     {
+      "name": "English",
+      "hash": "0x82591FA9"
+     },
+     {
+      "name": "French_France",
+      "hash": "0x2498C397"
+     },
+     {
+      "name": "French_Canada",
+      "hash": "0x7D30FC45"
+     },
+     {
+      "name": "German",
+      "hash": "0x515B9EEB"
+     },
+     {
+      "name": "Spanish_Spain",
+      "hash": "0x33C26987"
+     },
+     {
+      "name": "Spanish_LatinAmerica",
+      "hash": "0xA683B1FD"
+     },
+     {
+      "name": "Italian",
+      "hash": "0x8D62C251"
+     },
+     {
+      "name": "Portuguese_Brazil",
+      "hash": "0x1C3498EB"
+     }
+    ],
+    "shownWhen": null
+   },
+   {
+    "row": 19,
+    "option": {
+     "name": "ControllerRumble",
+     "hash": "0xD9EC5222"
+    },
+    "control": {
+     "name": null,
+     "hash": "0xD4C0F4D3"
+    },
+    "choices": [
+     {
+      "name": "None",
+      "hash": "0xB6EEDE09"
+     },
+     {
+      "name": "Weak",
+      "hash": "0x6BCA39BD"
+     },
+     {
+      "name": "Normal",
+      "hash": "0x390B012D"
+     }
+    ],
+    "shownWhen": null
+   }
+  ],
+  "optionNames": "A name is given only when a string from the game's own files hashes to the number exactly; no name was guessed."
+ },
+ "horse": {
+  "eponaMeasured": [
+   {
+    "gait": "walk",
+    "low": 1.5,
+    "high": 1.6
+   },
+   {
+    "gait": "trot",
+    "low": 4.9,
+    "high": 5.7
+   },
+   {
+    "gait": "gallop",
+    "low": 9.8,
+    "high": 11.8
+   },
+   {
+    "gait": "whip boost",
+    "low": 15.1,
+    "high": 16.4
+   }
+  ],
+  "eponaPower": "0xA2E9BF66",
+  "eponaSet": null,
+  "setsFittingMeasurements": [
+   2
+  ],
+  "eponaReason": "her own file gives a HorsePower as a hash with no name found; the rule from it to a set is in the program. The fit to the community speeds is an inference.",
+  "unit": null,
+  "gearSets": [
+   {
+    "set": 0,
+    "linear": [
+     1.59,
+     5.26,
+     9.16,
+     12.91
+    ],
+    "angular": [
+     1.31,
+     1.87,
+     1.3,
+     1.31
+    ]
+   },
+   {
+    "set": 1,
+    "linear": [
+     1.59,
+     5.26,
+     9.86,
+     13.41
+    ],
+    "angular": [
+     1.31,
+     1.87,
+     1.4,
+     1.4
+    ]
+   },
+   {
+    "set": 2,
+    "linear": [
+     1.6,
+     5.26,
+     10.61,
+     15.78
+    ],
+    "angular": [
+     1.316676,
+     1.865408,
+     1.763481,
+     1.28247
+    ]
+   },
+   {
+    "set": 3,
+    "linear": [
+     1.68,
+     5.55,
+     13.89,
+     20.83
+    ],
+    "angular": [
+     1.37,
+     1.96,
+     2.45,
+     2.45
+    ]
+   },
+   {
+    "set": 4,
+    "linear": [
+     1.68,
+     5.55,
+     14.88,
+     22.14
+    ],
+    "angular": [
+     1.37,
+     1.96,
+     2.63,
+     2.6
+    ]
+   }
+  ],
+  "jumpHeight": [
+   {
+    "name": "High",
+    "hash": "0x165AF889",
+    "value": 3.8
+   },
+   {
+    "name": null,
+    "hash": "0xA1186B2B",
+    "value": 3.8
+   },
+   {
+    "name": null,
+    "hash": "0xA97A0520",
+    "value": 4.2
+   },
+   {
+    "name": "Middle",
+    "hash": "0xB6A1CCDF",
+    "value": 2.55
+   },
+   {
+    "name": "Low",
+    "hash": "0xD9E40095",
+    "value": 1.58
+   }
+  ]
+ },
+ "notVanilla": [
+  {
+   "what": "sprint",
+   "source": {
+    "project": "MagicBeanDev/Longshot",
+    "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+    "path": "host/oot_sprint.c"
+   },
+   "fact": "A modification. It keeps the game's own dash input bit (0x10) set, which the game sets for the run after a roll, so its speed is a game value but holding it is not.",
+   "numbers": {
+    "stopFrames": 4,
+    "startFrames": 90,
+    "stillSpeed": 0.5,
+    "stillFrames": 16
+   }
+  },
+  {
+   "what": "port input handling",
+   "source": {
+    "project": "MagicBeanDev/Longshot",
+    "commit": "a2dc5385901812d183c4b7f0f9d48b295f17a510",
+    "path": "docs/dev/reference/input.md"
+   },
+   "fact": "Dead zone, camera inversion, mouse camera, gyro and rebinding belong to the port, applied before the game reads the controller.",
+   "numbers": null
+  }
+ ],
+ "unknown": [
+  "Gravity in m/s^2: only scales of it are in the files.",
+  "Walking, running and climbing speed: no field states them; the community page reports that animation drives them.",
+  "Terminal velocity and jump impulse: community measurements only.",
+  "The stick position where a walk becomes a run, and the dead zone.",
+  "Which button each virtual key is.",
+  "Units of fields whose name does not state one.",
+  "Why some fields exist only in the child file.",
+  "Which horse speed set Epona uses."
+ ],
+ "summary": {
+  "parameters": 97,
+  "perAgeDifferent": 16,
+  "oneAgeOnly": 11,
+  "withoutUnit": 73,
+  "actions": 81,
+  "options": 16,
+  "optionsNamed": 7,
+  "measured": 12
+ }
+}
