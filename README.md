@@ -3,8 +3,9 @@
 What has been mapped of the game's GameData store: save file format, key hashes,
 names, types, what each key means, live process memory layout, and area/stage
 mapping — for the Switch 2 remake (Hookshot / Longshot / Triforce / NX2navi ports).
-Everything here was found by observing saves and the running game, not decompiled.
-Facts taken from other sources are cited where they appear.
+This reference combines our own research on the Ocarina of Time remake with findings from
+community repositories. We credit the original sources and note what we have independently
+verified. See [CREDITS](CREDITS.md) for the full list.
 
 Counts: 967 identified keys, 122 64-bit keys, 6 ports (5 game processes), 80 stages, 12 dungeons with 274 rooms.
 
