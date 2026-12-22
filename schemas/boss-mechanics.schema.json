@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "boss-mechanics",
+  "description": "One record per boss fight of build 1.1.1: actors, stun windows, phases with evidence, events and gaps. Null means the files do not state it.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "sources",
+    "stunRule",
+    "counts",
+    "claims",
+    "communityBossRecords",
+    "ordinaryEnemyArenas",
+    "fights"
+  ],
+  "properties": {
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "project",
+          "commit",
+          "path",
+          "usedFor"
+        ],
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "usedFor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stunRule": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "fights",
+        "bosses",
+        "miniBosses",
+        "phases"
+      ],
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "array"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "result",
+          "fight",
+          "actorsWithTheseNumbers",
+          "note"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "reproduced",
+              "partly",
+              "not reproduced"
+            ]
+          },
+          "fight": {
+            "type": "string"
+          },
+          "actorsWithTheseNumbers": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "communityBossRecords": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "bossRecords",
+        "inAFight",
+        "withoutFight",
+        "fightActorsNotListedThere"
+      ],
+      "properties": {
+        "bossRecords": {
+          "type": "integer"
+        },
+        "inAFight": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "withoutFight": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fightActorsNotListedThere": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ordinaryEnemyArenas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "actors",
+          "parts",
+          "helpers",
+          "story",
+          "rematch",
+          "events",
+          "doneWhen",
+          "phases",
+          "gaps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "boss",
+              "mini-boss"
+            ]
+          },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "class",
+                "maxLife",
+                "defeatCounter",
+                "weakPoints",
+                "damageProfile",
+                "damageExceptions",
+                "damageCode",
+                "stun"
+              ],
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxLife": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "defeatCounter": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "weakPoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "damageProfile": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "damageExceptions": {
+                  "type": "integer"
+                },
+                "damageCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "stun": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "windows",
+                    "countedIn"
+                  ],
+                  "properties": {
+                    "windows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "beforeFirstHit",
+                          "afterFirstHit",
+                          "extra",
+                          "extraIfDamageBelow",
+                          "lateHitExtra",
+                          "lateHitWithin",
+                          "lateHitBy",
+                          "calledIn"
+                        ],
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "beforeFirstHit": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "afterFirstHit": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "extra": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "extraIfDamageBelow": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "lateHitExtra": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "lateHitWithin": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "lateHitBy": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "calledIn": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "countedIn": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "role",
+                "maxLife"
+              ],
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "maxLife": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "helpers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "role",
+                "maxLife"
+              ],
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "maxLife": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "story": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "scene",
+                "id"
+              ],
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "scene": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "deathFlag": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "rematch": {
+            "type": "object",
+            "required": [
+              "entry",
+              "placed"
+            ],
+            "properties": {
+              "entry": {
+                "type": "string"
+              },
+              "placed": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "actor",
+                    "scene",
+                    "id"
+                  ],
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "scene": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "deathFlag": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "when",
+                "event",
+                "sets"
+              ],
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "rematchEvent": {
+                  "type": "string"
+                },
+                "sets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "doneWhen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "phase",
+                "begins",
+                "basis",
+                "does",
+                "evidence"
+              ],
+              "properties": {
+                "phase": {
+                  "type": "string"
+                },
+                "begins": {
+                  "type": "string"
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "stated",
+                    "inferred"
+                  ]
+                },
+                "does": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "actor"
+                    ],
+                    "properties": {
+                      "actor": {
+                        "type": "string"
+                      },
+                      "graph": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "node": {
+                        "type": "integer"
+                      },
+                      "class": {
+                        "type": "string"
+                      },
+                      "reads": {
+                        "type": "string"
+                      },
+                      "is": {
+                        "type": "string",
+                        "enum": [
+                          "<",
+                          "<=",
+                          ">",
+                          ">=",
+                          "=",
+                          "!="
+                        ]
+                      },
+                      "than": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "thanFrom": {
+                        "type": "string"
+                      },
+                      "unknownReason": {
+                        "type": "string"
+                      },
+                      "file": {
+                        "type": "string"
+                      },
+                      "field": {
+                        "type": "string"
+                      },
+                      "value": {},
+                      "startValueOf": {
+                        "type": "string"
+                      },
+                      "sequence": {
+                        "type": "string"
+                      },
+                      "row": {
+                        "type": "integer"
+                      },
+                      "when": {
+                        "type": [
+                          "array",
+                          "null"
+                        ]
+                      },
+                      "attackList": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
