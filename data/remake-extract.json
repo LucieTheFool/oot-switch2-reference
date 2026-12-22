@@ -1,0 +1,326 @@
+{
+  "build": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "confidence": "likely",
+  "method": "Every file of a local copy was read with tools/romfs_extract.py and compared with public tables of the older version. Static files only: nothing here was checked in the running game.",
+  "baseline": {
+    "project": "tustin2121/OoT26-docs",
+    "commit": "4466f1a18c955d4e9af4e2b178c8b798f6464495",
+    "path": "src/data/1.0.0",
+    "gameVersion": "1.0.0"
+  },
+  "inputs": {
+    "AI": {
+      "files": 14,
+      "bytes": 717767,
+      "sha256": "cd1dea786b0e05d0f99da6ae6e1a86a89eb7814751d1f547b9000e470d2c30e4"
+    },
+    "AISchedule": {
+      "files": 5,
+      "bytes": 396,
+      "sha256": "d732cbcf63e8ec656d6fafd13697de78af45de7ddc065e93ffabc4ace977fd40"
+    },
+    "Banc": {
+      "files": 247,
+      "bytes": 6874113,
+      "sha256": "027ea40b1759b7a2877c3be61e70896e89232e30b9b23fd4a3b8772052d6eb73"
+    },
+    "Component": {
+      "files": 511,
+      "bytes": 477268,
+      "sha256": "d593f659b2e908070092f6e7da3798a13402c6a1967754560db4c59f1ddd008d"
+    },
+    "Event/EventFlow": {
+      "files": 915,
+      "bytes": 6261913,
+      "sha256": "743e6b11d113e9c1ce1e2db2c8cdceb3e43f217d898baf74494fbc778aedd1dc"
+    },
+    "GameBalance": {
+      "files": 1,
+      "bytes": 784,
+      "sha256": "58046b3f046fd2a549a0bb44acc365e8c13bc9f170302c45a1c1556128fe9004"
+    },
+    "GameParameter": {
+      "files": 30,
+      "bytes": 50548,
+      "sha256": "6fe7a8d51b003440dcdb0ea020285b08daf1d0a3ae0472ba1852ff72a600639f"
+    },
+    "Logic": {
+      "files": 1824,
+      "bytes": 8236494,
+      "sha256": "3db7356aa51cdda64f23d6e8c44a7995f2cdcf188d537fcf3f478dcbf87b4469"
+    },
+    "Pack/Actor": {
+      "files": 8373,
+      "bytes": 60688411,
+      "sha256": "c038f1052d5c4df3eabc4bf14c1ea85e87754893974fcb08675f17697844b982"
+    },
+    "RSDB": {
+      "files": 20,
+      "bytes": 631024,
+      "sha256": "2155f9858eb7e4f507f74e7e0a9e7116f8d6df6f6e2d74e823614db99ec2fee1"
+    },
+    "Scene": {
+      "files": 40,
+      "bytes": 31200,
+      "sha256": "668eb119dc411e76dc65f6f7d271386c7811b7042b2328b274ad7d11c9cec566"
+    },
+    "Sequence": {
+      "files": 111,
+      "bytes": 1289089,
+      "sha256": "0fb2cf0b0ff8ae55e2087e705de58b353659a9c5cfcbf6d2a37d3f1e863beece"
+    }
+  },
+  "comparison": {
+    "scenes": {
+      "new": 20304,
+      "baseline": 20304,
+      "newKeys": 20304,
+      "baselineKeys": 20304,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "allPlacements": 120834,
+      "distinctIds": 120598
+    },
+    "spawns": {
+      "new": 516,
+      "baseline": 516,
+      "newKeys": 414,
+      "baselineKeys": 414,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "drops": {
+      "tables": {
+        "new": 102,
+        "baseline": 102,
+        "added": [],
+        "removed": []
+      },
+      "subtables": {
+        "new": 80,
+        "baseline": 80,
+        "added": [],
+        "removed": []
+      },
+      "actors": {
+        "new": 194,
+        "baseline": 194,
+        "added": [],
+        "removed": []
+      },
+      "placed": {
+        "new": 2667,
+        "baseline": 2666,
+        "newKeys": 2667,
+        "baselineKeys": 2666,
+        "added": [
+          "GerudoThiefStage_Static/11360278373228496431"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "events": {
+      "flows": 640,
+      "calls": 54510,
+      "flowCalls": 9638,
+      "updateCopies": [
+        "Dm_Awake_Fire_Get.110",
+        "Dm_Awake_Forest_Get.110",
+        "Dm_Awake_Shadow_Get.110",
+        "Dm_Awake_Spirit_Get.110",
+        "Dm_Awake_Water_Get.110",
+        "Dm_DodongoCave_0010.110",
+        "Dm_FinalBattle_BossOut.110",
+        "Dm_Goron_0040.110",
+        "Dm_HrlCastle_0020.110",
+        "Dm_InsideJabu_Jabu_0030.110",
+        "DreamBossStage.110",
+        "MiniGame_HorseRace.110",
+        "Npc_Hylia_Dampe_001.110"
+      ],
+      "challengeSteps": {
+        "new": 262,
+        "baseline": 262,
+        "added": [],
+        "removed": [],
+        "uses": 380,
+        "usersDiffer": []
+      },
+      "cutscenes": {
+        "new": 334,
+        "baseline": 335,
+        "added": [],
+        "removed": [
+          "EventName"
+        ],
+        "uses": 412,
+        "usersDiffer": []
+      },
+      "calledEntries": {
+        "new": 3194,
+        "baseline": 3194,
+        "added": [],
+        "removed": [],
+        "uses": 8096,
+        "usersDiffer": []
+      },
+      "flags": {
+        "new": 2497,
+        "baseline": 2497,
+        "added": [],
+        "removed": [],
+        "uses": 5453,
+        "usersDiffer": [
+          "Enemy_DungeonBossGanon_IsZeldaMagicChargeFinish/['DreamBossStage<Ganon_GD_Reset>']/[]"
+        ]
+      }
+    },
+    "interactions": {
+      "actors": 968,
+      "clients": 3067,
+      "clientFiles": 674
+    },
+    "actors": {
+      "all": 8373,
+      "baseline": 472,
+      "filesCompared": 4992,
+      "fieldsCompared": 77676,
+      "missing": [
+        "_Global/"
+      ],
+      "changed": [],
+      "baselineLacksInherited": [
+        {
+          "folder": "Component/LifeParam",
+          "files": 123,
+          "actors": 264,
+          "fields": [
+            "BlackboardTableRef",
+            "HealParameters",
+            "InitInvincibilityType"
+          ]
+        },
+        {
+          "folder": "Component/PouchContentParam",
+          "files": 21,
+          "actors": 43,
+          "fields": [
+            "BlackboardTableRef",
+            "GetDemoOffsetPos.X",
+            "GetDemoOffsetPos.Y",
+            "GetDemoOffsetPos.Z"
+          ]
+        },
+        {
+          "folder": "GameParameter/ImpactIntensityParam",
+          "files": 1,
+          "actors": 1,
+          "fields": [
+            "IntensityModerateThreshold",
+            "IntensitySmashThreshold",
+            "IntensityStrongThreshold",
+            "IntensitySuperThreshold",
+            "IntensityWeakThreshold",
+            "IsUseIntensityThresholdTable"
+          ]
+        },
+        {
+          "folder": "GameParameter/InterestReceiveParam",
+          "files": 3,
+          "actors": 10,
+          "fields": [
+            "CommonMessageRace"
+          ]
+        },
+        {
+          "folder": "GameParameter/NpcReactionParam",
+          "files": 3,
+          "actors": 4,
+          "fields": [
+            "ChgPostureAtThreatWhenSitting",
+            "TerrorMsgOnlyFacialAS"
+          ]
+        },
+        {
+          "folder": "GameParameter/NpcSpecialParam",
+          "files": 7,
+          "actors": 16,
+          "fields": [
+            "EnableSongOfTheStormRandomTime",
+            "GiveWayCheckFrontAngle",
+            "GiveWayDistance",
+            "GiveWayInterval",
+            "GiveWayPlayTime",
+            "GiveWayReaction.IsRandomSelectLabel",
+            "GiveWayReaction.Labels",
+            "GiveWayReaction.WaitForRequestShowBalloonTime",
+            "HitImpulseThresholdByDynamic",
+            "HitSpeedThresholdAdultMpsOther",
+            "HitSpeedThresholdAdultMpsPlayer",
+            "HitSpeedThresholdChildMpsPlayer",
+            "IntervalAfterPassThroughDoor",
+            "IsHitSpeedOtherOnly",
+            "PidControl_D",
+            "ReachedDistanceWhenMoveStop",
+            "SongOfTheStormASCommand",
+            "SongOfTheStormEndAction.ASCommand",
+            "SongOfTheStormEndAction.BalloonMessageParam.IsLoopPlay",
+            "SongOfTheStormEndAction.BalloonMessageParam.IsRandomSelectLabel",
+            "SongOfTheStormEndAction.BalloonMessageParam.Mstxt",
+            "SongOfTheStormEndAction.BalloonMessageParam.ShowBalloonTime",
+            "SongOfTheStormEndAction.BalloonMessageParam.WaitForRequestShowBalloonTime",
+            "SongOfTheStormIndoorMsg.IsLoopPlay",
+            "SongOfTheStormIndoorMsg.IsRandomSelectLabel",
+            "SongOfTheStormIndoorMsg.Mstxt",
+            "SongOfTheStormIndoorMsg.ShowBalloonTime",
+            "SongOfTheStormIndoorMsg.WaitForRequestShowBalloonTime",
+            "SongOfTheStormOutdoorMsg.IsLoopPlay",
+            "SongOfTheStormOutdoorMsg.IsRandomSelectLabel",
+            "SongOfTheStormOutdoorMsg.Mstxt",
+            "SongOfTheStormOutdoorMsg.ShowBalloonTime",
+            "SongOfTheStormOutdoorMsg.WaitForRequestShowBalloonTime",
+            "SongOfTheStormOutsideEnd.ASCommand",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.IsLoopPlay",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.IsRandomSelectLabel",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.Labels",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.Mstxt",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.ShowBalloonTime",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.ShowRange",
+            "SongOfTheStormOutsideEnd.BalloonMessageParam.WaitForRequestShowBalloonTime",
+            "SongOfTheStormOutsideStart.ASCommand",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.IsLoopPlay",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.IsRandomSelectLabel",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.Labels",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.Mstxt",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.ShowBalloonTime",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.ShowRange",
+            "SongOfTheStormOutsideStart.BalloonMessageParam.WaitForRequestShowBalloonTime",
+            "SongOfTheStormOutsideStart.EnableRandomAddPlayTime",
+            "SongOfTheStormOutsideStart.PlayActionTime",
+            "SongOfTheStormOutsideStart.RandomAddPlayTime",
+            "SongOfTheStormPlayActionTime",
+            "SongOfTheStormRandomTime",
+            "StaggerMsg.IsLoopPlay",
+            "StaggerMsg.IsRandomSelectLabel",
+            "StaggerMsg.Labels",
+            "StaggerMsg.UseCheckIsCover"
+          ]
+        },
+        {
+          "folder": "GameParameter/VeryCloseParam",
+          "files": 1,
+          "actors": 1,
+          "fields": [
+            "StartMsg.Mstxt",
+            "StartMsg.WaitForRequestShowBalloonTime",
+            "TurnStartWaitTime"
+          ]
+        }
+      ]
+    }
+  }
+}

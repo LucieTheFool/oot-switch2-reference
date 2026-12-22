@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "remake-extract",
+  "description": "What a local copy of the 1.1.1 data files holds, and how it compares with public 1.0.0 tables. Counts, digests, identifiers and parameter names only.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "baseline",
+    "inputs",
+    "comparison"
+  ],
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "project",
+        "commit",
+        "path",
+        "gameVersion"
+      ],
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "gameVersion": {
+          "type": "string"
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "files",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "files": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "scenes",
+        "spawns",
+        "drops",
+        "events",
+        "interactions",
+        "actors"
+      ],
+      "properties": {
+        "scenes": {
+          "type": "object",
+          "required": [
+            "new",
+            "baseline",
+            "newKeys",
+            "baselineKeys",
+            "added",
+            "removed",
+            "changed"
+          ],
+          "properties": {
+            "new": {
+              "type": "integer"
+            },
+            "baseline": {
+              "type": "integer"
+            },
+            "newKeys": {
+              "type": "integer"
+            },
+            "baselineKeys": {
+              "type": "integer"
+            },
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "changed": {
+              "type": "array"
+            },
+            "allPlacements": {
+              "type": "integer"
+            },
+            "distinctIds": {
+              "type": "integer"
+            }
+          }
+        },
+        "spawns": {
+          "type": "object",
+          "required": [
+            "new",
+            "baseline",
+            "newKeys",
+            "baselineKeys",
+            "added",
+            "removed",
+            "changed"
+          ],
+          "properties": {
+            "new": {
+              "type": "integer"
+            },
+            "baseline": {
+              "type": "integer"
+            },
+            "newKeys": {
+              "type": "integer"
+            },
+            "baselineKeys": {
+              "type": "integer"
+            },
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "changed": {
+              "type": "array"
+            },
+            "allPlacements": {
+              "type": "integer"
+            },
+            "distinctIds": {
+              "type": "integer"
+            }
+          }
+        },
+        "drops": {
+          "type": "object",
+          "required": [
+            "tables",
+            "subtables",
+            "actors",
+            "placed"
+          ],
+          "properties": {
+            "tables": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "subtables": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "actors": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "placed": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "newKeys",
+                "baselineKeys",
+                "added",
+                "removed",
+                "changed"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "newKeys": {
+                  "type": "integer"
+                },
+                "baselineKeys": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "changed": {
+                  "type": "array"
+                },
+                "allPlacements": {
+                  "type": "integer"
+                },
+                "distinctIds": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "object",
+          "required": [
+            "flows",
+            "calls",
+            "flowCalls",
+            "updateCopies",
+            "challengeSteps",
+            "cutscenes",
+            "calledEntries",
+            "flags"
+          ],
+          "properties": {
+            "flows": {
+              "type": "integer"
+            },
+            "calls": {
+              "type": "integer"
+            },
+            "flowCalls": {
+              "type": "integer"
+            },
+            "updateCopies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "challengeSteps": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed",
+                "uses",
+                "usersDiffer"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uses": {
+                  "type": "integer"
+                },
+                "usersDiffer": {
+                  "type": "array"
+                }
+              }
+            },
+            "cutscenes": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed",
+                "uses",
+                "usersDiffer"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uses": {
+                  "type": "integer"
+                },
+                "usersDiffer": {
+                  "type": "array"
+                }
+              }
+            },
+            "calledEntries": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed",
+                "uses",
+                "usersDiffer"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uses": {
+                  "type": "integer"
+                },
+                "usersDiffer": {
+                  "type": "array"
+                }
+              }
+            },
+            "flags": {
+              "type": "object",
+              "required": [
+                "new",
+                "baseline",
+                "added",
+                "removed",
+                "uses",
+                "usersDiffer"
+              ],
+              "properties": {
+                "new": {
+                  "type": "integer"
+                },
+                "baseline": {
+                  "type": "integer"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uses": {
+                  "type": "integer"
+                },
+                "usersDiffer": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "interactions": {
+          "type": "object",
+          "required": [
+            "actors",
+            "clients",
+            "clientFiles"
+          ],
+          "properties": {
+            "actors": {
+              "type": "integer"
+            },
+            "clients": {
+              "type": "integer"
+            },
+            "clientFiles": {
+              "type": "integer"
+            }
+          }
+        },
+        "actors": {
+          "type": "object",
+          "required": [
+            "all",
+            "baseline",
+            "filesCompared",
+            "fieldsCompared",
+            "missing",
+            "changed",
+            "baselineLacksInherited"
+          ],
+          "properties": {
+            "all": {
+              "type": "integer"
+            },
+            "baseline": {
+              "type": "integer"
+            },
+            "filesCompared": {
+              "type": "integer"
+            },
+            "fieldsCompared": {
+              "type": "integer"
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "changed": {
+              "type": "array"
+            },
+            "baselineLacksInherited": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "folder",
+                  "files",
+                  "actors",
+                  "fields"
+                ],
+                "properties": {
+                  "folder": {
+                    "type": "string"
+                  },
+                  "files": {
+                    "type": "integer"
+                  },
+                  "actors": {
+                    "type": "integer"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
