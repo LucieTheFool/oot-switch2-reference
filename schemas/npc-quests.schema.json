@@ -1,0 +1,755 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "npc-quests",
+ "type": "object",
+ "required": [
+  "doc",
+  "build",
+  "buildId",
+  "confidence",
+  "counts",
+  "names",
+  "conditionOrder",
+  "comparison",
+  "npcs",
+  "schedules",
+  "quests"
+ ],
+ "properties": {
+  "doc": {
+   "type": "string"
+  },
+  "build": {
+   "type": "string",
+   "enum": [
+    "1.1.1"
+   ]
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "likely"
+   ]
+  },
+  "counts": {
+   "type": "object"
+  },
+  "names": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "conditionOrder": {
+   "type": "object",
+   "required": [
+    "counts",
+    "pairs"
+   ],
+   "properties": {
+    "counts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "pairs": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "schedule",
+        "earlier",
+        "later"
+       ],
+       "properties": {
+        "schedule": {
+         "type": "string"
+        },
+        "earlier": {
+         "type": "integer"
+        },
+        "later": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "comparison": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "rows",
+    "ids",
+    "onNpcPlacements",
+    "kinds"
+   ],
+   "properties": {
+    "rows": {
+     "type": "integer"
+    },
+    "ids": {
+     "type": "integer"
+    },
+    "onNpcPlacements": {
+     "type": "integer"
+    },
+    "kinds": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "npcs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "files",
+     "schedule",
+     "scheduleKind",
+     "isTemplate",
+     "placements"
+    ],
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "files": {
+      "type": "string",
+      "enum": [
+       "scheduled",
+       "staticOnly",
+       "scheduleOnly",
+       "neither"
+      ]
+     },
+     "schedule": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "scheduleKind": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "timed",
+       "conditional",
+       "fixed",
+       "talkOnly",
+       "empty",
+       null
+      ]
+     },
+     "isTemplate": {
+      "type": "boolean"
+     },
+     "placements": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "scene",
+        "age",
+        "pos",
+        "anchors"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "scene": {
+         "type": "string"
+        },
+        "age": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "enum": [
+          "child",
+          "adult",
+          null
+         ]
+        },
+        "pos": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "anchors": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "integer"
+         }
+        },
+        "alternative": {
+         "type": "boolean"
+        },
+        "presence": {
+         "type": "object",
+         "required": [
+          "flag",
+          "mustBe"
+         ],
+         "properties": {
+          "flag": {
+           "type": "string"
+          },
+          "mustBe": {
+           "type": "boolean"
+          }
+         }
+        },
+        "logic": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "actionsWithoutAnchor": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "logicConditions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "module",
+        "input",
+        "instance",
+        "when"
+       ],
+       "properties": {
+        "module": {
+         "type": "string"
+        },
+        "input": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "instance": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "when": {
+         "type": [
+          "string",
+          "object",
+          "boolean"
+         ]
+        }
+       }
+      }
+     },
+     "questSteps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "eventCharts": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "schedules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "source",
+     "parent",
+     "default",
+     "conditional"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "folder",
+       "pack"
+      ]
+     },
+     "parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "default": {
+      "type": "object",
+      "required": [
+       "slots",
+       "events"
+      ],
+      "properties": {
+       "slots": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "items": {
+         "type": "object",
+         "required": [
+          "from",
+          "division",
+          "action"
+         ],
+         "properties": {
+          "from": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "division": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "action": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       },
+       "events": {
+        "type": "object",
+        "properties": {
+         "talk": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "near": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "gather": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "stepStart": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "eachFrame": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "chase": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "other": {
+          "type": "array",
+          "items": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "conditional": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "flag",
+        "mustBe",
+        "slots",
+        "events"
+       ],
+       "properties": {
+        "flag": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "mustBe": {
+         "type": "boolean"
+        },
+        "slots": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "items": {
+          "type": "object",
+          "required": [
+           "from",
+           "division",
+           "action"
+          ],
+          "properties": {
+           "from": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "division": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "action": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          }
+         }
+        },
+        "events": {
+         "type": "object",
+         "properties": {
+          "talk": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "near": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "gather": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "stepStart": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "eachFrame": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "chase": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "other": {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "quests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "quest",
+     "inLog",
+     "countsForCompletion",
+     "needsFlag",
+     "steps",
+     "waysToComplete",
+     "choiceDecides",
+     "canGoBack"
+    ],
+    "properties": {
+     "quest": {
+      "type": "string"
+     },
+     "inLog": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "countsForCompletion": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "needsFlag": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "movedBy"
+       ],
+       "properties": {
+        "step": {
+         "type": "string"
+        },
+        "movedBy": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "by",
+           "how"
+          ],
+          "properties": {
+           "by": {
+            "type": "string"
+           },
+           "how": {
+            "type": "string",
+            "enum": [
+             "forward",
+             "back",
+             "set"
+            ]
+           },
+           "when": {
+            "type": [
+             "string",
+             "object",
+             "boolean"
+            ]
+           },
+           "sameWay": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "required": [
+              "do"
+             ],
+             "properties": {
+              "do": {
+               "type": "string",
+               "enum": [
+                "item",
+                "bottle",
+                "rupees",
+                "quest",
+                "questBack",
+                "plays",
+                "set"
+               ]
+              },
+              "what": {
+               "type": [
+                "string",
+                "null"
+               ]
+              },
+              "amount": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "value": {
+               "type": [
+                "boolean",
+                "integer",
+                "number",
+                "string",
+                "object",
+                "null"
+               ]
+              },
+              "via": {
+               "type": "string"
+              },
+              "when": {
+               "type": [
+                "string",
+                "object",
+                "boolean"
+               ]
+              },
+              "unknown": {
+               "type": "string"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "forcedBy": {
+         "type": "string"
+        },
+        "schedules": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "actor",
+           "schedule"
+          ],
+          "properties": {
+           "actor": {
+            "type": "string"
+           },
+           "schedule": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "instance": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "notInStepList": {
+         "type": "boolean"
+        },
+        "unknown": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "waysToComplete": {
+      "type": "integer"
+     },
+     "choiceDecides": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "canGoBack": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "movedToUnknownStep": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}
