@@ -9,7 +9,11 @@ the end.
 
 The per-project research notes, pins and cross-validation results live in
 [docs/external-references.md](docs/external-references.md), which is linked from the
-[README](README.md). This page is the credit index.
+[README](README.md). The full pinned file list — every cited file with its revision,
+licence terms and consulted-only caveats — is generated into
+[docs/source-registry.md](docs/source-registry.md) from
+`data/source-registry.json` (regenerate with `python3 tools/render_source_registry.py`).
+This page is the credit index.
 
 ## Findings used
 
