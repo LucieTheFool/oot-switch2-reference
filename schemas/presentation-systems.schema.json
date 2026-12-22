@@ -1,0 +1,802 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "presentation-systems",
+ "description": "Index of camera, animation, sound, effect and rendering metadata in the 1.1.1 data files. Static files only.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "layers",
+  "notCovered",
+  "summary",
+  "referenceChecks",
+  "cameraModes",
+  "cameraParameterSets",
+  "cameraVariations",
+  "cameraTargetHeights",
+  "bgmSettings",
+  "gameOptions",
+  "engineDefaults",
+  "components",
+  "areaActors",
+  "fogPresets",
+  "scenes",
+  "environmentPalettes",
+  "fixedPalettes",
+  "weathers",
+  "timeTables",
+  "eventCalls",
+  "eventKeys",
+  "animationCommands",
+  "animationGraphs",
+  "logicNodes",
+  "hashNames"
+ ],
+ "properties": {
+  "build": {
+   "type": "string",
+   "enum": [
+    "1.1.1"
+   ]
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "likely"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path",
+     "usedFor"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "usedFor": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "layers": {
+   "description": "Where a value comes from. Never read one layer as another.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "notCovered": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "summary": {
+   "description": "Counts per system. Calls and nodes are assigned to one system by their name.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "integer"
+    }
+   }
+  },
+  "referenceChecks": {
+   "description": "names used against files present. found is null when the archive is not in the input; missing lists at most 20 names.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "reference",
+     "names",
+     "found",
+     "missing",
+     "reason"
+    ],
+    "properties": {
+     "reference": {
+      "type": "string"
+     },
+     "names": {
+      "type": "integer"
+     },
+     "found": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "missing": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "setAtRunTime": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "cameraModes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "switch",
+     "mode",
+     "node",
+     "base",
+     "child",
+     "baseWide",
+     "childWide"
+    ],
+    "properties": {
+     "switch": {
+      "type": "string",
+      "enum": [
+       "play",
+       "event"
+      ]
+     },
+     "mode": {
+      "type": "string"
+     },
+     "node": {
+      "type": "string"
+     },
+     "base": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "child": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "baseWide": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "childWide": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "cameraParameterSets": {
+   "description": "Main numbers only; metres and degrees. ownFile: the set is also stored as its own parameter file.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "type",
+     "ownFile"
+    ],
+    "properties": {
+     "type": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ownFile": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": {
+     "type": "number"
+    }
+   }
+  },
+  "cameraVariations": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "cameraTargetHeights": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "number",
+     "null"
+    ]
+   }
+  },
+  "bgmSettings": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "gameOptions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "name",
+     "type",
+     "values",
+     "default",
+     "inOptionSave"
+    ],
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "Bool",
+       "Enum"
+      ]
+     },
+     "values": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "default": {
+      "type": [
+       "string",
+       "boolean",
+       "null"
+      ]
+     },
+     "inOptionSave": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "engineDefaults": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "system",
+     "folder",
+     "files",
+     "topLevelSettings"
+    ],
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "camera",
+       "animation",
+       "audio",
+       "effects",
+       "rendering"
+      ]
+     },
+     "folder": {
+      "type": "string"
+     },
+     "files": {
+      "type": "integer"
+     },
+     "topLevelSettings": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "components": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "system",
+     "component",
+     "actors",
+     "files",
+     "emptyReference"
+    ],
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "camera",
+       "animation",
+       "audio",
+       "effects",
+       "rendering"
+      ]
+     },
+     "component": {
+      "type": "string"
+     },
+     "actors": {
+      "type": "integer"
+     },
+     "files": {
+      "type": "integer"
+     },
+     "emptyReference": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "areaActors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "system",
+     "actor",
+     "placed",
+     "sceneFiles",
+     "parameters"
+    ],
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "camera",
+       "animation",
+       "audio",
+       "effects",
+       "rendering"
+      ]
+     },
+     "actor": {
+      "type": "string"
+     },
+     "placed": {
+      "type": "integer"
+     },
+     "sceneFiles": {
+      "type": "integer"
+     },
+     "parameters": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "fogPresets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "scenes": {
+   "description": "null: the scene file does not set the field.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "scenery",
+     "bgm",
+     "ambient",
+     "worldParam",
+     "renderingMode",
+     "envSet",
+     "envEffect",
+     "cloudEnv",
+     "variableRateShading",
+     "wideCamera",
+     "ownWaterFog",
+     "ownShadowSettings"
+    ],
+    "properties": {
+     "scenery": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "bgm": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ambient": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "worldParam": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "renderingMode": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "envSet": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "envEffect": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "cloudEnv": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "variableRateShading": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "wideCamera": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "ownWaterFog": {
+      "type": "boolean"
+     },
+     "ownShadowSettings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "environmentPalettes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "numbers",
+     "events",
+     "logic"
+    ],
+    "properties": {
+     "numbers": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logic": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "fixedPalettes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "numbers",
+     "events",
+     "logic"
+    ],
+    "properties": {
+     "numbers": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logic": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "weathers": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "events",
+     "logic"
+    ],
+    "properties": {
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logic": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "timeTables": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "hours",
+     "events",
+     "logic"
+    ],
+    "properties": {
+     "hours": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "integer",
+         "string"
+        ]
+       }
+      }
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "logic": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "eventCalls": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "system",
+     "call",
+     "uses",
+     "flows",
+     "mainActor"
+    ],
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "camera",
+       "animation",
+       "audio",
+       "effects",
+       "rendering"
+      ]
+     },
+     "call": {
+      "type": "string"
+     },
+     "uses": {
+      "type": "integer"
+     },
+     "flows": {
+      "type": "integer"
+     },
+     "mainActor": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "eventKeys": {
+   "description": "Names event charts pass on, with uses and the charts that hold them.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "required": [
+      "uses",
+      "flows"
+     ],
+     "properties": {
+      "uses": {
+       "type": "integer"
+      },
+      "flows": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "animationCommands": {
+   "description": "Commands event charts start, per actor name in the chart.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "uses",
+     "flows",
+     "commands"
+    ],
+    "properties": {
+     "uses": {
+      "type": "integer"
+     },
+     "flows": {
+      "type": "integer"
+     },
+     "commands": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "animationGraphs": {
+   "description": "Animation graph name and how many actors use it.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "logicNodes": {
+   "description": "Node types used at least 20 times in logic, AI and sequence files.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "system",
+     "node",
+     "uses",
+     "files"
+    ],
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "camera",
+       "animation",
+       "audio",
+       "effects",
+       "rendering"
+      ]
+     },
+     "node": {
+      "type": "string"
+     },
+     "uses": {
+      "type": "integer"
+     },
+     "files": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "hashNames": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "source"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "game",
+       "game-part"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": false
+}
