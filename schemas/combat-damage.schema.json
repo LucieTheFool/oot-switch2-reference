@@ -1,0 +1,735 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "combat-damage",
+ "description": "Weapon and attack damage, target resistances and the exception rules on top, as the 1.1.1 data files state them. Missing values are null; what actor code does afterwards is not known.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "units",
+  "formula",
+  "rules",
+  "reportedNotReproduced",
+  "summary",
+  "comparison",
+  "weapons",
+  "shields",
+  "attackSets",
+  "shooters",
+  "damageProfiles",
+  "targets",
+  "timers",
+  "linkDamage",
+  "names"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path",
+     "usedFor"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "usedFor": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "units": {
+   "type": "object",
+   "required": [
+    "lifePerHeart",
+    "basis"
+   ],
+   "properties": {
+    "lifePerHeart": {
+     "type": "integer"
+    },
+    "basis": {
+     "type": "string"
+    }
+   }
+  },
+  "formula": {
+   "type": "object",
+   "required": [
+    "expression",
+    "status",
+    "notSettled"
+   ],
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    },
+    "notSettled": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "rules": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "reading",
+     "status"
+    ],
+    "properties": {
+     "reading": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "reportedNotReproduced": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "claim",
+     "citation"
+    ],
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "citation": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "summary": {
+   "type": "object"
+  },
+  "comparison": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "weapons": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "kind",
+     "baseAttack",
+     "guardBreakPower",
+     "range",
+     "type",
+     "subTypes",
+     "criticalRate",
+     "shoots",
+     "becomes",
+     "durability"
+    ],
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "melee",
+       "bow",
+       "hookshot"
+      ]
+     },
+     "baseAttack": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "guardBreakPower": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "range": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "type": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "subTypes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "criticalRate": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "shoots": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "becomes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "durability": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "shields": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "effectSettings",
+     "reflectionLevel",
+     "durability"
+    ],
+    "properties": {
+     "effectSettings": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "boolean"
+      }
+     },
+     "reflectionLevel": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "durability": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "attackSets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "usedBy",
+     "base",
+     "attacks"
+    ],
+    "properties": {
+     "usedBy": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "base": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "attacks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "attack",
+        "damageType",
+        "multiplier",
+        "damage",
+        "elements",
+        "attributes",
+        "intensity",
+        "knockback",
+        "slot",
+        "label"
+       ],
+       "properties": {
+        "attack": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "damageType": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "multiplier": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "damage": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "elements": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "attributes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "intensity": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "knockback": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "slot": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "label": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "shooters": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "key",
+      "projectile",
+      "max"
+     ],
+     "properties": {
+      "key": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "projectile": {
+       "type": "string"
+      },
+      "max": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "damageProfiles": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "rates",
+     "exceptions",
+     "damageCode",
+     "guardCode",
+     "weakPoints",
+     "weakPointOnly",
+     "guardOnlyBrokenByStrong",
+     "hammerShockwave",
+     "impulseDamage",
+     "statusDamage"
+    ],
+    "properties": {
+     "rates": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "exceptions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "rule",
+        "ruleHash",
+        "when"
+       ],
+       "properties": {
+        "rule": {
+         "type": "string",
+         "enum": [
+          "no-damage",
+          "only-these-damage",
+          "add",
+          "multiply",
+          "unknown"
+         ]
+        },
+        "ruleHash": {
+         "type": "integer"
+        },
+        "when": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [],
+          "properties": {
+           "damageTypes": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "elements": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "attributes": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "affiliations": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "lastUserAffiliations": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        },
+        "add": {
+         "type": "integer"
+        },
+        "rate": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "damageCode": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "guardCode": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "weakPoints": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "bone",
+        "radius",
+        "ratio"
+       ],
+       "properties": {
+        "bone": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "radius": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ratio": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "weakPointOnly": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "guardOnlyBrokenByStrong": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "hammerShockwave": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "damage",
+       "kills"
+      ],
+      "properties": {
+       "damage": {
+        "type": "integer"
+       },
+       "kills": {
+        "type": "boolean"
+       }
+      }
+     },
+     "impulseDamage": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "integer"
+      }
+     },
+     "statusDamage": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "targets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "maxLife",
+     "maxLifeFrom",
+     "profile",
+     "startsInvincible",
+     "damagedWhileInvincible"
+    ],
+    "properties": {
+     "maxLife": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxLifeFrom": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "life-file",
+       "resource-database",
+       null
+      ]
+     },
+     "profile": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "startsInvincible": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "damagedWhileInvincible": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "timers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "field",
+     "value"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "field": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "linkDamage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "weapon",
+     "use",
+     "damageType",
+     "elements",
+     "damage"
+    ],
+    "properties": {
+     "weapon": {
+      "type": "string"
+     },
+     "use": {
+      "type": "string"
+     },
+     "damageType": {
+      "type": "string"
+     },
+     "elements": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "damage": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "names": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "hash",
+     "source",
+     "usedAs"
+    ],
+    "properties": {
+     "hash": {
+      "type": "integer"
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "game",
+       "game-part",
+       "community",
+       null
+      ]
+     },
+     "usedAs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}
