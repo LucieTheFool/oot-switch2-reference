@@ -792,6 +792,15 @@
         ]
       }
     },
+    "dungeonRoutes": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string", "enum": ["dungeon-routes.json"] },
+        "about": { "type": "string" },
+        "stages": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "required": ["file", "about", "stages"]
+    },
     "notCovered": {
       "type": "array",
       "items": {

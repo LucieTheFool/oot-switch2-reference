@@ -7202,8 +7202,26 @@
       "evidence": "Name table only; flags false in all saves."
     }
   ],
+  "dungeonRoutes": {
+    "file": "dungeon-routes.json",
+    "about": "Rooms, doors, locks, keys and switches inside each dungeon, by the stage id used there. Read from the game files; the rules in this file do not use it yet.",
+    "stages": {
+      "Great Deku Tree": "InsideTheDekuTree",
+      "Dodongo's Cavern": "DodongoCavern",
+      "Lord Jabu-Jabu's Belly": "InsideJabuJabuBelly",
+      "Forest Temple": "ForestTemple",
+      "Fire Temple": "FireTemple",
+      "Water Temple": "WaterTemple",
+      "Shadow Temple": "ShadowTemple",
+      "Spirit Temple": "SpiritTemple",
+      "Bottom of the Well": "BottomOfTheWell",
+      "Ice Cavern": "IceCavern",
+      "Gerudo Training Ground": "GerudoTrainingGround",
+      "Ganon's Castle": "InsideGanonCastle"
+    }
+  },
   "notCovered": [
-    "Dungeon interiors: each dungeon is a single region plus per-chest extras; the cleared macros (DodongoDone etc.) are coarse and used only for medals and bosses.",
+    "Dungeon interiors: each dungeon is a single region plus per-chest extras; the cleared macros (DodongoDone etc.) are coarse and used only for medals and bosses. Rooms, locks and keys are in dungeon-routes.json.",
     "Room keys (25 rows) have no logic entries.",
     "Tricks, glitches and skips are not modelled (tricks: off)."
   ],
