@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source-registry",
+  "description": "Factual index of the external remake sources cited by this reference's community source review. Rows are link-only where the build, scope, use restriction or notes are unknown (null); licence and use restrictions live in the referenced project entry.",
+  "type": "object",
+  "required": ["meta", "projects", "rows"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["description", "generatedBy", "totalInputRows", "includedRows", "excludedRows", "exclusions"],
+      "properties": {
+        "description": {"type": "string"},
+        "generatedBy": {"type": "string"},
+        "totalInputRows": {"type": "integer"},
+        "includedRows": {"type": "integer"},
+        "excludedRows": {"type": "integer"},
+        "exclusions": {
+          "type": "object",
+          "required": ["selfRows", "nonRemakeRows", "nonRemakeRepositories", "nonRemakeReasons"],
+          "properties": {
+            "selfRows": {"type": "integer"},
+            "nonRemakeRows": {"type": "integer"},
+            "nonRemakeRepositories": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "nonRemakeReasons": {"type": "object", "additionalProperties": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "handle", "scope", "license", "useRestriction", "build", "findingsUsed"],
+        "properties": {
+          "name": {"type": "string"},
+          "handle": {"type": "string"},
+          "scope": {"type": "string"},
+          "license": {"type": ["string", "null"]},
+          "useRestriction": {"type": "string"},
+          "build": {"type": ["string", "null"]},
+          "findingsUsed": {"type": "boolean"}
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "project", "commit", "commitDate", "path", "permalink", "evidenceType", "build", "scope", "useRestriction", "notes"],
+        "properties": {
+          "citation": {"type": "integer"},
+          "project": {"type": "string"},
+          "commit": {"type": "string"},
+          "commitDate": {"type": "string"},
+          "path": {"type": "string"},
+          "permalink": {"type": "string"},
+          "evidenceType": {"type": "string", "enum": ["license", "readme", "documentation", "data-extract", "source-code", "test"]},
+          "build": {"type": ["string", "null"]},
+          "scope": {"type": ["string", "null"]},
+          "useRestriction": {"type": ["string", "null"]},
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
