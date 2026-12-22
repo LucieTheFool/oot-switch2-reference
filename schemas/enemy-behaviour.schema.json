@@ -1,0 +1,816 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "enemy-behaviour",
+  "description": "How the enemies of build 1.1.1 notice, move, choose attacks and die, as far as the files say. Graphs are named, never copied. Null means the files do not state it.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "sources",
+    "notInFiles",
+    "units",
+    "counts",
+    "comparison",
+    "builtNames",
+    "verbNumbers",
+    "enemies",
+    "sequences",
+    "attackLists",
+    "graphs"
+  ],
+  "properties": {
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "project",
+          "commit",
+          "path",
+          "usedFor"
+        ],
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "usedFor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notInFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "enemies",
+        "byRole",
+        "sequences",
+        "attackLists",
+        "graphs"
+      ],
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "object"
+        ]
+      }
+    },
+    "comparison": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "kinds",
+        "customLeftOut",
+        "vanillaKinds",
+        "vanillaKindsHere",
+        "onlyThere",
+        "onlyHere",
+        "companionLinks",
+        "companionLinksReproduced",
+        "verbNumbers"
+      ],
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "array"
+        ]
+      }
+    },
+    "builtNames": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verbNumbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "name",
+          "how",
+          "actors",
+          "uses"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "how": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actors": {
+            "type": "integer"
+          },
+          "uses": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "enemies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actor",
+          "role"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "fighter",
+              "own graph",
+              "gallery copy",
+              "no AI"
+            ]
+          },
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "startsIn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goesHome": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "senses": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "filter",
+              "sight",
+              "hearing",
+              "intuition",
+              "sensor",
+              "customSets"
+            ],
+            "properties": {
+              "filter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sight": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "hearing": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "intuition": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "sensor": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "customSets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "territory": {
+            "type": "object",
+            "required": [
+              "radius",
+              "check"
+            ],
+            "properties": {
+              "radius": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "check": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "speeds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "state",
+                "sequence"
+              ],
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "form": {
+                  "type": "string"
+                },
+                "sequence": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "graphs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "graphsNotFound": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shows": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "lifeChecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "graph",
+                "node",
+                "reads",
+                "is",
+                "than",
+                "thanFrom"
+              ],
+              "properties": {
+                "graph": {
+                  "type": "string"
+                },
+                "node": {
+                  "type": "integer"
+                },
+                "reads": {
+                  "type": "string",
+                  "enum": [
+                    "RemainingPercent",
+                    "Now",
+                    "Life",
+                    "Max"
+                  ]
+                },
+                "is": {
+                  "type": "string",
+                  "enum": [
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "=",
+                    "!="
+                  ]
+                },
+                "than": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "thanFrom": {
+                  "type": "string"
+                },
+                "unknownReason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "holds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slot",
+                "actor",
+                "max"
+              ],
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "max": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "shoots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "actor",
+                "max"
+              ],
+              "properties": {
+                "key": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "actor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "max": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "statusFrames": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "death": {
+            "type": "object",
+            "required": [
+              "table"
+            ],
+            "properties": {
+              "table": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "counter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "counted": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ragdoll": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "filesNotFound": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sequences": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "pick",
+          "rows"
+        ],
+        "properties": {
+          "pick": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "graph",
+                "attackList",
+                "when"
+              ],
+              "properties": {
+                "graph": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "attackList": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "otherAttackLists": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "when": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "if"
+                    ],
+                    "properties": {
+                      "if": {
+                        "type": "string"
+                      },
+                      "negated": {
+                        "type": "boolean"
+                      },
+                      "logic": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "whenInverted": {
+                  "type": "boolean"
+                },
+                "successForbidFrames": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "failureForbidFrames": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "attackLists": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "steps",
+            "pickIf",
+            "weight",
+            "weightAddedWhenNotPicked",
+            "canBeFirst",
+            "notTwiceInARow"
+          ],
+          "properties": {
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "do"
+                ],
+                "properties": {
+                  "do": {
+                    "type": "string"
+                  },
+                  "startIf": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "if"
+                      ],
+                      "properties": {
+                        "if": {
+                          "type": "string"
+                        },
+                        "negated": {
+                          "type": "boolean"
+                        },
+                        "logic": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "startIfNot": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "if"
+                      ],
+                      "properties": {
+                        "if": {
+                          "type": "string"
+                        },
+                        "negated": {
+                          "type": "boolean"
+                        },
+                        "logic": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "ifItCannotStart": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "until": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "if"
+                      ],
+                      "properties": {
+                        "if": {
+                          "type": "string"
+                        },
+                        "negated": {
+                          "type": "boolean"
+                        },
+                        "logic": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "untilNot": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "if"
+                      ],
+                      "properties": {
+                        "if": {
+                          "type": "string"
+                        },
+                        "negated": {
+                          "type": "boolean"
+                        },
+                        "logic": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "timeout": {
+                    "type": "number"
+                  },
+                  "instead": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "pickIf": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "if"
+                ],
+                "properties": {
+                  "if": {
+                    "type": "string"
+                  },
+                  "negated": {
+                    "type": "boolean"
+                  },
+                  "logic": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {}
+              }
+            },
+            "weight": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "weightAddedWhenNotPicked": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "canBeFirst": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "notTwiceInARow": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "graphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "graph",
+          "in",
+          "nodes",
+          "enemies"
+        ],
+        "properties": {
+          "graph": {
+            "type": "string"
+          },
+          "in": {
+            "type": "string"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "enemies": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
