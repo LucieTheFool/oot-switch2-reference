@@ -1,0 +1,183 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "npc-quests-choices",
+ "type": "object",
+ "required": [
+  "doc",
+  "build",
+  "buildId",
+  "confidence",
+  "choices"
+ ],
+ "properties": {
+  "doc": {
+   "type": "string"
+  },
+  "build": {
+   "type": "string",
+   "enum": [
+    "1.1.1"
+   ]
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "likely"
+   ]
+  },
+  "choices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "chart",
+     "step",
+     "entries",
+     "options",
+     "messages",
+     "answers",
+     "unlistedAnswers"
+    ],
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "chart": {
+      "type": "string"
+     },
+     "step": {
+      "type": "integer"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "options": {
+      "type": "integer"
+     },
+     "messages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "unknown": {
+      "type": "string"
+     },
+     "answers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "answer",
+        "effects"
+       ],
+       "properties": {
+        "answer": {
+         "type": "integer"
+        },
+        "effects": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "do"
+          ],
+          "properties": {
+           "do": {
+            "type": "string",
+            "enum": [
+             "item",
+             "bottle",
+             "rupees",
+             "quest",
+             "questBack",
+             "plays",
+             "set"
+            ]
+           },
+           "what": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "amount": {
+            "type": [
+             "integer",
+             "null"
+            ]
+           },
+           "value": {
+            "type": [
+             "boolean",
+             "integer",
+             "number",
+             "string",
+             "object",
+             "null"
+            ]
+           },
+           "via": {
+            "type": "string"
+           },
+           "when": {
+            "type": [
+             "string",
+             "object",
+             "boolean"
+            ]
+           },
+           "unknown": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "ends": {
+         "type": "boolean"
+        },
+        "hidden": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "flag",
+           "hiddenWhen"
+          ],
+          "properties": {
+           "flag": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "hiddenWhen": {
+            "type": "boolean"
+           },
+           "unknown": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "unlistedAnswers": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  }
+ }
+}
