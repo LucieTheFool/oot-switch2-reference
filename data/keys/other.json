@@ -17,7 +17,17 @@
   },
   {
     "hash": "0x1D6189DA",
-    "editorLead": {"kind": "name", "candidateName": "Sequence_CurrentBanc", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor", "ZhaowTao/oot-sw2-save"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "Sequence_CurrentBanc",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor",
+        "ZhaowTao/oot-sw2-save"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "type": "String64",
     "meaning": "current stage name, e.g. \"LostWood_Child\" (also in the save)",
     "default": "",
@@ -27,7 +37,8 @@
     "evidence": "Read live and from saves.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "name": "Sequence_CurrentBanc"
   },
   {
     "hash": "0x1EE8E249",
@@ -68,7 +79,16 @@
   {
     "hash": "0x274B7E3D",
     "name": "IsPlantedMagicBean_SmallFarm.17500344509500247365",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.17500344509500247365", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.17500344509500247365",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Graveyard (northwest corner)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -81,7 +101,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x2815A352",
@@ -104,7 +126,16 @@
   {
     "hash": "0x2A1C58CE",
     "name": "IsPlantedMagicBean_SmallFarm.14429198438059673734",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.14429198438059673734", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.14429198438059673734",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Desert Colossus (Spirit Temple)",
     "category": "Magic beans",
     "confidence": "likely",
@@ -117,7 +148,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x2B12BF2F",
@@ -146,19 +179,20 @@
     "evidence": "GameDataList entry: type=Bool, default=false, resetType=on_new_game"
   },
   {
-  "hash": "0x37C3F735",
-  "label": "Previous area number",
-  "category": "Other (uncategorized)",
-  "type": "Int",
-  "meaning": "set to the area you came from on each transition (-1 at load)",
-  "confidence": "likely",
-  "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
-  "usedBy": [
-    "live"
-  ],
-  "resetType": 8,
-  "default": -1
-},
+    "hash": "0x37C3F735",
+    "label": "Previous area number",
+    "category": "Other (uncategorized)",
+    "type": "Int",
+    "meaning": "set to the area you came from on each transition (-1 at load)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher during play: set to the area you came from on each transition (-1 at load). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
+    "usedBy": [
+      "live"
+    ],
+    "resetType": 8,
+    "default": -1,
+    "saveFile": 0
+  },
   {
     "hash": "0x397957CA",
     "name": "IsGet_SmallKey_GerudoFortress.SmallKey04",
@@ -216,11 +250,21 @@
       "tracker"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "BoolArray"
   },
   {
     "hash": "0x418DB791",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.Arrow", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.Arrow",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.Arrow",
     "type": "Int",
     "meaning": "Arrow capacity",
@@ -230,11 +274,20 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
     "hash": "0x457616B0",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.DekuStick", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.DekuStick",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.DekuStick",
     "type": "Int",
     "meaning": "Deku Stick capacity",
@@ -244,7 +297,8 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
     "hash": "0x491243A3",
@@ -280,7 +334,16 @@
   {
     "hash": "0x50A1775E",
     "name": "IsPlantedMagicBean_SmallFarm.10857724324414230743",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.10857724324414230743", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.10857724324414230743",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Gerudo Valley (below the second bridge)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -293,12 +356,23 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x562FAB76",
     "name": "IsPlantedMagicBean_SmallFarm.12044463103654268862",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.12044463103654268862", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.12044463103654268862",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Death Mountain Crater (Bolero of Fire)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -311,7 +385,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x57771BBD",
@@ -343,12 +419,23 @@
       "live"
     ],
     "resetType": 8,
-    "default": "0"
+    "default": "0",
+    "saveFile": 0
   },
   {
     "hash": "0x59979321",
     "name": "PlayerStatus.LiftGrade",
-    "editorLead": {"kind": "name", "candidateName": "PlayerStatus.LiftGrade", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor", "ZhaowTao/oot-sw2-save"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PlayerStatus.LiftGrade",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor",
+        "ZhaowTao/oot-sw2-save"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "type": "Enum",
     "usedBy": [
       "grant"
@@ -356,12 +443,22 @@
     "confidence": "likely",
     "evidence": "GameDataList entry: type=Enum, default=undefined, resetType=undefined The name is reproduced exactly by Murmur3 x86-32 (seed 0) of a derivation rule (see docs/key-name-recovery.md).",
     "resetType": 8,
-    "default": 3069107721
+    "default": 3069107721,
+    "saveFile": 0
   },
   {
     "hash": "0x5EBF7C8B",
     "name": "IsPlantedMagicBean_SmallFarm.5234955674857122897",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.5234955674857122897", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.5234955674857122897",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Lost Woods (by the Deku Theater)",
     "category": "Magic beans",
     "confidence": "likely",
@@ -374,12 +471,23 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x5EEA40A6",
     "name": "IsPlantedMagicBean_SmallFarm.17092212646454540992",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.17092212646454540992", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.17092212646454540992",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Zora's River (by the bean seller)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -392,7 +500,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x5FF7AA30",
@@ -413,7 +523,16 @@
   {
     "hash": "0x610EB13C",
     "name": "IsPlantedMagicBean_SmallFarm.176409868210268833",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.176409868210268833", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.176409868210268833",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Lost Woods (by the Skull Kid)",
     "category": "Magic beans",
     "confidence": "likely",
@@ -426,7 +545,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0x6669C4EB",
@@ -465,7 +586,16 @@
   {
     "hash": "0x7001F17C",
     "name": "IsTreasureBoxOpen.15856256242099990922",
-    "editorLead": {"kind": "name", "candidateName": "IsTreasureBoxOpen.15856256242099990922", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsTreasureBoxOpen.15856256242099990922",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "type": "Bool",
     "confidence": "likely",
     "evidence": "Chest heart piece. Snapshot 2026-11-11: Bool 0x7001F17C turned true the moment the chest was opened in Gerudo Valley (with IsGet.Obj_Heart_Piece and the heart-piece count 0->1); false in every earlier save, including a file that already had another heart piece. The name is reproduced exactly by Murmur3 x86-32 (seed 0) of a derivation rule (see docs/key-name-recovery.md).",
@@ -476,11 +606,20 @@
       "checklist"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x735B00F7",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.DekuNut", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.DekuNut",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.DekuNut",
     "type": "Int",
     "meaning": "Deku Nut capacity",
@@ -490,23 +629,33 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
-  "hash": "0x73736CDE",
-  "editorLead": {"kind": "name", "candidateName": "System_CurrentBancIndex", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
-  "label": "Current area number",
-  "category": "Other (uncategorized)",
-  "type": "Int",
-  "meaning": "number of the area Link is in; changes on area transitions (looked like Places Visited at first)",
-  "confidence": "likely",
-  "evidence": "Read-only live watcher during play: number of the area Link is in; changes on area transitions (looked like Places Visited at first). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
-  "usedBy": [
-    "live"
-  ],
-  "resetType": 8,
-  "default": -1
-},
+    "hash": "0x73736CDE",
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "System_CurrentBancIndex",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
+    "label": "Current area number",
+    "category": "Other (uncategorized)",
+    "type": "Int",
+    "meaning": "number of the area Link is in; changes on area transitions (looked like Places Visited at first)",
+    "confidence": "likely",
+    "evidence": "Read-only live watcher during play: number of the area Link is in; changes on area transitions (looked like Places Visited at first). Type corrected from Int64 to Int (s32) 2026-12-12: Bomb Flower's independent decode of the same GameData revision lists this hash as Int in section 3 with default -1; the value is a small area index (confirmed in docs/rooms.md across six saves), so the earlier Int64 label came from 64-bit live-memory reads, not the save container.",
+    "usedBy": [
+      "live"
+    ],
+    "resetType": 8,
+    "default": -1,
+    "saveFile": 0
+  },
   {
     "hash": "0x7627AABB",
     "name": "HyruleField_Defeat_BigPoe_10",
@@ -675,7 +824,15 @@
   },
   {
     "hash": "0xAE8CC742",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.DekuSeed", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.DekuSeed",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.DekuSeed",
     "type": "Int",
     "meaning": "Deku Seed capacity",
@@ -685,7 +842,8 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
     "hash": "0xB00DEF69",
@@ -703,7 +861,16 @@
   {
     "hash": "0xB0377637",
     "name": "IsPlantedMagicBean_SmallFarm.6833516270248855649",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.6833516270248855649", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.6833516270248855649",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Lake Hylia (by the laboratory)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -716,7 +883,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0xB5127E75",
@@ -737,7 +906,16 @@
   {
     "hash": "0xB55ACADD",
     "name": "IsPlantedMagicBean_SmallFarm.6092667454768667954",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.6092667454768667954", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.6092667454768667954",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Kokiri Forest (by the shop)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -750,7 +928,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0xB65C3302",
@@ -794,7 +974,8 @@
       "live"
     ],
     "resetType": 8,
-    "default": ""
+    "default": "",
+    "saveFile": 0
   },
   {
     "hash": "0xCDCC9ADD",
@@ -823,7 +1004,8 @@
       "live"
     ],
     "resetType": 8,
-    "default": "0"
+    "default": "0",
+    "saveFile": 0
   },
   {
     "hash": "0xDC0010F6",
@@ -845,7 +1027,15 @@
   },
   {
     "hash": "0xE0010A50",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.Rupee", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.Rupee",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.Wallet",
     "type": "Int",
     "meaning": "Wallet size",
@@ -855,7 +1045,8 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
     "hash": "0xE0666ED7",
@@ -905,7 +1096,15 @@
   },
   {
     "hash": "0xE753508B",
-    "editorLead": {"kind": "name", "candidateName": "PouchContentMaxNum.Bomb", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "PouchContentMaxNum.Bomb",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Capacity.Bomb",
     "type": "Int",
     "meaning": "Bomb capacity",
@@ -915,12 +1114,22 @@
       "grant"
     ],
     "resetType": 32,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   },
   {
     "hash": "0xF2CEBA92",
     "name": "IsPlantedMagicBean_SmallFarm.18350441421271687772",
-    "editorLead": {"kind": "name", "candidateName": "IsPlantedMagicBean_SmallFarm.18350441421271687772", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsPlantedMagicBean_SmallFarm.18350441421271687772",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Magic Bean patch planted: Death Mountain Trail (Dodongo's rock)",
     "category": "Magic beans",
     "confidence": "confirmed",
@@ -933,7 +1142,9 @@
       "tracker"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0,
+    "type": "Bool"
   },
   {
     "hash": "0xF37FA0B2",
@@ -982,6 +1193,7 @@
       "grant"
     ],
     "resetType": 8,
-    "default": 0
+    "default": 0,
+    "saveFile": 0
   }
 ]

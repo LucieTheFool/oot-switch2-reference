@@ -2,26 +2,27 @@
  "build": "1.1.1",
  "generator": "tools/key_name_recovery.py",
  "keyCount32": 14997,
- "named32": 13179,
- "unnamed32": 1818,
+ "named32": 13178,
+ "unnamed32": 1819,
  "namedInRepoBefore": 881,
- "newlyNamed": 12298,
+ "newlyNamed": 12297,
  "repoAgree": 881,
  "repoDisagree": 0,
  "structsTotal": 874,
  "structsNamed": 856,
  "byConfidence": {
   "confirmed-by-reproduction": 9234,
-  "likely": 3945
+  "likely": 3944
  },
  "byMethod": {
   "struct-member-rule": 8380,
   "placement-id-rule": 687,
   "struct-name": 58,
-  "top-level-token": 3701,
+  "top-level-token": 3697,
   "event-hash-triple": 6,
   "member-affix-rule": 104,
-  "top-level-affix": 243
+  "top-level-affix": 240,
+  "key-list-order": 6
  },
  "byFamily": {
   "top-level:Bool": 2920,
@@ -35,7 +36,7 @@
   "IsTreasureBoxOpen": 207,
   "HavePlayedGetEvent": 200,
   "IsGet": 200,
-  "top-level:Int": 172,
+  "top-level:Int": 171,
   "AutogenGameDataLogicNode": 155,
   "DefeatedEnemyNum": 135,
   "Shop_SoldNum": 118,
@@ -101,7 +102,7 @@
   "top-level:BoolExp": 147,
   "top-level:Bool": 133,
   "AutoPlacementFixedSpawnAreaSpawnNum": 86,
-  "top-level:Int": 60,
+  "top-level:Int": 61,
   "DungeonInfo": 42,
   "unnamed-struct-F5AB6461": 42,
   "AutogenGameDataLogicNode": 37,
@@ -27185,9 +27186,9 @@
   ],
   [
    "0x4C4F4541",
-   "3rrv",
+   "GoronCity_Goron006_BombHits_WrongArea",
    "top-level:Int",
-   "top-level-token",
+   "key-list-order",
    "likely"
   ],
   [
@@ -34752,9 +34753,9 @@
   ],
   [
    "0x60E9C6E3",
-   " si mesmo",
+   "KokiriForest_Npc_Kokiri_008_Child_TalkedInFront",
    "top-level:Bool",
-   "top-level-token",
+   "key-list-order",
    "likely"
   ],
   [
@@ -48332,9 +48333,9 @@
   ],
   [
    "0x876FAA3A",
-   "Ohlx",
+   "DreamWorldPlate_Enemy_IronKnuckle_Silver",
    "top-level:BoolExp",
-   "top-level-token",
+   "key-list-order",
    "likely"
   ],
   [
@@ -62633,9 +62634,9 @@
   ],
   [
    "0xADCF1430",
-   "24AX",
+   "SageOfFire_IsAfter_GetBossKey_Exp",
    "top-level:BoolExp",
-   "top-level-token",
+   "key-list-order",
    "likely"
   ],
   [
@@ -80580,13 +80581,6 @@
    "confirmed-by-reproduction"
   ],
   [
-   "0xE00D05A4",
-   "ZoraDomain_Shop_Enemy_DungeonBoss_Barinade_EUru",
-   "top-level:Int",
-   "top-level-affix",
-   "likely"
-  ],
-  [
    "0xE00E5A0E",
    "HappyMaskShop_HasMask_Truth",
    "top-level:BoolExp",
@@ -84683,9 +84677,9 @@
   ],
   [
    "0xEAC06E44",
-   "Land_Gerudo_FortressPrisonOilLamp_A_01_Unlocked_02",
+   "SageOfWater_IsAfter_Step06_Exp",
    "top-level:BoolExp",
-   "top-level-affix",
+   "key-list-order",
    "likely"
   ],
   [
@@ -86412,9 +86406,9 @@
   ],
   [
    "0xEF5D1652",
-   "Demo_SageOfFire_ClearEvent_Adult_After",
+   "SageOfForest_IsAfter_Step06_Exp",
    "top-level:BoolExp",
-   "top-level-affix",
+   "key-list-order",
    "likely"
   ],
   [

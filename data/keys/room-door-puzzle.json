@@ -216,7 +216,8 @@
       "checklist"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x74F0A711",
@@ -305,7 +306,8 @@
       "checklist"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xA1678ED9",
@@ -321,7 +323,8 @@
       "checklist"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xA31DB95B",
@@ -448,7 +451,8 @@
       "checklist"
     ],
     "resetType": 24,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xDAF141E8",

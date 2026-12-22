@@ -1,41 +1,44 @@
 {
  "build": "1.1.1",
  "generator": "tools/key_name_recovery3.py",
- "builtOn": "data/key-name-recovery-2.json (13,428 named)",
+ "builtOn": "data/key-name-recovery-2.json (13,427 named)",
  "keyCount32": 14997,
- "namedBefore": 13428,
- "newlyNamed": 92,
- "named32": 13520,
- "unnamed32": 1477,
+ "namedBefore": 13427,
+ "newlyNamed": 107,
+ "named32": 13534,
+ "unnamed32": 1463,
  "byMethod": {
   "hpe-test-npc-grammar": 15,
   "hpe-segment-mutation": 50,
-  "toplevel-segment-mutation": 27
+  "toplevel-segment-mutation": 26,
+  "key-list-order": 16
  },
  "byFamily": {
-  "HavePlayedEvent": 65,
-  "top-level:Bool": 19,
-  "top-level:BoolExp": 8
+  "HavePlayedEvent": 68,
+  "top-level:Bool": 26,
+  "top-level:BoolExp": 9,
+  "PlayerStatus": 1,
+  "top-level:Enum": 3
  },
  "byConfidence": {
-  "confirmed-by-reproduction": 65,
-  "likely": 27
+  "confirmed-by-reproduction": 69,
+  "likely": 38
  },
  "unnamedByFamily": {
-  "HavePlayedEvent": 854,
+  "HavePlayedEvent": 851,
   "unnamed-struct": 143,
-  "top-level:Bool": 114,
+  "top-level:Bool": 107,
   "AutoPlacementFixedSpawnAreaSpawnNum": 86,
-  "top-level:Int": 60,
+  "top-level:Int": 61,
   "AutogenGameDataLogicNode": 37,
   "top-level:UInt": 20,
   "DebugParam": 15,
   "top-level:String64": 12,
   "top-level:Struct": 11,
   "top-level:Binary": 9,
-  "PlayerStatus": 8,
-  "top-level:BoolExp": 8,
-  "top-level:Enum": 8,
+  "PlayerStatus": 7,
+  "top-level:BoolExp": 7,
+  "top-level:Enum": 5,
   "top-level:Float": 7,
   "top-level:Int64": 6,
   "top-level:Vector3": 6,
@@ -81,9 +84,9 @@
   ],
   [
    "0xB2538DCB",
-   "ForestTemple_StaffCredit_InBack",
+   "InsideJabuJabuBelly_TentacleRed_Obj01",
    "top-level:Bool",
-   "toplevel-segment-mutation",
+   "key-list-order",
    "likely"
   ],
   [
@@ -715,6 +718,111 @@
    "top-level:Bool",
    "toplevel-segment-mutation",
    "likely"
+  ],
+  [
+   "0x03A043C7",
+   "HaveReadHrlField_Note03",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x0B8EC25D",
+   "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction06",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x2053FB6E",
+   "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction09",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x20966457",
+   "HaveReadHrlField_Note27",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x3615E379",
+   "PlayerStatus.EquipArrow",
+   "PlayerStatus",
+   "key-list-order",
+   "confirmed-by-reproduction"
+  ],
+  [
+   "0x3F2F8B0C",
+   "SubEvent_GetMelodySun_IsCompleted_Exp",
+   "top-level:BoolExp",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x44063C4E",
+   "Step_SubEvent_GetMelodySun",
+   "top-level:Enum",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x44CBB37D",
+   "HavePlayedEvent.Npc_GuidePoe_Child_D_T",
+   "HavePlayedEvent",
+   "key-list-order",
+   "confirmed-by-reproduction"
+  ],
+  [
+   "0x45319E0A",
+   "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction08",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x606C3207",
+   "Step_SageOfLight",
+   "top-level:Enum",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x6359F582",
+   "HavePlayedEvent.NaviHelpEventBase",
+   "HavePlayedEvent",
+   "key-list-order",
+   "confirmed-by-reproduction"
+  ],
+  [
+   "0x6EA19B14",
+   "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction10",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x84BCF463",
+   "HaveReadHrlField_Note05",
+   "top-level:Bool",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0x92D92E37",
+   "SensorMode",
+   "top-level:Enum",
+   "key-list-order",
+   "likely"
+  ],
+  [
+   "0xB7B11284",
+   "HavePlayedEvent.Dm_FinalBattle_0002_outside_C06-C07",
+   "HavePlayedEvent",
+   "key-list-order",
+   "confirmed-by-reproduction"
   ]
  ]
 }

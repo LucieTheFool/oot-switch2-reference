@@ -103,15 +103,15 @@ Stock statistics: 884 expressions; term lengths 1 (649), 2 (2072), 3 (7, opcode 
 
 | Bit | Mask | Meaning | Confidence | Evidence |
 |---|---|---|---|---|
-| 0 | 1 | unknown | guess | set on 183+525+19+676+125 keys, mostly SaveFileIndex -1 and NPC/hint/dialogue flags; no mod toggles it |
-| 1 | 2 | unknown (shop sold-count counters) | guess | 104 of its 105 keys are Shop_SoldNum.<shop>.<n> |
-| 2 | 4 | options reset (all 17 keys are OptionData.* in option.sav) | guess | only users are OptionData.* with SaveFileIndex 1 |
+| 0 | 1 | area change and loading a save | likely | the sequence files `ChangeBanc` and `OnLoadGameSaveData` call reset 0 |
+| 1 | 2 | new day (shop sold counts) | likely | `ResetGameDataOnDayChange` calls reset 1; 104 of its 105 keys are Shop_SoldNum.<shop>.<n> |
+| 2 | 4 | options reset (all 17 keys are OptionData.* in option.sav) | likely | `ConfirmationResetOption` calls reset 2; only users are OptionData.* with SaveFileIndex 1 |
 | 3 | 8 | cleared by a new game / save-slot reset; the normal persistent saved flag | likely | set on 10,468 keys stored in progress.sav and on the 2,611 HavePlayedEvent.* flags; the quest mod 743269 clones a stock reset-8 saved Bool as the template for every saved flag it adds |
-| 4 | 16 | cleared when the scene is destroyed (per-scene / per-room state) | likely | stock key DebugParam.IsGameDataAllResetOnSceneDestroy carries 24; all 206 IsTreasureBoxOpen.* carry 24; the Hyrule Survivors mod gives its Temple-of-Light chests reset 8 with the comment that they survive ordinary departures and room resets, unlike the native chest value (24) |
+| 4 | 16 | unknown; not cleared by an area change | guess | `BeforeInitializeCommon` calls reset 4; saves hold opened chests (24) from up to 42 areas at once. Conflicting: the Hyrule Survivors mod gives its chests reset 8 with a comment that the native value (24) does not survive leaving |
 | 5 | 32 | unknown (item stock counts and time-trial records) | guess | all 110 PouchData.*.StockNum keys and the DreamWorld time-trial keys; mods adding an item copy reset 32 for its StockNum |
 | 6 | 64 | respawning placement (64-bit entries); only seen as 88 = 8+16+64 | guess | only on 2,444 Bool64bitKey records; stock 24-valued 64-bit keys include the named gold skulltulas and heart pieces/containers that never respawn |
 | 7 | 128 | unknown (boss retry counters, 160 = 128+32) | guess | DungeonInfo.*.BossRetryNum only |
-| 8 | 256 | unknown (per-instance scrub-business and 64-bit entries, 264/280/288) | guess | HaveTalked_/IsAttacked_ScrubBusiness.<id> and 1,911 Bool64bitKey records |
+| 8 | 256 | area change and loading a save | likely | `ChangeBanc` and `OnLoadGameSaveData` call reset 8; in saves, keys with 280 always come from a single area |
 
 | Value | Keys | Bits | Save file (index:count) | Examples |
 |---|---|---|---|---|
@@ -135,14 +135,14 @@ Stock statistics: 884 expressions; term lengths 1 (649), 2 (2072), 3 (7, opcode 
 | 280 | 1911 | 8+16+256 | 0:1911 | 1,911 Bool64bitKey entries |
 | 288 | 102 | 32+256 | 0:102 | IsAttacked_ScrubBusiness.<id>, IsNPC_* (102) |
 
-Cross-check with [reset-types.md](reset-types.md): the doc's guesses stay consistent. 8 = on new game (bit 3, likely); 24 = per scene (it is 8+16, so a scene reset also applies on a new game); 0 = never reset, but 1,408 of its 1,474 keys have `SaveFileIndex` -1, i.e. they are runtime-only values rather than persistent saved ones; 88 and 280 are the 64-bit placement keys (24 plus bit 6 or bit 8). Not settled: what bits 0, 1, 2, 5, 7 and 8 trigger on (no mod changes them, no save evidence yet); a live test of one key per bit would settle them.
+What clears each bit, and the save evidence, is in [reset-types.md](reset-types.md). Of the 1,474 keys with 0, 1,408 have `SaveFileIndex` -1: they are never saved.
 
 ## Bool64bitKey ExtraByte
 
 - Present on 2424 of 11,657 `Bool64bitKey` records, **all** with reset 88; absent on the other 9233 records (reset 24, 25, 280 and 20 of the 88s). Values seen: 1..30 and 129..157 (158 records have bit 7 set). node type s32. confirmed
 - Mods 742285 and 743296 add 56 `Bool64bitKey` records without it (reset 24, file 0), so it is optional on load. confirmed
 - The list stays ascending by hash, and mods insert at the sorted position (the saved 64-bit list is merged against the sorted table, see [gamedata-container-path.md](gamedata-container-path.md)). confirmed
-- Meaning: not determinable from the file or any mod. The pattern (1..30 with bit 7 flagging 158 of them, only on respawning placements) is consistent with a small per-placement index or count plus a flag; **guess**. A runtime read of one reset-88 key before and after a respawn would test it.
+- Meaning: the low 7 bits equal the object's area index on all 1,312 placements that could be compared; bit 7 is set only on 124 actors of the supply-reset kind. **likely** ([scene-objects.md](scene-objects.md))
 
 ## RSDB: PouchActorInfo (item rows)
 

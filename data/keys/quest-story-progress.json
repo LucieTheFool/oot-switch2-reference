@@ -101,7 +101,8 @@
       "checklist"
     ],
     "resetType": 8,
-    "default": 1471695344
+    "default": 1471695344,
+    "saveFile": 0
   },
   {
     "hash": "0x7D3ACD77",

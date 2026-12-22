@@ -6,6 +6,15 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 
 ## 2026-12-22
 
+- **Correction, reset values:** 24 does not mean "per scene". Saves hold opened chests from up to 42 areas at once, so 24 survives an area change; 280 (ordinary enemies) does not. The reset bits now have likely meanings: area change, new day, options, title screen. See [docs/reset-types.md](docs/reset-types.md).
+- **Correction, key names:** the game's key list is sorted by name, which shows eight recovered names were chance matches. Seven are replaced, `0xE00D05A4` is unnamed again, and 15 community names that pass the checks are added: 13,534 keys are named. See [docs/field-reconciliation.md](docs/field-reconciliation.md).
+- Key rows: 103 missing types, save files and names filled in.
+- Events: 26,225 links between flags, quest steps, events and logic modules, with conditions. *(tooling)* A read-only parser for the logic files (AINB) reads all 11,707 of them.
+- Placed objects (save links, rooms, repeated IDs) and dungeon chests (132 ordinary, 6 traps with their own flag). The in-game runbook has a new step 5e.
+- Actors: all 8,373 with parent, category and gameplay components. Combat: weapon damage, resistances of 697 targets and 27 exception rules that public per-enemy tables leave out.
+- Enemies: 1,503 placements with conditions and respawn settings, summons and field spawners.
+- Loot: 102 drop tables, 80 subtables, the global rules and 2,667 placed drops. Shops: all 128 shelves with prices, the one story discount and stock limits.
+- World: 161 exits, 519 start positions, event map changes and grottos; 3,521 barriers, 629 paths and 3,067 talk, lock-on and look settings.
 - Version comparison: the public 1.0.0 tables of scenes, start positions, drops, actor parameters and event links match a full read of the 1.1.1 files, except one flag the boss rush reset now also clears. The public actor stats lack inherited fields in 159 files. See [docs/remake-extract.md](docs/remake-extract.md).
 - *(tooling)* `tools/romfs_extract.py` reads your own extracted 1.1.1 files and writes private tables; `tools/romfs.py` and `tools/evfl.py` parse packs, BYML and event charts.
 - Keys: nine moved from likely to confirmed on recorded save diffs: the Gohma, King Dodongo and Gold Skulltula kill counters, the Death Mountain fountain event and its quest step, the Poe Collector quest step, and the held counts of the Keaton, Skull and Spooky Masks (which also drop to 0 while the mask is worn). Added the lifetime heart piece counter `0x0E34C167` (likely, no name known).

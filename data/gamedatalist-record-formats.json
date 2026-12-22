@@ -1150,23 +1150,23 @@
    {
     "bit": 0,
     "mask": 1,
-    "meaning": "unknown",
-    "confidence": "guess",
-    "evidence": "set on 183+525+19+676+125 keys, mostly SaveFileIndex -1 and NPC/hint/dialogue flags; no mod toggles it"
+    "meaning": "area change and loading a save",
+    "confidence": "likely",
+    "evidence": "the sequence files ChangeBanc and OnLoadGameSaveData call reset 0"
    },
    {
     "bit": 1,
     "mask": 2,
-    "meaning": "unknown (shop sold-count counters)",
-    "confidence": "guess",
-    "evidence": "104 of its 105 keys are Shop_SoldNum.<shop>.<n>"
+    "meaning": "new day (shop sold counts)",
+    "confidence": "likely",
+    "evidence": "ResetGameDataOnDayChange calls reset 1; 104 of its 105 keys are Shop_SoldNum.<shop>.<n>"
    },
    {
     "bit": 2,
     "mask": 4,
     "meaning": "options reset (all 17 keys are OptionData.* in option.sav)",
-    "confidence": "guess",
-    "evidence": "only users are OptionData.* with SaveFileIndex 1"
+    "confidence": "likely",
+    "evidence": "ConfirmationResetOption calls reset 2; only users are OptionData.* with SaveFileIndex 1"
    },
    {
     "bit": 3,
@@ -1178,9 +1178,9 @@
    {
     "bit": 4,
     "mask": 16,
-    "meaning": "cleared when the scene is destroyed (per-scene / per-room state)",
-    "confidence": "likely",
-    "evidence": "stock key DebugParam.IsGameDataAllResetOnSceneDestroy carries 24; all 206 IsTreasureBoxOpen.* carry 24; the Hyrule Survivors mod gives its Temple-of-Light chests reset 8 with the comment that they survive ordinary departures and room resets, unlike the native chest value (24)"
+    "meaning": "unknown; not cleared by an area change",
+    "confidence": "guess",
+    "evidence": "BeforeInitializeCommon calls reset 4; saves hold opened chests (24) from up to 42 areas at once. Conflicting: the Hyrule Survivors mod gives its chests reset 8 with a comment that the native value (24) does not survive leaving"
    },
    {
     "bit": 5,
@@ -1206,9 +1206,9 @@
    {
     "bit": 8,
     "mask": 256,
-    "meaning": "unknown (per-instance scrub-business and 64-bit entries, 264/280/288)",
-    "confidence": "guess",
-    "evidence": "HaveTalked_/IsAttacked_ScrubBusiness.<id> and 1,911 Bool64bitKey records"
+    "meaning": "area change and loading a save",
+    "confidence": "likely",
+    "evidence": "ChangeBanc and OnLoadGameSaveData call reset 8; in saves, keys with 280 always come from a single area"
    }
   ],
   "values": [
@@ -1473,7 +1473,7 @@
     "matchesResetTypesDocCount": true
    }
   ],
-  "crossCheckResetTypesDoc": "counts of all 19 values equal docs/reset-types.md (26,654 keys); doc guesses 8 = new game and 24 = per scene are consistent with the bit model (24 = 8+16)"
+  "crossCheckResetTypesDoc": "counts of all 19 values equal docs/reset-types.md (26,654 keys); meanings and save evidence are there"
  },
  "bool64ExtraByte": {
   "presentOn": 2424,

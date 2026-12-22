@@ -183,7 +183,7 @@ Floor numbers are the tabs of the dungeon map; negative = below the entrance flo
 |---|---|---|
 | A placed object's 64-bit save key is its placement id from the scene file | confirmed | 325 dungeon placement ids appear in the 64-bit list of a finished save (every Gold Skulltula, heart container, silver rupee token, plus enemy counters and crack walls) |
 | Ordinary chests use a named Bool, `IsTreasureBoxOpen.<decimal placement ID>` | likely | [Randomizer cross-reference](randomizer-crossref.md#chest-opened-flags): 132 of 138 room-tagged IDs have a named Bool in OOTRR's schema; the three raw IDs seen in the finished save are all in Ganon's Castle and are not proof of open state |
-| The room an object belongs to is its `DefaultDungeonRoomIndex` | confirmed | on 4,148 placed objects, always inside the dungeon's room count |
+| The room an object belongs to is its `DefaultDungeonRoomIndex` | confirmed | on 4,148 placed objects, inside the dungeon's room count except 125 in Inside Ganon's Castle that say 62 or 63 (its rooms are 0 to 26; meaning unknown) |
 
 ### Per-dungeon room tables
 

@@ -6,10 +6,10 @@ Part of the OoT Switch 2 GameData reference. [Key index](index.md) · [repo READ
 | Name | Hash | Type | Meaning | Confidence |
 |---|---|---|---|---|
 | IsGoBackHome.14965839925468084612 | 0x1C1244B1 | Bool | true during the day, false at night (flips with Sun's Song) | likely |
-| *True by day* | 0x5065C00D | Bool | true during the day, false at night (flips with Sun's Song) | likely |
+| Npc_Hylia_035_Child_CustomerMovedPlaza | 0x5065C00D | Bool | true during the day, false at night (flips with Sun's Song) | likely |
 | IsGoBackHome.8032573725325455066 | 0x573A8B74 | Bool | true during the day, false at night (flips with Sun's Song) | likely |
-| *True by day* | 0x5BDBEC4F | Bool | true during the day, false at night (flips with Sun's Song) | likely |
-| *True by day* | 0x64D0868A | Bool | true during the day, false at night (flips with Sun's Song) | likely |
+| Npc_Hylia_036_Child_CustomerMovedPlaza | 0x5BDBEC4F | Bool | true during the day, false at night (flips with Sun's Song) | likely |
+| Npc_Hylia_065_Child_ArrivedAction2 | 0x64D0868A | Bool | true during the day, false at night (flips with Sun's Song) | likely |
 | IsGoBackHome.56045248516171561 | 0x82776B45 | Bool | true during the day, false at night (flips with Sun's Song) | likely |
 | IsGoBackHome.10434884556311491947 | 0x890BE694 | Bool | true during the day, false at night (flips with Sun's Song) | likely |
 | IsGoBackHome.8681752664402549021 | 0x8A17044B | Bool | true during the day, false at night (flips with Sun's Song) | likely |

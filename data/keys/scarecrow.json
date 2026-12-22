@@ -39,7 +39,8 @@
     "default": 0,
     "resetType": 8,
     "confidence": "likely",
-    "evidence": "A 2026-11-17 save comparison showed this eight-element array fill when the song was learned through normal gameplay. The button mapping is A=11, Y=13, X=16, L=4, R=7. Playback has not been verified."
+    "evidence": "A 2026-11-17 save comparison showed this eight-element array fill when the song was learned through normal gameplay. The button mapping is A=11, Y=13, X=16, L=4, R=7. Playback has not been verified.",
+    "saveFile": 0
   },
   {
     "hash": "0x3339DF55",
@@ -50,6 +51,7 @@
     "default": 376,
     "resetType": 8,
     "confidence": "likely",
-    "evidence": "The 376-byte record first appeared in the same 2026-11-17 save as the populated note array after the song was learned through normal gameplay. The association is consistent with timing data, but neither the byte layout nor the record's role in playback is verified."
+    "evidence": "The 376-byte record first appeared in the same 2026-11-17 save as the populated note array after the song was learned through normal gameplay. The association is consistent with timing data, but neither the byte layout nor the record's role in playback is verified.",
+    "saveFile": 0
   }
 ]

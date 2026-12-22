@@ -4,6 +4,8 @@
 
 **The public sources agree with the game on every type, default, save file and reset value they give. Names are the only real differences, and the game's list can settle nearly all of them:** within each type it is sorted by upper-cased name. Of the 13,520 names this reference had recovered, 13,512 are in that order. The other eight are wrong: another string happened to have the same hash.
 
+**Applied 2026-12-22:** the eight corrections, the 15 names that hold and the missing fields below are now in the data files. The counts on this page describe the state before that.
+
 ## Agreement
 
 | Source | Keys | Types | Defaults | Save file and reset | Names given | Same name | Other name | For an unnamed key |
@@ -89,7 +91,7 @@ The reset value is a set of bits. The game's sequence files call a reset with a 
 | 7 | 128 | 16 | 0 | no call found |
 | 8 | 256 | 155 | 1,911 | `ChangeBanc`, `OnLoadGameSaveData` |
 
-So 24 means bits 3 and 4, neither of which the area change clears: the older guess "24 = per scene" in [reset-types.md](reset-types.md) does not fit. The conditions around each call were not read, and no reset was tested in game.
+So 24 means bits 3 and 4, neither of which the area change clears: 24 does not mean "per scene"; saves agree ([reset-types.md](reset-types.md)). The conditions around each call were not read, and no reset was tested in game.
 
 ## Gaps
 

@@ -106,7 +106,7 @@ Useful as checks before writing and as defaults when a combination is not covere
 | The get-event can arrive seconds to minutes after a real pickup; do not wait on it. | confirmed · a bomb event came six minutes late |
 | Write bags and capacity before contents; clear a trade item's predecessor with the new one. | likely |
 | A lock is a timed re-write (about 250 ms). Two writers on one key flicker. | confirmed · health lock held through 30 refills |
-| Per-scene keys (reset type 24) and respawning 64-bit entries are cleared at a load zone. A live write does not last. | likely |
+| Keys with reset bit 0 or 8 (values such as 1, 9, 25, 280) are cleared at a load zone, so a live write to them does not last. Value 24 (chests, Gold Skulltulas) is not one of them. See [reset-types.md](reset-types.md). | likely |
 | Float and Vector3 records stay read-only; Int64 (medal counters) writes are untried. | guess |
 | A live write reaches disk only when the game saves. Quitting to the title does not save; use the in-game Save, then close. | confirmed · a granted flag was missing from the file after quitting to the title |
 

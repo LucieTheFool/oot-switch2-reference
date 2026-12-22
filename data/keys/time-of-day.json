@@ -2,7 +2,15 @@
   {
     "hash": "0x0EA180A0",
     "name": "IsGoBackHome.11271556320072678979",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.11271556320072678979", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.11271556320072678979",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -13,12 +21,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x1C1244B1",
     "name": "IsGoBackHome.14965839925468084612",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.14965839925468084612", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.14965839925468084612",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -29,12 +46,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x349A713A",
     "name": "IsGoBackHome.8643954379326421221",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8643954379326421221", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8643954379326421221",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -45,12 +71,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x39DC434B",
     "name": "IsGoBackHome.7363927325478168077",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.7363927325478168077", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.7363927325478168077",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -61,12 +96,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x41A00B17",
     "name": "IsGoBackHome.8159478394555765698",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8159478394555765698", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8159478394555765698",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -77,12 +121,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x44906FDE",
     "name": "IsGoBackHome.1155593340176541617",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.1155593340176541617", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.1155593340176541617",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -93,12 +146,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x49BAAF7B",
     "name": "IsGoBackHome.12366848186157675047",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.12366848186157675047", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.12366848186157675047",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -109,12 +171,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x4ED735F4",
     "name": "IsGoBackHome.2167093939104254260",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.2167093939104254260", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.2167093939104254260",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -125,11 +196,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x5065C00D",
-    "editorLead": {"kind": "name", "candidateName": "Npc_Hylia_035_Child_CustomerMovedPlaza", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "Npc_Hylia_035_Child_CustomerMovedPlaza",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
@@ -140,12 +221,21 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "name": "Npc_Hylia_035_Child_CustomerMovedPlaza"
   },
   {
     "hash": "0x54ED3A38",
     "name": "IsGoBackHome.17361842218010120294",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.17361842218010120294", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.17361842218010120294",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -156,12 +246,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x568FEEE3",
     "name": "IsGoBackHome.3703557490332519800",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.3703557490332519800", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.3703557490332519800",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -172,12 +271,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x573A8B74",
     "name": "IsGoBackHome.8032573725325455066",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8032573725325455066", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8032573725325455066",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -188,12 +296,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x5B704FDE",
     "name": "IsGoBackHome.3850671180205290443",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.3850671180205290443", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.3850671180205290443",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -204,11 +321,22 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x5BDBEC4F",
-    "editorLead": {"kind": "name", "candidateName": "Npc_Hylia_036_Child_CustomerMovedPlaza", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor", "ZhaowTao/oot-sw2-save"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "Npc_Hylia_036_Child_CustomerMovedPlaza",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor",
+        "ZhaowTao/oot-sw2-save"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
@@ -219,12 +347,21 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "name": "Npc_Hylia_036_Child_CustomerMovedPlaza"
   },
   {
     "hash": "0x5D679E65",
     "name": "IsGoBackHome.497698841158818475",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.497698841158818475", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.497698841158818475",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -235,12 +372,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x627D3AE3",
     "name": "IsGoBackHome.11158873521410576753",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.11158873521410576753", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.11158873521410576753",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -251,11 +397,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x64D0868A",
-    "editorLead": {"kind": "name", "candidateName": "Npc_Hylia_065_Child_ArrivedAction2", "confidence": "likely", "sources": ["Traiver/OOT-SW2SE", "mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "Npc_Hylia_065_Child_ArrivedAction2",
+      "confidence": "likely",
+      "sources": [
+        "Traiver/OOT-SW2SE",
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "category": "Time of day",
     "type": "Bool",
     "meaning": "true during the day, false at night (flips with Sun's Song)",
@@ -266,12 +422,21 @@
     "evidence": "Read-only live watcher: flipped together with 40 other flags each time Sun's Song changed day and night, back and forth twice; the player confirmed which state was day.",
     "usedBy": [
       "live"
-    ]
+    ],
+    "name": "Npc_Hylia_065_Child_ArrivedAction2"
   },
   {
     "hash": "0x66AE4906",
     "name": "IsGoBackHome.2149178370733510355",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.2149178370733510355", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.2149178370733510355",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -282,12 +447,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x6A0F20C1",
     "name": "IsGoBackHome.4491360656857800088",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.4491360656857800088", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.4491360656857800088",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -298,12 +472,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x7900B17A",
     "name": "IsGoBackHome.15570091230253756214",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.15570091230253756214", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.15570091230253756214",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -314,12 +497,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x7D758371",
     "name": "IsGoBackHome.3939438042059000783",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.3939438042059000783", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.3939438042059000783",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Night-only actor",
     "category": "Time of day",
     "type": "Bool",
@@ -330,12 +522,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x7F9C5BF5",
     "name": "IsGoBackHome.13634581422549968716",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.13634581422549968716", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.13634581422549968716",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -346,12 +547,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x82776B45",
     "name": "IsGoBackHome.56045248516171561",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.56045248516171561", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.56045248516171561",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -362,12 +572,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x890BE694",
     "name": "IsGoBackHome.10434884556311491947",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.10434884556311491947", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.10434884556311491947",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -378,12 +597,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x8A17044B",
     "name": "IsGoBackHome.8681752664402549021",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8681752664402549021", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8681752664402549021",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -394,12 +622,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x8AE114D6",
     "name": "IsGoBackHome.14327379207017884455",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.14327379207017884455", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.14327379207017884455",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -410,12 +647,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x8C32F08A",
     "name": "IsGoBackHome.10083118742802102802",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.10083118742802102802", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.10083118742802102802",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -426,12 +672,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x8F031101",
     "name": "IsGoBackHome.13933249610202918945",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.13933249610202918945", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.13933249610202918945",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -442,12 +697,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x994295F8",
     "name": "IsGoBackHome.8497337086038279535",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8497337086038279535", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8497337086038279535",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -458,12 +722,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x9DAC4663",
     "name": "IsGoBackHome.12765827612087300951",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.12765827612087300951", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.12765827612087300951",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -474,12 +747,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0x9EFB8684",
     "name": "IsGoBackHome.8522707406357413244",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8522707406357413244", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8522707406357413244",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Night-only actor",
     "category": "Time of day",
     "type": "Bool",
@@ -490,12 +772,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xA29BDD92",
     "name": "IsGoBackHome.14277693033055460854",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.14277693033055460854", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.14277693033055460854",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -506,12 +797,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xAB37AB4C",
     "name": "IsGoBackHome.9652484140991924907",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.9652484140991924907", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.9652484140991924907",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -522,12 +822,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xB0697CA1",
     "name": "IsGoBackHome.8969188618210655973",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.8969188618210655973", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.8969188618210655973",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -538,12 +847,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xBA1B284F",
     "name": "IsGoBackHome.17541248170151530428",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.17541248170151530428", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.17541248170151530428",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -554,12 +872,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xBC374315",
     "name": "IsGoBackHome.16071780882852201638",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.16071780882852201638", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.16071780882852201638",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -570,12 +897,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xBF7DDAEC",
     "name": "IsGoBackHome.10149647184430428796",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.10149647184430428796", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.10149647184430428796",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -586,12 +922,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xC05D9FFD",
     "name": "IsGoBackHome.7288320424231367070",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.7288320424231367070", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.7288320424231367070",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -602,12 +947,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xC1986A61",
     "name": "IsGoBackHome.4090441988231710670",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.4090441988231710670", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.4090441988231710670",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -618,12 +972,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xC9930170",
     "name": "IsGoBackHome.4489261268557891946",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.4489261268557891946", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.4489261268557891946",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -634,12 +997,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xCA209563",
     "name": "IsGoBackHome.16514655807344123642",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.16514655807344123642", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.16514655807344123642",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True at night",
     "category": "Time of day",
     "type": "Bool",
@@ -650,12 +1022,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xD417FA52",
     "name": "IsGoBackHome.15631459349116850702",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.15631459349116850702", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.15631459349116850702",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Night-only actor",
     "category": "Time of day",
     "type": "Bool",
@@ -666,12 +1047,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xD5BECBBD",
     "name": "IsGoBackHome.6669767470086328598",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.6669767470086328598", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.6669767470086328598",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "Night-only actor",
     "category": "Time of day",
     "type": "Bool",
@@ -682,12 +1072,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xE30B7F5C",
     "name": "IsGoBackHome.2585728308166120154",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.2585728308166120154", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.2585728308166120154",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -698,12 +1097,21 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   },
   {
     "hash": "0xE98E03E3",
     "name": "IsGoBackHome.4876964536066756038",
-    "editorLead": {"kind": "name", "candidateName": "IsGoBackHome.4876964536066756038", "confidence": "likely", "sources": ["mrissaoussama/oot26-save-editor"], "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."},
+    "editorLead": {
+      "kind": "name",
+      "candidateName": "IsGoBackHome.4876964536066756038",
+      "confidence": "likely",
+      "sources": [
+        "mrissaoussama/oot26-save-editor"
+      ],
+      "evidence": "The source spells the key this way and Murmur3 x86-32 (seed 0) reproduces the reference hash."
+    },
     "label": "True by day",
     "category": "Time of day",
     "type": "Bool",
@@ -714,6 +1122,7 @@
       "live"
     ],
     "resetType": 8,
-    "default": false
+    "default": false,
+    "saveFile": 0
   }
 ]

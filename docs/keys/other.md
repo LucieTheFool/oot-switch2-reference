@@ -43,7 +43,7 @@ The [Scarecrow's Song note array and timing data](scarecrow.md) are listed with 
 | Npc_Hylia_001_IsGetHeartPiece | 0xA666BAA8 | Bool | heart_pieces.001 | likely |
 | Npc_Hylia_045_HasDived | 0xAD7A21CE | Bool | heart_pieces.022 | likely |
 | Npc_SkullKid_Child_IsGetHeartPiece | 0x5FF7AA30 | Bool | heart_pieces.009 | likely |
-| *CurrentStage* | 0x1D6189DA | String64 | current stage name, e.g. "LostWood_Child" (also in the save) | confirmed |
+| Sequence_CurrentBanc | 0x1D6189DA | String64 | current stage name, e.g. "LostWood_Child" (also in the save) | confirmed |
 | *Capacity.Arrow* | 0x418DB791 | Int | Arrow capacity | likely |
 | *Capacity.DekuStick* | 0x457616B0 | Int | Deku Stick capacity | confirmed |
 | PlayerStatus.LiftGrade | 0x59979321 | Enum |  |  |
