@@ -7,7 +7,7 @@
     {"project": "ootrando/ootrr", "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0", "path": "data/enemy_kinds.json", "usedFor": "comparison of enemy names and companions"},
     {"project": "ootrando/ootrr", "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0", "path": "data/enemy_fight_cards.json", "usedFor": "comparison of verb numbers"}
   ],
-  "notInFiles": ["What each death table does: the tables are named, but their folder (System/CombinationDataTableData) is not among the extracted files.", "Fields a parameter file leaves out: the built-in default of the program applies and is not in the files. They are null here.", "Whether a graph node is ever reached, and what the classes of the program do."],
+  "notInFiles": ["Fields a parameter file leaves out: the built-in default of the program applies and is not in the files. They are null here.", "Whether a graph node is ever reached, and what the classes of the program do."],
   "units": {"range, radius, distance": "game length units; speed fields elsewhere are named Mps, which points to metres", "angle": "not stated; -1 is used for no limit", "frames": "frame counts as stored; the files do not state the rate"},
   "counts": {
     "enemies": 342,
@@ -16,12 +16,13 @@
     "sequences": 227,
     "attackLists": 75,
     "attackChoices": 331,
+    "deathTables": 75,
     "graphs": 1384,
     "withLifeCheck": 27,
     "withHeldActors": 36,
     "withShotActors": 30,
-    "hashesNamed": 115,
-    "hashesUnnamed": 8,
+    "hashesNamed": 127,
+    "hashesUnnamed": 9,
     "verbNumbersNamed": 14,
     "verbNumbers": 102,
     "enemiesWithMissingFiles": 0,
@@ -47,7 +48,7 @@
       {"number": 112, "community": "BasicAttack", "theirConfidence": "read", "ours": "BasicAttack"}
     ]
   },
-  "builtNames": ["GreaterThanOrEqualTo", "IsFalse", "IsTrue", "LessThan", "LessThanOrEqualTo", "MiniBoss", "NormalEnemy", "OutOfCylinder", "OutOfSphere"],
+  "builtNames": ["GreaterThanOrEqualTo", "IsFalse", "IsTrue", "LessThan", "LessThanOrEqualTo", "MiniBoss", "NormalEnemy", "OutOfCylinder", "OutOfSphere", "RequestFadeOutDelete"],
   "verbNumbers": [
     {"number": 1, "name": "Walk", "how": "variation", "actors": 54, "uses": 148},
     {"number": 2, "name": null, "how": null, "actors": 2, "uses": 2},
@@ -2469,6 +2470,567 @@
     "Gohma_Larva_LandBattle": [
       {"steps": [{"do": "Turn:Quick", "startIf": [{"if": "Angle", "angle": 5, "isUseFarAngle": true}], "ifItCannotStart": "DoNextAction", "until": [{"if": "Angle", "angle": 5}], "timeout": 120}, {"do": "BasicAttack"}], "pickIf": [], "weight": 1, "weightAddedWhenNotPicked": 0.25, "canBeFirst": true, "notTwiceInARow": false}
     ]
+  },
+  "deathTables": {
+    "common": {
+      "AI": {"isIgnoreThisDeathReason": true},
+      "AncientWeapon": {"isIgnoreThisDeathReason": false},
+      "AutoPlacementMgr": {"deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": false, "isRequestDestruction": false, "isWaitForSignal": true},
+      "Boiled": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+      "Burned": {"deathProcedure": "Undefined", "isDropItem": true, "isEmitDeathEffect": true, "isIgnoreThisDeathReason": true, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+      "ChemicalCriticalHitFire": {"deathProcedure": "RequestDelete", "isDropItem": true, "isEmitDeathEffect": true, "isForceRetryDropItemPreSelect": false, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+      "Crushed": {"deathProcedure": "RequestDelete", "isDropItem": true, "isEmitDeathEffect": true, "isSetRespawnFlagToFalse": true},
+      "Drowned": {"deathProcedure": "RequestDelete", "isDropItem": true, "isEmitDeathEffect": true, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+      "Eaten": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": true},
+      "Exploded": {"deathProcedure": "Undefined", "isDropItem": true, "isEmitDeathEffect": true, "isIgnoreThisDeathReason": true, "isSetRespawnFlagToFalse": true},
+      "FallIntoAbyss": {"deathProcedure": "RequestFadeOutDelete", "isRequestDestruction": false, "isSetRespawnFlagToFalse": true},
+      "Frozen": {"deathProcedure": "RequestDelete", "isDropItem": true, "isEmitDeathEffect": true, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+      "LifeCondition": {"deathProcedure": "RequestFadeOutDelete", "isRegisteredEnemyDictionary": false},
+      "LifeDepleted": {"deathProcedure": "RequestDelete", "deathProcedureType": "Default", "isDropItem": true, "isEmitDeathEffect": true, "isForceRetryDropItemPreSelect": true, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+      "Melt": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+      "PhysicsKinematicCollision": {"deathProcedure": "RequestDelete", "isEmitDeathEffect": true, "isRegisteredEnemyDictionary": false},
+      "PickedUp": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": true},
+      "SideCrushed": {"deathProcedure": "RequestDelete", "isDropItem": false, "isEmitDeathEffect": true, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": true},
+      "Unequiped": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": true},
+      "UpperCrushed": {"deathProcedure": "RequestDelete", "isDropItem": false, "isEmitDeathEffect": true, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": true},
+      "UsedByAutoBuilder": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true}
+    },
+    "differences": {
+      "Amos": {
+        "LifeDepleted": {"isInvalidateAttention": false}
+      },
+      "Amos_AlwaysRespawn": {
+        "LifeDepleted": {"isInvalidateAttention": false, "isSetRespawnFlagToFalse": false}
+      },
+      "BabyDodongo": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isWaitForSignal": false},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 156}
+      },
+      "BabyDodongo_SpawnBoss": {
+        "AI": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": false, "isWaitForSignal": false},
+        "ChemicalCriticalHitFire": {"deathProcedure": "RequestSleep"},
+        "Drowned": {"deathProcedure": "RequestSleep"},
+        "FallIntoAbyss": {"deathProcedure": "#1011194079"},
+        "Frozen": {"deathProcedure": "RequestSleep"},
+        "LifeCondition": {"deathProcedure": "RequestSleep"},
+        "LifeDepleted": {"deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "petrifiedStartFrame": 156},
+        "PhysicsKinematicCollision": {"deathProcedure": "RequestSleep"},
+        "SideCrushed": {"deathProcedure": "RequestSleep"},
+        "UpperCrushed": {"deathProcedure": "RequestSleep"}
+      },
+      "Bari": {
+        "LifeDepleted": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "Biri": {
+        "LifeDepleted": {"aSCommand": "Die", "customDeathStartTime": 6, "deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Bubble": {
+        "LifeDepleted": {"customDeathStartTime": 20, "deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "Bubble_Green_Big": {
+        "LifeDepleted": {"customDeathStartTime": 9, "deathExtendDownTimeType": "Custom", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "DarkLink": {
+        "AI": {"deathProcedure": "RequestDelete", "deathProcedureType": "UseAI", "isEmitDeathEffect": false, "isIgnoreThisDeathReason": false},
+        "Frozen": {"deathProcedureType": "UseAI", "isForceRetryDropItemPreSelect": true},
+        "LifeDepleted": {"deathProcedureType": "UseAI"}
+      },
+      "DeadHand": {
+        "LifeDepleted": {"customDeathStartTime": 35, "deathExtendDownTimeType": "Custom", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "DeadHandHand": {
+        "AI": {"deathProcedure": "RequestDelete", "deathProcedureType": "Animation", "isDropItem": false, "isIgnoreThisDeathReason": false, "isWaitForSignal": true},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"isIgnoreThisDeathReason": true},
+        "Exploded": {"deathProcedure": "RequestSleep", "isDropItem": false, "isEmitDeathEffect": false, "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": false},
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true},
+        "LifeCondition": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": true},
+        "LifeDepleted": {"deathProcedure": "RequestSleep", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": false},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true}
+      },
+      "Default": {
+        "Burned": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null},
+        "Exploded": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"isWaitForSignal": false, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isIgnoreThisDeathReason": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Dekubaba": {
+        "LifeDepleted": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "DekubabaWithered": {
+        "LifeDepleted": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "Dekubaba_DekuStickDrop": {
+        "AI": {"deathProcedure": "RequestDelete", "isDropItem": true, "isEmitDeathEffect": true, "isIgnoreUntilGrounded": true, "isSetRespawnFlagToFalse": true},
+        "AutoPlacementMgr": {"deathProcedure": null, "deathProcedureType": null, "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null, "isRequestDestruction": null, "isWaitForSignal": null},
+        "Burned": {"deathProcedure": "RequestDelete", "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isRegisteredEnemyDictionary": null},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRequestDestruction": null},
+        "Frozen": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "LifeCondition": {"isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": null},
+        "LifeDepleted": {"delayFinalDeathProceduresFrames": 2, "isDelayFinalDeathProcedures": false, "isIgnoreThisDeathReason": false, "isWaitForSignal": false, "preDeathEffectSetting": "None", "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true, "isRegisteredEnemyDictionary": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isRegisteredEnemyDictionary": null},
+        "SideCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isRegisteredEnemyDictionary": null},
+        "UpperCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Dodongo": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isWaitForSignal": false},
+        "Exploded": {"deathProcedure": "RequestDelete", "isWaitForSignal": true, "petrifiedStartFrame": 90, "preDeathEffectSetting": "None"},
+        "Frozen": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 156},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "petrifiedStartFrame": 156}
+      },
+      "DungeonBossCommon": {
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true}
+      },
+      "DungeonBossVolvagia": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false},
+        "Burned": {"deathProcedure": "RequestDelete"},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true},
+        "LifeCondition": {"isIgnoreThisDeathReason": true},
+        "LifeDepleted": {"isRequestDestruction": false},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true},
+        "PickedUp": {"deathProcedure": "RequestDelete"}
+      },
+      "EnemyCommonAIDie": {
+        "LifeDepleted": {"deathProcedureType": "UseAI"}
+      },
+      "EnemyCommonRagdollDie": {
+        "LifeCondition": {"petrifiedStartFrame": 7},
+        "LifeDepleted": {"customDeathStartTime": 18, "deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "isRequestDestruction": false, "petrifiedStartFrame": 0, "petrifiedTimeType": "Small"},
+        "UpperCrushed": {"petrifiedStartFrame": 1}
+      },
+      "Enemy_AlwaysRespawn": {
+        "LifeDepleted": {"isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false}
+      },
+      "Enemy_Anubis_MagicField": {
+        "Burned": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null},
+        "Exploded": {"deathProcedure": "RequestDelete", "isEmitDeathEffect": false, "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"isWaitForSignal": false, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isIgnoreThisDeathReason": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_DungeonBoss_Barinade_Jellyfish": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "LifeDepleted": {"customDeathStartTime": 1, "deathExtendDownTimeType": "Custom", "isDropItem": false, "isRegisteredEnemyDictionary": false, "petrifiedStartFrame": 5}
+      },
+      "Enemy_DungeonBoss_BongoBongo": {
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true}
+      },
+      "Enemy_DungeonBoss_Gohma": {
+        "ChemicalCriticalHitFire": {"isForceRetryDropItemPreSelect": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Melt": null
+      },
+      "Enemy_Floormaster": {
+        "AI": {"deathProcedure": "RequestDelete", "deathProcedureType": "Default", "isDropItem": true, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": true},
+        "Burned": {"deathProcedure": "RequestDelete"},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestDelete", "isDropItem": false, "isEmitDeathEffect": false, "isIgnoreThisDeathReason": false, "isWaitForSignal": false},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "isDropItem": false, "isEmitDeathEffect": false, "isIgnoreThisDeathReason": false, "petrifiedStartFrame": 0},
+        "PickedUp": {"deathProcedure": "RequestDelete"}
+      },
+      "Enemy_Freezard": {
+        "LifeDepleted": {"deathProcedureType": "UseAI", "isEmitDeathEffect": false, "preDeathEffectSetting": "None"}
+      },
+      "Enemy_Gohma_Larva_game__DeathReasonProcedures": {
+        "LifeDepleted": {"customDeathStartTime": 10, "deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "Enemy_Guay_Fixed": {
+        "ChemicalCriticalHitFire": {"petrifiedStartFrame": 0},
+        "LifeCondition": {"deathProcedure": "RequestSleep", "deathProcedureType": "Default", "isWaitForSignal": true},
+        "LifeDepleted": {"customDeathStartTime": 0, "deathExtendDownTimeType": "Small", "deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "Enemy_Haribote": {
+        "Burned": {"deathProcedure": "RequestDelete", "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true, "isSetRespawnFlagToFalse": null},
+        "Frozen": {"isIgnoreThisDeathReason": true, "isWaitForSignal": null},
+        "LifeDepleted": {"isWaitForSignal": false, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestDelete"},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_Keese": {
+        "ChemicalCriticalHitFire": {"petrifiedStartFrame": 0},
+        "Drowned": {"petrifiedStartFrame": 0},
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "isRequestDestruction": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_LikeLike": {
+        "LifeDepleted": {"customDeathStartTime": 11, "deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "petrifiedStartFrame": 0}
+      },
+      "Enemy_MiddleBoss_BigOcto": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRequestDestruction": false, "petrifiedStartFrame": 0},
+        "Drowned": {"petrifiedStartFrame": 0},
+        "LifeDepleted": {"aSCommand": "Dead", "customDeathStartTime": 15, "deathExtendDownTimeType": "Custom", "deathProcedureType": "Animation", "isForceStopSignalAfterDeath": true, "petrifiedStartFrame": 0}
+      },
+      "Enemy_MiddleBoss_GerudoThief": {
+        "LifeDepleted": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": false, "isForceRetryDropItemPreSelect": false}
+      },
+      "Enemy_MiddleBoss_Poe_Meg": {
+        "AI": {"deathProcedure": "RequestDelete", "isDropItem": false, "isRegisteredEnemyDictionary": false},
+        "AutoPlacementMgr": {"deathProcedure": null, "deathProcedureType": null, "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null, "isRequestDestruction": null, "isWaitForSignal": null},
+        "Burned": {"deathProcedure": "RequestDelete", "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isRegisteredEnemyDictionary": null},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"isRequestDestruction": null, "isSetRespawnFlagToFalse": null},
+        "Frozen": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "LifeCondition": {"isRegisteredEnemyDictionary": null},
+        "LifeDepleted": {"petrifiedStartFrame": 0, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PhysicsKinematicCollision": {"isRegisteredEnemyDictionary": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isRegisteredEnemyDictionary": null},
+        "SideCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isSetRespawnFlagToFalse": false, "isRegisteredEnemyDictionary": null},
+        "UpperCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_MiddleBoss_Poe_Meg_Dummy": {
+        "AI": {"deathProcedure": "RequestDelete", "isDropItem": false, "isEmitDeathEffect": true, "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "AutoPlacementMgr": {"deathProcedure": null, "deathProcedureType": null, "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null, "isRequestDestruction": null, "isWaitForSignal": null},
+        "Burned": {"deathProcedure": "RequestDelete", "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isRegisteredEnemyDictionary": null},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"isRequestDestruction": null, "isSetRespawnFlagToFalse": null},
+        "Frozen": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "LifeCondition": {"isRegisteredEnemyDictionary": null},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false, "isWaitForSignal": false, "petrifiedStartFrame": 0, "isForceRetryDropItemPreSelect": null},
+        "PhysicsKinematicCollision": {"isRegisteredEnemyDictionary": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isRegisteredEnemyDictionary": null},
+        "SideCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isEmitDeathEffect": true, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": false, "isRegisteredEnemyDictionary": null},
+        "UpperCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_Moblin": {
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "Enemy_Octorok": {
+        "LifeDepleted": {"aSCommand": "Dead", "deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_Peahat": {
+        "LifeDepleted": {"customDeathStartTime": 3, "deathExtendDownTimeType": "Custom", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_Peahat_Larva": {
+        "AI": {"aSCommand": "Fly_Burned_Out_End", "deathProcedure": "RequestDelete", "deathProcedureType": "Animation", "isDropItem": true, "isEmitDeathEffect": true, "isForceRetryDropItemPreSelect": true, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": true, "isWaitForSignal": true},
+        "FallIntoAbyss": {"deathProcedureType": "UseAI"},
+        "LifeDepleted": {"aSCommand": "DeadLarvaEnd", "deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_Poe": {
+        "LifeDepleted": {"deathExtendDownTimeType": "Middle", "deathProcedureType": "UseAI", "petrifiedStartFrame": 1, "petrifiedTimeType": "Small"}
+      },
+      "Enemy_Poe_Big": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "Boiled": {"isSetRespawnFlagToFalse": false, "deathProcedure": null, "isIgnoreThisDeathReason": null},
+        "Burned": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isSetRespawnFlagToFalse": false},
+        "Electrified": {"isSetRespawnFlagToFalse": false},
+        "Exploded": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": null},
+        "Frozen": {"isSetRespawnFlagToFalse": false, "isWaitForSignal": null},
+        "LifeDepleted": {"isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false, "isForceRetryDropItemPreSelect": null},
+        "Melt": {"isSetRespawnFlagToFalse": false, "deathProcedure": null, "isIgnoreThisDeathReason": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isSetRespawnFlagToFalse": false},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Crushed": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_Poe_Hyrule": {
+        "AI": {"deathExtendDownTimeType": "Middle", "deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "Boiled": {"isSetRespawnFlagToFalse": false, "deathProcedure": null, "isIgnoreThisDeathReason": null},
+        "Burned": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isSetRespawnFlagToFalse": false},
+        "Electrified": {"isSetRespawnFlagToFalse": false},
+        "Exploded": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": null},
+        "Frozen": {"deathExtendDownTimeType": "Middle", "isSetRespawnFlagToFalse": false, "petrifiedStartFrame": 1, "isWaitForSignal": null},
+        "LifeDepleted": {"deathExtendDownTimeType": "Middle", "petrifiedStartFrame": 1, "isForceRetryDropItemPreSelect": null},
+        "Melt": {"isSetRespawnFlagToFalse": false, "deathProcedure": null, "isIgnoreThisDeathReason": null},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isSetRespawnFlagToFalse": false},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isSetRespawnFlagToFalse": false},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Crushed": null,
+        "UsedByAutoBuilder": null
+      },
+      "Enemy_Poe_Joelle": {
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false, "petrifiedStartFrame": 1, "petrifiedTimeType": "Small"}
+      },
+      "Enemy_Shabom": {
+        "LifeDepleted": {"deathProcedureType": "Animation", "isPlayAnimImmediate": false}
+      },
+      "Enemy_Shabom_AlwaysRespawn": {
+        "LifeDepleted": {"deathProcedureType": "Animation", "isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false}
+      },
+      "Enemy_Skulltula_Gold": {
+        "ChemicalCriticalHitIce": {"isSetGmdRespawnFlagToFalse": false},
+        "Drowned": {"isSetGmdRespawnFlagToFalse": false},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": false},
+        "LifeDepleted": {"deathProcedureType": "Animation", "isPlayAnimImmediate": false, "isSetGmdRespawnFlagToFalse": false}
+      },
+      "Enemy_Skullwalltula": {
+        "LifeDepleted": {"aSCommand": "Die_Ed", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_Stalfos": {
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0, "petrifiedTimeType": "Small"}
+      },
+      "Enemy_Stalfos_AlwaysRespawn": {
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "isSetGmdRespawnFlagToFalse": false, "isSetRespawnFlagToFalse": false, "petrifiedStartFrame": 0, "petrifiedTimeType": "Small"}
+      },
+      "Enemy_Stinger": {
+        "LifeDepleted": {"customDeathStartTime": 0, "deathExtendDownTimeType": "Small", "deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "Enemy_Tektite": {
+        "ChemicalCriticalHitFire": {"petrifiedStartFrame": 10},
+        "Drowned": {"petrifiedStartFrame": 10},
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "isIgnoreThisDeathReason": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_TorchSlug": {
+        "LifeDepleted": {"customDeathStartTime": 15, "deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Enemy_Wallmaster": {
+        "Burned": {"deathProcedure": "RequestDelete"},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "LifeDepleted": {"deathProcedureType": "Animation", "petrifiedStartFrame": 0},
+        "PickedUp": {"deathProcedure": "RequestDelete"}
+      },
+      "Enemy_Wolfos": {
+        "LifeCondition": {"petrifiedStartFrame": 7},
+        "LifeDepleted": {"customDeathStartTime": 18, "deathExtendDownTimeType": "Small", "deathProcedureType": "Ragdoll", "isRequestDestruction": false, "petrifiedStartFrame": 0, "petrifiedTimeType": "Small"},
+        "UpperCrushed": {"petrifiedStartFrame": 1}
+      },
+      "FlareDamcerFireBody": {
+        "Burned": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null},
+        "Exploded": {"deathProcedure": "RequestDelete", "isWaitForSignal": true, "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"isRequestDestruction": null, "isSetRespawnFlagToFalse": null},
+        "Frozen": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "LifeCondition": {"deathProcedure": "RequestDelete", "isWaitForSignal": true, "isRegisteredEnemyDictionary": null},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "isForceRetryDropItemPreSelect": null},
+        "PhysicsKinematicCollision": {"isRegisteredEnemyDictionary": null},
+        "PickedUp": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null},
+        "SideCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null, "isRegisteredEnemyDictionary": null},
+        "UpperCrushed": {"deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isRegisteredEnemyDictionary": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "AutoPlacementMgr": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Floormaster_Little": {
+        "AI": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": false},
+        "Burned": {"deathProcedure": "RequestDelete"},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestSleep", "isWaitForSignal": true},
+        "FallIntoAbyss": {"petrifiedStartFrame": 0},
+        "LifeDepleted": {"deathProcedure": "RequestSleep", "deathProcedureType": "Animation", "isDropItem": false, "isForceRetryDropItemPreSelect": false, "petrifiedStartFrame": 0},
+        "PickedUp": {"deathProcedure": "RequestDelete"}
+      },
+      "GohmaEgg": {
+        "AI": {"deathProcedure": "RequestDelete", "isEmitDeathEffect": true, "isIgnoreThisDeathReason": false, "isSetRespawnFlagToFalse": false, "isWaitForSignal": true}
+      },
+      "Guay": {
+        "ChemicalCriticalHitFire": {"petrifiedStartFrame": 0},
+        "LifeCondition": {"deathProcedure": "RequestSleep", "deathProcedureType": "Default", "isWaitForSignal": true},
+        "LifeDepleted": {"customDeathStartTime": 0, "deathExtendDownTimeType": "Small", "deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "IronKnuckle": {
+        "LifeDepleted": {"deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Leever": {
+        "AutoPlacementMgr": {"isIgnoreThisDeathReason": false},
+        "Frozen": {"deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "isForceRetryDropItemPreSelect": true},
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "petrifiedStartFrame": 0}
+      },
+      "Leever_Fixed": {
+        "Frozen": {"deathProcedure": "RequestSleep", "deathProcedureType": "UseAI", "isForceRetryDropItemPreSelect": true},
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedureType": "UseAI", "isSetRespawnFlagToFalse": false, "petrifiedStartFrame": 0}
+      },
+      "MoblinClub": {
+        "Burned": {"deathProcedure": "RequestDelete"},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete"},
+        "Exploded": {"deathProcedure": "RequestDelete"},
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true},
+        "LifeCondition": {"isIgnoreThisDeathReason": true},
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "petrifiedStartFrame": 0},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true},
+        "PickedUp": {"deathProcedure": "RequestDelete"}
+      },
+      "PhantomGanonHorse": {
+        "Burned": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null},
+        "Exploded": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"isSetRespawnFlagToFalse": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"deathProcedureType": "UseAI", "isWaitForSignal": false, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isIgnoreThisDeathReason": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "Redead": {
+        "FallIntoAbyss": {"isWaitForSignal": true},
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "delayFinalDeathProceduresFrames": 900, "isDelayFinalDeathProcedures": false, "isDropItem": false, "isForceRetryDropItemPreSelect": false, "petrifiedStartFrame": 0}
+      },
+      "Redead_AlwaysRespawn": {
+        "FallIntoAbyss": {"isWaitForSignal": true},
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "delayFinalDeathProceduresFrames": 900, "isDelayFinalDeathProcedures": false, "isDropItem": false, "isForceRetryDropItemPreSelect": false, "isSetRespawnFlagToFalse": false, "petrifiedStartFrame": 0}
+      },
+      "ScrubBusiness": {
+        "AI": {"isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "Burned": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null},
+        "Exploded": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"isRegisteredEnemyDictionary": false, "isSetRespawnFlagToFalse": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"isRegisteredEnemyDictionary": false, "isWaitForSignal": false, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"isIgnoreThisDeathReason": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "ScrubMad": {
+        "LifeDepleted": {"deathExtendDownTimeType": "Small", "deathProcedureType": "Animation", "petrifiedStartFrame": 0}
+      },
+      "ShellBlade": {
+        "LifeDepleted": {"deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "ShootableCommon": {
+        "Burned": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": null, "isWaitForSignal": null},
+        "ChemicalCriticalHitFire": {"isIgnoreThisDeathReason": true, "deathProcedure": null, "isDropItem": null, "isEmitDeathEffect": null, "isForceRetryDropItemPreSelect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Drowned": {"deathProcedure": "Undefined", "isIgnoreThisDeathReason": true, "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null, "isWaitForSignal": null},
+        "Eaten": {"deathProcedure": "RequestFadeOutDelete", "isIgnoreThisDeathReason": null},
+        "Exploded": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": null},
+        "FallIntoAbyss": {"deathProcedure": "RequestSleep", "isSetRespawnFlagToFalse": null},
+        "Frozen": {"isWaitForSignal": null},
+        "LifeDepleted": {"deathProcedure": "RequestSleep", "isWaitForSignal": false, "deathProcedureType": null, "isForceRetryDropItemPreSelect": null},
+        "PickedUp": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": null},
+        "SideCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "Unequiped": {"deathProcedure": "RequestSleep", "isIgnoreThisDeathReason": null},
+        "UpperCrushed": {"deathProcedure": "RequestFadeOutDelete", "isDropItem": null, "isEmitDeathEffect": null, "isSetRespawnFlagToFalse": null},
+        "AncientWeapon": null,
+        "Boiled": null,
+        "Crushed": null,
+        "Melt": null,
+        "UsedByAutoBuilder": null
+      },
+      "SkullKid": {
+        "AI": {"deathProcedure": "RequestDelete", "isIgnoreThisDeathReason": false, "isRegisteredEnemyDictionary": false},
+        "Crushed": {"isIgnoreThisDeathReason": true},
+        "FallIntoAbyss": {"isIgnoreThisDeathReason": true},
+        "LifeCondition": {"isIgnoreThisDeathReason": true},
+        "LifeDepleted": {"deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0},
+        "PhysicsKinematicCollision": {"isIgnoreThisDeathReason": true}
+      },
+      "Skulltula": {
+        "LifeDepleted": {"aSCommand": "Die", "deathProcedureType": "Ragdoll", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0}
+      },
+      "Stalchild": {
+        "LifeCondition": {"deathProcedure": "RequestSleep", "isWaitForSignal": true},
+        "LifeDepleted": {"customDeathStartTime": 15, "deathExtendDownTimeType": "Small", "deathProcedure": "RequestSleep", "deathProcedureType": "Ragdoll", "petrifiedStartFrame": 0}
+      },
+      "Tentacle": {
+        "LifeDepleted": {"aSCommand": "Die Die_Stump", "customDeathStartTime": 100, "deathExtendDownTimeType": "Custom", "deathProcedureType": "Animation", "isPlayAnimImmediate": false, "petrifiedStartFrame": 0, "petrifiedTimeType": "Large"}
+      }
+    }
   },
   "graphs": [
     {"graph": "ActorCommon.OnInterruptActionEnter.module", "in": "shared", "nodes": [45], "enemies": 114},

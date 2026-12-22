@@ -18,12 +18,13 @@ from build_enemy_spawns import BUILD_ID, dump
 from romfs import SHARED_PACK, Params, file_path, romfs_from
 
 AI_PACK = 'Pack/AI.Global.Product.111.pack.zs'
-LOOSE = ('BSA', 'Game/BSA', 'Life', 'Reaction', 'Chemical')
+DEATH = 'System/CombinationDataTableData'
+LOOSE = ('BSA', 'Game/BSA', 'Life', 'Reaction', 'Chemical', DEATH)
 COMPARE = {'LessThan': '<', 'LessThanOrEqualTo': '<=', 'GreaterThanOrEqualTo': '>=', 'GreaterThan': '>', 'Equal': '=', 'NotEqual': '!='}
 # Words not found as they stand in the game files. They were put together from ordinary words and kept because they
 # hash exactly to a value used in a field where that word makes sense. A chance match is unlikely, not impossible.
 BUILT = (*COMPARE, 'IsTrue', 'IsFalse', 'UseConditions', 'DoNextAction', 'SuccessEnd', 'SkipOnFailure', 'AlwaysSuccess', 'NormalEnemy',
-         'MiniBoss', 'OutOfSphere', 'OutOfCylinder', 'BattlingAlly')
+         'RequestDelete', 'RequestSleep', 'RequestFadeOutDelete', 'MiniBoss', 'OutOfSphere', 'OutOfCylinder', 'BattlingAlly')
 SKIP = ('DefineNameHash', 'BlackboardParamTable', '$type', 'LabelHash')
 # Topic: the node classes that show it. A class name says what the developers called it, not that the game reaches it.
 TOPICS = {
@@ -171,6 +172,21 @@ def sequence(actor, data, name):
             if s.get(k): row[label[0].lower() + label[1:]] = plain(s.get(label))
         out.append(row)
     return out
+
+
+# ---- death tables
+
+def death_table(data, name):
+    """{cause of death: what the table states for it}. A field that is not there is not stated."""
+    return {k.split('___')[0]: {f[0].lower() + f[1:]: plain(name(v) if isinstance(v, int) and v > 100000 else v)
+                                for f, v in sorted(c.items()) if f not in ('$type', 'RowKey', 'ColumnKey') and v != ''}
+            for k, c in sorted((data.get('CellList') or {}).items())}
+
+
+def differences(table, base):
+    """Only what a table says differently from the common one; null for a cause it does not have."""
+    out = {c: {f: v for f, v in row.items() if base.get(c, {}).get(f) != v} | {f: None for f in base.get(c, {}) if f not in row} for c, row in table.items()}
+    return {**{c: r for c, r in out.items() if r}, **{c: None for c in base if c not in table}}
 
 
 # ---- graphs
@@ -340,6 +356,10 @@ def enemy(actor, name, tables):
     death = actor.get('DeathRef')
     if death or common:
         row['death'] = {'table': re.sub(r'_game__death__.*', '', stem((death or {}).get('DeathProcedures')) or '') or None}
+        ref = (death or {}).get('DeathProcedures')
+        if ref:
+            table = actor.file(ref)
+            tables['deathTables'][row['death']['table']] = None if table is None else death_table(table, name)
         if common: row['death'].update(counter=stem(common.get('DefeatedNumActorName')), counted=common.get('IsIncrementDefeatedNumOnDeath'), ragdoll=common.get('IsDieRagdollReaction'))
     if actor.missing: row['filesNotFound'] = sorted(set(actor.missing))
     return row, graphs
@@ -400,7 +420,7 @@ def build(romfs, community=None):
     names_of = [a for a in game.actors() if a.startswith('Enemy_') or a == 'Dm_Enemy_DungeonBoss_Volvagia']
     probe = Names()
     def run(name):
-        tables, rows, graphs = {'sequences': {}, 'attackLists': {}}, [], []
+        tables, rows, graphs = {'sequences': {}, 'attackLists': {}, 'deathTables': {}}, [], []
         for a in names_of:
             actor = Actor(game, a)
             row, g = enemy(actor, name, tables)
@@ -420,21 +440,22 @@ def build(romfs, community=None):
             size.setdefault(n, set()).add((place, len(data['nodes'])))
     index = [{'graph': n, 'in': '/'.join(sorted({p for p, _ in size[n]})), 'nodes': sorted({k for _, k in size[n]}), 'enemies': len(used[n])} for n in sorted(used)]
     fighters = [r for r in rows if r['role'] == 'fighter']
+    base = death_table(Params(game.shared).resolved(f'{DEATH}/EnemyCommon_game__death__DeathReasonProcedures.pp__CombinationDataTableData.bgyml') or {}, name)
+    deaths = {'common': base, 'differences': {k: None if t is None else differences(t, base) for k, t in sorted(tables['deathTables'].items()) if k != 'EnemyCommon'}}
     counts = {'enemies': len(rows), 'byRole': dict(sorted(Counter(r['role'] for r in rows).items())), 'byClass': dict(sorted(Counter(str(r['class']) for r in fighters).items())),
               'sequences': len(tables['sequences']), 'attackLists': len(tables['attackLists']), 'attackChoices': sum(map(len, tables['attackLists'].values())),
-              'graphs': len(index), 'withLifeCheck': sum('lifeChecks' in r for r in rows), 'withHeldActors': sum('holds' in r for r in rows), 'withShotActors': sum('shoots' in r for r in rows),
+              'deathTables': len(tables['deathTables']), 'graphs': len(index), 'withLifeCheck': sum('lifeChecks' in r for r in rows), 'withHeldActors': sum('holds' in r for r in rows), 'withShotActors': sum('shoots' in r for r in rows),
               'hashesNamed': len(name.used), 'hashesUnnamed': len(name.wanted - set(name.used)), 'verbNumbersNamed': sum(n['name'] is not None for n in numbers), 'verbNumbers': len(numbers),
               'enemiesWithMissingFiles': sum('filesNotFound' in r for r in rows), 'enemiesWithMissingGraphs': sum('graphsNotFound' in r for r in rows)}
     return {'build': '1.1.1', 'buildId': BUILD_ID, 'confidence': 'likely',
             'method': 'Read from the actor packs, shared packs and AI graphs of a local 1.1.1 romfs. Not checked in the running game.',
             'sources': [{'project': 'ootrando/ootrr', 'commit': 'ac51690817cffe63d3fb201b8ed88cdb935753e0', 'path': p, 'usedFor': u} for p, u in (('data/enemy_kinds.json', 'comparison of enemy names and companions'), ('data/enemy_fight_cards.json', 'comparison of verb numbers'))],
-            'notInFiles': ['What each death table does: the tables are named, but their folder (System/CombinationDataTableData) is not among the extracted files.',
-                           'Fields a parameter file leaves out: the built-in default of the program applies and is not in the files. They are null here.',
+            'notInFiles': ['Fields a parameter file leaves out: the built-in default of the program applies and is not in the files. They are null here.',
                            'Whether a graph node is ever reached, and what the classes of the program do.'],
             'units': {'range, radius, distance': 'game length units; speed fields elsewhere are named Mps, which points to metres', 'angle': 'not stated; -1 is used for no limit', 'frames': 'frame counts as stored; the files do not state the rate'},
             'counts': counts, 'comparison': compare(rows, community, numbers, game) if community else None,
             'builtNames': sorted(w for h, (w, s) in name.used.items() if s == 'built'),
-            'verbNumbers': numbers, 'enemies': rows, 'sequences': dict(sorted(tables['sequences'].items())), 'attackLists': dict(sorted(tables['attackLists'].items())), 'graphs': index}
+            'verbNumbers': numbers, 'enemies': rows, 'sequences': dict(sorted(tables['sequences'].items())), 'attackLists': dict(sorted(tables['attackLists'].items())), 'deathTables': deaths, 'graphs': index}
 
 
 def main(argv=None):

@@ -253,11 +253,11 @@ def build(romfs, community=None):
     actors = {a: Actor(game, a) for a in wanted}
     probe = Names()
     for a in wanted:
-        _, g = enemy(actors[a], probe, {'sequences': {}, 'attackLists': {}})
+        _, g = enemy(actors[a], probe, {'sequences': {}, 'attackLists': {}, 'deathTables': {}})
         windows(actors[a], g, probe)
     known = {murmur3_32(w): (w, 'built') for w in BUILT}
     known.update(name_hashes(probe.wanted, game_strings(romfs)))
-    name, tables, graphs, rows = Names(known), {'sequences': {}, 'attackLists': {}}, {}, {}
+    name, tables, graphs, rows = Names(known), {'sequences': {}, 'attackLists': {}, 'deathTables': {}}, {}, {}
     for a in wanted: rows[a], graphs[a] = enemy(actors[a], name, tables)
     places = defaultdict(list)
     for p in read_scenes(romfs)['enemies']:
