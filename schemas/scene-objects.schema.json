@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scene-objects",
+  "description": "Placed objects of build 1.1.1 that matter to a save or to play, with their save links and rooms, and counts for the rest.",
+  "type": "object",
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "excluded": {
+      "type": "object",
+      "properties": {
+        "masterQuestSceneFiles": {
+          "type": "integer"
+        },
+        "addOnFiles": {
+          "type": "integer"
+        },
+        "scenesWithoutObjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "masterQuestSceneFiles",
+        "addOnFiles",
+        "scenesWithoutObjects"
+      ]
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer"
+        },
+        "distinctIds": {
+          "type": "integer"
+        },
+        "idsTwice": {
+          "type": "integer"
+        },
+        "idsThreeTimes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rows",
+        "distinctIds",
+        "idsTwice",
+        "idsThreeTimes"
+      ],
+      "description": "Objects with a parameter or logic reference: the rule of the public scene list."
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "integer"
+          },
+          "direct": {
+            "type": "integer"
+          },
+          "derived": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "integer"
+          },
+          "unknown": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "objects",
+          "direct",
+          "derived",
+          "event",
+          "unknown"
+        ]
+      }
+    },
+    "roomSources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "roomCheck": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "agrees": {
+            "type": "integer"
+          },
+          "differs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source",
+          "kind",
+          "agrees",
+          "differs"
+        ]
+      },
+      "description": "Each fallback source tested on objects that also have a valid room parameter."
+    },
+    "roomParameterOutsideList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "objects": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stage",
+          "value",
+          "objects"
+        ]
+      }
+    },
+    "respawnPolicies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "type": "string"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "keyXor2": {
+                  "type": "string"
+                },
+                "objects": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "key",
+                "keyXor2",
+                "objects"
+              ]
+            }
+          }
+        },
+        "required": [
+          "policy",
+          "keys"
+        ]
+      }
+    },
+    "supplyKeyByte": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "supplyKeysWithoutPlacement": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Low 7 bits of ExtraByte to number of keys that belong to no placement in this copy."
+    },
+    "existenceFlags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "type": "string"
+          },
+          "negated": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "objects": {
+            "type": "integer"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Indexes into scenes."
+          }
+        },
+        "required": [
+          "flag",
+          "negated",
+          "type",
+          "objects",
+          "scenes"
+        ]
+      }
+    },
+    "repeatedIds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "sameActor": {
+            "type": "boolean"
+          },
+          "samePosition": {
+            "type": "boolean"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "actor",
+          "sameActor",
+          "samePosition",
+          "scenes"
+        ]
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "respawnPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "logicNode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "actor",
+          "respawnPolicy",
+          "logicNode"
+        ]
+      }
+    },
+    "logicModules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Logic module names; a>b means b is nested in a. The conditions inside are not read here."
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "static",
+              "dynamic"
+            ]
+          },
+          "era": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "areaIndex": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rooms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "objects": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Placement ID, unsigned 64-bit, as decimal text."
+                    },
+                    "pos": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "x, y, z as stored, rounded to 2 decimals; empty when the file has none."
+                    },
+                    "rot": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "Rotation in radians; absent when missing or all zero."
+                    },
+                    "scale": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "Absent when the file has none."
+                    },
+                    "room": {
+                      "type": "integer",
+                      "description": "Dungeon room index. Absent means no room was found."
+                    },
+                    "roomFrom": {
+                      "type": "string",
+                      "enum": [
+                        "parameter",
+                        "parameterOutsideList",
+                        "logicGroup",
+                        "moduleName"
+                      ],
+                      "description": "Where the room number comes from; see docs/scene-objects.md."
+                    },
+                    "roomOfLogic": {
+                      "type": "integer",
+                      "description": "Room of the logic group, when it differs from the parameter or is all a door has."
+                    },
+                    "flags": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "Direct link: parameter name to save flag name."
+                    },
+                    "existsIf": {
+                      "type": "string",
+                      "description": "Direct link: the flag that decides whether the object exists; \"not \" in front when inverted."
+                    },
+                    "key": {
+                      "type": "integer",
+                      "enum": [
+                        24,
+                        25,
+                        88,
+                        280
+                      ],
+                      "description": "Reset type of the 64-bit save key equal to the ID."
+                    },
+                    "keyXor2": {
+                      "type": "integer",
+                      "enum": [
+                        24,
+                        25,
+                        88,
+                        280
+                      ],
+                      "description": "Reset type of the 64-bit save key equal to the ID xor 2."
+                    },
+                    "structs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Named flag groups with a member for this ID; an unnamed group is given by its hash."
+                    },
+                    "playedKeyFor": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Event parameters whose event has a HavePlayedEvent flag."
+                    },
+                    "link": {
+                      "type": "string",
+                      "enum": [
+                        "direct",
+                        "derived",
+                        "event",
+                        "direct+derived",
+                        "direct+event",
+                        "derived+event",
+                        "direct+derived+event",
+                        "unknown"
+                      ],
+                      "description": "How the object links to save data."
+                    },
+                    "logic": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "description": "Indexes into logicModules."
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "description": "Selected parameters."
+                    },
+                    "otherParams": {
+                      "type": "integer",
+                      "description": "Number of further parameters, not listed."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pos",
+                    "link"
+                  ]
+                }
+              }
+            },
+            "description": "kind, then actor, then its objects."
+          }
+        },
+        "required": [
+          "scene",
+          "stage",
+          "layer",
+          "era",
+          "areaIndex",
+          "rooms",
+          "counts",
+          "objects"
+        ]
+      }
+    },
+    "countedOnly": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "description": "Actors not listed: actor, then scene index (as text), then number of objects."
+    }
+  },
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "method",
+    "excluded",
+    "totals",
+    "baseline",
+    "kinds",
+    "roomSources",
+    "roomCheck",
+    "roomParameterOutsideList",
+    "respawnPolicies",
+    "supplyKeyByte",
+    "supplyKeysWithoutPlacement",
+    "existenceFlags",
+    "repeatedIds",
+    "actors",
+    "logicModules",
+    "scenes",
+    "countedOnly"
+  ]
+}
