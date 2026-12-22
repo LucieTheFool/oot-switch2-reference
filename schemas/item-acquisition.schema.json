@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "item-acquisition",
+  "description": "Ownership, counts, capacity, upgrades and pickup effects of the 1.1.1 item table. null means the file does not say; it never means zero or no.",
+  "type": "object",
+  "additionalProperties": {
+    "type": [
+      "array",
+      "object",
+      "string"
+    ],
+    "additionalProperties": {
+      "type": [
+        "array",
+        "integer",
+        "string"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "string"
+        ],
+        "additionalProperties": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      }
+    },
+    "items": {
+      "type": [
+        "object",
+        "string"
+      ],
+      "additionalProperties": {
+        "type": [
+          "array",
+          "boolean",
+          "integer",
+          "null",
+          "object",
+          "string"
+        ],
+        "additionalProperties": {
+          "type": [
+            "array",
+            "boolean",
+            "null",
+            "number",
+            "string"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "additionalProperties": {
+              "type": [
+                "array",
+                "string"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "items": {
+          "type": [
+            "object",
+            "string"
+          ],
+          "additionalProperties": {
+            "type": [
+              "array",
+              "integer",
+              "null",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
