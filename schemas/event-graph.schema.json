@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event-graph",
+  "type": "object",
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "edges",
+        "edgesByKind",
+        "nodes",
+        "conditions",
+        "unknownClauses",
+        "unresolvedTargets",
+        "filesNotRead"
+      ],
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "object"
+        ]
+      }
+    },
+    "references": {
+      "type": "object",
+      "properties": {
+        "eventsPlayedButNotDefined": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "questStepsNotDefined": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calledEntriesNotDefined": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "eventsPlayedButNotDefined",
+        "questStepsNotDefined",
+        "calledEntriesNotDefined"
+      ]
+    },
+    "baseline": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "flags",
+        "questSteps",
+        "cutscenes",
+        "calledEntries",
+        "priorities",
+        "rules"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "theirs"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "citation": {
+            "type": "integer"
+          },
+          "project": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "buildTag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "use": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "citation",
+          "project",
+          "path",
+          "permalink",
+          "buildTag",
+          "use"
+        ]
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "chart": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "FlowchartEvent",
+              "NPCEachFrame",
+              "NPCNear",
+              "NPCStepStart",
+              "NPCTalk",
+              "SubEvent",
+              "TimelineEvent"
+            ]
+          },
+          "setting": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "Force",
+              "High",
+              "Low",
+              "SubEvent",
+              "SubEventNotRejectByMainEvent"
+            ]
+          },
+          "subEvent": {
+            "type": "boolean"
+          },
+          "movie": {
+            "type": "boolean"
+          },
+          "timeline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    },
+    "quests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forced": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "depends": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      }
+    },
+    "expressions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "object",
+          "string",
+          "boolean",
+          "null"
+        ],
+        "properties": {
+          "all": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "any": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "unknown": {
+            "type": "string"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "==",
+              "!=",
+              "<",
+              "<=",
+              ">",
+              ">=",
+              "after",
+              "before"
+            ]
+          },
+          "is": {
+            "type": "array"
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "doc",
+    "build",
+    "confidence",
+    "counts",
+    "references",
+    "baseline",
+    "sources",
+    "events",
+    "quests",
+    "expressions"
+  ]
+}

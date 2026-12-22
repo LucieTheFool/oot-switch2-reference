@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event-graph-conditions",
+  "type": "object",
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "string",
+          "boolean",
+          "null"
+        ],
+        "properties": {
+          "all": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "any": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "unknown": {
+            "type": "string"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "==",
+              "!=",
+              "<",
+              "<=",
+              ">",
+              ">=",
+              "after",
+              "before"
+            ]
+          },
+          "is": {
+            "type": "array"
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "doc",
+    "build",
+    "confidence",
+    "conditions"
+  ]
+}

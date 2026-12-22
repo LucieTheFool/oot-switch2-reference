@@ -81,9 +81,11 @@ class UInt(int):
 
 
 def byml(b):
-    """The root node of a little-endian BYML file, as dicts, lists and scalars."""
-    if b[:2] != b'YB':
-        raise FormatError('not a little-endian BYML file')
+    """The root node of a BYML file, as dicts, lists and scalars.
+
+    All files are little-endian except GameData/GameDataList, which is big-endian."""
+    if b[:2] not in (b'YB', b'BY'):
+        raise FormatError('not a BYML file')
     try:
         return _byml(b)
     except (struct.error, IndexError) as e:
@@ -91,9 +93,10 @@ def byml(b):
 
 
 def _byml(b):
-    _, keys_at, strings_at, root = struct.unpack_from('<HIII', b, 2)
-    u32 = lambda o: struct.unpack_from('<I', b, o)[0]
-    u24 = lambda o: int.from_bytes(b[o:o + 3], 'little')
+    end, order = ('<', 'little') if b[:2] == b'YB' else ('>', 'big')
+    _, keys_at, strings_at, root = struct.unpack_from(end + 'HIII', b, 2)
+    u32 = lambda o: struct.unpack_from(end + 'I', b, o)[0]
+    u24 = lambda o: int.from_bytes(b[o:o + 3], order)
 
     def table(o):
         if not o:
@@ -110,12 +113,12 @@ def _byml(b):
     def value(t, o):
         if t == 0xa0: return strings[u32(o)]
         if t == 0xd0: return u32(o) != 0
-        if t == 0xd1: return struct.unpack_from('<i', b, o)[0]
-        if t == 0xd2: return struct.unpack_from('<f', b, o)[0]
+        if t == 0xd1: return struct.unpack_from(end + 'i', b, o)[0]
+        if t == 0xd2: return struct.unpack_from(end + 'f', b, o)[0]
         if t == 0xd3: return UInt(u32(o))
-        if t == 0xd4: return struct.unpack_from('<q', b, u32(o))[0]
-        if t == 0xd5: return UInt(struct.unpack_from('<Q', b, u32(o))[0])
-        if t == 0xd6: return struct.unpack_from('<d', b, u32(o))[0]
+        if t == 0xd4: return struct.unpack_from(end + 'q', b, u32(o))[0]
+        if t == 0xd5: return UInt(struct.unpack_from(end + 'Q', b, u32(o))[0])
+        if t == 0xd6: return struct.unpack_from(end + 'd', b, u32(o))[0]
         if t == 0xa1:
             p = u32(o)
             return bytes(b[p + 4:p + 4 + u32(p)])

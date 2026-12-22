@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event-graph-edges",
+  "type": "object",
+  "properties": {
+    "doc": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string",
+      "enum": [
+        "1.1.1"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "likely"
+      ]
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "checks",
+          "sets",
+          "plays",
+          "calls",
+          "requires"
+        ]
+      }
+    },
+    "vias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "integer",
+            "null",
+            "object"
+          ],
+          "properties": {
+            "times": {
+              "type": "integer"
+            },
+            "unresolved": {
+              "type": "string"
+            },
+            "unknown": {
+              "type": "string"
+            },
+            "instance": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "input": {
+              "type": "string"
+            },
+            "inputs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "how": {
+              "type": "string"
+            },
+            "placed": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "doc",
+    "build",
+    "confidence",
+    "kinds",
+    "vias",
+    "nodes",
+    "edges"
+  ]
+}
