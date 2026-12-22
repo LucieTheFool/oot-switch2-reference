@@ -328,9 +328,8 @@ def main(argv=None):
         'formula': {'expression': 'weapon base (or attack base) x attack multiplier x target rate, then the exception rules',
                     'status': 'inferred', 'notSettled': ['rounding of fractions', 'whether exception rules run in the listed order', 'when the critical and weak point factors apply', 'anything a damageCode or actor script does afterwards']},
         'rules': {str(h): {'reading': r, 'status': 'inferred from the developers\' notes beside the rules'} for h, r in RULES.items()},
+        # Boss stun times are reproduced in data/boss-mechanics.json.
         'reportedNotReproduced': [
-            {'actor': 'Enemy_DungeonBoss_Twinrova', 'claim': 'stun lasts 385 frames if not hit, 130 from the first hit', 'citation': 'docs/info/mechanics/boss-ai.mdx'},
-            {'actor': 'not named in the source', 'claim': 'a boss stun of 105 frames to land a hit, then 196, then 180 more if under 12 damage was dealt', 'citation': 'docs/info/mechanics/boss-ai.mdx'},
             {'actor': 'Enemy_Freezard', 'claim': 'fire and light arrows kill at once, ice and normal arrows do nothing, and some large sword, jump and charged spin hits do nothing', 'citation': 'docs/data/damage-tables.mdx'},
             {'actor': 'Enemy_DungeonBoss_BongoBongo', 'claim': 'bombs that go off far from the eye are cancelled by code', 'citation': 'tools/build_damage_ext.py'}],
         'summary': summary, 'comparison': comparison, **data, 'names': names}

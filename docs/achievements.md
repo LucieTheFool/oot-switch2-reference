@@ -34,11 +34,11 @@ memory watcher running and seeing the value rise by exactly one step. All only e
 
 'Complete' means the stat's maximum (all chests, all places, ...).
 
-Not found yet: Quest Challenger, Traveler (`0x73736CDE` is the current area's number, not places visited; `0x37C3F735` is the previous area), Hero of Historic Battles, Explorer, amiibo Enthusiast, Hall Conqueror.
+Without a counter in this table: amiibo Enthusiast and Hall Conqueror (no key known). Found since: Hero of Historic Battles `0x9004BD5A` and Explorer `0x15EA6AA2`, both likely ([medal-evidence.md](medal-evidence.md)); Quest Challenger and Traveler are worked out from other flags ([zelda-notes-medals.md](zelda-notes-medals.md)). `0x73736CDE` is the current area's number, not places visited; `0x37C3F735` is the previous area.
 
 ## Hall of the Fallen Foes
 
-One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 per kill). A statue counts as unlocked once its key is 1 or more. Monster's Bane is the game's own total `0xF7CB0EE2` (Int64), which is higher than the sum of these keys because not every enemy has a statue.
+One Int key per enemy type, `DefeatedEnemyNum.Enemy_<Name>`, counting kills (+1 per kill). A statue counts as unlocked once its key is 1 or more. Monster's Bane is the game's own total `0xF7CB0EE2` (Int64), which is **not** the sum of these keys: some kills are left out of it and Boss Rush rematches are added ([medal-evidence.md](medal-evidence.md)).
 
 | Statue | Key name | Hash |
 |---|---|---|

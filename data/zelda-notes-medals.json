@@ -113,22 +113,22 @@
     },
     {
       "medal": "Hero of Historic Battles",
-      "confidence": "guess",
+      "confidence": "likely",
       "key": "0x9004BD5A",
       "keyName": null,
       "type": "Int64",
       "derivedFrom": null,
-      "evidence": "Int64 0x9004BD5A is 0 in the maintainer's saves (no Hall boss rush done), 3 in the 100% save, and 2 in the one 100%-save copy in which the full Boss Rush best time is unset while both partial runs are set; it rises by one with the full-run result. Shape fits 'Hall battles/boss rush runs completed' but a count of 3 is far from the 10/30/50/100 tiers and nothing else was tested; two other small Int64s (0xC0BE46BC, 0xFD680ADA, both 2 in the 100% save and 0 in hers) have the same Hall-only pattern and cannot be told apart.",
+      "evidence": "Int64 0x9004BD5A is 0 in saves without a Hall boss rush. It rose 2 -> 3 between two saves in which the third Boss Rush course was first cleared, while the two other small Int64s with a Hall-only pattern (0xC0BE46BC, 0xFD680ADA) stayed at 2. See medal-evidence.json. The count is far below the 10/30/50/100 tiers in every save seen.",
       "masterThreshold": 100,
       "masterThresholdConfidence": "likely"
     },
     {
       "medal": "Explorer",
-      "confidence": "guess",
+      "confidence": "likely",
       "key": "0x15EA6AA2",
       "keyName": null,
       "type": "Int64",
-      "evidence": "Int64 0x15EA6AA2 is 0 on fresh/early saves and exactly 100 in every advanced save seen (100% save copies, maintainer's saves); it never moved across six maintainer snapshots. That fits a percentage capped at 100 (tiers 25/50/75/100) but could not distinguish a stored percent from a constant; no static code reference found.",
+      "evidence": "Int64 0x15EA6AA2 reads 0, 1, 6, 15, 16, 21, 29, 43, 53, 55, 56, 83, 88 or 100 in local saves, higher in later saves of a playthrough, so it is not a constant. That fits a percentage (tiers 25/50/75/100). See medal-evidence.json. No static code reference found.",
       "masterThreshold": 100,
       "masterThresholdConfidence": "likely"
     },

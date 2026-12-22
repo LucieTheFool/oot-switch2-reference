@@ -27,9 +27,9 @@
   },
   {
    "id": "no-saved-clock",
-   "claim": "No saved key holds the time of day. No Float, Int, UInt or Int64 key that differs between the 12 copies behaves like an hour, minute, 0-1 phase or tick count of a repeating day.",
+   "claim": "Corrected 2026-12-22: the save does hold the time of day, in UInt64 0xEF10B80F (low half: seconds since midnight; high half: moon phase). See world-state.json. No Float, Int, UInt or Int64 key does.",
    "confidence": "likely",
-   "evidence": "Compared every numeric key across the 12 copies (all 76 Float keys, every differing Int, UInt, Int64); smoothly varying ones are playtime-like counters and rise monotonically with playtime instead of wrapping."
+   "evidence": "The first comparison covered Float, Int, UInt and Int64 keys and missed UInt64. In 33 saves the clock and the minute counter 0x3F8D9D86 rise by the same seconds between neighbouring saves (27 of 27 pairs)."
   },
   {
    "id": "clock-keys-unsaved",
@@ -39,9 +39,9 @@
   },
   {
    "id": "clock-live-only",
-   "claim": "The real clock value is not in the saves. The unsaved keys above are the first things to read live while time passes.",
-   "confidence": "guess",
-   "evidence": "Absent from saves; no live run in this pass."
+   "claim": "Corrected 2026-12-22: the clock is not live-only, it is saved in 0xEF10B80F (see no-saved-clock). The unsaved keys above are what scripts read while the game runs.",
+   "confidence": "likely",
+   "evidence": "world-state.json; no live run in this pass."
   },
   {
    "id": "sun-table-main",
@@ -87,9 +87,9 @@
   },
   {
    "id": "counter-3f8d",
-   "claim": "UInt 0x3F8D9D86 rises with playtime (rank correlation 1.0 in both games) at about 1.4-1.5 units per play-second over long spans but irregularly over short ones (0.2-4.3). Unit unknown; it could be an accumulated world-clock count that stops and jumps, but that is a guess.",
-   "confidence": "guess",
-   "evidence": "12 copies, values 103440-141291; no repeating window of any tested length separates the 4 day saves from the 8 night saves, so it is not a day readout by itself."
+   "claim": "UInt 0x3F8D9D86 rises with playtime (rank correlation 1.0 in both games) at about 1.4-1.5 units per play-second over long spans but irregularly over short ones (0.2-4.3). It counts game minutes passed in the file, starting at 360, skipped time included (world-state.json).",
+   "confidence": "likely",
+   "evidence": "12 copies, values 103440-141291. It rises by the same seconds as the saved clock 0xEF10B80F between neighbouring saves (27 of 27 pairs). By itself it is not the time of day."
   },
   {
    "id": "event-time-stop",
@@ -1021,7 +1021,7 @@
  ],
  "openQuestions": [
   "Live: read the unsaved clock keys (Npc_TimeSignal.*, SimpleHourForMessage*) while time passes to get the real clock unit and day length.",
-  "Live: find the float or counter that moves continuously; the saved counters 0x3F8D9D86 and 0xCE97845E are not it as far as the saves show.",
+  "Live: check the saved clock 0xEF10B80F against the sky or a townsperson's greeting.",
   "What value does ClockwiseRatio have, and does the clock stop in menus and interiors? The name exists in the program; no value found in data files.",
   "At which clock time do the 41 flags flip (sunrise 06:00 / sunset 19:40 suggest it, unconfirmed)?",
   "Why do the Hyrule Field worlds override sunrise to 04:00 while the palette's Sunrise slot starts at 05:00?",

@@ -97,7 +97,7 @@ The public tables do not list these rules under their targets, though their summ
 - 429 targets start with an invincibility setting. For most, its name is unknown. Which ones lose it later is up to code.
 - 45 targets can be damaged while invincible (`damagedWhileInvincible`).
 - `timers` has the 30 fields that state such a time. The game does not give the unit; names ending in `Frame` suggest frames.
-- **How long an enemy or boss stays stunned is not in these files.** It sits in behaviour files that are not decoded here. The [reported](https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mechanics/boss-ai.mdx) Twinrova times, 385 frames if not hit and 130 from the first hit, are kept as a claim (`reportedNotReproduced`).
+- **How long a boss stays stunned** is in [boss-mechanics.md](boss-mechanics.md), which reproduces both times the [community page](https://github.com/tustin2121/OoT26-docs/blob/4466f1a18c955d4e9af4e2b178c8b798f6464495/docs/info/mechanics/boss-ai.mdx) reports. Other enemies: `statusFrames` in [enemy-behaviour.md](enemy-behaviour.md).
 
 ## What the files cannot settle
 
@@ -114,10 +114,10 @@ Damage types, elements and attacks are stored as hashes. A name is given only wh
 
 | `source` | Names | Where the string was found |
 |---|---:|---|
-| `game` | 144 | a complete string in the game files |
-| `game-part` | 36 | whole words inside a longer string there |
-| `community` | 13 | only in the public sources, which found some by trying word combinations |
-| none | 72 | unnamed: shown as `#number` |
+| `game` | 151 | a complete string in the game files |
+| `game-part` | 32 | whole words inside a longer string there |
+| `community` | 12 | only in the public sources, which found some by trying word combinations |
+| none | 70 | unnamed: shown as `#number` |
 
 One of the 27 damage types is unnamed (`#3085222935`), and so are 39 attacks and 26 attack attributes. A chance match is possible but unlikely: under 0.1 expected over all names.
 
@@ -131,4 +131,4 @@ Read by script, for the 180 actors listed there: 139 health values, 2,548 rates,
 python tools/build_combat_damage.py --romfs DIR --community SOURCES_DIR
 ```
 
-`SOURCES_DIR` holds copies of the public sources as `owner__repo/...`. Without it there is no comparison and 13 fewer names. `outcome()` in the same file works out one hit and answers `normal`, `immune`, `exception` or `unresolved`. The seven Master Quest files are left out.
+`SOURCES_DIR` holds copies of the public sources as `owner__repo/...`. Without it there is no comparison and 12 fewer names. `outcome()` in the same file works out one hit and answers `normal`, `immune`, `exception` or `unresolved`. The seven Master Quest files are left out.

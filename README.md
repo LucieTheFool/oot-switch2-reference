@@ -88,6 +88,7 @@ Looking for something to verify in game? See [open questions](docs/open-question
 | Dungeon rooms, doors, locks, keys and switches, checked against community key counts | [docs/dungeon-routes.md](docs/dungeon-routes.md) · [data/dungeon-routes.json](data/dungeon-routes.json) (`tools/build_dungeon_routes.py`) |
 | World clock (also in the save), day and night, weather and water levels | [docs/world-state.md](docs/world-state.md) · [data/world-state.json](data/world-state.json) (`tools/build_world_state.py`) |
 | Minigames and fishing: prices, timers, score limits, prizes and records | [docs/minigame-rules.md](docs/minigame-rules.md) · [data/minigame-rules.json](data/minigame-rules.json) (`tools/build_minigame_rules.py`) |
+| Boss fights: stun windows, phases, scenes and rematches | [docs/boss-mechanics.md](docs/boss-mechanics.md) · [data/boss-mechanics.json](data/boss-mechanics.json) (`tools/build_boss_mechanics.py`) |
 | How enemies notice, move, attack and die | [docs/enemy-behaviour.md](docs/enemy-behaviour.md) · [data/enemy-behaviour.json](data/enemy-behaviour.json) (`tools/build_enemy_behaviour.py`) |
 | How facts are provenanced: origin/verification/contributor axes, pinned source references, conflict history, exact identifier normalisation | [docs/evidence-model.md](docs/evidence-model.md) · [schemas/evidence-record.schema.json](schemas/evidence-record.schema.json) · `tools/evidence.py`, `tools/normalize_id.py` |
 
