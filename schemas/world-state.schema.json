@@ -1,0 +1,771 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "world-state",
+ "description": "World clock, what sets, reads and stops it, weather, water levels and harmful rooms, build 1.1.1.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "doc",
+  "method",
+  "units",
+  "sources",
+  "counts",
+  "clock",
+  "timeStops",
+  "weatherNumbers",
+  "playerLimits",
+  "expressions",
+  "timeSets",
+  "timeChecks",
+  "weatherKinds",
+  "weatherChanges",
+  "movingWater",
+  "switchedWater",
+  "keyChanges",
+  "rooms",
+  "unknown"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "likely"
+   ]
+  },
+  "doc": {
+   "type": "string"
+  },
+  "method": {
+   "type": "string"
+  },
+  "units": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "citation",
+     "project",
+     "commit",
+     "path",
+     "use"
+    ],
+    "properties": {
+     "citation": {
+      "type": "integer"
+     },
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "use": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "timeSets",
+    "timeChecks",
+    "weatherKinds",
+    "weatherChanges",
+    "movingWater",
+    "switchedWater",
+    "switchedWaterObjects",
+    "markedRooms",
+    "keyChanges"
+   ],
+   "properties": {
+    "timeSets": {
+     "description": "Every chart step that sets the clock or only the look of it.",
+     "type": "integer"
+    },
+    "timeChecks": {
+     "description": "Charts, logic and AI files that ask for the time, equal questions counted.",
+     "type": "integer"
+    },
+    "weatherKinds": {
+     "type": "integer"
+    },
+    "weatherChanges": {
+     "description": "What switches the weather, with its condition.",
+     "type": "integer"
+    },
+    "movingWater": {
+     "description": "Water and lava surfaces that move between fixed heights, and the save value that picks the height.",
+     "type": "integer"
+    },
+    "switchedWater": {
+     "description": "Water and lava surfaces that exist only while a save value is on or off.",
+     "type": "integer"
+    },
+    "switchedWaterObjects": {
+     "type": "integer"
+    },
+    "markedRooms": {
+     "type": "integer"
+    },
+    "keyChanges": {
+     "description": "Every step that writes one of the keys named here.",
+     "type": "integer"
+    }
+   }
+  },
+  "clock": {
+   "type": "object",
+   "required": [
+    "unit",
+    "dayStarts",
+    "nightStarts",
+    "keys",
+    "gates",
+    "step",
+    "openStop",
+    "evidence",
+    "saves",
+    "moonPhases",
+    "songSkipsToNoonOrMidnight"
+   ],
+   "properties": {
+    "unit": {
+     "type": "string"
+    },
+    "dayStarts": {
+     "type": "string"
+    },
+    "nightStarts": {
+     "type": "string"
+    },
+    "keys": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "hash",
+       "type",
+       "holds"
+      ],
+      "properties": {
+       "hash": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       },
+       "holds": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "gates": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "order",
+       "when",
+       "clock"
+      ],
+      "properties": {
+       "order": {
+        "type": "integer"
+       },
+       "when": {},
+       "clock": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "step": {
+     "type": "string"
+    },
+    "openStop": {
+     "type": "string"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "what",
+       "at"
+      ],
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "at": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "saves": {
+     "type": "object",
+     "required": [
+      "files",
+      "pairsCompared",
+      "pairsWhereBothKeysRoseByTheSameSeconds",
+      "standingAt0600BeforeGate2",
+      "runningAfterGate2",
+      "longestStandstillSeconds"
+     ],
+     "properties": {
+      "files": {
+       "type": "integer"
+      },
+      "pairsCompared": {
+       "type": "integer"
+      },
+      "pairsWhereBothKeysRoseByTheSameSeconds": {
+       "type": "integer"
+      },
+      "standingAt0600BeforeGate2": {
+       "type": "integer"
+      },
+      "runningAfterGate2": {
+       "type": "integer"
+      },
+      "longestStandstillSeconds": {
+       "type": "integer"
+      }
+     }
+    },
+    "moonPhases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "songSkipsToNoonOrMidnight": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "timeStops": {
+   "type": "object",
+   "required": [
+    "eventKindsThatKeepTheClockRunning",
+    "questsThatStopTheClock"
+   ],
+   "properties": {
+    "eventKindsThatKeepTheClockRunning": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "setting",
+       "events"
+      ],
+      "properties": {
+       "setting": {
+        "type": "string"
+       },
+       "events": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "questsThatStopTheClock": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "weatherNumbers": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "playerLimits": {
+   "type": "object",
+   "required": [
+    "heat",
+    "underWater",
+    "lava",
+    "poisonBog",
+    "file"
+   ],
+   "properties": {
+    "heat": {
+     "type": "object",
+     "required": [
+      "startsAfterFrames",
+      "everyFrames",
+      "damage"
+     ],
+     "properties": {
+      "startsAfterFrames": {
+       "type": "integer"
+      },
+      "everyFrames": {
+       "type": "integer"
+      },
+      "damage": {
+       "type": "integer"
+      }
+     }
+    },
+    "underWater": {
+     "type": "object",
+     "required": [
+      "startsAfterFrames",
+      "everyFrames",
+      "damage",
+      "reason"
+     ],
+     "properties": {
+      "startsAfterFrames": {
+       "type": "integer"
+      },
+      "everyFrames": {
+       "type": "integer"
+      },
+      "damage": {
+       "type": "null"
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "lava": {
+     "type": "object",
+     "required": [
+      "safeFramesAfterHit",
+      "damage"
+     ],
+     "properties": {
+      "safeFramesAfterHit": {
+       "type": "integer"
+      },
+      "damage": {
+       "type": "integer"
+      }
+     }
+    },
+    "poisonBog": {
+     "type": "object",
+     "required": [
+      "safeFramesAfterHit",
+      "damage",
+      "reason"
+     ],
+     "properties": {
+      "safeFramesAfterHit": {
+       "type": "integer"
+      },
+      "damage": {
+       "type": "null"
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "file": {
+     "type": "string"
+    }
+   }
+  },
+  "expressions": {
+   "type": "object"
+  },
+  "timeSets": {
+   "description": "Every chart step that sets the clock or only the look of it.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "chart",
+     "entry",
+     "step",
+     "kind",
+     "time",
+     "when"
+    ],
+    "properties": {
+     "chart": {
+      "type": "string"
+     },
+     "entry": {
+      "type": "string"
+     },
+     "step": {
+      "type": "integer"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "time": {
+      "type": "string"
+     },
+     "when": {},
+     "seconds": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "timeChecks": {
+   "description": "Charts, logic and AI files that ask for the time, equal questions counted.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "by",
+     "name",
+     "kind",
+     "from",
+     "to",
+     "count"
+    ],
+    "properties": {
+     "by": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "from": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "to": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "count": {
+      "type": "integer"
+     },
+     "maps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "weatherKinds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "countsAsRain",
+     "effect",
+     "palette",
+     "ownTimeTable",
+     "fogDensity",
+     "setByAFileHere"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "countsAsRain": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "effect": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "palette": {
+      "type": "string"
+     },
+     "ownTimeTable": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "fogDensity": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "setByAFileHere": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "weatherChanges": {
+   "description": "What switches the weather, with its condition.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "by",
+     "name",
+     "maps",
+     "weather",
+     "when"
+    ],
+    "properties": {
+     "by": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "maps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "weather": {
+      "type": "string"
+     },
+     "when": {},
+     "fullWithin": {
+      "type": "number"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "movingWater": {
+   "description": "Water and lava surfaces that move between fixed heights, and the save value that picks the height.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "map",
+     "key",
+     "keyType",
+     "heights",
+     "speedTo",
+     "objects"
+    ],
+    "properties": {
+     "map": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "keyType": {
+      "type": "string"
+     },
+     "heights": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "speedTo": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "actor",
+        "y"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "actor": {
+         "type": "string"
+        },
+        "y": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "switchedWater": {
+   "description": "Water and lava surfaces that exist only while a save value is on or off.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "map",
+     "key",
+     "shownWhen",
+     "objects",
+     "heights",
+     "actors"
+    ],
+    "properties": {
+     "map": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "shownWhen": {
+      "type": "boolean"
+     },
+     "objects": {
+      "type": "integer"
+     },
+     "heights": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "actors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "keyChanges": {
+   "description": "Every step that writes one of the keys named here.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "by",
+     "value",
+     "when"
+    ],
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "boolean",
+       "integer"
+      ]
+     },
+     "when": {}
+    }
+   }
+  },
+  "rooms": {
+   "description": "Rooms marked hot, cold or stormy.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "map",
+     "kind",
+     "marks",
+     "rooms",
+     "condition"
+    ],
+    "properties": {
+     "map": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "marks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rooms": {
+      "description": "Rooms marked hot, cold or stormy.",
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "condition": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "unknown": {
+   "description": "What the files do not answer and what would.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "what",
+     "why",
+     "needs"
+    ],
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "needs": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
