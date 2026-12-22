@@ -10,8 +10,8 @@ Method: static reading of the game's own data files (challenge table, Hall scene
 |---|---|---|
 | Quest Challenger | derived: number of `Step_<Challenge>` Enums equal to Complete (`0x4C0A63F4`), over the 20 main challenges; master = 20 | likely |
 | Traveler | derived: number of true `IsVisitLocation.<Location>` Bools, 36 keys; master = 36 | likely |
-| Hero of Historic Battles | Int64 `0x9004BD5A` (Hall boss-rush pattern); two other small Int64s fit equally | guess |
-| Explorer | Int64 `0x15EA6AA2` (0 on early saves, 100 on every advanced save) | guess |
+| Hero of Historic Battles | Int64 `0x9004BD5A`: rose 2 → 3 when the third Boss Rush course was cleared, the two rival keys did not ([medal-evidence.md](medal-evidence.md)) | likely |
+| Explorer | Int64 `0x15EA6AA2`: a percentage, 14 different values from 0 to 100 in local saves ([medal-evidence.md](medal-evidence.md)) | likely |
 | amiibo Enthusiast | no candidate (`AmiiboData.TouchLog` struct exists) | not found |
 | Hall Conqueror | no candidate | not found |
 | Statues: Dodongo, Flying Tile, Tailpasaran, Iron Knuckle | keys found (below) | likely |
@@ -36,7 +36,9 @@ Method: static reading of the game's own data files (challenge table, Hall scene
 - `IsVisitLocation.*` is a family of 36 Bools: BottomOfTheWell, DeathMountainCrater, DeathMountainTrail, DesertColossus, DodongoCavern, DreamWorld, FireTemple, ForestTemple, GanonCastle, GerudoFortress, GerudoTrainingGround, GerudoValley, GoronCity, Graveyard, HountedWasteland (sic), HyruleCastle, HyruleField, IceCavern, IngoRanch, InsideGanonCastle, InsideJabuJabuBelly, InsideTheDekuTree, KakarikoVillage, KokiriForest, LakeHylia, LonLonRanch, LostWood, Market, SacredForestMeadow, ShadowTemple, SpiritTemple, TimeTemple, WaterTemple, ZoraDomain, ZoraFountain, ZoraRiver.
 - Consistent with: tiers 10/20/30/complete fit 36; all 36 are true in both private saves, false on a fresh save. `0x73736CDE` and `0x37C3F735` remain the current and previous area numbers.
 
-## Hero of Historic Battles, Explorer (guesses)
+## Hero of Historic Battles, Explorer
+
+**Settled later, both now likely:** see [medal-evidence.md](medal-evidence.md). The notes below are the first pass; more saves ruled out the rival keys and the constant.
 
 - `0x9004BD5A`: 0 in the maintainer's saves (no Hall boss rush finished), 3 in the 100% save, and 2 in the one copy of the 100% save whose full Boss Rush best time is unset while both partial runs are set. Two other small Int64s (`0xC0BE46BC`, `0xFD680ADA`) show the same Hall-only difference, so the pick is not unique. A value of 3 against tiers 10/30/50/100 is plausible only as an early count.
 - `0x15EA6AA2`: 0 on early saves, exactly 100 on every advanced save and never moves across six snapshots; consistent with a percentage capped at 100 (tiers 25/50/75/100) but equally with a constant.

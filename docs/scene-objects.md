@@ -70,7 +70,7 @@ Only the 12 dungeons have a room list. `roomFrom` says where a number comes from
 
 - **The number in a module name is not the room index.** Where a group states its room, the two differ in 77 of 215 cases: `SpiritTemple_Level_Room_19` is room 18.
 - Doors join two rooms, and the fallbacks fail on them (83 of 121 and 132 of 243 right). A door without the parameter gets no room; `roomOfLogic` gives the room of its logic.
-- **Area volumes were tried and rejected.** `DungeonRoomArea` volumes sit at the room entrances, not over whole rooms: at double their stated half-size, only 173 of 4,148 objects fall inside any. The nearest room centre is right for 2,979 of 4,023, too weak to publish.
+- **Area volumes were tried and rejected for the room of an object.** They do work for the two sides of a door ([dungeon-routes.md](dungeon-routes.md)). `DungeonRoomArea` volumes sit at the room entrances, not over whole rooms: at double their stated half-size, only 173 of 4,148 objects fall inside any. The nearest room centre is right for 2,979 of 4,023, too weak to publish.
 
 ## Repeated IDs and the 20,304
 
@@ -81,7 +81,7 @@ Only the 12 dungeons have a room list. `roomFrom` says where a number comes from
 
 - **Master Quest:** no scene file in this copy is a Master Quest one. The seven files in the add-on folder (`AoC1`), which name those scenes, were left out.
 - `Demo_ShootingLocation_Tapestry_ED_Static` has no objects.
-- **Conditions inside logic modules.** `logicModules` gives names only. This is why every switch is `unknown`.
+- **Conditions inside logic modules.** `logicModules` gives names only, so every switch is `unknown` in this table. The conditions were read later: switches and doors in [dungeon-routes.md](dungeon-routes.md), everything else through the [event graph](event-graph.md).
 - Parameters outside a short list: `otherParams` says how many an object has.
 
 ## Run it on your own copy

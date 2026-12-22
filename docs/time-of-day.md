@@ -2,14 +2,15 @@
 
 Game version 1.1.1. Machine-readable: [../data/time-of-day.json](../data/time-of-day.json). The 41 day/night flag keys themselves: [keys/time-of-day.md](keys/time-of-day.md). Key layout: [save-format.md](save-format.md).
 
-Scope: saves (12 copies of two playthroughs) and the game's data tables. **No live reading was done**, so the running clock value is still open (last section).
+Scope: saves (12 copies of two playthroughs) and the game's data tables. **No live reading was done**, so nothing here was watched in the running game. The clock itself is in [world-state.md](world-state.md).
 
 ## Short answer
 
-- **The clock is not in the save file.** No saved number cycles like an hour, minute or day phase. What a save keeps is the state: the 41 day/night Bool flags. *likely*
+- **The clock is in the save file** (corrected 2026-12-22; this page first said it was not). UInt64 `0xEF10B80F` holds the seconds since midnight in its low half and the moon phase in its high half: see [world-state.md](world-state.md). *likely*
+- **The 41 day/night flags do not tell the current time.** Against that clock they were right in 12 of 33 saves and wrong in 18. *likely*
 - **The game does have clock keys, but they are never saved:** `Npc_TimeSignal.Hour/.Minute/.HourAMPM`, `SimpleHourForMessage`, `SimpleHourForMessageAs24Hour` (all Int), see [below](#unsaved-clock-keys). They only exist in the running game's table. *confirmed* (data-list entries without a save file)
 - **Sunrise and sunset are in the data tables** (hours below). The length of a game day is not found in any table we can read. *guess*
-- Two saved counters rise with play time (`0xCE97845E`, `0x3F8D9D86`); neither is a day clock.
+- Two saved counters rise with play time: `0x3F8D9D86` counts game minutes passed in the file, `0xCE97845E` follows play seconds.
 
 ## The 41 flags in saves
 
@@ -101,7 +102,7 @@ The names suggest message text ("it is N o'clock"), a town-crier time signal, an
 | Key | Type | What it does | Verdict |
 |---|---|---|---|
 | `0xCE97845E` | Int64 | play seconds minus 248–344; rises one per second | not the clock; play-time-like. *likely* |
-| `0x3F8D9D86` | UInt | rises with play time (rank correlation 1.0 in both games), about 1.4–1.5 per play-second overall, 0.2–4.3 over short spans | unit unknown; could be an accumulated world-clock count with stops and jumps. No repeating window of any tested length separates the day saves from the night saves, so it is not a day readout alone. *guess* |
+| `0x3F8D9D86` | UInt | rises with play time (rank correlation 1.0 in both games), about 1.4–1.5 per play-second overall, 0.2–4.3 over short spans | game minutes passed in this file, starting at 360; time skipped by songs or beds counts too ([world-state.md](world-state.md)). Not the time of day by itself. *likely* |
 | Float keys (76) | Float | none of those that vary between copies is hour-, minute- or phase-like | no clock found. *likely* |
 
 Also seen (not clock): `0x4AC3FF5D` and `0xA6454431` (Int64) rise with play time, probably distance or step counters; `0xE573F564` is play time ([achievements.md](achievements.md)).
@@ -109,7 +110,7 @@ Also seen (not clock): `0x4AC3FF5D` and `0xA6454431` (Int64) rise with play time
 ## Open questions (need the running game)
 
 - Read `Npc_TimeSignal.*` and `SimpleHourForMessage*` live while time passes: unit, update step, length of a game day.
-- Find the continuously moving float or counter behind them (a live scan for a value that changes every frame and wraps).
+- Check the saved clock `0xEF10B80F` against the sky or a townsperson's greeting.
 - Value of `ClockwiseRatio` (name in the program, no value in data files) and whether the clock stops in menus and interiors.
 - At which clock time do the 41 flags flip?
 - Why Hyrule Field overrides sunrise to 04:00 while the palette's Sunrise slot starts at 05:00.

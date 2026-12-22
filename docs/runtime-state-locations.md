@@ -15,13 +15,16 @@ Game version 1.1.1 (build E0F3CCFA...). Machine-readable: [../data/runtime-state
 
 A variable holds the object pointer (0 until created). Code reaches it either directly or through the GOT slot, which holds the variable's address. Always re-read after a stage change.
 
+**Community projects have found more since** ([live-observations.md](live-observations.md)): an event is running when `[[main+0x4C7E090]]+0x68` is not 0, and the message window's state is at `+0x2F8` of the screen `MessageDialog_00`. They also contradict two rows here: sloperina walked an actor list at `main+0x4E90D90` in the running game, and `main+0x4B4C460` is a vtable other actors share, so it does not identify Link by itself. We have not checked these ourselves.
+
 ## Summary
 
 | Need | Where | Status |
 |---|---|---|
 | Player position/rotation | Player actor `+0x31C` f32[3] / `+0x328` f32[3][4]; no static global to the actor | likely, chain open |
-| Scene / stage | GameData `CurrentStage` String64 `0x1D6189DA`, area Int `0x73736CDE`; scene object `[SceneMgr+0x1F0]` | likely |
-| Room / floor | not found | open |
+| Scene / stage | GameData `Sequence_CurrentBanc` String64 `0x1D6189DA` (called `CurrentStage` below), area Int `0x73736CDE`; scene object `[SceneMgr+0x1F0]` | likely |
+| Room | GameData `DungeonRoom` Int `0x9B529F63`, -1 outside dungeons ([save-format.md](save-format.md)); not watched live | likely |
+| Floor | not found | open |
 | Cutscene / event | `EventMgr` (`+0xB8` flags, `+0x3C` index) | likely, needs live diff |
 | Dialogue window | `WINDOW_SET_MESSAGE` buffers `+0x398/+0x428/+0x4B8`; no open flag found | open |
 | Game clock | `WorldMgr -> +0x578` state; seconds mod 86400 | likely |
@@ -91,7 +94,7 @@ Chain:
 - Validity check: String64 text is one of the 80 known stage ids; area index in 0..~26
 - Evidence: live-memory.md (CurrentStage confirmed live); rooms.md (area keys confirmed in saves). Static: scene-manager accessor reads +0x1F0 and component 31 at +0xF8 (decompiled, 1.1.1).
 - Open:
-  - Room index and floor number live location not found (no pointer chain, no GameData key identified).
+  - Floor number: no live location found. Room index: GameData `DungeonRoom` (`0x9B529F63`), not watched live yet.
   - Meaning of member 0x1AF87831 and component 31.
 
 ## Cutscene / event flow running state
@@ -134,8 +137,7 @@ Chain:
 - Validity check: +0x4B8 text matches '<file>:<label>' with printable ASCII
 - Evidence: WINDOW_SET_MESSAGE decompiled (1.1.1): bounded copies into those three buffers, sprintf-style '%s:%s' into +0x4B8; early exit when the resolver at [[[slot]+0x38]+200] is null.
 - Open:
-  - Window open/closed flag not found.
-  - Global path to the window object not found.
+  - Not found here; sloperina reads the window state at `+0x2F8` of UI screen `MessageDialog_00` ([live-observations.md](live-observations.md)). Not checked by us.
 
 ## Running game clock (time of day, day counter)
 
@@ -237,7 +239,7 @@ Chain:
 | `obj+0x440 / +0x44C / +0x450 / +0x80` | int/int/int/ptr | compared with the current thread id and used with mutexes in the callers |
 
 - Updated: -
-- **Read recipe:** Do not use this slot to find actors. Treat as a thread/job-style manager until a better role is shown.
+- **Read recipe:** Disputed. sloperina walks a tree at `+0x38` of this object and found 140 to 1,000 actors in the running game, which is stronger than our static reading ([live-observations.md](live-observations.md)). Check it before relying on either.
 - Validity check: -
 - Evidence: 960 functions reference it; decompiled constructor and users show mutex/thread-id checks, no actor list.
 - Open:

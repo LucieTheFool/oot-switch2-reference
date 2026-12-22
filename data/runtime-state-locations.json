@@ -157,7 +157,7 @@
       "validity": "String64 text is one of the 80 known stage ids; area index in 0..~26",
       "evidence": "live-memory.md (CurrentStage confirmed live); rooms.md (area keys confirmed in saves). Static: scene-manager accessor reads +0x1F0 and component 31 at +0xF8 (decompiled, 1.1.1).",
       "open": [
-        "Room index and floor number live location not found (no pointer chain, no GameData key identified).",
+        "Floor number: no live location found. Room index: GameData DungeonRoom (0x9B529F63), not watched live yet.",
         "Meaning of member 0x1AF87831 and component 31."
       ]
     },
@@ -191,7 +191,7 @@
       "validity": "EventMgr pointer in guest range; +0x3C either -1 or < flowchart count",
       "evidence": "EVENT_REQUEST decompiled: refuses when +0xB8 bit 11, sets +0xB8 bit 14 on success. Two small getters index a flowchart table with +0x3C / +0x40. GameData keys HavePlayedEvent.* record finished cutscenes (cutscene-event-seen).",
       "open": [
-        "No confirmed 'is running' boolean; semantics of bits 11/14 and +0x3C/+0x40 need a live diff.",
+        "No 'is running' boolean confirmed by us; Longshot and sloperina both use [[main+0x4C7E090]]+0x68 not 0 (live-observations.json). Semantics of bits 11/14 and +0x3C/+0x40 need a live diff.",
         "SeqQueryIsEventRunning (a script query name) has no direct code reference, so its implementation was not found."
       ]
     },
@@ -230,8 +230,7 @@
       "validity": "+0x4B8 text matches '<file>:<label>' with printable ASCII",
       "evidence": "WINDOW_SET_MESSAGE decompiled (1.1.1): bounded copies into those three buffers, sprintf-style '%s:%s' into +0x4B8; early exit when the resolver at [[[slot]+0x38]+200] is null.",
       "open": [
-        "Window open/closed flag not found.",
-        "Global path to the window object not found."
+        "Not found here; sloperina reads the window state at +0x2F8 of UI screen MessageDialog_00 (live-observations.json). Not checked by us."
       ]
     },
     {
@@ -394,7 +393,7 @@
         }
       ],
       "updated": "-",
-      "recipe": "Do not use this slot to find actors. Treat as a thread/job-style manager until a better role is shown.",
+      "recipe": "Disputed. sloperina walks a tree at +0x38 of this object and found 140 to 1,000 actors in the running game, which is stronger than this static reading (live-observations.json). Check it before relying on either.",
       "validity": "-",
       "evidence": "960 functions reference it; decompiled constructor and users show mutex/thread-id checks, no actor list.",
       "open": [
