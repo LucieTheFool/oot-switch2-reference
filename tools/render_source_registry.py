@@ -56,6 +56,15 @@ def _short(commit):
     return commit[:8] if commit else ""
 
 
+def _revision_link(row):
+    """Link to the pinned revision, in the form the file's own host uses."""
+    for part in ("/src/commit/", "/blob/", "/tree/"):
+        base, found, _ = row["permalink"].partition(part + row["commit"])
+        if found:
+            return base + ("/tree/" if part == "/blob/" else part) + row["commit"]
+    return row["permalink"]
+
+
 def _project_block(key, meta, proj, rows):
     lines = []
     handle = proj.get("handle") or key.split("/")[0]
@@ -69,7 +78,7 @@ def _project_block(key, meta, proj, rows):
     else:
         lines.append("*Consulted only:* read during the source review, with no "
                      "findings landed as reference facts yet. Credited so the "
-                     "credit survives mirrors of this page.*")
+                     "credit survives mirrors of this page.")
     lines.append("")
 
     if proj.get("scope"):
@@ -117,8 +126,7 @@ def _project_block(key, meta, proj, rows):
             _cell(row["path"]),
             row["permalink"],
             _short(row["commit"]),
-            "{}/tree/{}".format(row["permalink"].rsplit("/blob/", 1)[0],
-                                row["commit"]),
+            _revision_link(row),
             _cell(row.get("commitDate")),
             _cell(row["evidenceType"]),
             note,
@@ -145,8 +153,9 @@ def render(doc):
     lines.append("")
     lines.append("This is the deterministic project/source list behind "
                  "[CREDITS.md](../CREDITS.md): every external file this "
-                 "reference's community source review cites, pinned to the "
-                 "exact revision and path that was read. It covers the "
+                 "reference cites, pinned to the "
+                 "exact revision and path that was read. How to look for newer "
+                 "revisions: [coverage-audit.md](coverage-audit.md#updating-a-source). It covers the "
                  "vanilla Switch 2 remake only. Facts are documented, never "
                  "copied: no code, game files, assets or extracted text is "
                  "taken from these sources, and each project keeps its own "
@@ -199,6 +208,19 @@ def render(doc):
         proj_rows = sorted(by_project[key], key=lambda r: r["citation"])
         lines.extend(_project_block(key, meta, projects[key], proj_rows))
 
+    if doc.get("unpinned"):
+        lines.append("## Sources without a pinned revision")
+        lines.append("")
+        lines.append("These were used, but there is no commit to point at. They are open "
+                     "gaps: whoever re-checks one should replace it with a pinned source.")
+        lines.append("")
+        lines.append("| Source | Used for | Licence | Why there is no pin |")
+        lines.append("|---|---|---|---|")
+        for u in doc["unpinned"]:
+            name = "[{}]({})".format(_cell(u["name"]), u["url"]) if u["url"] else _cell(u["name"])
+            lines.append("| {} | {} | {} | {} |".format(
+                name, _cell(u["usedFor"]), _cell(u["license"] or "not stated"), _cell(u["reason"])))
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 

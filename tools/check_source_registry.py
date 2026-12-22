@@ -44,7 +44,7 @@ def _permalink_resolves(row):
     p = row.get("permalink", "")
     if not p.startswith("https://"):
         return False
-    m = re.search(r"/(?:blob|src/commit)/" + re.escape(row.get("commit", "")) + r"/(.+)$", p)
+    m = re.search(r"/(?:blob|tree|src/commit)/" + re.escape(row.get("commit", "")) + r"/(.+)$", p)
     if not m:
         return False
     return urllib.parse.unquote(m.group(1)) == row.get("path")
@@ -89,6 +89,14 @@ def check_registry(doc, today=None):
         for field in ("name", "handle", "scope"):
             if not isinstance(p.get(field), str) or not p.get(field):
                 errs.append(f"projects.{key}.{field}: must be a non-empty string")
+
+    # -- sources without a commit: the gap must be stated, not hidden ---------
+    for i, u in enumerate(doc.get("unpinned", [])):
+        for field in ("name", "usedFor", "reason"):
+            if not isinstance(u.get(field), str) or not u.get(field):
+                errs.append(f"unpinned[{i}].{field}: must be a non-empty string")
+        if not u.get("aliases"):
+            errs.append(f"unpinned[{i}]: needs at least one alias to be found by")
 
     # -- rows -----------------------------------------------------------------
     by_citation = {}

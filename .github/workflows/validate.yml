@@ -21,6 +21,8 @@ jobs:
         run: python tools/validate.py
       - name: Source registry is consistent
         run: python tools/check_source_registry.py
+      - name: Coverage audit is up to date
+        run: python tools/build_coverage_audit.py --check
       - name: Tool tests
         env:
           PYTHONPATH: ${{ github.workspace }}

@@ -4,7 +4,7 @@ How this reference decides what a fact is: which build it was seen on, where it
 came from, how far it has been checked, and how competing sources are kept.
 Three stdlib tools implement it; no game data is required to run any of them.
 
-- `schemas/evidence-record.schema.json` — the provenance record schema (shared; no `data/` file conforms to it yet, so `tools/validate.py` skips it and all 58 committed data files stay compatible).
+- `schemas/evidence-record.schema.json` — the provenance record schema (shared; no `data/` file conforms to it yet, so `tools/validate.py` skips it and the existing data files stay compatible).
 - `tools/evidence.py` — semantic checks the JSON Schema cannot express, linked against `data/source-registry.json`. Usage: `python3 tools/evidence.py <evidence.json>`.
 - `tools/normalize_id.py` — lossless normalisation of unsigned identifier spellings. Usage: `python3 tools/normalize_id.py <id-text>`; import `parse_id()` for values.
 - Synthetic tests: `python3 -m unittest test_evidence test_normalize_id` (run from `tools/`; no upstream clones needed).
@@ -57,12 +57,19 @@ unknown citations and pin drift, and requires:
 ## Backwards compatibility
 
 The schema is additive and optional: existing `data/*.json` files keep their
-current schemas and all pass `python3 tools/validate.py` unchanged (58 files,
-exit 0). No bulk migration was performed; evidence records are adopted file by
+current schemas and all pass `python3 tools/validate.py` unchanged. No bulk migration was performed; evidence records are adopted file by
 file as facts are re-verified. The legacy `confidence` levels in
 [README.md](../README.md#confidence-levels) describe how far a fact was
 checked and remain the doc-level vocabulary; the evidence model records the
 same distinction plus provenance, machine-readably.
+
+## Attribution across all files
+
+`tools/build_coverage_audit.py` applies the same rules to every page and data file, also
+those without evidence records. It stops when a cited commit or file is not in the source
+registry, when a project has no row in [CREDITS.md](../CREDITS.md), and when a copy is cited
+without its original. It lists sources without a pinned revision and community findings
+that stand in our tables without their finder. Report: [coverage-audit.md](coverage-audit.md).
 
 ## Tests
 
