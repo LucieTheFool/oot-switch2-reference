@@ -1,0 +1,456 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "medal-evidence",
+ "description": "What raises the Zelda Notes counters and when Hall statues open, build 1.1.1. null means the files do not say. unlockFlag is null for every medal: no saved award flag is known.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "thresholdRule",
+  "counts",
+  "medals",
+  "chartActions",
+  "tags",
+  "statues",
+  "rowsWithoutFlag",
+  "observed",
+  "communityLabels",
+  "wanted"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "thresholdRule": {
+   "type": "string"
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "medals",
+    "medalsWithKey",
+    "medalsRaisedInCharts",
+    "chartActions",
+    "taggedActors",
+    "unlockFlags",
+    "plates",
+    "previews",
+    "flagsWithoutRow",
+    "achievementsRowsWithoutFlag"
+   ],
+   "properties": {
+    "medals": {
+     "type": "integer"
+    },
+    "medalsWithKey": {
+     "type": "integer"
+    },
+    "medalsRaisedInCharts": {
+     "type": "integer"
+    },
+    "chartActions": {
+     "type": "integer"
+    },
+    "taggedActors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "unlockFlags": {
+     "type": "integer"
+    },
+    "plates": {
+     "type": "integer"
+    },
+    "previews": {
+     "type": "integer"
+    },
+    "flagsWithoutRow": {
+     "type": "integer"
+    },
+    "achievementsRowsWithoutFlag": {
+     "type": "integer"
+    }
+   }
+  },
+  "medals": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "medal",
+     "key",
+     "keyFrom",
+     "type",
+     "reset",
+     "saved",
+     "thresholds",
+     "unlockFlag",
+     "statistic",
+     "raisedInCharts",
+     "tags",
+     "unknown"
+    ],
+    "properties": {
+     "medal": {
+      "type": "string"
+     },
+     "key": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "keyFrom": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "type": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "reset": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "saved": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "thresholds": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "tier",
+        "value"
+       ],
+       "properties": {
+        "tier": {
+         "type": "string"
+        },
+        "value": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "unlockFlag": {
+      "type": "null"
+     },
+     "statistic": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "raisedInCharts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "unknown": {
+      "type": [
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "chartActions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "medal",
+     "chart",
+     "event",
+     "from",
+     "action",
+     "type",
+     "person",
+     "onlyOtherFlag",
+     "when"
+    ],
+    "properties": {
+     "medal": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "chart": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "from": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "action": {
+      "type": "string"
+     },
+     "type": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "person": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "onlyOtherFlag": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "when": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "tag",
+     "medal",
+     "actors"
+    ],
+    "properties": {
+     "tag": {
+      "type": "string"
+     },
+     "medal": {
+      "type": "string"
+     },
+     "actors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "statues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "flag",
+     "opensWhen",
+     "key",
+     "models",
+     "plate",
+     "previewAfterGameClear",
+     "battle",
+     "achievementsRows",
+     "note"
+    ],
+    "properties": {
+     "flag": {
+      "type": "string"
+     },
+     "opensWhen": {
+      "type": "string"
+     },
+     "key": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "models": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "plate": {
+      "type": "boolean"
+     },
+     "previewAfterGameClear": {
+      "type": "boolean"
+     },
+     "battle": {
+      "type": "string"
+     },
+     "achievementsRows": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": [
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "rowsWithoutFlag": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "statue",
+     "keyName"
+    ],
+    "properties": {
+     "statue": {
+      "type": "string"
+     },
+     "keyName": {
+      "type": [
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "observed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "medal",
+     "key",
+     "confidence",
+     "fact"
+    ],
+    "properties": {
+     "medal": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "key": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "guess",
+       "likely"
+      ]
+     },
+     "fact": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "communityLabels": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "medal",
+     "label",
+     "project",
+     "verdict"
+    ],
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "medal": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "project": {
+      "type": "string"
+     },
+     "verdict": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "wanted": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "medal",
+     "do",
+     "watch",
+     "tells"
+    ],
+    "properties": {
+     "medal": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "do": {
+      "type": "string"
+     },
+     "watch": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tells": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
