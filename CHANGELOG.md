@@ -7,6 +7,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 ## 2026-12-21
 
 - *(tooling)* Evidence model: provenance schema (`schemas/evidence-record.schema.json`) with registry-linked attribution checks (`tools/evidence.py`) — origin/verification/contributor axes, pinned source references, conflict history and explicit legacy gaps — plus lossless unsigned ID normalisation (`tools/normalize_id.py`). All existing data files pass `tools/validate.py` unchanged. Documented in [docs/evidence-model.md](docs/evidence-model.md).
+- *(tooling)* CI: every push and pull request runs `tools/validate.py`, the source registry check and the tool tests.
 - *(tooling)* Source registry: generated pinned file list with licence terms and caveats ([docs/source-registry.md](docs/source-registry.md)), lineage checks (`tools/check_source_registry.py`) and shared-origin bookkeeping so mirrors keep upstream credit.
 
 ## 2026-12-16
