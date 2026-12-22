@@ -10,7 +10,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from render_source_registry import render
+from render_source_registry import _revision_link, render
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -115,6 +115,14 @@ class RenderTests(unittest.TestCase):
                   encoding="utf-8") as fh:
             committed = fh.read()
         self.assertEqual(render(doc), committed)
+
+
+class RevisionLinkTests(unittest.TestCase):
+    def test_each_host_gets_its_own_form(self):
+        sha = "a" * 40
+        for part, link in (("src/commit", "src/commit"), ("blob", "tree"), ("tree", "tree")):
+            row = {"commit": sha, "permalink": f"https://host/x/y/{part}/{sha}/docs/a.md"}
+            self.assertEqual(_revision_link(row), f"https://host/x/y/{link}/{sha}")
 
 
 if __name__ == "__main__":
