@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "amiibo-rules",
+  "description": "Amiibo reward rows, scan rules and the scan log of build 1.1.1. null means not known.",
+  "type": "object",
+  "additionalProperties": {
+    "type": [
+      "array",
+      "object",
+      "string"
+    ],
+    "additionalProperties": {
+      "type": [
+        "array",
+        "integer",
+        "string"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "string"
+        ],
+        "additionalProperties": {
+          "type": [
+            "array",
+            "boolean",
+            "integer",
+            "null",
+            "string"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "array",
+          "integer",
+          "null",
+          "string"
+        ],
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

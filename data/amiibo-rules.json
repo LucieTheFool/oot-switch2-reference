@@ -1,0 +1,77 @@
+{
+  "build": "1.1.1",
+  "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+  "confidence": "likely",
+  "method": "Keys and charts read from local data files; scan rules read from the 1.1.1 program; reward rows from data/items.json. Nothing was scanned. No figure data was used. null means not known.",
+  "counts": {
+    "rewardRows": 4,
+    "maskRewards": 2,
+    "logEntries": 256,
+    "productNumbersNamed": 30,
+    "maskCheckCharts": 29,
+    "unknowns": 8
+  },
+  "rules": [
+    {"id": "unlock", "rule": "Scanning needs the option on and the amiibo button owned.", "source": "data", "where": "expression IsEnableUseAmiibo"},
+    {"id": "match", "rule": "A reward row matches by product number, character, character family or series. The first match in list order is used.", "source": "program", "where": "reward lookup"},
+    {"id": "unsupported", "rule": "A figure that matches no row is refused.", "source": "program", "where": "scan decision"},
+    {"id": "unlimited", "rule": "A figure with a matching row that has no daily limit is accepted, also when it was already used today.", "source": "program", "where": "scan decision"},
+    {"id": "daily", "rule": "Otherwise the figure is refused when its log entry has today's year, month and day. It is a calendar date, not a 24 hour wait.", "source": "program", "where": "log lookup"},
+    {"id": "clock", "rule": "For figures with a daily limit the game also compares the console clock with its last look at it, and can refuse when the clock was changed by the user.", "source": "program", "where": "scan decision"},
+    {"id": "sameFigure", "rule": "Two scans are the same figure when their hash is equal. If the hash is all ones, product number, character and family must be equal too.", "source": "program", "where": "log lookup"},
+    {"id": "log", "rule": "An accepted scan writes date, time and figure to its own entry, else the first empty one, else the one used longest ago.", "source": "program", "where": "log writer"},
+    {"id": "count", "rule": "A known figure's use count goes up by one. A figure that replaces an old entry starts at one.", "source": "program", "where": "log writer"},
+    {"id": "rolls", "rule": "The number of items is drawn evenly between the row's minimum and maximum, at least one if the row lists anything.", "source": "program", "where": "reward start"}
+  ],
+  "cases": [
+    {"case": "matches nothing", "result": "unsupported"},
+    {"case": "limited, not used today", "result": "accepted"},
+    {"case": "limited, used today", "result": "refused"},
+    {"case": "limited, clock check fails", "result": "refused"},
+    {"case": "no limit, used today", "result": "accepted"},
+    {"case": "limited and unlimited row both match, used today", "result": "accepted"}
+  ],
+  "rewards": {
+    "source": "data/items.json",
+    "rows": [{"matchBy": "product number", "values": ["NumberingID_1277"], "pool": "mask", "items": ["Obj_Mask_Amiibo0"], "rolls": null, "dailyLimit": false}, {"matchBy": "product number", "values": ["NumberingID_1279"], "pool": "mask", "items": ["Obj_Mask_Amiibo1"], "rolls": null, "dailyLimit": false}, {"matchBy": "series", "values": ["AmiiboSeriesID09"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": null}, {"matchBy": "character", "values": ["Link", "Zelda", "Ganon"], "pool": "pickups", "items": null, "rolls": "3-5", "dailyLimit": null}],
+    "pickups": ["Obj_Heart (weight x8)", "Obj_MagicJar_Small (x4)", "Obj_Bomb (x2)", "Obj_DekuSeed (x2)", "Obj_ArrowBundle_Small (x2)", "Obj_DekuStick (x2)", "Obj_DekuNut (x2)", "Obj_Bombchu (x2)", "Obj_ScrubBusinessSeed (x1)"]
+  },
+  "log": [
+    {"key": "AmiiboData.TouchLog.UIDHash", "hash": "0x9152EEF8", "type": "UInt64Array", "resetType": 8, "saveFile": 0, "meaning": "a hash that stands for one figure", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.NumberingID", "hash": "0x0E71CF92", "type": "EnumArray", "resetType": 8, "saveFile": 0, "meaning": "product number", "entries": 256, "values": ["Unknown", "NumberingID_4", "NumberingID_14", "NumberingID_22", "NumberingID_23", "NumberingID_27", "NumberingID_591", "NumberingID_843", "NumberingID_844", "NumberingID_845", "NumberingID_846", "NumberingID_847", "NumberingID_848", "NumberingID_850", "NumberingID_851", "NumberingID_852", "NumberingID_853", "NumberingID_854", "NumberingID_856", "NumberingID_857", "NumberingID_858", "NumberingID_859", "NumberingID_860", "NumberingID_892", "NumberingID_921", "NumberingID_1044", "NumberingID_1048", "NumberingID_1049", "NumberingID_1050", "NumberingID_1277", "NumberingID_1279"]},
+    {"key": "AmiiboData.TouchLog.CharacterID", "hash": "0x12A65F19", "type": "EnumArray", "resetType": 8, "saveFile": 0, "meaning": "character", "entries": 256, "values": ["Unknown", "Link", "ToonLink", "Zelda", "Sheik", "Ganondorf", "WolfLink", "Darukel", "Reval", "Mifar", "Uruboza", "Guardian", "Bokoblin"]},
+    {"key": "AmiiboData.TouchLog.CharacterBaseID", "hash": "0x8D4BC9A1", "type": "EnumArray", "resetType": 8, "saveFile": 0, "meaning": "character family", "entries": 256, "values": ["Unknown", "Link", "Zelda", "Ganon", "WolfLink", "Darukel", "Reval", "Mifar", "Uruboza", "Guardian", "Bokoblin"]},
+    {"key": "AmiiboData.TouchLog.Year", "hash": "0xC64A20E2", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "last use", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.Month", "hash": "0x28C71158", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "last use", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.Day", "hash": "0x129E7387", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "last use", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.Hour", "hash": "0xC83297F2", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "last use", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.Minute", "hash": "0x78DE635F", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "last use", "entries": 256, "values": null},
+    {"key": "AmiiboData.TouchLog.Count", "hash": "0x4CF1EC50", "type": "IntArray", "resetType": 8, "saveFile": 0, "meaning": "uses logged", "entries": 256, "values": null}
+  ],
+  "keys": [
+    {"key": "OptionData.IsUseAmiibo", "hash": "0xB84DD626", "type": "Bool", "resetType": 4, "saveFile": 1, "meaning": "the setting that turns amiibo on"},
+    {"key": "IsGet.Pouch_Amiibo", "hash": "0x3506A557", "type": "Bool", "resetType": 8, "saveFile": 0, "meaning": "the amiibo button is unlocked"},
+    {"key": "IsEnableUseAmiiboField", "hash": "0x27CD4F2E", "type": "Bool", "resetType": 8, "saveFile": -1, "meaning": "set while an area loads; no file reads it"},
+    {"key": "UI_IsAmiiboOnOnce", "hash": "0x5B5A6E91", "type": "Bool", "resetType": 8, "saveFile": 0, "meaning": "the button was used once (set by the amiibo module)"},
+    {"key": "IsGet.Armor_Child_Mask_Amiibo0", "hash": "0x06F13BB2", "type": "Bool", "resetType": 8, "saveFile": 0, "meaning": "mask owned"},
+    {"key": "IsGet.Armor_Child_Mask_Amiibo1", "hash": "0x09DF9D25", "type": "Bool", "resetType": 8, "saveFile": 0, "meaning": "mask owned"},
+    {"key": "PouchData.Armor_Child_Mask_Amiibo0.StockNum", "hash": "0xF5E647DA", "type": "Int", "resetType": 32, "saveFile": 0, "meaning": "masks held"},
+    {"key": "PouchData.Armor_Child_Mask_Amiibo1.StockNum", "hash": "0x486C59A4", "type": "Int", "resetType": 32, "saveFile": 0, "meaning": "masks held"}
+  ],
+  "charts": {
+    "grants": [{"chart": "Goto_HyruleCastle", "entries": ["Goto_HyruleCastle_Kaepora_00"], "item": "Pouch_Amiibo", "count": 1}],
+    "maskChecks": [{"chart": "Animal_Cow", "steps": 6}, {"chart": "Get_StoneOfFire", "steps": 2}, {"chart": "HyruleCastle_FoundBySecurity", "steps": 2}, {"chart": "NpcCommon", "steps": 8}, {"chart": "Npc_Gerudo_012", "steps": 2}, {"chart": "Npc_Gerudo_017", "steps": 2}, {"chart": "Npc_Goron_001_Child", "steps": 2}, {"chart": "Npc_Goron_002_Child", "steps": 2}, {"chart": "Npc_Goron_004_Child", "steps": 2}, {"chart": "Npc_Goron_005_Child", "steps": 2}, {"chart": "Npc_Goron_006_Child", "steps": 2}, {"chart": "Npc_Goron_009_Child", "steps": 2}, {"chart": "Npc_Goron_010_Child", "steps": 2}, {"chart": "Npc_Goron_Medigoron_Adult", "steps": 2}, {"chart": "Npc_Goron_Medigoron_Child", "steps": 2}, {"chart": "Npc_Hylia_001_Child", "steps": 2}, {"chart": "Npc_Hylia_023_Shop_Child", "steps": 4}, {"chart": "Npc_Hylia_030_Child", "steps": 2}, {"chart": "Npc_Hylia_038_Child", "steps": 2}, {"chart": "Npc_Hylia_042_Child", "steps": 4}, {"chart": "Npc_Zora_006", "steps": 1}, {"chart": "Npc_Zora_007", "steps": 2}, {"chart": "Npc_Zora_007_Adult", "steps": 2}, {"chart": "Npc_Zora_010", "steps": 4}, {"chart": "Npc_Zora_010_Adult", "steps": 2}, {"chart": "Npc_Zora_KingZora_adult", "steps": 2}, {"chart": "Npc_Zora_KingZora_child", "steps": 1}, {"chart": "Npc_Zora_Ruto_Child_001", "steps": 2}, {"chart": "SageOfSpirit", "steps": 2}],
+    "talkFlagSetIn": ["Get_StoneOfFire", "NpcCommon", "Npc_Goron_001_Adult", "Npc_Goron_001_Child", "Npc_Goron_002_Adult", "Npc_Goron_002_Child", "Npc_Goron_004_Child", "Npc_Goron_005_Adult", "Npc_Goron_005_Child", "Npc_Goron_006_Child", "Npc_Goron_009_Child", "Npc_Goron_010_Child", "Npc_Goron_Medigoron_Child", "Npc_Hylia_001_Child", "Npc_Hylia_030_Child", "Npc_Hylia_038_Child", "Npc_Hylia_042_Child", "Npc_Kokiri_002_Adult", "Npc_Kokiri_003_Adult", "Npc_Kokiri_004_Adult", "Npc_Kokiri_005_Adult", "Npc_Kokiri_007_Adult", "Npc_Kokiri_009_Adult", "Npc_Kokiri_010_Adult", "Npc_Kokiri_011_Adult", "Npc_Kokiri_012_Adult", "Npc_Kokiri_013_Adult", "Npc_Kokiri_Fado_Adult"],
+    "talkFlagAskedIn": ["NpcCommon", "Npc_Goron_009_Child", "Npc_Hylia_042_Child", "Npc_Hylia_Soldier_002"]
+  },
+  "unknown": [
+    {"id": "dayStart", "text": "The hour at which a new day begins, and which time zone counts. The conversion code was not read."},
+    {"id": "dailyRows", "text": "Which switch in the reward file is the daily limit is inferred from its name and from how the code uses it."},
+    {"id": "weights", "text": "How the listed weights become a chance. The drawing code was not read."},
+    {"id": "specialResult", "text": "A further step can end a scan that is already used up in a different way. What that is was not found."},
+    {"id": "messages", "text": "Which refusal text belongs to which refusal is inferred from the order of the names."},
+    {"id": "dayChangeInGame", "text": "Whether game time matters. No file or code that was read ties the limit to it."},
+    {"id": "rewardFile", "text": "The reward file is not in the local copy used here, so its rows could not be checked again."},
+    {"id": "thirdMask", "text": "Whether a third mask will come. Only leftover names exist."}
+  ]
+}

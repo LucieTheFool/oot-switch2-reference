@@ -1,6 +1,6 @@
 # Items, pouch contents and equipment
 
-Game version 1.1.1. Machine-readable: [../data/items.json](../data/items.json). Key meanings: [keys/pouch-contents.md](keys/pouch-contents.md), [keys/item-owned.md](keys/item-owned.md). Allowed enum values (bottle contents, item slots): [enums.md](enums.md).
+Game version 1.1.1. Machine-readable: [../data/items.json](../data/items.json). Key meanings: [keys/pouch-contents.md](keys/pouch-contents.md), [keys/item-owned.md](keys/item-owned.md). Allowed enum values (bottle contents, item slots): [enums.md](enums.md). Owned against held, upgrades and pickup effects: [item-acquisition.md](item-acquisition.md). Amiibo scan rules: [amiibo-rules.md](amiibo-rules.md).
 
 Everything here comes from the game's item table (395 rows), the amiibo settings table, saves, and program strings (names only). Each row has a confidence: **confirmed** (a save or the game shows it), **likely** (table or name says so, not tried in game), **guess**.
 
