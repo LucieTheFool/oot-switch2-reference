@@ -123,7 +123,15 @@ Expected: that `Step_<Challenge>` Enum becomes `0x4C0A63F4` (Complete); derived 
 
 After each sub-step run `python tools/live_probe.py --diff session/s5.jsonl`, and write the changed Int64 keys into the template. Anything that changed and is not in the key tables is a new lead; keep its hash and value before/after.
 
-Record: `steps[S5a]` to `steps[S5d]` (medal screen values go next to the memory values).
+**5e One ordinary and one trap chest.** Gerudo Training Ground, room 10; both chests closed at the start ([chest-evidence.md](chest-evidence.md)).
+1. Copy `progress.sav` to `session/chest-before/`. Open the ordinary chest `3750231902048775592` at (-39.5, 103.5, -130.8), save, copy to `chest-ordinary/`.
+2. Open the trap `7881496104962067240` at (-45.6, 104.7, -145.9), save, copy to `chest-trap/`. Note what it does and whether it gives anything.
+3. Load the save again and return: is each chest open or closed, and can the trap be opened again? Save, copy to `chest-reload/`.
+4. `python tools/save_diff.py` on each copy and the one before it.
+
+Watch: Bool `0x8602C326` (ordinary), Bool `0x43C7D0D9` (trap), and the 64-bit keys `3750231902048775592`, `3750231902048775594`, `7881496104962067240`, `7881496104962067242`. Expected: `0x8602C326` becomes true and stays; `0x43C7D0D9` may become true; the 64-bit keys are unknown.
+
+Record: `steps[S5a]` to `steps[S5e]` (medal screen values go next to the memory values).
 
 ## Step 6. fasttravel.sav before and after one unlock
 

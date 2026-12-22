@@ -488,6 +488,57 @@
    ]
   },
   {
+   "id": "S5e",
+   "title": "Chest pass: one ordinary and one trap chest across a reload",
+   "ports": [
+    "primary"
+   ],
+   "do": [
+    "Gerudo Training Ground, room 10, both chests still closed. Save, copy progress.sav to chest-before/.",
+    "Open the ordinary chest, save, copy to chest-ordinary/.",
+    "Open the trap chest, save, copy to chest-trap/. Note what it does and whether it gives anything.",
+    "Leave the game, load the save, return to the room. Note how both chests look and whether the trap can be opened again; save and copy to chest-reload/.",
+    "Diff each copy with the one before it with tools/save_diff.py."
+   ],
+   "watch": [
+    "ordinary 3750231902048775592: Bool 0x8602C326",
+    "trap 7881496104962067240: Bool 0x43C7D0D9",
+    "64-bit keys 3750231902048775592, 3750231902048775594, 7881496104962067240, 7881496104962067242"
+   ],
+   "before": {
+    "ordinary_flag": null,
+    "trap_flag": null,
+    "ids_in_64bit_list": null
+   },
+   "after": {
+    "ordinary_flag": null,
+    "trap_flag_after_opening": null,
+    "trap_flag_after_reload": null,
+    "ids_in_64bit_list": null,
+    "trap_effect": null,
+    "trap_reward": null,
+    "ordinary_open_after_reload": null,
+    "trap_open_after_reload": null,
+    "trap_opens_again": null
+   },
+   "confirms": [
+    "docs/chest-evidence.md (which flag holds the state of each kind)"
+   ],
+   "pending": false,
+   "during": {},
+   "status": "pending",
+   "verdict": null,
+   "files": [],
+   "screenshots": [],
+   "probe_log": null,
+   "notes": null,
+   "expected_from_docs": [
+    "ordinary: 0x8602C326 false to true and still true after the reload (likely)",
+    "trap: no IsTreasureBoxOpen flag exists for it; 0x43C7D0D9 may become true (likely that it is the trap's own state, not seen in game)",
+    "what the 64-bit keys of either chest do is unknown"
+   ]
+  },
+  {
    "id": "S6",
    "title": "fasttravel.sav capture around one unlock",
    "ports": [
