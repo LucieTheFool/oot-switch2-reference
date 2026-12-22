@@ -147,14 +147,14 @@ class SharedOriginTests(unittest.TestCase):
         Rows are citation-sorted and each pin (project, commit, path) is
         distinct, matching what the builder emits.
         """
-        origin_a = row(75, project="docs/repo", path="src/oot_flags_db.json",
-                       notes="flag database")
+        mirror_b = row(75, project="docs/repo", path="src/oot_flags_db.json",
+                       notes="same content as citation 154", shared_origin=154)
         mirror_a = row(113, project="docs/repo", path="docs/info/mirrors/FINDINGS.mdx",
                        notes="mirror of citation 181", shared_origin=181)
         origin_b = row(154, project="editor/repo", path="oot_flags_db.json",
-                       notes="same content as citation 75", shared_origin=75)
-        mirror_b = row(181, project="sloperina/repo", path="docs/FINDINGS.md")
-        return [origin_a, mirror_a, origin_b, mirror_b]
+                       notes="flag database")
+        origin_a = row(181, project="sloperina/repo", path="docs/FINDINGS.md")
+        return [mirror_b, mirror_a, origin_b, origin_a]
 
     def test_documented_groups_satisfied(self):
         errs = c.check_registry(registry(self._mirror_rows(),
@@ -178,7 +178,7 @@ class SharedOriginTests(unittest.TestCase):
 
     def test_origin_row_must_not_carry_pointer(self):
         rows = self._mirror_rows()
-        rows[0]["sharedOrigin"] = 154
+        rows[2]["sharedOrigin"] = 75
         errs = c.check_registry(registry(rows), today=TODAY)
         self.assertTrue(any("must not carry" in e for e in errs), errs)
 
@@ -203,7 +203,9 @@ class SharedOriginTests(unittest.TestCase):
         # pointers + credit notes) must produce a registry the checks accept.
         # Synthetic pins reuse one SHA, so project and path must differ per row.
         rows = [row(75, project="docs/repo", path="src/oot_flags_db.json"),
+                row(97, project="docs/repo", path="items.h"),
                 row(113, project="docs/repo", path="docs/info/mirrors/FINDINGS.mdx"),
+                row(147, project="editor/repo", path="items.h"),
                 row(154, project="editor/repo", path="oot_flags_db.json"),
                 row(181, project="sloperina/repo", path="docs/FINDINGS.md")]
         present = {r["citation"] for r in rows}
@@ -233,6 +235,14 @@ class CommittedRegistryTests(unittest.TestCase):
     def test_committed_registry_passes_checks(self):
         errs = c.check_registry(self.doc, today=TODAY)
         self.assertEqual(errs, [])
+
+    def test_committed_registry_matches_the_tables_in_the_builder(self):
+        path = ROOT / "data" / "source-registry.json"
+        self.assertEqual(b.build_doc(*b.read_registry(path)), self.doc)
+
+    def test_unpinned_source_needs_a_reason(self):
+        doc = dict(self.doc, unpinned=[{"name": "Guide", "usedFor": "names", "reason": "", "aliases": ["Guide"]}])
+        self.assertTrue(any("unpinned[0].reason" in e for e in c.check_registry(doc, today=TODAY)))
 
     def test_builder_is_deterministic(self):
         # Every sharedOrigin pointer in the committed registry must reference

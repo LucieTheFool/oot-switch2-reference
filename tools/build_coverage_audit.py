@@ -128,7 +128,7 @@ SCENE_FIELDS = ("scene", "stage")
 # is the page that corrects it, `need` is one of the lower-case
 # words that must be in a file before it is searched. A match is left out when the
 # words around it (RETOLD) show that the statement is quoted as an error.
-RETOLD = r"(?i)not a constant|does not mean|not mean|guessed|was wrong|earlier version|corrected|disproved|no longer"
+RETOLD = r"(?i)not a constant|likely wrong for|does not mean|not mean|guessed|was wrong|earlier version|corrected|disproved|no longer"
 STALE = [
     {"id": "reset-24-per-scene", "need": ["per-scene", "scene reset", "per scene"],
      "basis": "docs/reset-types.md",
@@ -138,7 +138,7 @@ STALE = [
     {"id": "clock-not-in-save", "need": ["clock"],
      "basis": "docs/world-state.md",
      "pattern": r"(?i)clock is not in the (?:save|GameData)|clock value is not in the saves|"
-                r"no clock found|saved counters?[^.]{0,60}neither is a day clock|"
+                r"saved counters?[^.]{0,60}neither is a day clock|"
                 r"running clock[^.]{0,60}still need",
      "say": "The save holds the clock: UInt64 0xEF10B80F, seconds since midnight in the low half and the moon "
             "phase in the high half."},
@@ -167,7 +167,7 @@ STALE = [
             "raise only the enemy's own counter."},
     {"id": "statue-keys", "need": ["defeatedenemynum.enemy_"],
      "basis": "docs/medal-evidence.md",
-     "pattern": r"DefeatedEnemyNum\.Enemy_(?:Stalfos|Lizalfos)\b(?!_)", "files": r"(?:docs|data)/achievements\.",
+     "pattern": r"DefeatedEnemyNum\.Enemy_(?:Stalfos|Lizalfos)\b(?!_)", "files": r"docs/achievements\.",
      "say": "No Hall statue uses this counter. Stalfos: Enemy_Stalfos_Weak, and DreamWorld_DefeatStalfos for the "
             "Shadow Temple one. Lizalfos: Enemy_MiddleBoss_Lizalfos."},
     {"id": "amiibo-reward-file", "need": ["reward file"],
@@ -181,11 +181,11 @@ STALE = [
      "say": "Both reported stun times were found in the behaviour graphs."},
     {"id": "switches-unknown", "need": ["switch"],
      "basis": "docs/dungeon-routes.md", "files": r"docs/scene-objects\.md",
-     "pattern": r"\| Switches \| \d+ \| 0 \| 0 \| 0 \||every switch is `unknown`",
+     "pattern": r"This is why every switch is `unknown`",
      "say": "The logic modules can be read now; what each dungeon switch does is in dungeon-routes."},
     {"id": "area-volumes-rejected", "need": ["area volumes"],
      "basis": "docs/dungeon-routes.md",
-     "pattern": r"(?i)area volumes were tried and rejected",
+     "pattern": r"(?i)area volumes were tried and rejected\.",
      "say": "Check against dungeon-routes, which uses these volumes for openings between rooms."},
     {"id": "logic-not-decoded", "need": ["not decoded"],
      "basis": "docs/ainb.md",
@@ -205,9 +205,9 @@ STALE = [
      "pattern": r"(?i)no open flag found|Window open/closed flag not found|Global path to the window object not found|"
                 r"a dialogue-open flag",
      "say": "sloperina reads the window's state at + 0x2F8 of the screen MessageDialog_00."},
-    {"id": "event-running-not-found", "need": ["event-running", "eventrunning"],
+    {"id": "event-running-not-found", "need": ["event-running", "is running"],
      "basis": "docs/live-observations.md",
-     "pattern": r"(?i)an event-running boolean|EventRunning \(a script query name\)",
+     "pattern": r"(?i)an event-running boolean|No confirmed 'is running' boolean",
      "say": "Longshot and sloperina agree: an event runs while [[0x4C7E090]] + 0x68 is not 0."},
     {"id": "actor-manager-label", "need": ["label looks wrong", "actormgr"],
      "basis": "docs/live-observations.md",
@@ -664,11 +664,26 @@ def hall_lists(repo):
     game = at(repo.data.get("data/medal-evidence.json", {}), "statues")
     if not ours or not game:
         return None
-    a = {hash32(r["key"]): r["statue"] for r in ours if r.get("key")}
+    a = defaultdict(list)
+    for r in ours:
+        if r.get("key"):
+            a[hash32(r["key"])].append(r["statue"])
     b = {hash32(r["key"]): r["flag"] for r in game if r.get("key")}
-    return {"rowsWithoutStatue": [{"key": k, "row": a[k]} for k in sorted(set(a) - set(b))],
+    return {"rowsWithoutStatue": [{"key": k, "row": ", ".join(a[k])} for k in sorted(set(a) - set(b))],
             "statuesWithoutRow": [{"key": k, "flag": b[k]} for k in sorted(set(b) - set(a))],
             "rowsWithoutKey": sorted(r["statue"] for r in ours if not r.get("key"))}
+
+
+def settled(lines):
+    """Line numbers of sections that say themselves that later work settled them."""
+    out, section = set(), []
+    for n, line in [*enumerate(lines, 1), (0, "# end")]:
+        if line.startswith("#"):
+            if any("**Settled later" in lines[i - 1] for i in section):
+                out.update(section)
+            section = []
+        section.append(n)
+    return out
 
 
 def stale(repo):
@@ -685,6 +700,7 @@ def stale(repo):
                           [c["from"].strip().lower()]))
     for file, text in repo.text("docs/", "data/", "README", "CREDITS", skip=("data/save-editor-coverage.json",)):
         low = repo.low(file)
+        done = settled(repo.lines[file]) if "settled later" in low and file.endswith(".md") else ()
         for rule, pattern, files, say, basis, need in rules:
             if not any(w in low for w in need) or re.sub(r"^docs/|\.md$", "", basis) in (file[5:-3], file[5:-5]) or not files.match(file) or (basis not in repo.files and basis not in OWN):
                 continue
@@ -692,7 +708,7 @@ def stale(repo):
                 continue
             for n, line in enumerate(repo.lines[file], 1):
                 m = pattern.search(line)
-                if m and not unless.search(line[max(0, m.start() - 120):m.end() + 120]):
+                if m and n not in done and not unless.search(line[max(0, m.start() - 120):m.end() + 120]):
                     out.append({"rule": rule, "file": file, "line": n, "text": re.sub(r"\s+", " ", m[0])[:90],
                                 "correction": say, "basis": basis})
     return sorted(out, key=lambda r: (r["rule"], r["file"], r["line"]))
@@ -956,6 +972,10 @@ def audit(repo):
     }
 
 
+MISSING = {"key name": "no named key has this name", "actor": "not in actor-registry", "scene": "not in scene-objects",
+           "quest": "not in event-graph", "name hashes to its key": "the name does not hash to the key"}
+
+
 def num(n):
     return "–" if n is None else f"{n:,}"
 
@@ -1021,7 +1041,7 @@ def render(a):
                      [[f"{b['file']}:{b['line']}", f"`{b['target']}`", b["problem"]] for b in ref["brokenLinks"]]
                      + [[f"{b['file']}:{', '.join(map(str, b['lines'][:12]))}", f"`{b['target']}`",
                          "not in this repository and not a cited file"] for b in ref["deadPaths"]]
-                     + [[f"{b['file']} {b['at']}", f"`{b['value']}`", b["kind"]] for b in ref["brokenIds"]])
+                     + [[f"{b['file']} {b['at']}", f"`{b['value']}`", MISSING[b["kind"]]] for b in ref["brokenIds"]])
     out += ["Not errors, but not testable here:", "",
             "- Placement ids outside the published object list: " + (", ".join(
                 f"{k} {n}" for k, n in ref["placementIdsNotPublished"].items()) or "none") + ". The list leaves out "

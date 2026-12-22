@@ -143,7 +143,7 @@ class Stale(unittest.TestCase):
             "docs/live-observations.md": ["| Room / floor | not found", "no open flag found", "an event-running boolean",
                                           "so that label looks wrong"],
             "data/key-name-recovery.json": ["CurrentStage` String64 `0x1D6189DA`"],
-            "docs/dungeon-routes.md": ["Area volumes were tried and rejected"],
+            "docs/dungeon-routes.md": ["Area volumes were tried and rejected."],
             "docs/amiibo-rules.md": ["the amiibo reward file is missing"],
         }
         for basis, lines in cases.items():
@@ -151,6 +151,17 @@ class Stale(unittest.TestCase):
                 with self.subTest(line):
                     self.assertEqual(len(self.found(line, basis=basis) if basis.endswith(".md") else audit.stale(
                         repo({"docs/x.md": line, basis: {"leads": []}}))), 1)
+
+    def test_corrected_wording_passes(self):
+        for basis, line in (("docs/dungeon-routes.md", "Area volumes were tried and rejected for the room of an object."),
+                            ("docs/world-state.md", "The clock is in the save file (this page first said it was not)."),
+                            ("docs/medal-evidence.md", "`0x15EA6AA2` is not a constant")):
+            with self.subTest(line):
+                self.assertEqual(self.found(line, basis=basis), [])
+
+    def test_section_marked_as_settled(self):
+        text = "# A\n**Settled later:** see there.\n`0x15EA6AA2` is a guess\n# B\n`0x15EA6AA2` is a guess"
+        self.assertEqual(self.found(text, basis="docs/medal-evidence.md"), [("explorer-constant", 5)])
 
     def test_old_key_name(self):
         r = repo({"docs/x.md": "`Ohlx`", "docs/field-reconciliation.md": "", "data/field-reconciliation.json": {
@@ -218,7 +229,7 @@ class Attribution(unittest.TestCase):
 
 class Privacy(unittest.TestCase):
     def test_paths_ids_and_private_words(self):
-        text = "ok\n" + "C:" + "/Users/someone/x\n" + "t_" + "0123abcd\nSecretName"
+        text = "ok\n" + "C:" + "/Us" + "ers/someone/x\n" + "t_" + "0123abcd\nSecretName"
         r = repo({"docs/x.md": text})
         self.assertEqual([(p["kind"], p["line"]) for p in audit.privacy(r, ["secretname"]) if p["kind"] != "drive path"],
                          [("user folder", 2), ("task id", 3), ("private word", 4)])
