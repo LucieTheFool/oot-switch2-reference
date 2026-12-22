@@ -15,6 +15,13 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - Enemies: 1,503 placements with conditions and respawn settings, summons and field spawners.
 - Loot: 102 drop tables, 80 subtables, the global rules and 2,667 placed drops. Shops: all 128 shelves with prices, the one story discount and stock limits.
 - World: 161 exits, 519 start positions, event map changes and grottos; 3,521 barriers, 629 paths and 3,067 talk, lock-on and look settings.
+- **Correction, kill counters:** 29 of the 48 counters marked confirmed had no recorded rise behind them and are now likely. The other 19 keep confirmed, with the recorded rise as evidence.
+- Items: what counts as owned against held, bag sizes, upgrades and pickup effects. Amiibo: reward rows, refusals and the once per date limit; the two masks have no limit.
+- Location checks: 742 community records against the game files, 533 of them one-time checks, with proposals for the checklist (nothing in it was changed).
+- Medals: `0x15EA6AA2` behaves like a percentage (Explorer) and `0x9004BD5A` follows the Boss Rush courses (Hero of Historic Battles), both likely. Monster's Bane is not the sum of the kill counters.
+- NPCs: 379 actors, 502 schedules, 742 dialogue choices and 45 quests, without any dialogue text.
+- Live telemetry: the Longshot stream and a parser that only reads. Movement: 97 values from the parameter files; walking and running speed are not in them.
+- An index of camera, animation, sound, effect and rendering names.
 - Version comparison: the public 1.0.0 tables of scenes, start positions, drops, actor parameters and event links match a full read of the 1.1.1 files, except one flag the boss rush reset now also clears. The public actor stats lack inherited fields in 159 files. See [docs/remake-extract.md](docs/remake-extract.md).
 - *(tooling)* `tools/romfs_extract.py` reads your own extracted 1.1.1 files and writes private tables; `tools/romfs.py` and `tools/evfl.py` parse packs, BYML and event charts.
 - Keys: nine moved from likely to confirmed on recorded save diffs: the Gohma, King Dodongo and Gold Skulltula kill counters, the Death Mountain fountain event and its quest step, the Poe Collector quest step, and the held counts of the Keaton, Skull and Spooky Masks (which also drop to 0 while the mask is worn). Added the lifetime heart piece counter `0x0E34C167` (likely, no name known).
