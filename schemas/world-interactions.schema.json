@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "world-interactions",
+  "description": "Barriers, trigger volumes, paths and talk, lock-on and look settings of build 1.1.1, read from the data files. No mesh data. Not checked in the running game.",
+  "type": "object",
+  "required": [
+    "build",
+    "buildId",
+    "confidence",
+    "doc",
+    "method",
+    "units",
+    "sources",
+    "counts",
+    "comparison",
+    "names",
+    "barriers",
+    "flaggedBarriers",
+    "volumeCounts",
+    "volumes",
+    "bossRanges",
+    "rails",
+    "settings",
+    "actors"
+  ],
+  "properties": {
+    "build": {
+      "type": "string"
+    },
+    "buildId": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "guess",
+        "likely",
+        "confirmed"
+      ]
+    },
+    "doc": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "citation",
+          "project",
+          "commit",
+          "path",
+          "use"
+        ],
+        "properties": {
+          "citation": {
+            "type": "integer"
+          },
+          "project": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "barrierTypes",
+        "barriers",
+        "barriersByControl",
+        "volumes",
+        "bossRanges",
+        "rails",
+        "railsByType",
+        "railsWithoutOwner",
+        "railLinksWithoutRail",
+        "settings",
+        "distinctSettings",
+        "actors",
+        "typeHashes",
+        "typeHashesUnnamed",
+        "references",
+        "masterQuestFilesExcluded"
+      ],
+      "properties": {
+        "barrierTypes": {
+          "type": "integer"
+        },
+        "barriers": {
+          "type": "integer"
+        },
+        "barriersByControl": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "volumes": {
+          "type": "integer"
+        },
+        "bossRanges": {
+          "type": "integer"
+        },
+        "rails": {
+          "type": "integer"
+        },
+        "railsByType": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "railsWithoutOwner": {
+          "type": "integer"
+        },
+        "railLinksWithoutRail": {
+          "type": "integer"
+        },
+        "settings": {
+          "type": "integer"
+        },
+        "distinctSettings": {
+          "type": "integer"
+        },
+        "actors": {
+          "type": "integer"
+        },
+        "typeHashes": {
+          "type": "integer"
+        },
+        "typeHashesUnnamed": {
+          "type": "integer"
+        },
+        "references": {
+          "type": "object",
+          "required": [
+            "links",
+            "linksWithoutTarget",
+            "logicReferences",
+            "logicReferencesWithoutObject"
+          ],
+          "properties": {
+            "links": {
+              "type": "integer"
+            },
+            "linksWithoutTarget": {
+              "type": "integer"
+            },
+            "logicReferences": {
+              "type": "integer"
+            },
+            "logicReferencesWithoutObject": {
+              "type": "integer"
+            }
+          }
+        },
+        "masterQuestFilesExcluded": {
+          "type": "integer"
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "barriers",
+        "rails",
+        "interactions"
+      ],
+      "properties": {
+        "barriers": {
+          "type": "object",
+          "required": [
+            "community",
+            "airWallsHere",
+            "airWallsMatched",
+            "fallVolumesHere",
+            "fallVolumesMatched",
+            "communityOnly",
+            "hereOnly",
+            "sameShape",
+            "sameHitMask"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "airWallsHere": {
+              "type": "integer"
+            },
+            "airWallsMatched": {
+              "type": "integer"
+            },
+            "fallVolumesHere": {
+              "type": "integer"
+            },
+            "fallVolumesMatched": {
+              "type": "integer"
+            },
+            "communityOnly": {
+              "type": "integer"
+            },
+            "hereOnly": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "sameShape": {
+              "type": "integer"
+            },
+            "sameHitMask": {
+              "type": "integer"
+            }
+          }
+        },
+        "rails": {
+          "type": "object",
+          "required": [
+            "community",
+            "guideRailsHere",
+            "sameCountPerMap",
+            "railsHere"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "guideRailsHere": {
+              "type": "integer"
+            },
+            "sameCountPerMap": {
+              "type": "boolean"
+            },
+            "railsHere": {
+              "type": "integer"
+            }
+          }
+        },
+        "interactions": {
+          "type": "object",
+          "required": [
+            "community",
+            "communityActors",
+            "settingsHere",
+            "actorsHere",
+            "withAnAction",
+            "actionsOnlyHere",
+            "actorsWithActionsOnlyThere"
+          ],
+          "properties": {
+            "community": {
+              "type": "integer"
+            },
+            "communityActors": {
+              "type": "integer"
+            },
+            "settingsHere": {
+              "type": "integer"
+            },
+            "actorsHere": {
+              "type": "integer"
+            },
+            "withAnAction": {
+              "type": "integer"
+            },
+            "actionsOnlyHere": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "actorsWithActionsOnlyThere": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hash",
+          "name",
+          "found",
+          "uses"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "found": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "uses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actor",
+          "placed",
+          "inLogic",
+          "linkedTo",
+          "params",
+          "shapes",
+          "layers",
+          "reason",
+          "maps"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "placed": {
+            "type": "integer"
+          },
+          "inLogic": {
+            "type": "integer"
+          },
+          "linkedTo": {
+            "type": "integer"
+          },
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "center": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "half": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "missing": {
+                  "type": "string"
+                },
+                "a": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "b": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "radius": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "body",
+                "layer",
+                "subLayer",
+                "hits",
+                "subHits"
+              ],
+              "properties": {
+                "body": {
+                  "type": "string",
+                  "enum": [
+                    "entity",
+                    "sensor"
+                  ]
+                },
+                "layer": {
+                  "type": "string"
+                },
+                "subLayer": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "hits": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "subHits": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "null"
+          },
+          "maps": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "flaggedBarriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "id",
+          "actor",
+          "pos",
+          "rot",
+          "scale",
+          "flag",
+          "negated"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "rot": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "flag": {
+            "type": "string"
+          },
+          "negated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "volumeCounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "volumes",
+          "listed",
+          "maps"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "fall",
+              "fall-item",
+              "no-restart",
+              "set-restart"
+            ]
+          },
+          "volumes": {
+            "type": "integer"
+          },
+          "listed": {
+            "type": "boolean"
+          },
+          "maps": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "map",
+          "id",
+          "logic",
+          "pos",
+          "rot",
+          "scale",
+          "shapeType",
+          "restartPos"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "fall",
+              "fall-item",
+              "no-restart",
+              "set-restart"
+            ]
+          },
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "logic": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "rot": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "shapeType": {
+            "type": "integer"
+          },
+          "restartPos": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "bossRanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "name",
+          "pos",
+          "rot",
+          "scale",
+          "shapeType"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "rot": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "shapeType": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "map",
+          "id",
+          "type",
+          "closed",
+          "points",
+          "curved",
+          "length",
+          "start",
+          "end",
+          "flag",
+          "pointFlags",
+          "owners"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "points": {
+            "type": "integer"
+          },
+          "curved": {
+            "type": "boolean"
+          },
+          "length": {
+            "type": "number"
+          },
+          "start": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "end": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "flag": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pointFlags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "owners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "actor"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "client",
+          "attention",
+          "action",
+          "subAction",
+          "priority",
+          "target",
+          "lockOnOnly",
+          "distanceLimit",
+          "checks"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "client": {
+            "type": "string"
+          },
+          "attention": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "action": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "subAction": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "priority": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lockOnOnly": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "distanceLimit": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "radius": {
+                  "type": "number"
+                },
+                "angle": {
+                  "type": "number"
+                },
+                "top": {
+                  "type": "number"
+                },
+                "bottom": {
+                  "type": "number"
+                },
+                "fromPlayer": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "addsObjectSize": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "margin": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "array",
+                      "number"
+                    ],
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "reversed": {
+                  "type": "boolean"
+                },
+                "min": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "max": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "cylinderRadius": {
+                  "type": "number"
+                },
+                "insideRadius": {
+                  "type": "number"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "canAwake": {
+                  "type": "boolean"
+                },
+                "radiusChild": {
+                  "type": "number"
+                },
+                "angleChild": {
+                  "type": "number"
+                },
+                "topChild": {
+                  "type": "number"
+                },
+                "bottomChild": {
+                  "type": "number"
+                },
+                "radiusAdult": {
+                  "type": "number"
+                },
+                "angleAdult": {
+                  "type": "number"
+                },
+                "topAdult": {
+                  "type": "number"
+                },
+                "bottomAdult": {
+                  "type": "number"
+                },
+                "tag": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actor",
+          "settings"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
