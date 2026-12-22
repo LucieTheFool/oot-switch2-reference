@@ -8,8 +8,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.freezard"
     ],
@@ -53,8 +53,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.green_bubble"
     ],
@@ -71,8 +71,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.red_bubble"
     ],
@@ -168,7 +168,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Lost Woods as a child (7 recorded rises). No placement flag of the enemy changed with it.",
     "drives": [
       "hall_of_fallen_foes.business_scrub"
     ],
@@ -216,8 +216,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet. Over about 5 hours of play it went 0 -> 4 while exactly four Anubis placement flags were newly set.",
     "drives": [
       "hall_of_fallen_foes.anubis"
     ],
@@ -247,7 +247,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in Dodongo's Cavern, in the same save write as that enemy's own 64-bit placement flag. Seen in 5 of 6 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.dodongo_baby"
     ],
@@ -264,8 +264,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.guay"
     ],
@@ -294,8 +294,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.white_bubble"
     ],
@@ -325,7 +325,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in Hyrule Field as a child (3 recorded rises). No placement flag of the enemy changed with it.",
     "drives": [
       "hall_of_fallen_foes.stalchild"
     ],
@@ -342,8 +342,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.biri"
     ],
@@ -408,8 +408,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.like_like"
     ],
@@ -427,7 +427,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Live watcher, 2026-11-30: killing one Blue Tektite raised this 33 -> 34, at the same moment as the game's own total of enemies defeated (600 -> 601).",
     "drives": [
       "hall_of_fallen_foes.tektite_blue"
     ],
@@ -474,8 +474,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.flat_the_younger"
     ],
@@ -510,8 +510,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.floormaster"
     ],
@@ -529,7 +529,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Deku Tree, in the same save write as that enemy's own 64-bit placement flag. Seen in 1 of 1 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.deku_baba"
     ],
@@ -576,8 +576,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.big_poe"
     ],
@@ -594,8 +594,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.skull_kid"
     ],
@@ -631,7 +631,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Save diff at the kills: 5 -> 7 between two saves of one playthrough 106 seconds of play time apart in the Shadow Temple, and exactly two Gibdos' own 64-bit placement flags were newly set in between.",
     "drives": [
       "hall_of_fallen_foes.gibdo"
     ],
@@ -667,7 +667,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the graveyard as a child (1 recorded rise). No placement flag of the enemy changed with it.",
     "drives": [
       "hall_of_fallen_foes.redead"
     ],
@@ -696,8 +696,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.leever"
     ],
@@ -786,8 +786,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.peahat_larva"
     ],
@@ -1085,7 +1085,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Sacred Forest Meadow as a child, in the same save write as that enemy's own 64-bit placement flag. Seen in 1 of 1 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.wolfos"
     ],
@@ -1126,8 +1126,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.peahat"
     ],
@@ -1198,8 +1198,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.false_door_spirit"
     ],
@@ -1235,7 +1235,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log, 2026-11-28: one step of 14 -> 15 noted by the maintainer. The raw log is no longer at hand; two saves around it (11 and 17) fit.",
     "drives": [
       "hall_of_fallen_foes.torch_slug"
     ],
@@ -1252,8 +1252,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.bari"
     ],
@@ -1271,7 +1271,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 on Death Mountain Trail as a child, in the same save write as that enemy's own 64-bit placement flag. Seen in 10 of 10 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.tektite_red"
     ],
@@ -1288,8 +1288,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.stinger"
     ],
@@ -1307,7 +1307,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Deku Tree, in the same save write as that enemy's own 64-bit placement flag. Seen in 4 of 4 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.deku_scrub"
     ],
@@ -1342,8 +1342,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.ice_keese"
     ],
@@ -1451,8 +1451,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.green_bubble_large"
     ],
@@ -1482,7 +1482,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 2 -> 3 in the graveyard as a child, in the same save write as that enemy's own 64-bit placement flag. Seen in 5 of 5 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.keese"
     ],
@@ -1523,8 +1523,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.blue_bubble"
     ],
@@ -1560,8 +1560,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.sharp_the_elder"
     ],
@@ -1579,7 +1579,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Save diff at the kill: 3 -> 4 between two saves of one playthrough 161 seconds of play time apart in the Shadow Temple, and one Wallmaster's own 64-bit placement flag was newly set in between.",
     "drives": [
       "hall_of_fallen_foes.wallmaster"
     ],
@@ -1596,8 +1596,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.spike"
     ],
@@ -1634,7 +1634,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Deku Tree, in the same save write as that Gohma Egg's own 64-bit placement flag. Seen in 2 of 2 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.gohma_larva"
     ],
@@ -1687,8 +1687,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.mad_scrub"
     ],
@@ -1717,8 +1717,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.shellblade"
     ],
@@ -1784,7 +1784,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Deku Tree, in the same save write as that enemy's own 64-bit placement flag. Seen in 7 of 7 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.skulltula"
     ],
@@ -1813,8 +1813,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.moblin"
     ],
@@ -1861,8 +1861,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.beth_third_born"
     ],
@@ -1922,7 +1922,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 1 -> 2 in Dodongo's Cavern, in the same save write as that enemy's own 64-bit placement flag. Seen in 2 of 3 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.fire_keese"
     ],
@@ -1958,7 +1958,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in the Deku Tree, in the same save write as that enemy's own 64-bit placement flag. Seen in 11 of 11 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.skullwalltula"
     ],
@@ -1975,8 +1975,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.amy_fourth_born"
     ],
@@ -1993,8 +1993,8 @@
     "default": 0,
     "resetType": 24,
     "saveFile": 0,
-    "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "confidence": "likely",
+    "evidence": "Counter >= 1 in saves; no rise recorded at a kill yet.",
     "drives": [
       "hall_of_fallen_foes.leever_big"
     ],
@@ -2031,7 +2031,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in Dodongo's Cavern, in the same save write as that enemy's own 64-bit placement flag. Seen in 3 of 3 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.beamos"
     ],
@@ -2061,7 +2061,7 @@
     "resetType": 24,
     "saveFile": 0,
     "confidence": "confirmed",
-    "evidence": "DefeatedEnemyNum counter >= 1",
+    "evidence": "Change log of a play session, 2026-11-19: 0 -> 1 in Dodongo's Cavern, in the same save write as that enemy's own 64-bit placement flag. Seen in 5 of 5 recorded rises.",
     "drives": [
       "hall_of_fallen_foes.armos"
     ],
