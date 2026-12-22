@@ -1,0 +1,473 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "location-checks",
+ "description": "Community location records checked against the files of build 1.1.1. null means the files do not say; it never means zero.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "classes",
+  "counts",
+  "deltas",
+  "rowsWithoutRecord",
+  "trapChests",
+  "records",
+  "ootrrOnly"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "citation",
+     "project",
+     "commit",
+     "path",
+     "use"
+    ],
+    "properties": {
+     "citation": {
+      "type": "integer"
+     },
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "use": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "classes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "records",
+    "byKind",
+    "byClass",
+    "checksByCover",
+    "rewardDiffers",
+    "communityRewardMissing",
+    "flagSurvives",
+    "placedWithoutFlag",
+    "ootrrLocations",
+    "ootrrMatched",
+    "ootrrOnly",
+    "ootrrUnmatchedOriginal",
+    "ootrrUnmatchedRemake",
+    "checklistRows",
+    "checklistRowsLinked",
+    "saveFiles"
+   ],
+   "properties": {
+    "records": {
+     "type": "integer"
+    },
+    "byKind": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "byClass": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "checksByCover": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "rewardDiffers": {
+     "type": "integer"
+    },
+    "communityRewardMissing": {
+     "type": "integer"
+    },
+    "flagSurvives": {
+     "type": "integer"
+    },
+    "placedWithoutFlag": {
+     "type": "integer"
+    },
+    "ootrrLocations": {
+     "type": "integer"
+    },
+    "ootrrMatched": {
+     "type": "integer"
+    },
+    "ootrrOnly": {
+     "type": "integer"
+    },
+    "ootrrUnmatchedOriginal": {
+     "type": "integer"
+    },
+    "ootrrUnmatchedRemake": {
+     "type": "integer"
+    },
+    "checklistRows": {
+     "type": "integer"
+    },
+    "checklistRowsLinked": {
+     "type": "integer"
+    },
+    "saveFiles": {
+     "type": "integer"
+    }
+   }
+  },
+  "deltas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "proposal",
+     "countsTowardCompletion",
+     "records"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "proposal": {
+      "type": "string"
+     },
+     "countsTowardCompletion": {
+      "type": "boolean"
+     },
+     "records": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "rowsWithoutRecord": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "trapChests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "scene",
+     "inRecords",
+     "key"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "scene": {
+      "type": "string"
+     },
+     "inRecords": {
+      "type": "boolean"
+     },
+     "key": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "kind",
+     "class",
+     "reason",
+     "sameAs",
+     "scenes",
+     "actor",
+     "reward",
+     "communityReward",
+     "age",
+     "flag",
+     "chartFlags",
+     "communityFlags",
+     "savesSet",
+     "communityClass",
+     "ootrr",
+     "checklist",
+     "itemRows",
+     "covered"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "class": {
+      "type": "string",
+      "enum": [
+       "check",
+       "same-check",
+       "trap",
+       "session",
+       "loan",
+       "repeatable",
+       "unsettled"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "sameAs": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "scenes": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "actor": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "reward": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "communityReward": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "age": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "flag": {
+      "type": [
+       "null",
+       "object"
+      ],
+      "required": [
+       "key",
+       "form",
+       "reset",
+       "survives"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "form": {
+        "type": "string"
+       },
+       "reset": {
+        "type": "integer"
+       },
+       "survives": {
+        "type": "boolean"
+       }
+      }
+     },
+     "chartFlags": {
+      "type": [
+       "null",
+       "object"
+      ],
+      "required": [],
+      "properties": {
+       "sets": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "ifSet": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "ifClear": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "communityFlags": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "savesSet": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "communityClass": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "ootrr": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "grade",
+        "age"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "grade": {
+         "type": "string"
+        },
+        "age": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "checklist": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "itemRows": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "covered": {
+      "type": "string",
+      "enum": [
+       "row",
+       "item-row",
+       "none"
+      ]
+     }
+    }
+   }
+  },
+  "ootrrOnly": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "ids",
+     "name",
+     "kind",
+     "grade",
+     "placed",
+     "reset"
+    ],
+    "properties": {
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "grade": {
+      "type": "string"
+     },
+     "placed": {
+      "type": "boolean"
+     },
+     "reset": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  }
+ }
+}
