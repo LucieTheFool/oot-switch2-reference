@@ -4,6 +4,11 @@ Dated entries, newest first. Every entry applies to game version 1.1.1 (Switch 2
 unless stated. Format: what changed in the facts, not in the tooling, unless marked *(tooling)*.
 Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning)).
 
+## 2026-12-21
+
+- *(tooling)* Evidence model: provenance schema (`schemas/evidence-record.schema.json`) with registry-linked attribution checks (`tools/evidence.py`) — origin/verification/contributor axes, pinned source references, conflict history and explicit legacy gaps — plus lossless unsigned ID normalisation (`tools/normalize_id.py`). All existing data files pass `tools/validate.py` unchanged. Documented in [docs/evidence-model.md](docs/evidence-model.md).
+- *(tooling)* Source registry: generated pinned file list with licence terms and caveats ([docs/source-registry.md](docs/source-registry.md)), lineage checks (`tools/check_source_registry.py`) and shared-origin bookkeeping so mirrors keep upstream credit.
+
 ## 2026-12-16
 
 - Corrections: Hall of the Fallen Foes Stalfos and Lizalfos rows flagged (likely) and a Shabom row added; Giant's Knife checklist entry accepts `IsGet.Weapon_Sword_BrokenGiant` as an alternative; zeldaret/oot licence reworded (none declared); caption-file rupee key clarified (`CaptionData.CurrentRupee` is `0xA9557547`, the wallet is `PlayerStatus.CurrentRupee` `0xA77921D7`); the 54 named keys from the last naming pass now show their names in the key pages.
