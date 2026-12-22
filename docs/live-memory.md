@@ -98,7 +98,7 @@ Only game version 1.1.1 was available; 1.0.0 is untested (guess).
 | NX2navi | game exe `Triforce.exe`, checked on v0.4.0 | Same layout and keys; Bool array at host `0x1010_8BDA_F418` | confirmed |
 | ReLink | v0.7.7 | Same layout; tables at the same address as NX2navi v0.4.0 | confirmed |
 | Fritchii | v5.8.4 | Same tables; address differs every run; sweep took about 30 s | confirmed |
-| Rekarina | 1.2.1 | Same strides, offsets and 64-bit table; guest base 0; vtables `0x70xxxxxxxx` (Bool table vtable `0x7004C20658`); sweep about 7.5 s; no stable table address, remember where it was found | confirmed |
+| Rekarina | 1.2.1, 2.0.11 | Same strides, offsets and 64-bit table on both, same vtables; guest base 0; vtables `0x70xxxxxxxx` (Bool table vtable `0x7004C20658`); sweep about 7.5 s; no stable table address, remember where it was found | confirmed |
 
 - Across Hookshot, Longshot and NX2navi/ReLink **only the start address moved**; nothing in a record changed. The three Bool addresses share their low 16 bits (`0xF418`). — confirmed (three builds measured); the shared low bits are likely an allocation-alignment effect (guess)
 - A build update that keeps the record layout is found again by a plain sweep; a build that changes strides, value offsets or vtable range needs the re-derive method (section 8). No update so far has changed the layout. — confirmed for the builds above
@@ -110,7 +110,7 @@ Only game version 1.1.1 was available; 1.0.0 is untested (guess).
 1. Resolve the key through the hash map to a record, and confirm the record's first 8 bytes still equal the table's vtable.
 2. Write every copy (Bool `+0x16` and `+0x17`; Int and Enum `+0x1C` and `+0x20`; Int64 `+0x20` and `+0x28`), then read all of them back. — confirmed for Bool and Int (writes held); Enum and Int64 are the same rule, **likely**
 3. Hearts go through the engine object; the store record snaps back. — confirmed
-4. A possession flag does not equip wearables or grant abilities by itself; per-scene and respawning entries are cleared at a load zone. See [editing.md](editing.md). — confirmed
+4. A possession flag does not equip wearables or grant abilities by itself; keys with reset bit 0 or 8 are cleared at a load zone ([reset-types.md](reset-types.md)). See [editing.md](editing.md). — confirmed
 5. A live write reaches disk only when the game saves. — confirmed
 
 ## 8. Re-deriving after an update (summary)
@@ -130,4 +130,4 @@ Full walkthrough, including testing with a known save: the [re-derive guide](htt
 - Does the Fritchii Life/MaxLife engine vtable match across runs, and do Longshot, NX2navi and ReLink share Hookshot's vtable value? Only Hookshot (across a restart) and Rekarina were checked.
 - Where do the Float, UInt and Vector3 stores live, and do they use the same copy pattern?
 - Do game versions other than 1.1.1 use the same strides?
-- The in-game clock is not in the GameData store; see [keys/time-of-day.md](keys/time-of-day.md) for what is known. Searching for it needs the running game.
+- The store and the save keep a copy of the clock in `0xEF10B80F` that did not move during a minute of live play. The running clock is in the WorldMgr ([runtime-state-locations.md](runtime-state-locations.md)).

@@ -24,7 +24,7 @@
     "type": "Int64",
     "meaning": "Monster's Bane medal counter",
     "confidence": "confirmed",
-    "evidence": "Live watcher 2026-11-30: killing one Blue Tektite raised this Int64 600 -> 601 at the same moment as DefeatedEnemyNum.Enemy_Tektite_Blue 33 -> 34. It's the game's own total; the sum of the per-enemy keys came out lower (582 on the same save) because not every enemy type is in our list.",
+    "evidence": "Live watcher 2026-11-30: killing one Blue Tektite raised this Int64 600 -> 601 at the same moment as DefeatedEnemyNum.Enemy_Tektite_Blue 33 -> 34. It's the game's own total and not the sum of the kill counters: a later save has 808 against a sum of 866, because some kills raise only the enemy's own counter (medal-evidence.json).",
     "drives": [
       "my_play_data_monsters_bane"
     ],

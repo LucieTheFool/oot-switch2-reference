@@ -300,7 +300,7 @@
     "newNamesForUnnamedKeys": 0,
     "localFile": "private, not in this repo",
     "confidence": "likely",
-    "evidence": "string scan + Murmur3 seed 0 of every string, same logic as tools/murmur_dict.py; 0 new names for unnamed keys"
+    "evidence": "string scan + Murmur3 seed 0 of every string, with our own script; 0 new names for unnamed keys"
   },
   "openQuestions": [
     "How the instanced (Key flag set) stores at container +0x68/+0x128/+0x2a8 map bits to instances.",

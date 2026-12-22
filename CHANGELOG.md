@@ -22,6 +22,10 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 - NPCs: 379 actors, 502 schedules, 742 dialogue choices and 45 quests, without any dialogue text.
 - Live telemetry: the Longshot stream and a parser that only reads. Movement: 97 values from the parameter files; walking and running speed are not in them.
 - An index of camera, animation, sound, effect and rendering names.
+- **The clock was read in the running game** (Rekarina 2.0.11): 120 game seconds per real second, so a day lasts 12 real minutes. The table layout found on Rekarina 1.2.1 is the same on 2.0.11.
+- In-game checks: 27 checks in 8 sittings, most useful first, with `tools/check_saves.py` to compare saves. Open questions now show what later work answered.
+- Reference index: a shorter README, every dataset described with sources and confidence, a field dictionary, `tools/lookup.py`, an export command and a contributor guide.
+- *(tooling)* Coverage audit: totals, dead references, conflicts, outdated statements and credits, checked in CI. The source list now has 121 files from 16 projects. 33 outdated statements it found are corrected.
 - Dungeons: 206 doors, 39 small-key locks with 39 keys and 6 boss-key locks, with rooms joined where doors and openings show it. 153 of 176 community key counts fit.
 - World state: the save holds the clock (`0xEF10B80F`, seconds since midnight and moon phase), what sets and stops it, and each map's starting weather.
 - Minigames: 16 games with prices, timers, score limits and prizes, and the fishing pond.

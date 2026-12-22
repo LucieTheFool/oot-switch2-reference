@@ -5,9 +5,9 @@
  "license": "LICENSE",
  "notice": "This reference mixes our own research with community findings. Keep the credit and terms of each source; see CREDITS.md.",
  "counts": {
-  "datasets": 70,
-  "records": 79707,
-  "pages": 78
+  "datasets": 72,
+  "records": 79868,
+  "pages": 80
  },
  "categories": [
   {
@@ -119,7 +119,7 @@
    "sources": [
     {
      "project": "dazemc/bomb-flower",
-     "commit": null,
+     "commit": "fc0ec7e261662bff644cce0741973831e80d1566",
      "license": "MIT",
      "terms": "Keep the credit; read on 2026-12-12, no revision was noted",
      "url": "https://github.com/dazemc/bomb-flower",
@@ -394,7 +394,7 @@
    "sources": [
     {
      "project": "McSpazzy/gamedatalib",
-     "commit": null,
+     "commit": "7a285d63a281819b3a51568eb5ef1c68fee959fc",
      "license": "MIT",
      "terms": "Keep the credit; no revision was noted",
      "url": "https://github.com/McSpazzy/gamedatalib",
@@ -626,7 +626,7 @@
     },
     {
      "project": "dazemc/bomb-flower",
-     "commit": null,
+     "commit": "fc0ec7e261662bff644cce0741973831e80d1566",
      "license": "MIT",
      "terms": "Keep the credit; read on 2026-12-12, no revision was noted",
      "url": "https://github.com/dazemc/bomb-flower",
@@ -2238,7 +2238,7 @@
      "project": "pixl27/ProjectReLink",
      "commit": "54c76d55c8182a9eaca0db82a12c438842236038",
      "license": "GPL-3.0",
-     "terms": "GPL: documented as facts only; the teleport table is generated from the owner's dump, not a public coordinate table",
+     "terms": "GPL: documented as facts only; a modified version of Longshot, so its shared files are not a second source; the teleport table is generated from the owner's dump, not a public coordinate table",
      "url": "https://github.com/pixl27/ProjectReLink",
      "use": "item names"
     }
@@ -2902,7 +2902,7 @@
      "project": "pixl27/ProjectReLink",
      "commit": "54c76d55c8182a9eaca0db82a12c438842236038",
      "license": "GPL-3.0",
-     "terms": "GPL: documented as facts only; the teleport table is generated from the owner's dump, not a public coordinate table",
+     "terms": "GPL: documented as facts only; a modified version of Longshot, so its shared files are not a second source; the teleport table is generated from the owner's dump, not a public coordinate table",
      "url": "https://github.com/pixl27/ProjectReLink",
      "use": "teleport list, compared"
     },
@@ -4208,8 +4208,8 @@
     {
      "project": "pedro-ggomes/oot-remake-easy-fishing",
      "commit": "4b06708de1dc4f652f08588649d18edaa3c783f6",
-     "license": null,
-     "terms": "Licence not verified at the pinned revision; the mod alters numbers from vanilla -- use paths and field meanings only",
+     "license": "MIT",
+     "terms": "Keep the MIT notice; the mod changes numbers of the original game -- only the original values it names are used",
      "url": "https://github.com/pedro-ggomes/oot-remake-easy-fishing",
      "use": "which fishing numbers exist"
     }
@@ -4795,18 +4795,18 @@
    "updated": "2026-12-21",
    "build": "1.1.1",
    "record": "one community file",
-   "records": 74,
+   "records": 121,
    "tables": [
     {
      "path": "rows",
      "record": "one community file",
-     "records": 74,
+     "records": 121,
      "id": "citation"
     },
     {
      "path": "projects",
      "record": "one community project",
-     "records": 11,
+     "records": 16,
      "id": "name"
     }
    ],
@@ -4827,6 +4827,94 @@
    "sources": [],
    "community": "The projects listed are the authors of the cited work.",
    "own": "The review and the list.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "verification-delta",
+   "title": "In-game checks",
+   "category": "project",
+   "about": "27 checks to do in the game, most useful first, in 8 sittings",
+   "detail": null,
+   "files": [
+    "data/verification-delta.json"
+   ],
+   "schema": "schemas/verification-delta.schema.json",
+   "doc": "docs/verification-delta.md",
+   "moreDocs": [],
+   "generator": "tools/build_verification_delta.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one check to do in the game",
+   "records": 27,
+   "tables": [
+    {
+     "path": "checks",
+     "record": "one check to do in the game",
+     "records": 27,
+     "id": "id"
+    }
+   ],
+   "keyFields": [
+    "id"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {
+     "likely": 26,
+     "guess": 1
+    },
+    "note": "no facts: a plan of what to check"
+   },
+   "origin": [
+    "own-static",
+    "saves"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "The checks, their order and what each one would settle.",
+   "licence": "MIT for our own work; facts from others keep their credit and terms",
+   "withheld": []
+  },
+  {
+   "id": "coverage-audit",
+   "title": "Coverage audit",
+   "category": "project",
+   "about": "Totals, dead references, conflicts, old statements and credits, checked in CI",
+   "detail": null,
+   "files": [
+    "data/coverage-audit.json"
+   ],
+   "schema": "schemas/coverage-audit.schema.json",
+   "doc": "docs/coverage-audit.md",
+   "moreDocs": [],
+   "generator": "tools/build_coverage_audit.py",
+   "updated": "2026-12-22",
+   "build": "1.1.1",
+   "record": "one data file and its totals",
+   "records": 87,
+   "tables": [
+    {
+     "path": "datasets",
+     "record": "one data file and its totals",
+     "records": 87,
+     "id": "content"
+    }
+   ],
+   "keyFields": [
+    "dataset"
+   ],
+   "confidence": {
+    "stated": null,
+    "levels": {},
+    "note": "no facts about the game: a check of this repository"
+   },
+   "origin": [
+    "own-static"
+   ],
+   "sources": [],
+   "community": null,
+   "own": "The audit, from this repository alone.",
    "licence": "MIT for our own work; facts from others keep their credit and terms",
    "withheld": []
   },
@@ -5205,6 +5293,7 @@
     "shop-stock",
     "threads-of-time",
     "time-of-day",
+    "verification-delta",
     "world-interactions",
     "world-state",
     "world-transitions",
@@ -5311,6 +5400,7 @@
     "checklist",
     "chest-evidence",
     "combat-damage",
+    "coverage-audit",
     "dungeon-routes",
     "enemy-behaviour",
     "equipment-and-dpad",
@@ -5329,6 +5419,7 @@
     "scarecrow-song",
     "scene-objects",
     "threads-of-time",
+    "verification-delta",
     "world-state",
     "write-recipes",
     "zelda-notes-medals"
@@ -5369,6 +5460,7 @@
     "boss-mechanics",
     "checklist",
     "chest-evidence",
+    "coverage-audit",
     "enemy-behaviour",
     "enemy-spawns",
     "enums",
@@ -5402,6 +5494,7 @@
     "source-registry",
     "threads-of-time",
     "time-of-day",
+    "verification-delta",
     "world-interactions",
     "world-state",
     "world-transitions",
@@ -5426,6 +5519,7 @@
     }
    ],
    "usedBy": [
+    "coverage-audit",
     "enemy-spawns",
     "location-checks",
     "logic",
@@ -5448,6 +5542,7 @@
     "boss-mechanics",
     "chest-evidence",
     "combat-damage",
+    "coverage-audit",
     "dungeon-routes",
     "enemy-behaviour",
     "enemy-spawns",
@@ -5470,6 +5565,7 @@
    "differs": [],
    "usedBy": [
     "boss-mechanics",
+    "coverage-audit",
     "enemy-spawns",
     "live-memory-emulators",
     "location-checks",
@@ -5577,6 +5673,7 @@
     "checklist",
     "chest-evidence",
     "combat-damage",
+    "coverage-audit",
     "dungeon-routes",
     "enemy-behaviour",
     "enemy-spawns",
@@ -5629,6 +5726,7 @@
     "shop-stock",
     "threads-of-time",
     "time-of-day",
+    "verification-delta",
     "world-interactions",
     "world-state",
     "world-transitions",
@@ -5662,8 +5760,10 @@
     "items",
     "live-observations",
     "logic",
+    "open-questions",
     "player-motion",
     "runtime-state-locations",
+    "verification-delta",
     "zelda-notes-medals",
     "zelda-notes-recorder"
    ]
@@ -5741,6 +5841,7 @@
     "areas",
     "checklist",
     "combat-damage",
+    "coverage-audit",
     "enums",
     "equipment-and-dpad",
     "field-reconciliation",
@@ -5769,6 +5870,7 @@
     "scene-objects",
     "threads-of-time",
     "time-of-day",
+    "verification-delta",
     "world-interactions",
     "world-state",
     "write-recipes",

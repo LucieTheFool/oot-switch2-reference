@@ -193,12 +193,12 @@ So all eight option Int keys are ring heads and list counts, not settings.
 | Key | Name / meaning | Evidence | Confidence |
 |---|---|---|---|
 | `0x5CE8221A` | `LastWildHorse.UidHash` (struct `0xF7236BE3`, sibling members Name, ColorType, HorsePower, Saddle...) | Murmur3 of the name equals the key | confirmed (name); 0 in every slot we have |
-| `0xEF10B80F` | `World_CurrentDateTime`: one u64 of the world clock, read at scene setup (`main+0x345DF40`) and written back (`main+0xBA6CB0`). Identical in every slot we have; small, consistent with seconds since midnight | Murmur3 of the name equals the key | confirmed (name) · guess (unit) |
+| `0xEF10B80F` | `World_CurrentDateTime`: one u64 of the world clock, read at scene setup (`main+0x345DF40`) and written back (`main+0xBA6CB0`). Two packed 32-bit numbers: seconds since midnight (low half) and moon phase (high half), see [world-state.md](world-state.md) | Murmur3 of the name equals the key | confirmed (name) · likely (meaning) |
 | `0xB6CFD0D2` | bit set of visited area sections: bit index = position of `<Area>_<n>` in a 37-entry name table (KokiriForest_0 ... ZoraDomain_0, with `dummy` fillers; HyruleField and Graveyard use bits 37-46), set when a section is entered (`main+0x3227C50`) and copied into a status object (`main+0x5796E0`). 0 in every slot we have | writer code | likely |
 | `0xEE8002A0` | u64 stored by the dungeon-room manager (`main+0x3281570`) next to the Int `0x9B529F63` (room index, default -1) when a dungeon room is entered or left, and read back into the manager; probably the id of the dungeon whose room index is saved. 0 in every slot we have | writer code | guess |
 | `0x5E776346` | "last trigger id": the autosave gate (`main+0xBA72D0`) refuses when the candidate trigger id equals it; set by `main+0xBA7730` (callers pass 0, i.e. clear) and cleared by room/event handlers. 0 in every slot we have | gate code | likely |
 
-The earlier remarks that one of these "drifts slowly" and one "looks like two packed u32 values" do not match the writers; in the saves read for this section only `0xEF10B80F` is non-zero. Re-check on slots with more play before relying on either remark.
+Settled later for `0xEF10B80F`: it is two packed 32-bit values and differs between saves ([world-state.md](world-state.md)). The other one was 0 in every save read for this section.
 
 ### `0x5526DB84`, Bool64 kind `0x0179EC2D`, header word
 

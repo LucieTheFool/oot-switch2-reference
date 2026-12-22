@@ -127,7 +127,7 @@ def render_doc(data):
         "## Before you start (once)", "",
         "1. Copy your whole save folder somewhere safe. Use a slot you do not mind changing.",
         "2. Open PowerShell in this repository's folder and say where the saves are and where the copies go (outside the repository):", "",
-        "```", '$env:CHECK_FROM = "D:\\Rekarina\\game\\profile"', '$env:CHECK_TO = "D:\\oot-session"', "```", "",
+        "```", '$env:CHECK_FROM = "<your game folder>\\profile"', '$env:CHECK_TO = "<a folder for this session>"', "```", "",
         "   Rekarina: the `profile` folder. Hookshot and Longshot: the `save` folder in the game folder.",
         "3. Copy [ingame-results-template.json](../data/ingame-results-template.json) into the session folder. Your answers go there.", "",
         "## How every check works", "",

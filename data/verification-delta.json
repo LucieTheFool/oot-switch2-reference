@@ -590,7 +590,7 @@
     "**Dungeon:** enter any dungeon. Save: `take v06-door`. Wait 3 minutes, save: `take v06-dungeon`."
    ],
    "ifRight": [
-    "Field: about 3 game hours (a day of 24 minutes) or 6 (a day of 12 minutes). Clock and passed minutes grow by the same amount.",
+    "Field: about 6 game hours. The running clock was read live once, in the child Market: 12 real minutes a day. Clock and passed minutes grow by the same amount.",
     "Menu, house and dungeon: not known. Any clear answer settles it."
    ],
    "ifWrong": [

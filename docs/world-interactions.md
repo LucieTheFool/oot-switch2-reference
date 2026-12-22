@@ -22,7 +22,7 @@ Coordinates are game units with y up, rotations are radians as stored, and fan a
 
 - `shapes` are in the object's own axes. To place one: multiply by the object's `scale`, rotate by `rot`, then add `pos`. 598 of the barriers are tilted, so a box around the axes is not enough.
 - `layers` holds the game's own words for what a barrier stops, such as `HitOnlyPlayer` or `HitOnlyCharacter`. No word means the file sets no filter, not that nothing is stopped.
-- **When a barrier is active:** 40 name a flag, 626 more are driven by a logic file that is not decoded, and 2,855 state no condition. `negated` is the file's own field; that it means "present while the flag is off" is inferred.
+- **When a barrier is active:** 40 name a flag, 626 more are driven by a logic file that was not evaluated here, and 2,855 state no condition. `negated` is the file's own field; that it means "present while the flag is off" is inferred.
 - **Missing shapes:** ten kinds (17 objects) use a mesh, a polygon body or an incomplete cone. They are named with the reason, without data.
 
 ## Volumes

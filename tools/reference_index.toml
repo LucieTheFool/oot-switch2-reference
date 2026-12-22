@@ -1013,6 +1013,32 @@ doc = "docs/source-registry.md"
 generator = "tools/build_source_registry.py"
 updated = "2026-12-21"
 
+[dataset.verification-delta]
+title = "In-game checks"
+category = "project"
+about = "27 checks to do in the game, most useful first, in 8 sittings"
+tables = { checks = "one check to do in the game" }
+keyFields = ["id"]
+origin = ["own-static", "saves"]
+rating = "no facts: a plan of what to check"
+own = "The checks, their order and what each one would settle."
+doc = "docs/verification-delta.md"
+generator = "tools/build_verification_delta.py"
+updated = "2026-12-22"
+
+[dataset.coverage-audit]
+title = "Coverage audit"
+category = "project"
+about = "Totals, dead references, conflicts, old statements and credits, checked in CI"
+tables = { datasets = "one data file and its totals" }
+keyFields = ["dataset"]
+origin = ["own-static"]
+rating = "no facts about the game: a check of this repository"
+own = "The audit, from this repository alone."
+doc = "docs/coverage-audit.md"
+generator = "tools/build_coverage_audit.py"
+updated = "2026-12-22"
+
 [dataset.open-questions]
 title = "Open questions"
 category = "project"

@@ -391,7 +391,7 @@
         "u32 hash"
       ],
       "confidence": "likely",
-      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (docs/sloperina-findings.md)"
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
     },
     {
       "name": "GameDataSetIntByHash",
@@ -405,7 +405,7 @@
         "u32 hash"
       ],
       "confidence": "likely",
-      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us (docs/sloperina-findings.md)"
+      "evidence": "published by Kabosune/oot-remake-modding @ df9c426, MIT; not yet verified by us"
     }
   ],
   "globals": [

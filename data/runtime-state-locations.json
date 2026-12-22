@@ -88,7 +88,7 @@
       "validity": "vtable qword == base+0x4B4C460 and resource name 'Player'",
       "evidence": "Pack gives vtable and fields (build E0F3CCFA); our static check: Player vtable referenced from exactly 2 functions (constructors), Actor vtable from 1.",
       "open": [
-        "Static global chain to the player (ActorMgr list) not found in this pass.",
+        "Static global chain to the player: sloperina walks an actor list at main+0x4E90D90, not checked by us.",
         "Whether a second Player-vtable object (e.g. child/adult swap or cutscene copy) can exist at once."
       ]
     },
@@ -132,7 +132,7 @@
       "status": "likely",
       "build": "1.1.1",
       "chain": [
-        "Primary (save-store route, no pointers): GameData String64 CurrentStage key 0x1D6189DA (text at record+0x74), Int 'current area number' 0x73736CDE, previous area 0x37C3F735; resolved through the live GameData tables per live-memory.md.",
+        "Primary (save-store route, no pointers): GameData String64 Sequence_CurrentBanc key 0x1D6189DA (text at record+0x74), Int 'current area number' 0x73736CDE, previous area 0x37C3F735; resolved through the live GameData tables per live-memory.md.",
         "Object route: scene manager pointer variable main+0x4E97648 (GOT slot main+0x4C7E178 holds its address); current scene = [mgr+0x1F0]; component array at [scene+0x50]=count (>=0x20) and [scene+0x58]=array; component index 31 at +0xF8."
       ],
       "fields": [
@@ -277,7 +277,7 @@
       "evidence": "Decompiled 1.1.1: many callers use [[WorldMgr+0x578]->vtable+0x30]; clock code uses the constant 0x15180 (86400) throughout; sunrise/sunset hours come from tables (time-of-day.md).",
       "open": [
         "Exact object layout of the clock (offsets inside 'clock' are from decompiler arithmetic, not live).",
-        "Reading seconds directly needs the vtable implementation address; pointer-only read recipe is unconfirmed."
+        "Answered 2026-12-22: the pointers alone are enough, state +0x874 u32 is the seconds since midnight and +0xA34 f32 the hour (Rekarina 2.0.11)."
       ]
     },
     {
@@ -301,11 +301,11 @@
         }
       ],
       "updated": "Advanced every frame by main+0x3CDF70 (delta time x scale), carried into the day counter at clock+0xC.",
-      "recipe": "Measure it: sample the seconds value and a monotonic clock for >=60 s outside menus, divide. Real-time length of a game day was NOT derived statically.",
+      "recipe": "Measured 2026-12-22 on Rekarina 2.0.11: the seconds value rose from 77362 to 80248 in 24 s of play in the child Market, 120 game seconds per real second. A game day lasts 12 real minutes.",
       "validity": "two samples at least 10 s apart; clock must not be stopped (IsWorldTimeStop false)",
       "evidence": "86400 is the only modulus in all clock helpers (4 functions at main+0x3420940..0x3425180); step scale not isolated.",
       "open": [
-        "Real seconds per game day (speed constant).",
+        "A second measurement in another place and port.",
         "Whether speed differs by area (FixedField vs MainField) or sleep/ocarina."
       ]
     },

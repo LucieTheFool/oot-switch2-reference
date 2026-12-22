@@ -148,7 +148,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag present in the 11,925-entry reference save. [2026-11-18] The also[] write sets Capacity.Arrow to 30 — confirmed in a real save (30 with the small quiver). Grant via trainer pending the build.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name. Flag present in the 11,925-entry reference save. [2026-11-18] The also[] write sets Capacity.Arrow to 30 — confirmed in a real save (30 with the small quiver). Grant via trainer pending the build.",
     "usedBy": [
       "grant"
     ]
@@ -240,7 +240,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag (0x36B5156A) present in the 11,925-entry reference save. PouchData.Item_Bottle.StockNum does NOT exist in the reference save — bottles use the five BottleA–E slot records (all present, 0). Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag (0x36B5156A) present in the 11,925-entry reference save. PouchData.Item_Bottle.StockNum does NOT exist in the reference save — bottles use the five BottleA–E slot records (all present, 0). Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]
@@ -604,7 +604,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xDB1BCD4F) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0xDB1BCD4F) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]
@@ -920,7 +920,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag present in the 11,925-entry reference save. Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this tier flag, and the ootrr flag table carries the same name. Flag present in the 11,925-entry reference save. Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]
@@ -1069,7 +1069,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x518EC74B) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0x518EC74B) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]
@@ -2369,7 +2369,7 @@
     "resetType": 8,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x600E29EB) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0x600E29EB) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]

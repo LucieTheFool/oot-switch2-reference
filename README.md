@@ -138,6 +138,8 @@ Records, sources, confidence and licence notes for each dataset are in the [full
 | Page | What it tells you | Data |
 |---|---|---|
 | [Source list](docs/source-registry.md) | Every community file used, with revision, link and licence | [JSON](data/source-registry.json) |
+| [In-game checks](docs/verification-delta.md) | 27 checks to do in the game, most useful first, in 8 sittings | [JSON](data/verification-delta.json) |
+| [Coverage audit](docs/coverage-audit.md) | Totals, dead references, conflicts, old statements and credits, checked in CI | [JSON](data/coverage-audit.json) |
 | [Open questions](docs/open-questions.md) | 51 things nobody has settled yet, with what to test | [JSON](data/open-questions.json) |
 | [In-game test session](docs/ingame-runbook.md) | Ordered steps, a checklist and an empty results form | [JSON](data/ingame-results-template.json) |
 | [Mods survey](docs/gamebanana-mods-survey.md) | 284 mods sorted by how much game data they touch | [JSON](data/gamebanana-mods-survey.json) |

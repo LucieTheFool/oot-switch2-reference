@@ -283,7 +283,7 @@ def player(romfs):
 
 
 UNKNOWN = [
-    {'what': 'Real length of a game day', 'why': 'The step is 2 x frame time. If one unit is 1/30 s a day lasts 24 minutes, if it is 1/60 s it lasts 12. Saves do not settle it: 9 of 27 pairs rose faster than 60 game seconds per second, which a song or a night in bed also does.', 'needs': 'timing in the game'},
+    {'what': 'Where the clock stops, and its speed on other ports', 'why': 'The running clock was read live on 2026-12-22 on Rekarina 2.0.11, in the child Market: 120 game seconds per real second, a day of 12 minutes. Not measured: menus, houses, dungeons and other ports.', 'needs': 'the same reading there'},
     {'what': 'Whether the clock runs in menus, houses and dungeons', 'why': 'One check in the step function is not identified.', 'needs': 'the running game'},
     {'what': 'Which replacement wins when several conditions are true', 'why': 'The world files give a list. For Kakariko Village the story order only fits if the last one wins; that is inferred.', 'needs': 'reading the program or a test'},
     {'what': 'Random weather', 'why': 'No file here rolls dice for weather outside the fishing pond. The program was not searched for it.', 'needs': 'a search of the program'},

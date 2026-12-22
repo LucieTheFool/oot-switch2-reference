@@ -107,7 +107,7 @@ class MadeUp(unittest.TestCase):
 
     def test_export_refuses_the_repository_and_local_paths(self):
         self.assertRaisesRegex(IndexProblem, 'outside', X.export, self.root / 'out', root=self.root)
-        self.write('data/chests.json', json.dumps(CHESTS).replace('near Box_A', 'C:\\\\Users\\\\me')); self.assertRaisesRegex(IndexProblem, 'local path', X.export, None, root=self.root)
+        self.write('data/chests.json', json.dumps(CHESTS).replace('near Box_A', 'C:' + '\\\\Users\\\\me')); self.assertRaisesRegex(IndexProblem, 'local path', X.export, None, root=self.root)
 
     def test_lookup(self):
         B.main(['--root', str(self.root)])

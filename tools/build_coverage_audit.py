@@ -35,6 +35,8 @@ SELF_HANDLE = "LucieTheFool"
 # basis: files = read from the game's data files or program; saves / live = seen
 # in saves or in a running game; community = taken from or about other projects.
 DATASETS = {
+    "reference-index": ("datasets", ["datasets"], "files"),
+    "verification-delta": ("checks", ["checks"], "files, saves"),
     "achievements": ("medals and statues", ["medals", "hallOfTheFallenFoes"], "saves, live"),
     "actor-registry": ("actors", ["actors"], "files"),
     "amiibo-rules": ("rules", ["rules"], "files"),
@@ -150,7 +152,7 @@ STALE = [
     {"id": "clock-open", "need": ["seconds/float", "outside those saves"],
      "basis": "docs/world-state.md",
      "pattern": r"(?i)live seconds/float location|leads outside those saves",
-     "say": "Location and saved copy of the clock are known. Still open: how many real seconds a game day takes."},
+     "say": "Location and saved copy of the clock are known. A day took 12 real minutes in one live reading. Still open: where the clock stops."},
     {"id": "explorer-constant", "need": ["15ea6aa2"],
      "basis": "docs/medal-evidence.md",
      "pattern": r"(?i)15EA6AA2.*(?:constant|never move|exactly 100|100 on every advanced|guess)",
@@ -300,7 +302,7 @@ class Repo:
         for top in ("data", "docs", "schemas", "tools", ".github"):
             paths += [p for p in (root / top).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
         for p in paths:
-            if p.suffix in (".md", ".json", ".py", ".yml", ".hexpat", ".txt", ".csv", "") and p.name != ".git":
+            if p.suffix in (".md", ".json", ".py", ".yml", ".toml", ".hexpat", ".txt", ".csv", "") and p.name != ".git":
                 files[p.relative_to(root).as_posix()] = p.read_text(encoding="utf-8")
         return cls(files)
 

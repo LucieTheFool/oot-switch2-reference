@@ -77,7 +77,7 @@ The two halves of a grotto are not linked in the files. They are matched by dist
 ## Not known
 
 - Whether any single exit, start or warp works as listed: this needs the game.
-- Entry conditions beyond the flags above. They sit in logic files, which are not decoded here.
+- Entry conditions beyond the flags above. They sit in logic files, which were not evaluated here; `tools/ainb.py` reads them.
 - Shop and house doors are not exits: interiors are part of the same map.
 
 ## Make it again

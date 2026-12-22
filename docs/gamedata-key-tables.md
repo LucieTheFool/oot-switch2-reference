@@ -48,7 +48,7 @@ Each section has its own loader function, all with the same shape (read section 
 
 ## Key name strings in the module
 
-No key-name table exists. The module has about 100,000 ASCII strings (about 83,800 distinct) in rodata/data; hashing all of them (Murmur3 seed 0, same logic as `tools/murmur_dict.py`) matches 6 of our named keys, 22 of the 26,654 GameDataList hashes, 862 distinct member-name hashes and 3 struct-name hashes, and names **0** of our unnamed keys. The six hits are the bottle slot keys and a Cucco minigame flag, which are code-referenced names. `IsGoBackHome`, `PouchData`, `DungeonRoomStep` and `Bool64bitKey` appear only as pieces of unrelated strings or as section labels. (likely: static string scan)
+No key-name table exists. The module has about 100,000 ASCII strings (about 83,800 distinct) in rodata/data; hashing all of them (Murmur3 seed 0, with our own script) matches 6 of our named keys, 22 of the 26,654 GameDataList hashes, 862 distinct member-name hashes and 3 struct-name hashes, and names **0** of our unnamed keys. The six hits are the bottle slot keys and a Cucco minigame flag, which are code-referenced names. `IsGoBackHome`, `PouchData`, `DungeonRoomStep` and `Bool64bitKey` appear only as pieces of unrelated strings or as section labels. (likely: static string scan)
 
 ## Open
 

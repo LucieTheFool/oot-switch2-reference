@@ -23,8 +23,8 @@ Minutes are estimated from the steps; nobody has timed them. Order: first what c
 2. Open PowerShell in this repository's folder and say where the saves are and where the copies go (outside the repository):
 
 ```
-$env:CHECK_FROM = "D:\Rekarina\game\profile"
-$env:CHECK_TO = "D:\oot-session"
+$env:CHECK_FROM = "<your game folder>\profile"
+$env:CHECK_TO = "<a folder for this session>"
 ```
 
    Rekarina: the `profile` folder. Hookshot and Longshot: the `save` folder in the game folder.
@@ -149,7 +149,7 @@ You need a finished file.
 4. **House:** enter a house. Save: `take v06-in`. Wait 3 minutes, save: `take v06-house`.
 5. **Dungeon:** enter any dungeon. Save: `take v06-door`. Wait 3 minutes, save: `take v06-dungeon`.
 
-- **If we are right:** Field: about 3 game hours (a day of 24 minutes) or 6 (a day of 12 minutes). Clock and passed minutes grow by the same amount. Menu, house and dungeon: not known. Any clear answer settles it.
+- **If we are right:** Field: about 6 game hours. The running clock was read live once, in the child Market: 12 real minutes a day. Clock and passed minutes grow by the same amount. Menu, house and dungeon: not known. Any clear answer settles it.
 - **If we are wrong:** The clock does not match the light outside, or stands still in the field. Clock and passed minutes grow by different amounts.
 - **Settles:** data/world-state.json: clock; docs/time-of-day.md: length of a day; data/open-questions.json: clock. Read more: [world-state](world-state.md) · [time-of-day](time-of-day.md) · replaces or adds to runbook step S4a
 

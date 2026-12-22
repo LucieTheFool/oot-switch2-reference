@@ -65,6 +65,10 @@ def sources_of(name, entry, projects):
     return out
 
 
+# These two list every project there is; naming one is not using its findings.
+SOURCE_LISTS = ('source-registry', 'coverage-audit')
+
+
 def entry_of(name, entry, projects, cfg, root):
     need = [k for k in ('title', 'category', 'about', 'tables', 'keyFields', 'origin', 'own', 'doc', 'updated') if k not in entry]
     if need: raise IndexProblem(f'{name}: its entry in {CONFIG} lacks {", ".join(need)}.')
@@ -75,12 +79,12 @@ def entry_of(name, entry, projects, cfg, root):
     for f in [schema, entry['doc'], *entry.get('docs', []), *([entry['generator']] if 'generator' in entry else [])]:
         if not (Path(root) / f).exists(): raise IndexProblem(f'{name}: {f} does not exist.')
     data, sources = load(name, entry, root), sources_of(name, entry, projects)
-    for project, commit in sorted(pins_in(data)) if name != 'source-registry' else ():
+    for project, commit in sorted(pins_in(data)) if name not in SOURCE_LISTS else ():
         if not any(s['project'] == project and s['commit'] and (s['commit'].startswith(commit) or commit.startswith(s['commit'])) for s in sources):
             raise IndexProblem(f'{name}: the data cites {project} at {commit[:8]}, but the entry does not credit that revision.')
     text = json.dumps(data, ensure_ascii=False)
     lower, credited = text.lower(), {s['project'].split('/')[-1] for s in sources}
-    for short, p in cfg.get('project', {}).items() if name != 'source-registry' else ():
+    for short, p in cfg.get('project', {}).items() if name not in SOURCE_LISTS else ():
         tail = p['name'].split('/')[-1]
         if p.get('called', tail).lower() not in lower: continue
         if tail not in credited and short not in entry.get('mentions', {}) and re.search(rf'(?<!\w)(?:{re.escape(p.get("called", tail))}|{re.escape(p["name"])})(?!\w)', text, re.I):

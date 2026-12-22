@@ -107,13 +107,13 @@ Start with a photograph of every page of the Zelda Notes medal screen. Take `P -
 2. Start the same fight and win it; sample `s5a-win`. Repeat the same win; sample `s5a-repeat`.
 3. Pass the enemy key: `--key DefeatedEnemyNum.<Enemy>:Int` (names in [zelda-notes-medals.md](zelda-notes-medals.md), for example `Enemy_Dodongo`). Do not kill a Baby or King Dodongo in the same sample.
 
-Expected: `DefeatedEnemyNum.<Enemy>` +1 per kill (statue opens at 1 or more); Int64 `0x9004BD5A` (Hero of Historic Battles, **guess**) and the unmapped Hall-pattern Int64s `0xC0BE46BC`, `0xFD680ADA` may move; abandon changes nothing (baseline). A monotonic change on the win and the repeat, none on abandon, supports the guess. Screenshot the medal screen and the Hall result.
+Expected: `DefeatedEnemyNum.<Enemy>` +1 per kill (statue opens at 1 or more); Int64 `0x9004BD5A` (Hero of Historic Battles, likely) and the unmapped Hall-pattern Int64s `0xC0BE46BC`, `0xFD680ADA` may move; abandon changes nothing (baseline). A monotonic change on the win and the repeat, none on abandon, supports it. Screenshot the medal screen and the Hall result.
 
 **5b One new location.**
 1. Sample `s5b-before` and list the `IsVisitLocation.*` that are `False` (36 flags, [zelda-notes-medals.md](zelda-notes-medals.md)).
 2. Go to one place not yet visited; sample `s5b-arrive` right after the area loads, and `s5b-notes` after opening the Zelda Notes medal screen.
 
-Expected: exactly one `IsVisitLocation.<Place>` false to true; derived Traveler +1 (tiers 10/20/30/complete); Int64 `0x15EA6AA2` (Explorer, **guess**) may move; `0x73736CDE` is the current area, not a visit count. Record which of Explorer's candidate keys moved.
+Expected: exactly one `IsVisitLocation.<Place>` false to true; derived Traveler +1 (tiers 10/20/30/complete); Int64 `0x15EA6AA2` (Explorer, likely) may move; `0x73736CDE` is the current area, not a visit count. Record which of Explorer's candidate keys moved.
 
 **5c One amiibo scan.** Only if the port can scan or emulate one; otherwise mark the step `skipped`.
 Sample `s5c-before`, scan once, sample `s5c-after` (plus `--dump Int`). Expected: no key is known for amiibo Enthusiast (tiers 5/10/20/50); the changed key list is the result. `IsGet.Armor_Child_Mask_Amiibo0/1` may flip depending on the figure (add them with `--key`).

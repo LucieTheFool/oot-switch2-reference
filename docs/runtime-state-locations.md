@@ -26,8 +26,8 @@ A variable holds the object pointer (0 until created). Code reaches it either di
 | Room | GameData `DungeonRoom` Int `0x9B529F63`, -1 outside dungeons ([save-format.md](save-format.md)); not watched live | likely |
 | Floor | not found | open |
 | Cutscene / event | `EventMgr` (`+0xB8` flags, `+0x3C` index) | likely, needs live diff |
-| Dialogue window | `WINDOW_SET_MESSAGE` buffers `+0x398/+0x428/+0x4B8`; no open flag found | open |
-| Game clock | `WorldMgr -> +0x578` state; seconds mod 86400 | likely |
+| Dialogue window | `WINDOW_SET_MESSAGE` buffers `+0x398/+0x428/+0x4B8`; open flag from sloperina: `+0x2F8` of screen `MessageDialog_00`, not checked by us | open |
+| Game clock | `[[main+0x4E7EAB0]+0x578]+0x874` u32, seconds since midnight; the hour as f32 at `+0xA34` | likely, read live |
 | Game day length | 86400 s of game time; real-time speed not derived | open |
 | Medal counters | GameData Int64 table (`+0x850..`), record `+0x20` | likely |
 
@@ -51,7 +51,7 @@ Chain:
 - Validity check: vtable qword == base+0x4B4C460 and resource name 'Player'
 - Evidence: Pack gives vtable and fields (build E0F3CCFA); our static check: Player vtable referenced from exactly 2 functions (constructors), Actor vtable from 1.
 - Open:
-  - Static global chain to the player (ActorMgr list) not found in this pass.
+  - Static global chain to the player: sloperina walks an actor list at `main+0x4E90D90`, not checked by us.
   - Whether a second Player-vtable object (e.g. child/adult swap or cutscene copy) can exist at once.
 
 ## Player position and rotation
@@ -80,7 +80,7 @@ Chain:
 Status: **likely** (build 1.1.1, id `scene-room-floor`)
 
 Chain:
-- Primary (save-store route, no pointers): GameData String64 CurrentStage key 0x1D6189DA (text at record+0x74), Int 'current area number' 0x73736CDE, previous area 0x37C3F735; resolved through the live GameData tables per live-memory.md.
+- Primary (save-store route, no pointers): GameData String64 `Sequence_CurrentBanc` key 0x1D6189DA (text at record+0x74), Int 'current area number' 0x73736CDE, previous area 0x37C3F735; resolved through the live GameData tables per live-memory.md.
 - Object route: scene manager pointer variable main+0x4E97648 (GOT slot main+0x4C7E178 holds its address); current scene = [mgr+0x1F0]; component array at [scene+0x50]=count (>=0x20) and [scene+0x58]=array; component index 31 at +0xF8.
 
 | Offset | Type | Meaning |
@@ -115,7 +115,7 @@ Chain:
 - Validity check: EventMgr pointer in guest range; +0x3C either -1 or < flowchart count
 - Evidence: EVENT_REQUEST decompiled: refuses when +0xB8 bit 11, sets +0xB8 bit 14 on success. Two small getters index a flowchart table with +0x3C / +0x40. GameData keys HavePlayedEvent.* record finished cutscenes (cutscene-event-seen).
 - Open:
-  - No confirmed 'is running' boolean; semantics of bits 11/14 and +0x3C/+0x40 need a live diff.
+  - Is an event running: `[[main+0x4C7E090]]+0x68` is not 0 (Longshot and sloperina). It read 0 during normal play on 2026-12-22; not yet seen while an event ran. Bits 11/14 and +0x3C/+0x40 need a live diff.
   - SeqQueryIsEventRunning (a script query name) has no direct code reference, so its implementation was not found.
 
 ## Dialogue / talk window state (WINDOW_SET_MESSAGE)
@@ -163,7 +163,7 @@ Chain:
 - Evidence: Decompiled 1.1.1: many callers use [[WorldMgr+0x578]->vtable+0x30]; clock code uses the constant 0x15180 (86400) throughout; sunrise/sunset hours come from tables (time-of-day.md).
 - Open:
   - Exact object layout of the clock (offsets inside 'clock' are from decompiler arithmetic, not live).
-  - Reading seconds directly needs the vtable implementation address; pointer-only read recipe is unconfirmed.
+  - Answered 2026-12-22: the pointers alone are enough, state +0x874 u32 is the seconds since midnight and +0xA34 f32 the hour (Rekarina 2.0.11).
 
 ## Length of a game day and clock speed
 
@@ -178,11 +178,11 @@ Chain:
 | `per-frame step` | float scale | the updater multiplies the frame delta by a speed value; string 'TimeScale' is referenced by main+0xCA3E80 and flag key IsWorldTimeStop / IsDisableTimeProgress stop the clock |
 
 - Updated: Advanced every frame by main+0x3CDF70 (delta time x scale), carried into the day counter at clock+0xC.
-- **Read recipe:** Measure it: sample the seconds value and a monotonic clock for >=60 s outside menus, divide. Real-time length of a game day was NOT derived statically.
+- **Measured 2026-12-22** on Rekarina 2.0.11: the seconds value rose from 77362 to 80248 in 24 s of play in the child Market, and a second reading over 3 minutes agreed. That is 120 game seconds per real second, so **a game day lasts 12 real minutes**.
 - Validity check: two samples at least 10 s apart; clock must not be stopped (IsWorldTimeStop false)
 - Evidence: 86400 is the only modulus in all clock helpers (4 functions at main+0x3420940..0x3425180); step scale not isolated.
 - Open:
-  - Real seconds per game day (speed constant).
+  - A second measurement in another place and port.
   - Whether speed differs by area (FixedField vs MainField) or sleep/ocarina.
 
 ## Zelda Notes medal counters (Int64 stats)
@@ -250,8 +250,8 @@ Chain:
 - `live-memory.md`: GameData tables, CurrentStage String64 and Int64 layout agree with the medal and scene rows; it states the Float/UInt/Vector3 stores are not located, so a position key is not available there.
 - `time-of-day.md`: said the running clock was open; this adds the WorldMgr state and the 86400 constant. Sunrise/sunset hours stay in that doc.
 - `rooms.md` / `areas.md`: stage ids and the area index keys are the safe scene signal; they give no live room or floor.
-- Third-party notes call main+0x4E90D90 the actor manager slot; our decompile of its constructor and users shows a 0x490-byte mutex/thread-id object instead, so that label looks wrong (row above).
+- Third-party notes call main+0x4E90D90 the actor manager slot; our decompile of its constructor and users shows a 0x490-byte mutex/thread-id object instead, so the label is disputed: sloperina found 140 to 1,000 actors through it in game.
 
 ## Not determined
 
-- A static global chain to the Player actor, live room and floor, a dialogue-open flag, an event-running boolean, and the real-time length of a game day. Next step: one live session with a diff of the EventMgr (+0xB8, +0x3C) and the WorldMgr clock while a cutscene, a talk and a day pass.
+- Our own check of the actor list, the message window and the running event; and the floor number. Next step: one live session with a cutscene and a talk.

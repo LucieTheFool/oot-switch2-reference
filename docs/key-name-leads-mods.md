@@ -68,4 +68,4 @@ Found by matching against a private token list; short words, so a coincidental m
 
 1426 text files (notes, configs, sources) in the downloaded mod folders hold 463 distinct 8-digit `0x` values. 221 are in our GameDataList table: 215 already named, 6 unnamed (all resolved above). 242 are not in the table; 9 of those matched a name (3 member hashes, 6 enum values above), 1 is a bitmask-like constant (`0x60000000`), and the remaining 232 are mostly code offsets and addresses and were not classified one by one. Nothing else in the mod notes is an unnamed GameData key.
 
-README row (not edited here): Key names confirmed from mod notes, wallet/magic member hashes and `PouchContentMaxNum.*` | [docs/key-name-leads-mods.md](docs/key-name-leads-mods.md) · [data/key-name-leads-mods.json](data/key-name-leads-mods.json).
+

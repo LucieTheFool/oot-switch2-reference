@@ -124,7 +124,7 @@
       "section": "First live checks",
       "confidence": "likely",
       "unknown": "How many real minutes a game day lasts, whether the clock runs in menus, houses and dungeons, and what `0xCE97845E` is for (it runs like play time).",
-      "evidence": "The 1.1.1 WorldMgr state/sub-clock is a pointer-read lead, with a wrap constant of 86,400 game seconds, not 86,400 wall seconds. No live run validated the layout. The save series shows the two UInts are not clean clock readouts; `Npc_TimeSignal.*` and `SimpleHourForMessage*` are leads outside those saves.",
+      "evidence": "The running clock was read live on 2026-12-22 (Rekarina 2.0.11) at WorldMgr state +0x874: 120 game seconds per real second, a day of 12 minutes. The save keeps a copy in `0xEF10B80F`. Not measured: menus, houses, dungeons and other ports. `Npc_TimeSignal.*` and `SimpleHourForMessage*` are leads, not clocks.",
       "verification": "Poll the candidate clock, live hour/minute keys and a monotonic timer across midnight, first outdoors in the same area with no menus. Repeat in interiors, dungeons, the Temple of Time, menus, and before/after a time skip. Compare the saved UInts against idle, movement, pause and time-skip controls.",
       "sources": [
         "docs/time-of-day.md#open-questions-need-the-running-game",
@@ -1823,7 +1823,7 @@
       "section": "Save format, key identities and placement encoding",
       "confidence": "guess",
       "unknown": "What clears 88, what bits 4, 6 and 7 react to, whether dying, a warp or a reload clears 280, and the BoolExp opcode table.",
-      "evidence": "The build 1.1.1 list enumerates 26,654 typed entries and 19 observed reset values; guesses such as 0 persistent, 8 new-game and 24 scene reset are not a reset matrix. OOTRR name leads are candidate preimages, not verified behavior.",
+      "evidence": "The build 1.1.1 list enumerates 26,654 typed entries and 19 observed reset values; what each bit reacts to is likely known for most bits, and 24 survives an area change (reset-types.md). OOTRR name leads are candidate preimages, not verified behavior.",
       "verification": "For representative keys of each code, observe room exit, stage load, death, reload and new slot. Compare matched/unmatched Bool64 examples under the same pickup conditions. Change one known gate condition at a time for BoolExp; verify name candidates by exact hash plus an in-game flip.",
       "sources": [
         "docs/gamedatalist-facts.md#not-determined",

@@ -73,7 +73,7 @@
     "unnamed String64 0x72C4152B (last acquired item) and 0x6BEE602D (quick-selected item)",
     "UI_GetAssignableItemNum and UI_GetWeaponShieldArmorNum (UI counters; real pickups raise them)",
     "CaptionData.* in caption.sav (slot-picker summary, rewritten when the game saves)",
-    "per-scene keys (reset type 24) and respawning 64-bit entries (class 0x58)"
+    "keys with reset bit 0 or 8 (280 and others, not 24) and respawning 64-bit entries (class 0x58)"
    ],
    "confidence": "confirmed (Life, D-pad icon, 0x58 entries); likely (the rest)",
    "evidence": "Life writes snapped back in game; the D-pad icon string came back after a save; 54 respawning 64-bit flags cleared in one step at a load zone"
@@ -631,7 +631,7 @@
   },
   {
    "id": "scene-keys",
-   "rule": "Per-scene keys (reset type 24) and respawning 64-bit entries are cleared at a load zone; a live write to them does not last.",
+   "rule": "Keys with reset bit 0 or 8 (280 and others, not 24) and respawning 64-bit entries are cleared at a load zone; a live write to them does not last.",
    "confidence": "likely",
    "evidence": "a bulk clear of 54 respawning 64-bit entries was logged in one step"
   },

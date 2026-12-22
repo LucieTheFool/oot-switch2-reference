@@ -128,7 +128,7 @@ Link's limits in frames: heat hurts after 240, then every 60, for 1 damage. Unde
 
 ## Not known
 
-- **Real length of a day.** The world files hold no day length. The step is twice the frame time. That gives 24 minutes a day if the unit is 1/30 s and 12 if it is 1/60 s.
+- **Where the clock stops.** A day lasts 12 real minutes: the running clock rose 120 game seconds per second, read live on 2026-12-22 on Rekarina 2.0.11 in the child Market (likely; one measurement). Menus, houses, dungeons and other ports were not measured.
 - Whether the clock runs in menus, houses and dungeons.
 - Any random weather outside the fishing pond: no file has it, the program was not searched. Which weather replacement wins when several are true.
 - Whether time ranges include their last hour, and two comparison codes (3 and 5) in time checks.

@@ -107,7 +107,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 **Licence for all of them:** our own work is [MIT](../LICENSE). Facts from others keep the credit and terms of their project, named in each entry and in [CREDITS](../CREDITS.md).
 
 <!-- generated: datasets -->
-70 datasets with 79,707 main records. All are for build 1.1.1 unless a row says otherwise.
+72 datasets with 79,868 main records. All are for build 1.1.1 unless a row says otherwise.
 
 ### Save files and editing
 
@@ -121,7 +121,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 - **Read:** [save-format.md](save-format.md) · [save-format.json](../data/save-format.json) · [schema](../schemas/save-format.schema.json) · kept by hand
 - **Build and date:** 1.1.1, updated 2026-12-12
 - **Comes from:** save files, our own reading of the game files or code, community
-- **Found by others:** Bomb Flower's independent field list confirmed the layout and corrected the type of two area keys to 32-bit. Sources: [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower) (MIT): its field list, to cross-check hashes and types.
+- **Found by others:** Bomb Flower's independent field list confirmed the layout and corrected the type of two area keys to 32-bit. Sources: [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower/tree/fc0ec7e261662bff644cce0741973831e80d1566) `fc0ec7e2` (MIT): its field list, to cross-check hashes and types.
 - **Added or tested here:** The layout, the hash rule and the test vector, read from saves and the game's key list.
 
 #### Safe editing
@@ -170,7 +170,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 - **Read:** [gamedata-container-path.md](gamedata-container-path.md) · [gamedata-container-path.json](../data/gamedata-container-path.json) · [schema](../schemas/gamedata-container-path.schema.json) · kept by hand
 - **Build and date:** 1.1.1, updated 2026-12-16
 - **Comes from:** our own reading of the game files or code, save files, community
-- **Found by others:** The layout was compared with gamedatalib; its header size differs from ours. Sources: [McSpazzy/gamedatalib](https://github.com/McSpazzy/gamedatalib) (MIT): file layout, compared.
+- **Found by others:** The layout was compared with gamedatalib; its header size differs from ours. Sources: [McSpazzy/gamedatalib](https://github.com/McSpazzy/gamedatalib/tree/7a285d63a281819b3a51568eb5ef1c68fee959fc) `7a285d63` (MIT): file layout, compared.
 - **Added or tested here:** Read from the program and checked against 28 save files.
 
 #### Public save editors compared
@@ -199,7 +199,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 - **Read:** [keys/index.md](keys/index.md) · [cutscene-event-seen.json](../data/keys/cutscene-event-seen.json) · [dungeon-map-compass-keys.json](../data/keys/dungeon-map-compass-keys.json) · [enemies-defeated-count.json](../data/keys/enemies-defeated-count.json) · [item-owned.json](../data/keys/item-owned.json) · [masks.json](../data/keys/masks.json) · [minigame.json](../data/keys/minigame.json) · [other.json](../data/keys/other.json) · [player-status.json](../data/keys/player-status.json) · [pouch-contents.json](../data/keys/pouch-contents.json) · [quest-story-progress.json](../data/keys/quest-story-progress.json) · [room-door-puzzle.json](../data/keys/room-door-puzzle.json) · [scarecrow.json](../data/keys/scarecrow.json) · [shop.json](../data/keys/shop.json) · [time-of-day.json](../data/keys/time-of-day.json) · [where-you-got-it.json](../data/keys/where-you-got-it.json) · [zelda-notes-stats.json](../data/keys/zelda-notes-stats.json) · [schema](../schemas/keys/key-category.schema.json) · kept by hand
 - **Build and date:** 1.1.1, updated 2026-12-22
 - **Comes from:** save files, our own reading of the game files or code, seen in the running game, community
-- **Found by others:** Names marked `editorLead` come from public save editors. Where Clawshot, OOTRR or Bomb Flower helped, the row's evidence says so. Sources: [Traiver/OOT-SW2SE](https://github.com/Traiver/OOT-SW2SE/tree/738bd1dd) `738bd1dd` (MIT): name leads; [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/tree/fe630bb3539c88c5525d3e37bc36bd0c203e2815) `fe630bb3` (no licence declared): name leads; [ZhaowTao/oot-sw2-save](https://github.com/ZhaowTao/oot-sw2-save/tree/34f453c3) `34f453c3` (MIT): name leads; [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot) (MIT with attribution requirements (NOTICE)): item and event findings; [ootrando/ootrr](https://github.com/ootrando/ootrr) (GPL-3.0-or-later): one small-key name; [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower) (MIT): the type of two area keys.
+- **Found by others:** Names marked `editorLead` come from public save editors. Where Clawshot, OOTRR or Bomb Flower helped, the row's evidence says so. Sources: [Traiver/OOT-SW2SE](https://github.com/Traiver/OOT-SW2SE/tree/738bd1dd) `738bd1dd` (MIT): name leads; [mrissaoussama/oot26-save-editor](https://github.com/mrissaoussama/oot26-save-editor/tree/fe630bb3539c88c5525d3e37bc36bd0c203e2815) `fe630bb3` (no licence declared): name leads; [ZhaowTao/oot-sw2-save](https://github.com/ZhaowTao/oot-sw2-save/tree/34f453c3) `34f453c3` (MIT): name leads; [hiKareeem/Clawshot](https://github.com/hiKareeem/Clawshot) (MIT with attribution requirements (NOTICE)): item and event findings; [ootrando/ootrr](https://github.com/ootrando/ootrr) (GPL-3.0-or-later): one small-key name; [dazemc/bomb-flower](https://github.com/dazemc/bomb-flower/tree/fc0ec7e261662bff644cce0741973831e80d1566) `fc0ec7e2` (MIT): the type of two area keys.
 - **Added or tested here:** Meanings, defaults and evidence, from saves, the game's key list and play.
 
 #### 64-bit object flags
@@ -857,7 +857,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 - **Read:** [minigame-rules.md](minigame-rules.md) · [minigame-rules.json](../data/minigame-rules.json) · [schema](../schemas/minigame-rules.schema.json) · [`tools/build_minigame_rules.py`](../tools/build_minigame_rules.py)
 - **Build and date:** 1.1.1, updated 2026-12-22
 - **Comes from:** our own reading of the game files or code, save files, community
-- **Found by others:** The mod's notes showed where to look; its changed numbers are not used. Sources: [pedro-ggomes/oot-remake-easy-fishing](https://github.com/pedro-ggomes/oot-remake-easy-fishing/tree/4b06708de1dc4f652f08588649d18edaa3c783f6) `4b06708d` (no licence declared): which fishing numbers exist.
+- **Found by others:** The mod's notes showed where to look; its changed numbers are not used. Sources: [pedro-ggomes/oot-remake-easy-fishing](https://github.com/pedro-ggomes/oot-remake-easy-fishing/tree/4b06708de1dc4f652f08588649d18edaa3c783f6) `4b06708d` (MIT): which fishing numbers exist.
 - **Added or tested here:** The rules, from the event and parameter files.
 
 ### Running game and code
@@ -971,7 +971,7 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 
 `source-registry` · Every community file used, with revision, link and licence.
 
-- **Records:** 74; each is one community file. Also: one community project (11).
+- **Records:** 121; each is one community file. Also: one community project (16).
 - **Key fields:** `citation`, `project`, `commit`, `path`
 - **Confidence:** not a game fact: a list of sources
 - **Read:** [source-registry.md](source-registry.md) · [source-registry.json](../data/source-registry.json) · [schema](../schemas/source-registry.schema.json) · [`tools/build_source_registry.py`](../tools/build_source_registry.py)
@@ -979,6 +979,30 @@ python tools/export_reference.py --out FOLDER --format csv --dataset shop-stock 
 - **Comes from:** community
 - **Found by others:** The projects listed are the authors of the cited work.
 - **Added or tested here:** The review and the list.
+
+#### In-game checks
+
+`verification-delta` · 27 checks to do in the game, most useful first, in 8 sittings.
+
+- **Records:** 27; each is one check to do in the game.
+- **Key fields:** `id`
+- **Confidence:** 26 likely, 1 guess · no facts: a plan of what to check
+- **Read:** [verification-delta.md](verification-delta.md) · [verification-delta.json](../data/verification-delta.json) · [schema](../schemas/verification-delta.schema.json) · [`tools/build_verification_delta.py`](../tools/build_verification_delta.py)
+- **Build and date:** 1.1.1, updated 2026-12-22
+- **Comes from:** our own reading of the game files or code, save files
+- **Added or tested here:** The checks, their order and what each one would settle.
+
+#### Coverage audit
+
+`coverage-audit` · Totals, dead references, conflicts, old statements and credits, checked in CI.
+
+- **Records:** 87; each is one data file and its totals.
+- **Key fields:** `dataset`
+- **Confidence:** no facts about the game: a check of this repository
+- **Read:** [coverage-audit.md](coverage-audit.md) · [coverage-audit.json](../data/coverage-audit.json) · [schema](../schemas/coverage-audit.schema.json) · [`tools/build_coverage_audit.py`](../tools/build_coverage_audit.py)
+- **Build and date:** 1.1.1, updated 2026-12-22
+- **Comes from:** our own reading of the game files or code
+- **Added or tested here:** The audit, from this repository alone.
 
 #### Open questions
 

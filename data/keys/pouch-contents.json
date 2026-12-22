@@ -628,7 +628,7 @@
     "resetType": 32,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x396A5C02) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0x396A5C02) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game.",
     "usedBy": [
       "grant"
     ]
@@ -1695,7 +1695,7 @@
     "resetType": 32,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0x7CA64F23) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0x7CA64F23) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
     "usedBy": [
       "grant"
     ]
@@ -2515,7 +2515,7 @@
     "resetType": 32,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xB7DF60F1) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but the Fairy Ocarina stays on D-pad left and can be played — it's a fixed default binding. Clearing IsGet/StockNum/HavePlayedGetEvent live did not disable it; unnamed String64 0xB72CD3FC = \"Item_Ocarina_Fairy\" is the D-pad ICON (clearing it hid the icon but the button still worked; the game rewrote it on next save, so it's derived). A save + reload with every known ocarina value off still had the ocarina on the D-pad and playable. Hypothesis: tied to story progress (e.g. the Saria gift event). Follow-up tests: (diff a save before/after Fairy Ocarina received to find the story key; pending in-game).",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0xB7DF60F1) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but the Fairy Ocarina stays on D-pad left and can be played — it's a fixed default binding. Clearing IsGet/StockNum/HavePlayedGetEvent live did not disable it; unnamed String64 0xB72CD3FC = \"Item_Ocarina_Fairy\" is the D-pad ICON (clearing it hid the icon but the button still worked; the game rewrote it on next save, so it's derived). A save + reload with every known ocarina value off still had the ocarina on the D-pad and playable. Hypothesis: tied to story progress (e.g. the Saria gift event). Follow-up tests: (diff a save before/after Fairy Ocarina received to find the story key; pending in-game).",
     "usedBy": [
       "grant"
     ]
@@ -3068,7 +3068,7 @@
     "resetType": 32,
     "saveFile": 0,
     "confidence": "likely",
-    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name (docs/longshot-crossref.md). Flag and stock record (0xEEB495B9) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
+    "evidence": "Longshot 9af4808f (2026-11-17): the game's own cheat menu grants exactly this flag, and the ootrr flag table carries the same name. Flag and stock record (0xEEB495B9) both present in the 11,925-entry reference save (stock 0 in the fresh save). Grant not yet tested in game. In game (0.3.2, Hookshot, child): \"take away\" clears the item from the menu, but NOT from what Link has equipped — the live store keys PlayerStatus.EquipWeapon (0xA95A3521) and PlayerStatus.EquipShield (0xEE463235) are String64 copies holding the item id; writing \"\" to them live did NOT unequip Link even after a loading zone (engine-side state). Saves made afterwards still hold the item ids. Follow-up tests: (save-file edit with the game closed may work; pending in-game).",
     "usedBy": [
       "grant"
     ]

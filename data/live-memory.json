@@ -100,7 +100,7 @@
         "0x7000000000"
       ],
       "sweepTime": "about 7.5 s (about 5600 blocks, 9.9 GB)",
-      "testedVersion": "1.2.1",
+      "testedVersion": "1.2.1, 2.0.11",
       "boolTableVtable": "0x7004C20658",
       "engineVtable": "0x7004B63438",
       "boolArrayHost": null,
