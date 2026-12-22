@@ -1,0 +1,656 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "minigame-rules",
+ "description": "Prices, timers, score checks, prizes and saved records of the minigames, and the pond fish, build 1.1.1.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "doc",
+  "method",
+  "units",
+  "sources",
+  "counts",
+  "games",
+  "chests",
+  "archeryPoints",
+  "fish",
+  "sinkingLure",
+  "chestSwapChance",
+  "withoutRules",
+  "unknown"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "likely"
+   ]
+  },
+  "doc": {
+   "type": "string"
+  },
+  "method": {
+   "type": "string"
+  },
+  "units": {
+   "type": "object",
+   "required": [
+    "timer",
+    "saves",
+    "fishSize",
+    "chance"
+   ],
+   "properties": {
+    "timer": {
+     "type": "string"
+    },
+    "saves": {
+     "type": "object",
+     "required": [
+      "files",
+      "differentTimesCompared",
+      "example"
+     ],
+     "properties": {
+      "files": {
+       "type": "integer"
+      },
+      "differentTimesCompared": {
+       "type": "integer"
+      },
+      "example": {
+       "type": "string"
+      }
+     }
+    },
+    "fishSize": {
+     "type": "string"
+    },
+    "chance": {
+     "type": "string"
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "citation",
+     "project",
+     "commit",
+     "path",
+     "use"
+    ],
+    "properties": {
+     "citation": {
+      "type": "integer"
+     },
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "use": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "games",
+    "prizes",
+    "prices",
+    "timers",
+    "keys"
+   ],
+   "properties": {
+    "games": {
+     "description": "One row per minigame. when: the condition under which the step runs; null means no condition inside the chart.",
+     "type": "integer"
+    },
+    "prizes": {
+     "type": "integer"
+    },
+    "prices": {
+     "type": "integer"
+    },
+    "timers": {
+     "type": "integer"
+    },
+    "keys": {
+     "type": "integer"
+    }
+   }
+  },
+  "games": {
+   "description": "One row per minigame. when: the condition under which the step runs; null means no condition inside the chart.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "chart",
+     "quest",
+     "where",
+     "playingSteps",
+     "eggTimerStopsIn",
+     "prices",
+     "prizes",
+     "prizeSteps",
+     "timers",
+     "comparedValues",
+     "draws",
+     "keys",
+     "notFound"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "chart": {
+      "type": "string"
+     },
+     "quest": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "playingSteps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "eggTimerStopsIn": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "prices": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "when",
+        "rupees",
+        "entries"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer"
+        },
+        "when": {},
+        "rupees": {
+         "type": "integer"
+        },
+        "entries": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "prizes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "when",
+        "item",
+        "rupees",
+        "entries"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer"
+        },
+        "when": {},
+        "item": {
+         "type": [
+          "null",
+          "string"
+         ]
+        },
+        "rupees": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "entries": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "prizeSteps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "gives",
+        "when",
+        "entries"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer"
+        },
+        "gives": {
+         "type": "string"
+        },
+        "when": {},
+        "entries": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "timers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "step",
+        "when",
+        "raw",
+        "seconds",
+        "countsDown",
+        "entries"
+       ],
+       "properties": {
+        "step": {
+         "type": "integer"
+        },
+        "when": {},
+        "raw": {
+         "type": "integer"
+        },
+        "seconds": {
+         "type": "number"
+        },
+        "countsDown": {
+         "type": "boolean"
+        },
+        "entries": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "comparedValues": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key",
+        "value",
+        "times"
+       ],
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "value": {
+         "type": [
+          "number",
+          "string"
+         ]
+        },
+        "times": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "draws": {
+      "type": "array"
+     },
+     "keys": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key",
+        "type",
+        "default",
+        "reset",
+        "inSaveFile"
+       ],
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "default": {
+         "type": [
+          "boolean",
+          "null",
+          "number"
+         ]
+        },
+        "reset": {
+         "type": "integer"
+        },
+        "inSaveFile": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "notFound": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "chests": {
+   "description": "Chests whose opening event belongs to a minigame.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "map",
+     "event",
+     "item",
+     "rupees",
+     "count"
+    ],
+    "properties": {
+     "map": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "rupees": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "count": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "archeryPoints": {
+   "description": "Points per target ring and pot.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "points"
+    ],
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "points": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "GainScoreOuter": {
+        "type": "integer"
+       },
+       "GainScoreInner": {
+        "type": "integer"
+       },
+       "GainScoreCenter": {
+        "type": "integer"
+       },
+       "GainScore": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "fish": {
+   "description": "Placed pond fish and their behaviour values.",
+   "type": "object",
+   "required": [
+    "placed",
+    "kinds",
+    "lures"
+   ],
+   "properties": {
+    "placed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "map",
+       "actor",
+       "minCm",
+       "maxCm",
+       "count",
+       "reversed"
+      ],
+      "properties": {
+       "map": {
+        "type": "string"
+       },
+       "actor": {
+        "type": "string"
+       },
+       "minCm": {
+        "type": "integer"
+       },
+       "maxCm": {
+        "type": "integer"
+       },
+       "count": {
+        "type": "integer"
+       },
+       "reversed": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "kinds": {
+     "type": "object",
+     "required": [
+      "Bass",
+      "Loach"
+     ],
+     "properties": {
+      "Bass": {
+       "type": "object",
+       "required": [
+        "own",
+        "inherits",
+        "bySituation"
+       ],
+       "properties": {
+        "own": {
+         "type": "object"
+        },
+        "inherits": {
+         "type": "null"
+        },
+        "bySituation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "situation",
+           "group",
+           "value",
+           "is"
+          ],
+          "properties": {
+           "situation": {
+            "type": "string"
+           },
+           "group": {
+            "type": "string"
+           },
+           "value": {
+            "type": "string"
+           },
+           "is": {
+            "type": "number"
+           }
+          }
+         }
+        }
+       }
+      },
+      "Loach": {
+       "type": "object",
+       "required": [
+        "own",
+        "inherits",
+        "bySituation"
+       ],
+       "properties": {
+        "own": {
+         "type": "object"
+        },
+        "inherits": {
+         "type": "string"
+        },
+        "bySituation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "situation",
+           "group",
+           "value",
+           "is"
+          ],
+          "properties": {
+           "situation": {
+            "type": "string"
+           },
+           "group": {
+            "type": "string"
+           },
+           "value": {
+            "type": "string"
+           },
+           "is": {
+            "type": "number"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "lures": {
+     "type": "object"
+    }
+   }
+  },
+  "sinkingLure": {
+   "type": "object",
+   "required": [
+    "spots",
+    "limits"
+   ],
+   "properties": {
+    "spots": {
+     "type": "integer"
+    },
+    "limits": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "chestSwapChance": {
+   "type": "number"
+  },
+  "withoutRules": {
+   "description": "Quests that look like games but have no rules here.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "quest",
+     "why"
+    ],
+    "properties": {
+     "quest": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "unknown": {
+   "description": "What the files do not answer and what would.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "what",
+     "why",
+     "needs"
+    ],
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "needs": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
