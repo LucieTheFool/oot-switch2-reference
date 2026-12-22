@@ -4,11 +4,14 @@ Ordered steps for one play session with a read-only watcher. Every location, off
 
 Sources: [runtime-state-locations.md](runtime-state-locations.md) (clock, EventMgr, SceneMgr chains), [live-memory.md](live-memory.md) (tables, guest to host mapping, copies), [zelda-notes-medals.md](zelda-notes-medals.md) (medal keys, derived medals), [hundo-gap-analysis.md](hundo-gap-analysis.md) and [imhex-pattern.md](imhex-pattern.md) (`fasttravel.sav`), [grant-and-warp-paths.md](grant-and-warp-paths.md) and [editing.md](editing.md) (grants), [save-diff-tool.md](save-diff-tool.md).
 
+> **Play these first: [verification-delta.md](verification-delta.md).** Its checks need only saves, no memory reader, and are sorted by value. They cover steps 4a (V06), 5a (V05), 5b (V20), 5c (V14) and 5e (V01); do those steps here only if you also want the live values. Steps 1 to 3 and 4b remain here.
+
 ## 0. Tools and rules
 
 - **Watcher: [tools/live_probe.py](../tools/live_probe.py)**, pure standard library, Windows. It opens the process with `PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION` only and binds no write call; `python tools/test_live_probe.py` checks that against a synthetic address space. The tracker's live reader (read-only too) can read the same GameData values for steps 5 and 7; the probe is the tool written to print the clock, EventMgr and scene objects, so steps 1 to 4 use it.
 - **Never** type a write, grant or edit during steps 1 to 6. Step 7 is the only step that changes the game and is not run until the trainer's grant module exists.
 - Keep logs, screenshots and save copies in a session folder **outside the repo**; only the filled results JSON is shared. Table addresses in a `--tables-cache` file are valid for one process run only.
+- **Memory layouts belong to one port version.** Rekarina's was confirmed on 1.2.1 only. On a newer one, such as 2.0.11, do step 0 first; if its values do not match the screen, stop, and use the save checks instead.
 - Work on **one primary port** for the whole session (Hookshot is the best documented). Repeat only steps 0, 2 and 4a on a second port (Rekarina) as a cross-check.
 - Use a slot you do not mind changing (steps 5 and 6 progress it). Copy its `progress.sav` first; the probe uses that copy to know every key of the save.
 
@@ -27,7 +30,7 @@ P = python tools/live_probe.py --pid <PID> --port-profile <PROFILE> --save <SAVE
 | Hookshot | `hookshot.exe` | `hookshot` | host = `0x1000_0000_0000` + guest; main module at guest `0x80020000` | main base is from a project note, not re-measured. If the probe warns that WorldMgr/EventMgr do not read as pointers, find the base (see "Main base" below) and pass `--main-base` |
 | Longshot | `hookshot.exe` (the launcher `Longshot.exe` holds nothing) | `longshot` | as Hookshot | tell it from Hookshot by folder; table addresses differ |
 | ReLink | `relink-game.exe` in `bin\` (not `ReLink.exe`) | `relink` | as Hookshot | |
-| Rekarina | `Rekarina.exe` in `game\` (not the launcher, not `rekarina_xlate.exe`) | `rekarina` | identity mapping; main module at `0x70_0000_0000` | runs on a second machine (Rekarina in its own game folder; that machine has Python 3.13). Copy `tools/live_probe.py` and the save copy there, run the probe in a session on that machine; sweep window `[0x1_0000_0000, 0x70_0000_0000)` (about 10 GB, slow in Python: use `--tables-cache`) |
+| Rekarina | `Rekarina.exe` in `game\` (not the launcher, not `rekarina_xlate.exe`) | `rekarina` | identity mapping; main module at `0x70_0000_0000` | run the probe on the PC the game runs on; layout confirmed on 1.2.1 only; sweep window `[0x1_0000_0000, 0x70_0000_0000)` (about 10 GB, slow in Python: use `--tables-cache`) |
 | Fritchii | `lichii.exe` | `fritchii` | **not available**: the guest base changes every run | the probe only reads GameData tables (steps 5, 7 and the GameData side of 4). Skip the clock/EventMgr/scene parts; time-of-day comes from the Hour/Minute keys |
 | NX2navi | `Triforce.exe` | `nx2navi` | as Hookshot | not one of the five ports in the plan; included for completeness |
 
@@ -123,13 +126,13 @@ Expected: that `Step_<Challenge>` Enum becomes `0x4C0A63F4` (Complete); derived 
 
 After each sub-step run `python tools/live_probe.py --diff session/s5.jsonl`, and write the changed Int64 keys into the template. Anything that changed and is not in the key tables is a new lead; keep its hash and value before/after.
 
-**5e One ordinary and one trap chest.** Gerudo Training Ground, room 10; both chests closed at the start ([chest-evidence.md](chest-evidence.md)).
+**5e One ordinary and one trap chest.** Gerudo Training Ground, room 10; both chests closed at the start ([chest-evidence.md](chest-evidence.md)). On a finished file, where they are usually open, do V01 instead.
 1. Copy `progress.sav` to `session/chest-before/`. Open the ordinary chest `3750231902048775592` at (-39.5, 103.5, -130.8), save, copy to `chest-ordinary/`.
 2. Open the trap `7881496104962067240` at (-45.6, 104.7, -145.9), save, copy to `chest-trap/`. Note what it does and whether it gives anything.
 3. Load the save again and return: is each chest open or closed, and can the trap be opened again? Save, copy to `chest-reload/`.
 4. `python tools/save_diff.py` on each copy and the one before it.
 
-Watch: Bool `0x8602C326` (ordinary), Bool `0x43C7D0D9` (trap), and the 64-bit keys `3750231902048775592`, `3750231902048775594`, `7881496104962067240`, `7881496104962067242`. Expected: `0x8602C326` becomes true and stays; `0x43C7D0D9` may become true; the 64-bit keys are unknown.
+Watch: Bool `0x8602C326` (ordinary), Bool `0x43C7D0D9` (trap), and the 64-bit keys `3750231902048775592`, `3750231902048775594`, `7881496104962067240`, `7881496104962067242`. Expected: `0x8602C326` becomes true and stays; `0x43C7D0D9` may become true; the traps' 64-bit keys probably stay unset (local saves hold them apart from the flag; they may mean destroyed).
 
 Record: `steps[S5a]` to `steps[S5e]` (medal screen values go next to the memory values).
 

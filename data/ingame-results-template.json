@@ -4,7 +4,7 @@
   "build": "1.1.1",
   "runbook": "docs/ingame-runbook.md",
   "status": "template: nothing in this file is a measurement",
-  "howToFill": "Set status to done, skipped or failed per step. Put only numbers read from the probe log or the screen in before/during/after (null = not recorded). verdict is confirmed, refuted or inconclusive against expected_from_docs. Never put names of people or private projects here."
+  "howToFill": "Start with `checks` (docs/verification-delta.md): set status and verdict, write what you saw in `seen`, paste the output of check_saves.py into `values`. `steps` belongs to docs/ingame-runbook.md: put only numbers read from the probe log or the screen in before/during/after (null = not recorded) and compare with expected_from_docs. Never put names of people or private projects here."
  },
  "session": {
   "date": null,
@@ -678,6 +678,543 @@
     "both copies written and read back equal; HUD shows the value (37 written showed 99 on one port; pickup then gave 100)",
     "never exceed the wallet capacity"
    ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "V01",
+   "title": "Trap chest next to an ordinary chest",
+   "sitting": 1,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "An opened trap stays open after leaving and after loading, and cannot be opened again.",
+    "`trap: opened` turns true and stays; `trap: id` stays false. The saved room is 10 (Light Trial: 12)."
+   ],
+   "disproves": [
+    "The trap is closed again, or its value goes back to false: then a trap is no one-time check.",
+    "`trap: id` turns true by opening alone: then our two values are swapped."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V02",
+   "title": "What brings pots and enemies back",
+   "sitting": 1,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The Flying Pot is back after the door. The ordinary pot is still broken after the door.",
+    "The setting's name says \"no item warp\", so a warp may leave the enemy beaten. Load and death are open: any answer is new.",
+    "Each Flying Pot raises its own counter by 1 and Monster's Bane by 0. The saved room is 0."
+   ],
+   "disproves": [
+    "The Flying Pot stays gone after the door: then 280 is not cleared by an area change.",
+    "The ordinary pot is back after one door: then 88 behaves like 280 here."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V03",
+   "title": "Shop: new day and shield price",
+   "sitting": 1,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Shield: 60 in the child Market, 80 in Kakariko.",
+    "`nuts sold today` goes up by 1, stays in the field, and is 0 in the morning."
+   ],
+   "disproves": [
+    "The count survives the night: then stock does not return on a new day.",
+    "It is already 0 in the field: then leaving clears it, not the day.",
+    "The shield costs 80 although the guard's value is true."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V04",
+   "title": "Disputed chests in three places",
+   "sitting": 1,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Kokiri and Goron City: you can open them once, the value turns true, and they are still open after loading.",
+    "Dampé: only one of the two chests appears per race, depending on how you did."
+   ],
+   "disproves": [
+    "A chest cannot be reached or made to appear: leave it out of the total.",
+    "A chest gives its rupee again: it is a repeat prize, not a check."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V05",
+   "title": "One battle in the Hall, and four statues",
+   "sitting": 1,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Two Stalfos statues, one Lizalfos, one Dinolfos.",
+    "Giving up changes nothing. After the win, Monster's Bane is 1 or more higher and at least one of the three counters is up by 1."
+   ],
+   "disproves": [
+    "None of the three moves on a win: `0x9004BD5A` counts cleared courses, not battles.",
+    "Giving up raises one: it counts battles started.",
+    "No Dinolfos statue, or only one Stalfos: our list of 84 is wrong there."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V06",
+   "title": "How fast the clock runs, and where it stops",
+   "sitting": 2,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Field: about 3 game hours (a day of 24 minutes) or 6 (a day of 12 minutes). Clock and passed minutes grow by the same amount.",
+    "Menu, house and dungeon: not known. Any clear answer settles it."
+   ],
+   "disproves": [
+    "The clock does not match the light outside, or stands still in the field.",
+    "Clock and passed minutes grow by different amounts."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V07",
+   "title": "Shadow Temple: a way past the locks",
+   "sitting": 2,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The two community lists are right: there is no usable way, and the saved room never becomes 27 or 17."
+   ],
+   "disproves": [
+    "You reach room 27 or 17: six checks can be done with fewer than 4 keys."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V08",
+   "title": "Bottom of the Well: up from the basement",
+   "sitting": 2,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "No way up: the saved room stays 9."
+   ],
+   "disproves": [
+    "You stand in room 4 without having used its door."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V09",
+   "title": "Spirit Temple: statue room",
+   "sitting": 2,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The opening is out of reach: the saved room stays 7.",
+    "The hammer switch needs the hammer, so an adult."
+   ],
+   "disproves": [
+    "You reach room 30 from room 7 without a door.",
+    "A child can reach a switch that opens the adult side."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V10",
+   "title": "Which value holds the dungeon room",
+   "sitting": 2,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Training Ground chest room 10, Light Trial 12, Spirit Temple entrance hall 0 and statue room 7, silver rupee room 6, Well basement 9, outdoors -1."
+   ],
+   "disproves": [
+    "Any other number, or the room of the entrance each time."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V11",
+   "title": "Light arrow on a Stalfos",
+   "sitting": 3,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Light arrow: gone in one hit (2 + 99 against 18 life).",
+    "Ordinary arrows: 9 hits. Master Sword: 9 hits."
+   ],
+   "disproves": [
+    "The light arrow needs more than one hit: \"+99\" is not an addition.",
+    "9 becomes another number: the damage code changes the result."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V12",
+   "title": "How fractions of damage are rounded",
+   "sitting": 3,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "5 hits: fractions are kept. 6 hits: rounded down. 3 hits: rounded up. Each answer settles the question."
+   ],
+   "disproves": [
+    "Any other number: the Peahat's own code decides, and this enemy cannot answer it."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V13",
+   "title": "Scrubs and the Monster's Bane total",
+   "sitting": 3,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The scrub's own counter goes up by 1 each time and the total does not. The Keese raises the total by 1."
+   ],
+   "disproves": [
+    "The total goes up with a scrub: the rule is something else."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V14",
+   "title": "Amiibo: once per day",
+   "sitting": 3,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "First scan gives items, the second is refused, the next day works again."
+   ],
+   "disproves": [
+    "The second scan works: that kind of figure has no daily limit."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V15",
+   "title": "Hearts at full health",
+   "sitting": 3,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "No hearts at full health, some when hurt."
+   ],
+   "disproves": [
+    "Hearts also drop at full health."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V16",
+   "title": "Twinrova left alone",
+   "sitting": 4,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Never hit: 635 frames, about 10.6 seconds if a second has 60 frames."
+   ],
+   "disproves": [
+    "About 6.4 seconds (385 frames): the later parts do not follow without a hit."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V17",
+   "title": "Phantom Ganon off his horse",
+   "sitting": 4,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Three hits, however long you wait between them."
+   ],
+   "disproves": [
+    "Another number, or it depends on time or damage."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V18",
+   "title": "Dark Link's life",
+   "sitting": 4,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "6 hits (2 damage each against 12 life), with any number of hearts."
+   ],
+   "disproves": [
+    "Many more hits with 20 hearts than with few: his life follows yours."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V19",
+   "title": "A heart piece and its lifetime counter",
+   "sitting": 5,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Up by 1 with the piece, also when the fourth piece makes a new heart. A finished file says 36."
+   ],
+   "disproves": [
+    "It drops when four pieces become a heart, or counts something else as well."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V20",
+   "title": "Explorer and Traveler",
+   "sitting": 5,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The number in the save equals the percentage on the page each time.",
+    "Traveler goes up by 1 on arrival only."
+   ],
+   "disproves": [
+    "Page and save differ, or the page changes only later."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V21",
+   "title": "All Hall statues at once",
+   "sitting": 5,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "The tool's count equals the game's count, and its list equals what you see.",
+    "One Dinolfos opens the Dinolfos statue."
+   ],
+   "disproves": [
+    "Counts differ, or a statue in the list is open."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V22",
+   "title": "Small keys in the save",
+   "sitting": 5,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "One number goes up by 1 with the key and down by 1 at the door."
+   ],
+   "disproves": [
+    "No number does both: the count is stored in a packed form."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V23",
+   "title": "The small stock in the first shop",
+   "sitting": 6,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Nuts and stick sell out and are back the next day."
+   ],
+   "disproves": [
+    "They stay sold out, or never sell out."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V24",
+   "title": "The clock that waits at 06:00",
+   "sitting": 6,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "a and b: 06:00. After the owl it moves (about 07:00 first). The stop is at 15:00."
+   ],
+   "disproves": [
+    "The clock moves before the owl, or runs past 15:00."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V25",
+   "title": "The shield before the gate opens",
+   "sitting": 6,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "80, and the guard's value is false."
+   ],
+   "disproves": [
+    "60 already: the discount hangs on something else."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V26",
+   "title": "Longshot's live stream against a known room",
+   "sitting": 7,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Map `SpiritTemple`, room 0, then the next room's number, then 0 again, -1 outside.",
+    "In the hall x is between about -15 and 15 and y near 100. Nothing is sent in the pause menu; `event` is true while talking."
+   ],
+   "disproves": [
+    "The room lags behind the door, stays at the entrance, or the position is off."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
+  },
+  {
+   "id": "V27",
+   "title": "Four exits without a start position",
+   "sitting": 8,
+   "status": "pending",
+   "verdict": null,
+   "port": null,
+   "portVersion": null,
+   "expected": [
+    "Not known. The destination has no start with the name the exit asks for."
+   ],
+   "disproves": [
+    "A normal arrival: the game has a fallback, and the four warnings can go."
+   ],
+   "seen": null,
+   "values": null,
+   "files": [],
+   "notes": null
   }
  ]
 }

@@ -225,11 +225,113 @@
           "verdict"
         ]
       }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "sitting",
+          "status",
+          "verdict",
+          "port",
+          "portVersion",
+          "expected",
+          "disproves",
+          "seen",
+          "values",
+          "files",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sitting": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "skipped",
+              "failed"
+            ]
+          },
+          "verdict": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              null,
+              "confirmed",
+              "refuted",
+              "inconclusive"
+            ]
+          },
+          "port": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "portVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disproves": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seen": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "values": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
     }
   },
   "required": [
     "meta",
     "session",
-    "steps"
+    "steps",
+    "checks"
   ]
 }

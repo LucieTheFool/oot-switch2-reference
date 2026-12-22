@@ -2,9 +2,11 @@
 
 One-page version of [ingame-runbook.md](ingame-runbook.md); the runbook has the reasons, the expected values and the per-port notes. Results: a copy of [../data/ingame-results-template.json](../data/ingame-results-template.json). Everything listed as expected is likely or guess until you read it.
 
+**First do the save checks in [verification-delta.md](verification-delta.md)** (first sitting: five checks, 45 minutes). They replace 4a, 5a, 5b, 5c and 5e below unless you want live values too.
+
 `P` = `python tools/live_probe.py --pid <PID> --port-profile <PROFILE> --save <SAVECOPY> --tables-cache session/tables.json`
 
-**Before:** [ ] copy `progress.sav` of the slot  [ ] session folder outside the repo  [ ] `--list-processes`, note the game PID (not the launcher)  [ ] one primary port; Rekarina: run on the rig  [ ] no writes in steps 0 to 6
+**Before:** [ ] copy `progress.sav` of the slot  [ ] session folder outside the repo  [ ] `--list-processes`, note the game PID (not the launcher)  [ ] one primary port; Rekarina: layout confirmed on 1.2.1 only, so step 0 decides  [ ] no writes in steps 0 to 6
 
 | # | Do | Run | Watch / save | Expected |
 |---|---|---|---|---|
