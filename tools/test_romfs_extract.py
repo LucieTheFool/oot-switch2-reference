@@ -137,6 +137,11 @@ class Formats(unittest.TestCase):
         self.assertEqual(got, v)
         self.assertIsInstance(got['id'], UInt); self.assertNotIsInstance(got['neg'], UInt)
 
+    def test_big_endian_byml(self):
+        b = b'BY' + struct.pack('>HIII', 7, 16, 0, 32) + b'\xc2' + (1).to_bytes(3, 'big') + struct.pack('>II', 12, 14) + b'a\0\0\0'
+        b += b'\xc1' + (1).to_bytes(3, 'big') + (0).to_bytes(3, 'big') + b'\xd1' + struct.pack('>i', -5)
+        self.assertEqual(byml(b), {'a': -5})
+
     def test_byml_damage_is_a_format_error(self):
         b = make_byml({'a': [1, 2, 3]})
         for bad in (b'BY' + b[2:], b[:-6], b[:20]):
