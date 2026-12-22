@@ -78,6 +78,8 @@ class Story:
                 if loose: need.append({'unknown': f'{len(loose)} more branches decide this, no single answer is needed'})
                 yield entry, i, e, eg.every(need) if need else None
 
+    def condition(self, name): return self.graph.flag(name)
+
     def nodes(self, wanted, only=None):
         for name in sorted(self.graphs):
             if only and self.where[name] != only: continue
@@ -197,6 +199,28 @@ def weather(romfs, story, maps):
     return {'numbers': ['clear', 'rain', 'snow', 'thunderstorm', 'cloudy'], 'kinds': [{**k, 'setByAFileHere': k['name'] in used} for k in kinds], 'changes': changes}
 
 
+def starting_weather(romfs, story):
+    """The weather each map's world file names, and the story conditions that replace it. $parent is followed."""
+    worlds = {eg.stem(k): byml(v) for k, v in romfs.pack('Pack/Bootup.Nin_Ounce_NVN2.pack.zs').items() if 'WorldMgr/WorldParam/' in k}
+    worlds.update({eg.stem(f): romfs.byml(f) for f in romfs.files('WorldMgr/WorldParam')})
+    def full(n):
+        if n not in worlds: return {}
+        own = worlds[n]
+        return {**(full(eg.stem(own['$parent'])) if own.get('$parent') else {}), **own}
+    def world_of(own, depth=0):
+        if own.get('WorldMgrName'): return eg.stem(own['WorldMgrName'])
+        return world_of(romfs.byml(file_path(own['$parent'])), depth + 1) if own.get('$parent') and depth < 8 else None
+    rows = []
+    for f in romfs.files('Banc/GameBancParam'):
+        if is_mq(f): continue
+        world = world_of(romfs.byml(f))
+        if not world: continue
+        d = full(world).get('WeatherData') or {}
+        rows.append({'map': eg.stem(f), 'world': world, 'weather': eg.stem(d.get('WeatherFileName')) or None,
+                     'replacedBy': [{'when': story.condition(c['GameDataCondition']), 'weather': eg.stem(c['WeatherFileName'])} for c in d.get('WeatherWorldSetting') or []]})
+    return sorted(rows, key=lambda r: r['map'])
+
+
 def water(romfs):
     moving, shown = [], collections.defaultdict(list)
     for f in romfs.files('Banc', '.bcett.byml.zs'):
@@ -261,7 +285,7 @@ def player(romfs):
 UNKNOWN = [
     {'what': 'Real length of a game day', 'why': 'The step is 2 x frame time. If one unit is 1/30 s a day lasts 24 minutes, if it is 1/60 s it lasts 12. Saves do not settle it: 9 of 27 pairs rose faster than 60 game seconds per second, which a song or a night in bed also does.', 'needs': 'timing in the game'},
     {'what': 'Whether the clock runs in menus, houses and dungeons', 'why': 'One check in the step function is not identified.', 'needs': 'the running game'},
-    {'what': 'The weather each map starts with', 'why': 'It is in the world parameter files of each map. Only the shared one (MainField: clear) is in the local copy.', 'needs': 'those files'},
+    {'what': 'Which replacement wins when several conditions are true', 'why': 'The world files give a list. For Kakariko Village the story order only fits if the last one wins; that is inferred.', 'needs': 'reading the program or a test'},
     {'what': 'Random weather', 'why': 'No file here rolls dice for weather outside the fishing pond. The program was not searched for it.', 'needs': 'a search of the program'},
     {'what': 'Whether a time range includes its last hour', 'why': 'The comparison is in the program.', 'needs': 'reading the program or a test'},
     {'what': 'What CompareOparator 3 and 5 mean in time checks', 'why': 'The files hold the number only.', 'needs': 'reading the program'},
@@ -274,6 +298,8 @@ def build(romfs, key_names=()):
     maps = maps_of(romfs, story.graphs)
     moving, shown = water(romfs)
     keys = {r['key'] for r in moving + shown if r['key']} | {'HyruleField_ArriveEntrance', 'HrlField_HasEnteredFirstTime_Adult'}
+    start = starting_weather(romfs, story)
+    keys |= {str(c['when']).split(':', 1)[-1] for r in start for c in r['replacedBy']}
     expressions = {}
     for k in sorted(keys):
         h = eg.murmur3(k)
@@ -281,17 +307,19 @@ def build(romfs, key_names=()):
             expressions[k] = eg.expression(story.keys.expressions[h], lambda x: story.graph.flag(story.keys.ref(int(x))), lambda x: story.keys.members.get(int(x), f'0x{int(x):08x}'))
     params = {eg.stem(f): romfs.byml(f) for f in romfs.files('Banc/GameBancParam') if not is_mq(f)}
     sets, checks, changes, hazards, sky = time_sets(story), time_checks(story, maps), key_changes(story, keys), rooms(romfs), weather(romfs, story, maps)
+    named = {r['weather'] for r in start} | {c['weather'] for r in start for c in r['replacedBy']}
+    for k in sky['kinds']: k['setByAFileHere'] = k['setByAFileHere'] or k['name'] in named
     return {
         'build': '1.1.1', 'buildId': BUILD_ID, 'confidence': 'likely', 'doc': 'docs/world-state.md',
         'method': "Read from the maintainer's own 1.1.1 data files with tools/build_world_state.py; `clock` was read from the program and checked against local saves. Nothing was tried in the running game.",
         'units': 'time: hh:mm of the game clock; heights and radii: game units, a height is that of the moving group, so use the difference between two of them; ids: unsigned 64-bit placement IDs as decimal text',
         'sources': sources(sorted(CITED), CITED),
-        'counts': {'timeSets': len(sets), 'timeChecks': len(checks), 'weatherKinds': len(sky['kinds']), 'weatherChanges': len(sky['changes']), 'movingWater': len(moving), 'switchedWater': len(shown),
+        'counts': {'timeSets': len(sets), 'timeChecks': len(checks), 'weatherKinds': len(sky['kinds']), 'weatherChanges': len(sky['changes']), 'mapsWithWorldFile': len(start), 'mapsWithStartingWeather': sum(bool(r['weather']) for r in start), 'movingWater': len(moving), 'switchedWater': len(shown),
                    'switchedWaterObjects': sum(r['objects'] for r in shown), 'markedRooms': sum(len(r['rooms']) for r in hazards if r['marks']), 'keyChanges': len(changes)},
         'clock': {**CLOCK, 'moonPhases': MOON, 'songSkipsToNoonOrMidnight': sorted(k for k, v in params.items() if v.get('IsSunSongMakesMiddleTime'))},
         'timeStops': time_stops(romfs, story),
         'weatherNumbers': sky['numbers'], 'playerLimits': player(romfs), 'expressions': expressions,
-        'timeSets': sets, 'timeChecks': checks, 'weatherKinds': sky['kinds'], 'weatherChanges': sky['changes'],
+        'timeSets': sets, 'timeChecks': checks, 'startingWeather': start, 'weatherKinds': sky['kinds'], 'weatherChanges': sky['changes'],
         'movingWater': moving, 'switchedWater': shown, 'keyChanges': changes, 'rooms': hazards, 'unknown': UNKNOWN}
 
 

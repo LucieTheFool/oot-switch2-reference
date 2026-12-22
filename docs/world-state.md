@@ -58,7 +58,24 @@ Leaving a dungeon after its boss sets 12:00 (5 dungeons). Clearing the Water Tem
 
 ## Weather
 
-The program knows 5 states: 0 clear, 1 rain, 2 snow, 3 thunderstorm, 4 cloudy. The files define 12 kinds; 9 are switched on by a file here.
+The program knows 5 states: 0 clear, 1 rain, 2 snow, 3 thunderstorm, 4 cloudy. The files define 12 kinds; 11 are used by a file here.
+
+**What each map starts with** (`startingWeather`, from the world file each map names):
+
+| Map | Starts | Replaced by |
+|---|---|---|
+| Kakariko, adult | cloudy | clear once `SageOfFire` is complete; thunderstorm once cutscene `Dm_Kakariko_0030` was seen; clear once `SageOfShadow` is complete |
+| Death Mountain Trail, adult | cloudy | clear once `Dm_Kakariko_0025` was seen |
+| Zora's Fountain, adult | snow | clear once `SageOfWater` is complete |
+| Zora's River, adult | cloudy | clear once `SageOfWater` is complete |
+| Graveyard (both ages), Market adult, Ganon's Castle outside, final battle | cloudy | |
+| Kokiri Forest, Sacred Forest Meadow | own kind `Kokiri`, no rain | |
+| Zora's Domain | own kind `ZoraDomain`, no rain | |
+| Other outdoor maps, except the Lost Woods and Haunted Wasteland | clear | |
+
+Dungeons, caves, Goron City, Death Mountain Crater, the Lost Woods and Haunted Wasteland name no weather. Where several replacements are true, the last one probably wins: only that order fits the story in Kakariko.
+
+**What changes it on top of that:**
 
 | Where | Weather | While |
 |---|---|---|
@@ -71,7 +88,7 @@ The program knows 5 states: 0 clear, 1 rain, 2 snow, 3 thunderstorm, 4 cloudy. T
 | Kakariko, well cutscene | thunderstorm | during it |
 | Fishing pond | rain | see [minigame-rules.md](minigame-rules.md) |
 
-`GanonRainy`, `Kokiri` and `ZoraDomain` exist, but no file here switches them on. They may be the starting weather of maps whose files are not in the local copy.
+`GanonRainy` exists, but no file here uses it.
 
 ## Water levels
 
@@ -111,9 +128,9 @@ Link's limits in frames: heat hurts after 240, then every 60, for 1 damage. Unde
 
 ## Not known
 
-- **Real length of a day.** The step is twice the frame time. That gives 24 minutes a day if the unit is 1/30 s and 12 if it is 1/60 s.
+- **Real length of a day.** The world files hold no day length. The step is twice the frame time. That gives 24 minutes a day if the unit is 1/30 s and 12 if it is 1/60 s.
 - Whether the clock runs in menus, houses and dungeons.
-- The starting weather of each map, and any random weather outside the fishing pond.
+- Any random weather outside the fishing pond: no file has it, the program was not searched. Which weather replacement wins when several are true.
 - Whether time ranges include their last hour, and two comparison codes (3 and 5) in time checks.
 
 Good in-game checks: time one game hour, and look at the clock before and after Kaepora's talk and at 15:00 before Impa's escort.

@@ -19,6 +19,7 @@
   "expressions",
   "timeSets",
   "timeChecks",
+  "startingWeather",
   "weatherKinds",
   "weatherChanges",
   "movingWater",
@@ -86,6 +87,8 @@
     "timeChecks",
     "weatherKinds",
     "weatherChanges",
+    "mapsWithWorldFile",
+    "mapsWithStartingWeather",
     "movingWater",
     "switchedWater",
     "switchedWaterObjects",
@@ -106,6 +109,12 @@
     },
     "weatherChanges": {
      "description": "What switches the weather, with its condition.",
+     "type": "integer"
+    },
+    "mapsWithWorldFile": {
+     "type": "integer"
+    },
+    "mapsWithStartingWeather": {
      "type": "integer"
     },
     "movingWater": {
@@ -481,6 +490,49 @@
       "type": "array",
       "items": {
        "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "startingWeather": {
+   "description": "The weather each map names in its world file, and what replaces it. null: the file names none.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "map",
+     "world",
+     "weather",
+     "replacedBy"
+    ],
+    "properties": {
+     "map": {
+      "type": "string"
+     },
+     "world": {
+      "type": "string"
+     },
+     "weather": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "replacedBy": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "when",
+        "weather"
+       ],
+       "properties": {
+        "when": {},
+        "weather": {
+         "type": "string"
+        }
+       }
       }
      }
     }

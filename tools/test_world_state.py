@@ -79,6 +79,20 @@ class Water(unittest.TestCase):
         self.assertIsNone(ws.water(Fake({'Banc/A/A_Static.bcett.byml.zs': scene}))[0][0]['key'])
 
 
+class StartingWeather(unittest.TestCase):
+    def test_parents_are_followed_and_missing_stays_unknown(self):
+        weather = lambda n, *c: {'WeatherData': {'WeatherFileName': f'Work/W/{n}.x.gyml', 'WeatherWorldSetting': [{'GameDataCondition': k, 'WeatherFileName': f'Work/W/{v}.x.gyml'} for k, v in c]}}
+        files = {'WorldMgr/WorldParam/Base.p.bgyml': weather('Cloudy', ('Done', 'Default')), 'WorldMgr/WorldParam/Town.p.bgyml': {'$parent': 'Work/WorldMgr/WorldParam/Base.p.gyml'}, 'WorldMgr/WorldParam/Cave.p.bgyml': {},
+                 'Banc/GameBancParam/Town.g.bgyml': {'WorldMgrName': 'Work/WorldMgr/WorldParam/Town.p.gyml', 'VolumeStatsWorldName': 'Work/V/WorldParam/None.v.gyml'},
+                 'Banc/GameBancParam/TownStage.g.bgyml': {'$parent': 'Work/Banc/GameBancParam/Town.g.gyml'}, 'Banc/GameBancParam/Cave.g.bgyml': {'WorldMgrName': 'Work/WorldMgr/WorldParam/Cave.p.gyml'},
+                 'Banc/GameBancParam/Cave_MQ.g.bgyml': {'WorldMgrName': 'Work/WorldMgr/WorldParam/Cave.p.gyml'}}
+        fake = Fake(files); fake.pack = lambda name: {}
+        rows = {r['map']: r for r in ws.starting_weather(fake, types.SimpleNamespace(condition=lambda k: 'flag:' + k))}
+        self.assertEqual(sorted(rows), ['Cave', 'Town', 'TownStage'])
+        self.assertIsNone(rows['Cave']['weather'])
+        self.assertEqual((rows['TownStage']['world'], rows['TownStage']['weather'], rows['TownStage']['replacedBy']), ('Town', 'Cloudy', [{'when': 'flag:Done', 'weather': 'Default'}]))
+
+
 class Maps(unittest.TestCase):
     def test_modules_inside_modules_are_followed(self):
         node = lambda n, m: {'name': n, 'module': m}
