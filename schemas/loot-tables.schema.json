@@ -1,0 +1,702 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "loot-tables",
+ "description": "Drop tables, subtables, actor bindings, placed overrides and global drop rules of build 1.1.1, as stored in the data files. Weights are not odds. Unnamed 32-bit numbers are written hash:<number>.",
+ "type": "object",
+ "required": [
+  "build",
+  "buildId",
+  "confidence",
+  "method",
+  "sources",
+  "counts",
+  "checks",
+  "globalRules",
+  "subtables",
+  "tables",
+  "actors",
+  "placed",
+  "hashes"
+ ],
+ "properties": {
+  "build": {
+   "type": "string"
+  },
+  "buildId": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "guess",
+    "likely",
+    "confirmed"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "project",
+     "commit",
+     "path",
+     "use"
+    ],
+    "properties": {
+     "project": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "use": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "integer",
+     "object"
+    ],
+    "additionalProperties": {
+     "type": "integer"
+    }
+   }
+  },
+  "checks": {
+   "type": "object",
+   "required": [
+    "missingReferences",
+    "selectorsNotResolved",
+    "tablesWithoutSubtable",
+    "weightSumsNot100",
+    "actorsWithSeveralPlainTables",
+    "tablesOnlyUsedByFoliage"
+   ],
+   "properties": {
+    "missingReferences": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "selectorsNotResolved": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tablesWithoutSubtable": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "weightSumsNot100": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "actorsWithSeveralPlainTables": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tablesOnlyUsedByFoliage": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "globalRules": {
+   "type": "object",
+   "required": [
+    "replace",
+    "unlock",
+    "depletedSevere",
+    "depletedMild",
+    "areaRatios",
+    "bottleCoefficients",
+    "defaultActors",
+    "foliage"
+   ],
+   "properties": {
+    "replace": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "condition",
+       "target",
+       "with"
+      ],
+      "properties": {
+       "condition": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "target": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "with": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "actor",
+          "weight"
+         ],
+         "properties": {
+          "actor": {
+           "type": "string"
+          },
+          "weight": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "unlock": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "actor",
+       "flag"
+      ],
+      "properties": {
+       "actor": {
+        "type": "string"
+       },
+       "flag": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "depletedSevere": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "resource",
+       "addProbability",
+       "badLuckMedian",
+       "badLuckLimit",
+       "thresholds"
+      ],
+      "properties": {
+       "resource": {
+        "type": "string"
+       },
+       "addProbability": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "badLuckMedian": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "badLuckLimit": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "thresholds": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "capacity",
+          "held"
+         ],
+         "properties": {
+          "capacity": {
+           "type": "integer"
+          },
+          "held": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "depletedMild": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "resource",
+       "addProbability",
+       "badLuckMedian",
+       "badLuckLimit",
+       "thresholds"
+      ],
+      "properties": {
+       "resource": {
+        "type": "string"
+       },
+       "addProbability": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "badLuckMedian": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "badLuckLimit": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "thresholds": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "capacity",
+          "held"
+         ],
+         "properties": {
+          "capacity": {
+           "type": "integer"
+          },
+          "held": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "areaRatios": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "area",
+       "ratio"
+      ],
+      "properties": {
+       "area": {
+        "type": "string"
+       },
+       "ratio": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "bottleCoefficients": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "content",
+       "coefficient",
+       "resource"
+      ],
+      "properties": {
+       "content": {
+        "type": "string"
+       },
+       "coefficient": {
+        "type": "number"
+       },
+       "resource": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "defaultActors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "foliage": {
+     "type": "object",
+     "required": [
+      "interval",
+      "probability"
+     ],
+     "properties": {
+      "interval": {
+       "type": "number"
+      },
+      "probability": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "subtables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "lottery",
+     "kind",
+     "weightSum",
+     "onlyResult",
+     "replaceConditions",
+     "entries",
+     "candidates"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "lottery": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "nothing listed",
+       "one entry at 100",
+       "one entry below 100",
+       "ordered candidates",
+       "several weights",
+       "zero weights"
+      ]
+     },
+     "weightSum": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "onlyResult": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "replaceConditions": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "actor",
+        "count",
+        "weight",
+        "badLuckRate",
+        "replaceable",
+        "mostDepletedOf"
+       ],
+       "properties": {
+        "type": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "actor": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "count": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "weight": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "badLuckRate": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "replaceable": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "mostDepletedOf": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "candidates": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "type",
+         "actor",
+         "count",
+         "weight",
+         "badLuckRate",
+         "replaceable",
+         "mostDepletedOf"
+        ],
+        "properties": {
+         "type": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "actor": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "count": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "weight": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "badLuckRate": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "replaceable": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "mostDepletedOf": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "tables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "selector",
+     "reason",
+     "keepOnUnlock",
+     "subtables"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "selector": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "keepOnUnlock": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "subtables": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "actors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "tables"
+    ],
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "tables": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "placed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "scene",
+     "id",
+     "actor"
+    ],
+    "properties": {
+     "scene": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "actor": {
+      "type": "string"
+     },
+     "selector": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "checkItem": {
+      "type": "string"
+     },
+     "substitute": {
+      "type": "string"
+     },
+     "shownItem": {
+      "type": "string"
+     },
+     "flag": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "repeatOpen": {
+      "type": "boolean"
+     },
+     "tables": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "hashes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "hash",
+     "name",
+     "usedIn",
+     "found"
+    ],
+    "properties": {
+     "hash": {
+      "type": "integer"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "usedIn": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "found": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
