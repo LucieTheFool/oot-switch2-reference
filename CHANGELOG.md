@@ -6,7 +6,7 @@ Releases are tagged `game-<version>-r<N>` (see [Versioning](README.md#versioning
 
 ## 2026-12-22
 
-- Version comparison: the public 1.0.0 tables of scenes, start positions, drops, actor parameters and event links match a full read of the 1.1.1 files, except one flag the boss rush reset now also uses. The public actor stats lack inherited fields in 159 files. See [docs/remake-extract.md](docs/remake-extract.md).
+- Version comparison: the public 1.0.0 tables of scenes, start positions, drops, actor parameters and event links match a full read of the 1.1.1 files, except one flag the boss rush reset now also clears. The public actor stats lack inherited fields in 159 files. See [docs/remake-extract.md](docs/remake-extract.md).
 - *(tooling)* `tools/romfs_extract.py` reads your own extracted 1.1.1 files and writes private tables; `tools/romfs.py` and `tools/evfl.py` parse packs, BYML and event charts.
 - Keys: nine moved from likely to confirmed on recorded save diffs: the Gohma, King Dodongo and Gold Skulltula kill counters, the Death Mountain fountain event and its quest step, the Poe Collector quest step, and the held counts of the Keaton, Skull and Spooky Masks (which also drop to 0 while the mask is worn). Added the lifetime heart piece counter `0x0E34C167` (likely, no name known).
 

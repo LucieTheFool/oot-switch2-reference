@@ -2,7 +2,7 @@
 
 [Machine-readable](../data/remake-extract.json) · build 1.1.1 (E0F3CCFA…) · confidence **likely**: read from the data files, not checked in the running game.
 
-**The public 1.0.0 tables hold for 1.1.1, with one difference:** the boss rush reset now also uses the flag `Enemy_DungeonBossGanon_IsZeldaMagicChargeFinish`. Everything the tables list was compared with a full read of the 1.1.1 files.
+**The public 1.0.0 tables hold for 1.1.1, with one difference:** the boss rush reset now also clears the flag `Enemy_DungeonBossGanon_IsZeldaMagicChargeFinish`. Everything the tables list was compared with a full read of the 1.1.1 files.
 
 | Table | 1.1.1 | Public 1.0.0 | Added | Removed | Changed |
 |---|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ For drop tables only the names and links were compared, and for events which ent
 
 ## The one change
 
-Entry point `Ganon_GD_Reset` of the event chart `DreamBossStage` (the boss rush) uses `Enemy_DungeonBossGanon_IsZeldaMagicChargeFinish` in 1.1.1 and not in the baseline. That fits a fix for a flag left over from an earlier attempt; what a player would notice was not tested.
+Entry point `Ganon_GD_Reset` of the event chart `DreamBossStage` (the boss rush) sets `Enemy_DungeonBossGanon_IsZeldaMagicChargeFinish` to false in 1.1.1; the baseline has no such step there. That fits a fix for a flag left over from an earlier attempt; what a player would notice was not tested.
 
 `DreamBossStage` is one of 13 event files that also exist under a second name with `.110` in it, byte for byte the same: `Dm_Awake_Fire_Get`, `Dm_Awake_Forest_Get`, `Dm_Awake_Shadow_Get`, `Dm_Awake_Spirit_Get`, `Dm_Awake_Water_Get`, `Dm_DodongoCave_0010`, `Dm_FinalBattle_BossOut`, `Dm_Goron_0040`, `Dm_HrlCastle_0020`, `Dm_InsideJabu_Jabu_0030`, `DreamBossStage`, `MiniGame_HorseRace`, `Npc_Hylia_Dampe_001`. The number matches game version 1.1.0, so these are likely the event files that update replaced. In the other 12 the comparison above shows no difference, so what changed there is something it does not cover.
 
