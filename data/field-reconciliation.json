@@ -1,0 +1,2902 @@
+{
+ "build": "1.1.1",
+ "buildId": "E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348",
+ "confidence": "likely",
+ "method": "The 1.1.1 key list was read with tools/romfs.py and compared with three public files and this reference. Labels had to pass the hash, order, member and formula checks. Static files only: nothing here was checked in the running game.",
+ "input": {
+  "path": "GameData/GameDataList.Product.110.byml.zs",
+  "sha256": "e7000369f9f8d838cc35e076d756014874f8193a5e0b6cc8e74bb649516de7f1"
+ },
+ "inventory": {
+  "keys32": 14997,
+  "keys64": 11657,
+  "types": {
+   "Binary": 11,
+   "BinaryArray": 2,
+   "Bool": 11292,
+   "BoolArray": 13,
+   "BoolExp": 884,
+   "Enum": 130,
+   "EnumArray": 14,
+   "Float": 89,
+   "FloatArray": 4,
+   "Int": 1259,
+   "Int64": 33,
+   "Int64Array": 4,
+   "IntArray": 156,
+   "String16": 1,
+   "String32": 2,
+   "String64": 54,
+   "String64Array": 5,
+   "Struct": 874,
+   "UInt": 97,
+   "UInt64": 6,
+   "UInt64Array": 4,
+   "UIntArray": 33,
+   "Vector3": 26,
+   "WString16": 2,
+   "WString16Array": 2
+  },
+  "saveFile": {
+   "-1": 2978,
+   "0": 11925,
+   "1": 46,
+   "2": 46,
+   "3": 2
+  }
+ },
+ "sources": {
+  "sloperina": {
+   "project": "PracticeROM/sloperina",
+   "commit": "0459b7a2bff5e0aa4fe44173436730cfab6d11b6",
+   "path": "data/gamedata_fields.json",
+   "keys": 14997,
+   "keysNotInGameList": 0,
+   "gameKeysMissing": 0,
+   "type": {
+    "compared": 14997,
+    "different": 0
+   },
+   "reset": {
+    "compared": 12947,
+    "different": 0
+   },
+   "save": {
+    "compared": 12947,
+    "different": 0
+   },
+   "default": {
+    "compared": 13213,
+    "different": 0
+   },
+   "names": {
+    "given": 7161,
+    "hashWrong": 0,
+    "sameAsReference": 7148,
+    "different": 10,
+    "newLabels": 3
+   }
+  },
+  "save-editor": {
+   "project": "mrissaoussama/oot26-save-editor",
+   "commit": "fe630bb3539c88c5525d3e37bc36bd0c203e2815",
+   "path": "oot_flags_db.json",
+   "keys": 14954,
+   "keysNotInGameList": 0,
+   "gameKeysMissing": 43,
+   "type": {
+    "compared": 14123,
+    "different": 0
+   },
+   "reset": {
+    "compared": 14123,
+    "different": 0
+   },
+   "save": {
+    "compared": 14123,
+    "different": 0
+   },
+   "default": {
+    "compared": 13213,
+    "different": 0
+   },
+   "names": {
+    "given": 11267,
+    "hashWrong": 0,
+    "sameAsReference": 11235,
+    "different": 14,
+    "newLabels": 18
+   }
+  },
+  "ootrr": {
+   "project": "ootrando/ootrr",
+   "commit": "ac51690817cffe63d3fb201b8ed88cdb935753e0",
+   "path": "data/flag_names.tsv",
+   "keys": 4061,
+   "keysNotInGameList": 0,
+   "gameKeysMissing": 10936,
+   "type": {
+    "compared": 4061,
+    "different": 0
+   },
+   "reset": {
+    "compared": 0,
+    "different": 0
+   },
+   "save": {
+    "compared": 0,
+    "different": 0
+   },
+   "default": {
+    "compared": 0,
+    "different": 0
+   },
+   "names": {
+    "given": 4061,
+    "hashWrong": 0,
+    "sameAsReference": 4061,
+    "different": 0,
+    "newLabels": 0
+   }
+  }
+ },
+ "nameOrder": {
+  "rule": "Within each type the game lists its keys sorted by upper-cased name.",
+  "namesTested": 13520,
+  "inOrder": 13512,
+  "outOfOrder": [
+   "0x4C4F4541",
+   "0x60E9C6E3",
+   "0x876FAA3A",
+   "0xADCF1430",
+   "0xB2538DCB",
+   "0xE00D05A4",
+   "0xEAC06E44",
+   "0xEF5D1652"
+  ]
+ },
+ "candidates": [
+  {
+   "hash": "0x03A043C7",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HaveReadHrlField_Note02",
+    "HaveReadHrlField_Note04"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HaveReadHrlField_Note03",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HaveReadHrlField_Note03"
+  },
+  {
+   "hash": "0x0B7F5726",
+   "type": "Int64",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    null,
+    null
+   ],
+   "gapShare": 1.0,
+   "labels": [
+    {
+     "name": "L.pvr",
+     "from": [
+      "save-editor",
+      "save-editor-coverage"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "no named neighbour",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null,
+   "liveEvidence": "Wealthy One counter: watched rising once per rupee picked up (data/keys/zelda-notes-stats.json). The live meaning stays; the label does not replace it."
+  },
+  {
+   "hash": "0x0B8EC25D",
+   "type": "Bool",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction05",
+    "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction07"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction06",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction06"
+  },
+  {
+   "hash": "0x2053FB6E",
+   "type": "Bool",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction07",
+    "Npc_Hylia_Zelda_Adult_ForceDisableDash"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction09",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction09"
+  },
+  {
+   "hash": "0x20966457",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HaveReadHrlField_Note26",
+    "HaveTalked.Enemy_Scrub_Business"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "HaveReadHrlField_Note27",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HaveReadHrlField_Note27"
+  },
+  {
+   "hash": "0x3615E379",
+   "type": "String64",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "PlayerStatus.EquipArmor",
+    "PlayerStatus.EquipBoot"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "PlayerStatus.EquipArrow",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "PlayerStatus.EquipArrow"
+  },
+  {
+   "hash": "0x3E8BF898",
+   "type": "Vector3",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "Enemy_DungeonBossGanon_Position",
+    "Npc_Hylia_RunningMan_Child_ForwardDir"
+   ],
+   "gapShare": 0.5751,
+   "labels": [
+    {
+     "name": "Horse_Pos",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "undecided",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  },
+  {
+   "hash": "0x3F2F8B0C",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "SubEvent_GetIceArrow_IsCompleted_Exp",
+    "SubEvent_GetScarecrow_IsAfter_IntoTheFuture_Exp"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "SubEvent_GetMelodySun_IsCompleted_Exp",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "matches"
+     }
+    }
+   ],
+   "name": "SubEvent_GetMelodySun_IsCompleted_Exp"
+  },
+  {
+   "hash": "0x44063C4E",
+   "type": "Enum",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "Step_SubEvent_GetIceArrow",
+    "Step_SubEvent_GetScarecrow"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Step_SubEvent_GetMelodySun",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Step_SubEvent_GetMelodySun"
+  },
+  {
+   "hash": "0x44CBB37D",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedEvent.Npc_GuidePoe_Adult_C3_T",
+    "HavePlayedEvent.Npc_Hylia_001_Adult_D_T"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HavePlayedEvent.Npc_GuidePoe_Child_D_T",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedEvent.Npc_GuidePoe_Child_D_T"
+  },
+  {
+   "hash": "0x45319E0A",
+   "type": "Bool",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction07",
+    "Npc_Hylia_Zelda_Adult_ForceDisableDash"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction08",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction08"
+  },
+  {
+   "hash": "0x606C3207",
+   "type": "Enum",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "Step_SageOfForest",
+    "Step_SageOfShadow"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Step_SageOfLight",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Step_SageOfLight"
+  },
+  {
+   "hash": "0x6359F582",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedEvent.NaviGuide_TokenGold_Over10",
+    "HavePlayedEvent.NaviHint_AreaBase"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HavePlayedEvent.NaviHelpEventBase",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedEvent.NaviHelpEventBase"
+  },
+  {
+   "hash": "0x6EA19B14",
+   "type": "Bool",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction07",
+    "Npc_Hylia_Zelda_Adult_ForceDisableDash"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction10",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction10"
+  },
+  {
+   "hash": "0x84BCF463",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HaveReadHrlField_Note04",
+    "HaveReadHrlField_Note06"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HaveReadHrlField_Note05",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HaveReadHrlField_Note05"
+  },
+  {
+   "hash": "0x92D92E37",
+   "type": "Enum",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "PlayerStatus.OverwriteItem",
+    "Sequence_BancChangeFadePattern"
+   ],
+   "gapShare": 0.0286,
+   "labels": [
+    {
+     "name": "SensorMode",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "SensorMode"
+  },
+  {
+   "hash": "0x96AA0977",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "InsideTheDekuTree_Level_RoomH_ClearBlock",
+    "InsideTheDekuTree_OnThe1stFloor"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "SecurityGuard_Center",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  },
+  {
+   "hash": "0xB2793EEB",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedEvent.Test_Npc_Hylia_M_001_D_T",
+    "HavePlayedEvent.Test_Npc_Hylia_RunningMan_002_D_N"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HavePlayedEvent.EUes_EventFlowMsg-_Dm_SpiritTemple_0010--Dm_SpiritTemple_0010_Text_001_b.bwav",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  },
+  {
+   "hash": "0xB7B11284",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedEvent.Dm_FinalBattle_0002_outside",
+    "HavePlayedEvent.Dm_FinalBattle_0005"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "HavePlayedEvent.Dm_FinalBattle_0002_outside_C06-C07",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedEvent.Dm_FinalBattle_0002_outside_C06-C07"
+  },
+  {
+   "hash": "0xE9AA348F",
+   "type": "Int",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "NaviChat_Reaction_Index",
+    "Npc_Gerudo_Nabooru_FlavorTalk_Int"
+   ],
+   "gapShare": 0.0113,
+   "labels": [
+    {
+     "name": "wv4z",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  },
+  {
+   "hash": "0xF0AAD6FA",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedEvent.Npc_Kokiri_Saria_Child_SacredForestMeadow_C0_T",
+    "HavePlayedEvent.Npc_Near_Base"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "mooona",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  }
+ ],
+ "conflicts": [
+  {
+   "hash": "0x10CEBD7B",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "SageOfSpirit_DungeonBoss_Twinrova_Off",
+    "SageOfWater_EscapeFromWaterTemple"
+   ],
+   "gapShare": 0.0018,
+   "labels": [
+    {
+     "name": "DC6_TalkedBeforeClearWaterTemple",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "SageOfSpirit_DungeonBoss_Twinrova_On",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "SageOfSpirit_DungeonBoss_Twinrova_On"
+  },
+  {
+   "hash": "0x18F0B2CD",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "GerudoTrainingGround_Dungeon_Room06_Fire",
+    "GerudoTrainingGround_Dungeon_Room06_SilverRupee"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "GerudoTrainingGround_Dungeon_Room06_Key",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "uOeh",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "GerudoTrainingGround_Dungeon_Room06_Key"
+  },
+  {
+   "hash": "0x2BB74CC4",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HyruleField_Defeat_BigPoe_06",
+    "HyruleField_Defeat_BigPoe_08"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "HyruleField_Defeat_BigPoe_07",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "SeqQueryIsPlayingMainEvent.Value",
+     "from": [
+      "save-editor-coverage"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HyruleField_Defeat_BigPoe_07"
+  },
+  {
+   "hash": "0x4C4F4541",
+   "type": "Int",
+   "saveFile": -1,
+   "resetType": 1,
+   "between": [
+    "GhostShop_CouponNum_ForMessage",
+    "GoronCity_Shop_FlavorTalk_Int"
+   ],
+   "gapShare": 0.005,
+   "labels": [
+    {
+     "name": "3rrv",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "GoronCity_Goron006_BombHits_WrongArea",
+     "from": [
+      "event charts",
+      "save-editor",
+      "sloperina"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "GoronCity_Goron006_BombHits_WrongArea"
+  },
+  {
+   "hash": "0x59D071A0",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "MiniGame_BombchuBowling_IsPlaying",
+    "Minigame_CatchCucco_IsAfter_Ready_Exp"
+   ],
+   "gapShare": 0.001,
+   "labels": [
+    {
+     "name": "CgQPb",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "Minigame_CatchCucco_IsAfter_Captured_Exp",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "matches"
+     }
+    }
+   ],
+   "name": "Minigame_CatchCucco_IsAfter_Captured_Exp"
+  },
+  {
+   "hash": "0x60E9C6E3",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "KokiriForest_Npc_Kokiri_008_Child_LiftRock_AllBroken",
+    "KokiriForest_Npc_Kokiri_010_Adult_IsSuprisedNearEvent"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": " si mesmo",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "KokiriForest_Npc_Kokiri_008_Child_TalkedInFront",
+     "from": [
+      "event charts",
+      "save-editor",
+      "sloperina"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "KokiriForest_Npc_Kokiri_008_Child_TalkedInFront"
+  },
+  {
+   "hash": "0x6310157C",
+   "type": "Struct",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "DreamWorld_TimeTrial",
+    "DreamWorld_TimeTrial.EnemyTeam_Twinrova"
+   ],
+   "gapShare": 0.0004,
+   "labels": [
+    {
+     "name": "DreamWorld_TimeTrial.EnemyTeam_IronKnuckle",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "iDr4",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DreamWorld_TimeTrial.EnemyTeam_IronKnuckle"
+  },
+  {
+   "hash": "0x7594791B",
+   "type": "Int",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "DungeonRoomStep.BottomOfTheWell_MQ.DungeonRoom005.Step",
+    "DungeonRoomStep.BottomOfTheWell_MQ.DungeonRoom007.Step"
+   ],
+   "gapShare": 0.0008,
+   "labels": [
+    {
+     "name": "DungeonRoomStep.BottomOfTheWell_MQ.DungeonRoom006.Step",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "zsbm",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DungeonRoomStep.BottomOfTheWell_MQ.DungeonRoom006.Step"
+  },
+  {
+   "hash": "0x7A5B9537",
+   "type": "Enum",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "Step_SubEvent_GetScarecrow",
+    "Step_SubEvent_GetSwordBigGoron"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "PivotedFloor_TTTTT",
+     "from": [
+      "save-editor",
+      "save-editor-coverage"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "Step_SubEvent_GetStormSong",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Step_SubEvent_GetStormSong"
+  },
+  {
+   "hash": "0x7BA3C368",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "FireTemple_GetSmallKey_07",
+    "FireTemple_HitEyeSwitch_01"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "FireTemple_GetSmallKey_08",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "ScaleY.Time",
+     "from": [
+      "save-editor-coverage"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "FireTemple_GetSmallKey_08"
+  },
+  {
+   "hash": "0x826DB2F9",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedGetEvent.Armor_Child_Gauntlet_Goron",
+    "HavePlayedGetEvent.Armor_Child_Mask_Amiibo1"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo0",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "lddC",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedGetEvent.Armor_Child_Mask_Amiibo0"
+  },
+  {
+   "hash": "0x82CCE1C8",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 0,
+   "between": [
+    "Sequence_IsAlreadyResetForLoadSave",
+    "Sequence_IsChangingBancFromRequestToPause"
+   ],
+   "gapShare": 0.0004,
+   "labels": [
+    {
+     "name": "Afqgsc",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "Sequence_IsAnotherLoadArea",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Sequence_IsAnotherLoadArea"
+  },
+  {
+   "hash": "0x82DAAAB7",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "DungeonRoomStep.DodongoCavern.DungeonRoom007.ClearRoom",
+    "DungeonRoomStep.DodongoCavern.DungeonRoom008.ClearAutoSave"
+   ],
+   "gapShare": 0.0004,
+   "labels": [
+    {
+     "name": "DungeonRoomStep.DodongoCavern.DungeonRoom008.BeenInTheRoom",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "zSA",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DungeonRoomStep.DodongoCavern.DungeonRoom008.BeenInTheRoom"
+  },
+  {
+   "hash": "0x833E9356",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "DungeonRoomStep.GerudoTrainingGround_MQ.DungeonRoom008.ClearAutoSave",
+    "DungeonRoomStep.GerudoTrainingGround_MQ.DungeonRoom009.BeenInTheRoom"
+   ],
+   "gapShare": 0.0004,
+   "labels": [
+    {
+     "name": "DungeonRoomStep.GerudoTrainingGround_MQ.DungeonRoom008.ClearRoom",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "f3xXn",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DungeonRoomStep.GerudoTrainingGround_MQ.DungeonRoom008.ClearRoom"
+  },
+  {
+   "hash": "0x876FAA3A",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "DreamWorldPlate_Enemy_IronKnuckle_Black",
+    "DreamWorldPlate_Enemy_IronKnuckle_White"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "DreamWorldPlate_Enemy_IronKnuckle_Silver",
+     "from": [
+      "formula operands"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "Ohlx",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DreamWorldPlate_Enemy_IronKnuckle_Silver"
+  },
+  {
+   "hash": "0xA5202B83",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "UndefeatedEnemyAfterGameClear_Enemy_Beamos",
+    "UndefeatedEnemyAfterGameClear_Enemy_Biri"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "IsUseAmiibo_type175",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "UndefeatedEnemyAfterGameClear_Enemy_Beamos_For_High_Place",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "UndefeatedEnemyAfterGameClear_Enemy_Beamos_For_High_Place"
+  },
+  {
+   "hash": "0xADCF1430",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "SageOfFire_IsAfter_EnterTemple_Exp",
+    "SageOfFire_IsAfter_GoToWarpPoint_Exp"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "24AX",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "SageOfFire_IsAfter_GetBossKey_Exp",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "matches"
+     }
+    }
+   ],
+   "name": "SageOfFire_IsAfter_GetBossKey_Exp"
+  },
+  {
+   "hash": "0xAF8CFE2C",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 8,
+   "between": [
+    "DreamWorldPlate_Enemy_ReDead_AlwaysRespawn",
+    "DreamWorldPlate_Enemy_Scrub_Business"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "DreamWorldPlate_Enemy_ReDead_ClimaxOnly",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "XeOkI",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DreamWorldPlate_Enemy_ReDead_ClimaxOnly"
+  },
+  {
+   "hash": "0xB2538DCB",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "InsideJabuJabuBelly_TentacleRed_Obj00",
+    "InsideJabuJabuBelly_TentacleRed_Obj02"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "ForestTemple_StaffCredit_InBack",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "InsideJabuJabuBelly_TentacleRed_Obj01",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "InsideJabuJabuBelly_TentacleRed_Obj01"
+  },
+  {
+   "hash": "0xB42E40DB",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedNaviBalloonMessage.type144",
+    "HavePlayedNaviBalloonMessage.type146"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "HavePlayedNaviBalloonMessage.type145",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "kz5L",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedNaviBalloonMessage.type145"
+  },
+  {
+   "hash": "0xBC8E1794",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "HavePlayedNaviBalloonMessage.type384",
+    "HavePlayedNaviBalloonMessage.type386"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "6fwL",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "HavePlayedNaviBalloonMessage.type385",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "HavePlayedNaviBalloonMessage.type385"
+  },
+  {
+   "hash": "0xBF5BF25F",
+   "type": "Bool",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "Sequence_IsPostGamePause",
+    "Sequence_IsRequestBootEventShieldHylianNaviHint"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "Sequence_IsPreGamePause",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "ghgUUMUUg",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "Sequence_IsPreGamePause"
+  },
+  {
+   "hash": "0xE00D05A4",
+   "type": "Int",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "NaviChat_Reaction_Index",
+    "Npc_Gerudo_Nabooru_FlavorTalk_Int"
+   ],
+   "gapShare": 0.0113,
+   "labels": [
+    {
+     "name": "ZoraDomain_Shop_Enemy_DungeonBoss_Barinade_EUru",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": null
+  },
+  {
+   "hash": "0xE4075522",
+   "type": "Bool",
+   "saveFile": 0,
+   "resetType": 8,
+   "between": [
+    "DungeonRoomStep.IceCavern.DungeonRoom000.BeenInTheRoom",
+    "DungeonRoomStep.IceCavern.DungeonRoom000.ClearRoom"
+   ],
+   "gapShare": 0.0002,
+   "labels": [
+    {
+     "name": "DungeonRoomStep.IceCavern.DungeonRoom000.ClearAutoSave",
+     "from": [
+      "reference"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "matches",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "KQigA",
+     "from": [
+      "sloperina"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "does not match",
+      "formula": "does not apply"
+     }
+    }
+   ],
+   "name": "DungeonRoomStep.IceCavern.DungeonRoom000.ClearAutoSave"
+  },
+  {
+   "hash": "0xEAC06E44",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "SageOfWater_IsAfter_Step05_Exp",
+    "SageOfWater_IsAfter_Step07_00_Exp"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Land_Gerudo_FortressPrisonOilLamp_A_01_Unlocked_02",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "SageOfWater_IsAfter_Step06_Exp",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "matches"
+     }
+    }
+   ],
+   "name": "SageOfWater_IsAfter_Step06_Exp"
+  },
+  {
+   "hash": "0xEF5D1652",
+   "type": "BoolExp",
+   "saveFile": -1,
+   "resetType": 0,
+   "between": [
+    "SageOfForest_IsAfter_Step06_2_Exp",
+    "SageOfForest_IsAfter_Step07_Exp"
+   ],
+   "gapShare": 0.0001,
+   "labels": [
+    {
+     "name": "Demo_SageOfFire_ClearEvent_Adult_After",
+     "from": [
+      "reference"
+     ],
+     "verdict": "collision",
+     "checks": {
+      "hash": true,
+      "order": "does not fit",
+      "member": "not a member",
+      "formula": "does not apply"
+     }
+    },
+    {
+     "name": "SageOfForest_IsAfter_Step06_Exp",
+     "from": [
+      "save-editor"
+     ],
+     "verdict": "holds",
+     "checks": {
+      "hash": true,
+      "order": "fits",
+      "member": "not a member",
+      "formula": "matches"
+     }
+    }
+   ],
+   "name": "SageOfForest_IsAfter_Step06_Exp"
+  }
+ ],
+ "writtenNames": {
+  "event charts": {
+   "strings": 15683,
+   "keyNames": 2480,
+   "forUnnamedKeys": [],
+   "againstReference": [
+    {
+     "hash": "0x4C4F4541",
+     "written": "GoronCity_Goron006_BombHits_WrongArea",
+     "reference": "3rrv"
+    },
+    {
+     "hash": "0x60E9C6E3",
+     "written": "KokiriForest_Npc_Kokiri_008_Child_TalkedInFront",
+     "reference": " si mesmo"
+    }
+   ],
+   "keyParameters": [
+    {
+     "parameter": "AddGameData",
+     "strings": 1,
+     "keyNames": 1,
+     "notKeys": []
+    },
+    {
+     "parameter": "BestTimeFrameGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ChoiceExcludeGameData1",
+     "strings": 13,
+     "keyNames": 12,
+     "notKeys": [
+      ""
+     ]
+    },
+    {
+     "parameter": "ChoiceExcludeGameData2",
+     "strings": 13,
+     "keyNames": 12,
+     "notKeys": [
+      ""
+     ]
+    },
+    {
+     "parameter": "ChoiceExcludeGameData3",
+     "strings": 9,
+     "keyNames": 8,
+     "notKeys": [
+      ""
+     ]
+    },
+    {
+     "parameter": "ChoiceExcludeGameData4",
+     "strings": 2,
+     "keyNames": 1,
+     "notKeys": [
+      ""
+     ]
+    },
+    {
+     "parameter": "DstGameDataName",
+     "strings": 28,
+     "keyNames": 28,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerFrameGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerMilliSecond",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerMilliSecondGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerMinute",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerMinuteGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerSecond",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerSecondGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "ElapsedTimerValue",
+     "strings": 2,
+     "keyNames": 2,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameData",
+     "strings": 2,
+     "keyNames": 2,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameDataA",
+     "strings": 14,
+     "keyNames": 14,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameDataB",
+     "strings": 20,
+     "keyNames": 20,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameDataForActorName",
+     "strings": 1,
+     "keyNames": 1,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameDataName",
+     "strings": 2422,
+     "keyNames": 2420,
+     "notKeys": [
+      "",
+      "IsAppear_DeadHand.7158468214105763757"
+     ]
+    },
+    {
+     "parameter": "HaveRecordedTimeGD",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "LimitTimerValue",
+     "strings": 2,
+     "keyNames": 2,
+     "notKeys": []
+    },
+    {
+     "parameter": "SrcGameDataName",
+     "strings": 21,
+     "keyNames": 21,
+     "notKeys": []
+    }
+   ]
+  },
+  "scenes": {
+   "strings": 3068,
+   "keyNames": 151,
+   "forUnnamedKeys": [],
+   "againstReference": [],
+   "keyParameters": [
+    {
+     "parameter": "ActorDeleteSetGameDataBool",
+     "strings": 4,
+     "keyNames": 4,
+     "notKeys": []
+    },
+    {
+     "parameter": "AddEventFlag",
+     "strings": 5,
+     "keyNames": 5,
+     "notKeys": []
+    },
+    {
+     "parameter": "BoolGameDataRecordingDeath",
+     "strings": 4,
+     "keyNames": 4,
+     "notKeys": []
+    },
+    {
+     "parameter": "DiveInsectGameData",
+     "strings": 10,
+     "keyNames": 10,
+     "notKeys": []
+    },
+    {
+     "parameter": "EnableGameData",
+     "strings": 7,
+     "keyNames": 7,
+     "notKeys": []
+    },
+    {
+     "parameter": "GameDataAttention",
+     "strings": 3,
+     "keyNames": 3,
+     "notKeys": []
+    },
+    {
+     "parameter": "HeartPieceAnchor_GameDataPath",
+     "strings": 16,
+     "keyNames": 16,
+     "notKeys": []
+    },
+    {
+     "parameter": "InitEventFlag",
+     "strings": 20,
+     "keyNames": 20,
+     "notKeys": []
+    },
+    {
+     "parameter": "InitialDirIndexGameDataPath",
+     "strings": 1,
+     "keyNames": 1,
+     "notKeys": []
+    },
+    {
+     "parameter": "IsAlternativeGameDataBool",
+     "strings": 2,
+     "keyNames": 2,
+     "notKeys": []
+    },
+    {
+     "parameter": "MapIconFacilityIsOpen",
+     "strings": 39,
+     "keyNames": 39,
+     "notKeys": []
+    },
+    {
+     "parameter": "MovableBox_AnswerPosGameDataPath",
+     "strings": 9,
+     "keyNames": 9,
+     "notKeys": []
+    },
+    {
+     "parameter": "PoeBig_IsCleared",
+     "strings": 10,
+     "keyNames": 10,
+     "notKeys": []
+    },
+    {
+     "parameter": "SavePositionGameDataName",
+     "strings": 2,
+     "keyNames": 2,
+     "notKeys": []
+    },
+    {
+     "parameter": "ScrubDeku_ItemDropGameDataFlag",
+     "strings": 4,
+     "keyNames": 4,
+     "notKeys": []
+    }
+   ]
+  },
+  "shortNamesOfUnnamedMembers": [
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_AlarmCucco",
+    "hash": "0xF2E7D892",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Arrow_Fire",
+    "hash": "0x73666CDF",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Arrow_Ice",
+    "hash": "0xC98ED673",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Arrow_Light",
+    "hash": "0xECFFD2A6",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Arrow_Normal",
+    "hash": "0xE9A087B5",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Bomb",
+    "hash": "0xC7ECB4A1",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Bombchu",
+    "hash": "0xF2FFD542",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Boomerang",
+    "hash": "0xDD3BAA0B",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_BrokenSword",
+    "hash": "0x22C20FA9",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_CojiroCucco",
+    "hash": "0xAAB858A4",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_DekuNut",
+    "hash": "0x4301162B",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_DekuStick",
+    "hash": "0x6A1E2459",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_DinFire",
+    "hash": "0xAD3FF9C8",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_EyeDrop",
+    "hash": "0x3E70DBC1",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_EyeballFrog",
+    "hash": "0x83B3EAA3",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Hammer",
+    "hash": "0x9A5BEF3E",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Hookshot",
+    "hash": "0x58C854BC",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Longshot",
+    "hash": "0xAF5154AB",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_MagicBean",
+    "hash": "0x3B9434E0",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_NayruLove",
+    "hash": "0x642FFD7F",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_OddMushroom",
+    "hash": "0x56573D03",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_OddPowder",
+    "hash": "0xCFE1A634",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_PoacherSaw",
+    "hash": "0x55F6470D",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_PocketCucco",
+    "hash": "0x438C1F7B",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_PocketEgg",
+    "hash": "0xF038E577",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_Prescription",
+    "hash": "0xE97874A7",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_ScrubBusinessSeed",
+    "hash": "0x117375F7",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_WeirdEgg",
+    "hash": "0xE7EE66D6",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Item_ZeldaLetter",
+    "hash": "0xA6C38C34",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Pouch_Amiibo",
+    "hash": "0x549EE15C",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF5AB6461",
+    "member": "Weapon_Range_Bow",
+    "hash": "0x7C7C2880",
+    "type": "UInt"
+   },
+   {
+    "struct": "0xF80F8077",
+    "member": "Bomb",
+    "hash": "0xE753508B",
+    "type": "Int"
+   }
+  ],
+  "chanceMatchesExpected": 0.012
+ },
+ "reset": {
+  "values": [
+   {
+    "value": 0,
+    "bits": [],
+    "keys32": 1474,
+    "keys64": 0
+   },
+   {
+    "value": 1,
+    "bits": [
+     0
+    ],
+    "keys32": 183,
+    "keys64": 0
+   },
+   {
+    "value": 2,
+    "bits": [
+     1
+    ],
+    "keys32": 105,
+    "keys64": 0
+   },
+   {
+    "value": 4,
+    "bits": [
+     2
+    ],
+    "keys32": 17,
+    "keys64": 0
+   },
+   {
+    "value": 8,
+    "bits": [
+     3
+    ],
+    "keys32": 11454,
+    "keys64": 0
+   },
+   {
+    "value": 9,
+    "bits": [
+     0,
+     3
+    ],
+    "keys32": 525,
+    "keys64": 0
+   },
+   {
+    "value": 10,
+    "bits": [
+     1,
+     3
+    ],
+    "keys32": 7,
+    "keys64": 0
+   },
+   {
+    "value": 11,
+    "bits": [
+     0,
+     1,
+     3
+    ],
+    "keys32": 19,
+    "keys64": 0
+   },
+   {
+    "value": 16,
+    "bits": [
+     4
+    ],
+    "keys32": 1,
+    "keys64": 0
+   },
+   {
+    "value": 24,
+    "bits": [
+     3,
+     4
+    ],
+    "keys32": 476,
+    "keys64": 6727
+   },
+   {
+    "value": 25,
+    "bits": [
+     0,
+     3,
+     4
+    ],
+    "keys32": 101,
+    "keys64": 575
+   },
+   {
+    "value": 32,
+    "bits": [
+     5
+    ],
+    "keys32": 337,
+    "keys64": 0
+   },
+   {
+    "value": 33,
+    "bits": [
+     0,
+     5
+    ],
+    "keys32": 125,
+    "keys64": 0
+   },
+   {
+    "value": 40,
+    "bits": [
+     3,
+     5
+    ],
+    "keys32": 2,
+    "keys64": 0
+   },
+   {
+    "value": 88,
+    "bits": [
+     3,
+     4,
+     6
+    ],
+    "keys32": 0,
+    "keys64": 2444
+   },
+   {
+    "value": 160,
+    "bits": [
+     5,
+     7
+    ],
+    "keys32": 16,
+    "keys64": 0
+   },
+   {
+    "value": 264,
+    "bits": [
+     3,
+     8
+    ],
+    "keys32": 53,
+    "keys64": 0
+   },
+   {
+    "value": 280,
+    "bits": [
+     3,
+     4,
+     8
+    ],
+    "keys32": 0,
+    "keys64": 1911
+   },
+   {
+    "value": 288,
+    "bits": [
+     5,
+     8
+    ],
+    "keys32": 102,
+    "keys64": 0
+   }
+  ],
+  "bits": [
+   {
+    "bit": 0,
+    "keys32": 953,
+    "keys64": 575,
+    "resetBy": [
+     "ChangeBanc",
+     "OnLoadGameSaveData"
+    ]
+   },
+   {
+    "bit": 1,
+    "keys32": 131,
+    "keys64": 0,
+    "resetBy": [
+     "ResetGameDataOnDayChange"
+    ]
+   },
+   {
+    "bit": 2,
+    "keys32": 17,
+    "keys64": 0,
+    "resetBy": [
+     "ConfirmationResetOption"
+    ]
+   },
+   {
+    "bit": 3,
+    "keys32": 12637,
+    "keys64": 11657,
+    "resetBy": [
+     "NormalTitle",
+     "OnLoadGameSaveData"
+    ]
+   },
+   {
+    "bit": 4,
+    "keys32": 578,
+    "keys64": 11657,
+    "resetBy": [
+     "BeforeInitializeCommon"
+    ]
+   },
+   {
+    "bit": 5,
+    "keys32": 582,
+    "keys64": 0,
+    "resetBy": [
+     "NormalTitle"
+    ]
+   },
+   {
+    "bit": 6,
+    "keys32": 0,
+    "keys64": 2444,
+    "resetBy": []
+   },
+   {
+    "bit": 7,
+    "keys32": 16,
+    "keys64": 0,
+    "resetBy": []
+   },
+   {
+    "bit": 8,
+    "keys32": 155,
+    "keys64": 1911,
+    "resetBy": [
+     "ChangeBanc",
+     "OnLoadGameSaveData"
+    ]
+   }
+  ]
+ },
+ "referenceKeys": {
+  "rows": 968,
+  "distinctKeys": 967,
+  "notInGameList": 0,
+  "type": {
+   "same": 957,
+   "different": 0,
+   "absent": 11
+  },
+  "default": {
+   "same": 954,
+   "different": 14,
+   "absent": 0
+  },
+  "resetType": {
+   "same": 968,
+   "different": 0,
+   "absent": 0
+  },
+  "saveFile": {
+   "same": 880,
+   "different": 0,
+   "absent": 88
+  },
+  "defaultNumberStoredAsText": [
+   "0x578AD591",
+   "0xD457EE3A",
+   "0xF7CB0EE2",
+   "0x0B7F5726",
+   "0x3EEAFADD",
+   "0x1957B8C5",
+   "0x55EEF6BB",
+   "0xF5F1954D",
+   "0x4766A777",
+   "0x64B98A4E",
+   "0x3F31AD53",
+   "0xCAA00E60",
+   "0x2A24450A",
+   "0xCB183657"
+  ],
+  "withoutName": 32,
+  "namesOutOfOrder": 0,
+  "keys64": {
+   "rows": 122,
+   "notInGameList": 0
+  }
+ },
+ "proposedChanges": {
+  "correctNames": [
+   {
+    "hash": "0x4C4F4541",
+    "file": "data/key-name-recovery.json",
+    "from": "3rrv",
+    "to": "GoronCity_Goron006_BombHits_WrongArea"
+   },
+   {
+    "hash": "0x60E9C6E3",
+    "file": "data/key-name-recovery.json",
+    "from": " si mesmo",
+    "to": "KokiriForest_Npc_Kokiri_008_Child_TalkedInFront"
+   },
+   {
+    "hash": "0x876FAA3A",
+    "file": "data/key-name-recovery.json",
+    "from": "Ohlx",
+    "to": "DreamWorldPlate_Enemy_IronKnuckle_Silver"
+   },
+   {
+    "hash": "0xADCF1430",
+    "file": "data/key-name-recovery.json",
+    "from": "24AX",
+    "to": "SageOfFire_IsAfter_GetBossKey_Exp"
+   },
+   {
+    "hash": "0xB2538DCB",
+    "file": "data/key-name-recovery-3.json",
+    "from": "ForestTemple_StaffCredit_InBack",
+    "to": "InsideJabuJabuBelly_TentacleRed_Obj01"
+   },
+   {
+    "hash": "0xE00D05A4",
+    "file": "data/key-name-recovery.json",
+    "from": "ZoraDomain_Shop_Enemy_DungeonBoss_Barinade_EUru",
+    "to": null
+   },
+   {
+    "hash": "0xEAC06E44",
+    "file": "data/key-name-recovery.json",
+    "from": "Land_Gerudo_FortressPrisonOilLamp_A_01_Unlocked_02",
+    "to": "SageOfWater_IsAfter_Step06_Exp"
+   },
+   {
+    "hash": "0xEF5D1652",
+    "file": "data/key-name-recovery.json",
+    "from": "Demo_SageOfFire_ClearEvent_Adult_After",
+    "to": "SageOfForest_IsAfter_Step06_Exp"
+   }
+  ],
+  "addNames": [
+   {
+    "hash": "0x03A043C7",
+    "type": "Bool",
+    "name": "HaveReadHrlField_Note03"
+   },
+   {
+    "hash": "0x0B8EC25D",
+    "type": "Bool",
+    "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction06"
+   },
+   {
+    "hash": "0x2053FB6E",
+    "type": "Bool",
+    "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction09"
+   },
+   {
+    "hash": "0x20966457",
+    "type": "Bool",
+    "name": "HaveReadHrlField_Note27"
+   },
+   {
+    "hash": "0x3615E379",
+    "type": "String64",
+    "name": "PlayerStatus.EquipArrow"
+   },
+   {
+    "hash": "0x3F2F8B0C",
+    "type": "BoolExp",
+    "name": "SubEvent_GetMelodySun_IsCompleted_Exp"
+   },
+   {
+    "hash": "0x44063C4E",
+    "type": "Enum",
+    "name": "Step_SubEvent_GetMelodySun"
+   },
+   {
+    "hash": "0x44CBB37D",
+    "type": "Bool",
+    "name": "HavePlayedEvent.Npc_GuidePoe_Child_D_T"
+   },
+   {
+    "hash": "0x45319E0A",
+    "type": "Bool",
+    "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction08"
+   },
+   {
+    "hash": "0x606C3207",
+    "type": "Enum",
+    "name": "Step_SageOfLight"
+   },
+   {
+    "hash": "0x6359F582",
+    "type": "Bool",
+    "name": "HavePlayedEvent.NaviHelpEventBase"
+   },
+   {
+    "hash": "0x6EA19B14",
+    "type": "Bool",
+    "name": "Npc_Hylia_Zelda_Adult_ExecuteInterruptSpecialAction10"
+   },
+   {
+    "hash": "0x84BCF463",
+    "type": "Bool",
+    "name": "HaveReadHrlField_Note05"
+   },
+   {
+    "hash": "0x92D92E37",
+    "type": "Enum",
+    "name": "SensorMode"
+   },
+   {
+    "hash": "0xB7B11284",
+    "type": "Bool",
+    "name": "HavePlayedEvent.Dm_FinalBattle_0002_outside_C06-C07"
+   }
+  ],
+  "fillFields": [
+   {
+    "file": "data/keys/masks.json",
+    "field": "saveFile",
+    "values": {
+     "0x7D3ACD77": 0
+    }
+   },
+   {
+    "file": "data/keys/other.json",
+    "field": "name",
+    "values": {
+     "0x1D6189DA": "Sequence_CurrentBanc"
+    }
+   },
+   {
+    "file": "data/keys/other.json",
+    "field": "saveFile",
+    "values": {
+     "0x274B7E3D": 0,
+     "0x2A1C58CE": 0,
+     "0x37C3F735": 0,
+     "0x40772671": 0,
+     "0x418DB791": 0,
+     "0x457616B0": 0,
+     "0x50A1775E": 0,
+     "0x562FAB76": 0,
+     "0x578AD591": 0,
+     "0x59979321": 0,
+     "0x5EBF7C8B": 0,
+     "0x5EEA40A6": 0,
+     "0x610EB13C": 0,
+     "0x7001F17C": 0,
+     "0x735B00F7": 0,
+     "0x73736CDE": 0,
+     "0xAE8CC742": 0,
+     "0xB0377637": 0,
+     "0xB55ACADD": 0,
+     "0xC458F1EB": 0,
+     "0xD457EE3A": 0,
+     "0xE0010A50": 0,
+     "0xE753508B": 0,
+     "0xF2CEBA92": 0,
+     "0x0E34C167": 0
+    }
+   },
+   {
+    "file": "data/keys/other.json",
+    "field": "type",
+    "values": {
+     "0x274B7E3D": "Bool",
+     "0x2A1C58CE": "Bool",
+     "0x40772671": "BoolArray",
+     "0x50A1775E": "Bool",
+     "0x562FAB76": "Bool",
+     "0x5EBF7C8B": "Bool",
+     "0x5EEA40A6": "Bool",
+     "0x610EB13C": "Bool",
+     "0xB0377637": "Bool",
+     "0xB55ACADD": "Bool",
+     "0xF2CEBA92": "Bool"
+    }
+   },
+   {
+    "file": "data/keys/quest-story-progress.json",
+    "field": "saveFile",
+    "values": {
+     "0x7A5B9537": 0
+    }
+   },
+   {
+    "file": "data/keys/room-door-puzzle.json",
+    "field": "saveFile",
+    "values": {
+     "0x689CEBE8": 0,
+     "0x9C89C565": 0,
+     "0xA1678ED9": 0,
+     "0xDA9DFF2C": 0
+    }
+   },
+   {
+    "file": "data/keys/scarecrow.json",
+    "field": "saveFile",
+    "values": {
+     "0xCC535536": 0,
+     "0x3339DF55": 0
+    }
+   },
+   {
+    "file": "data/keys/time-of-day.json",
+    "field": "name",
+    "values": {
+     "0x5065C00D": "Npc_Hylia_035_Child_CustomerMovedPlaza",
+     "0x5BDBEC4F": "Npc_Hylia_036_Child_CustomerMovedPlaza",
+     "0x64D0868A": "Npc_Hylia_065_Child_ArrivedAction2"
+    }
+   },
+   {
+    "file": "data/keys/time-of-day.json",
+    "field": "saveFile",
+    "values": {
+     "0x0EA180A0": 0,
+     "0x1C1244B1": 0,
+     "0x349A713A": 0,
+     "0x39DC434B": 0,
+     "0x41A00B17": 0,
+     "0x44906FDE": 0,
+     "0x49BAAF7B": 0,
+     "0x4ED735F4": 0,
+     "0x54ED3A38": 0,
+     "0x568FEEE3": 0,
+     "0x573A8B74": 0,
+     "0x5B704FDE": 0,
+     "0x5D679E65": 0,
+     "0x627D3AE3": 0,
+     "0x66AE4906": 0,
+     "0x6A0F20C1": 0,
+     "0x7900B17A": 0,
+     "0x7D758371": 0,
+     "0x7F9C5BF5": 0,
+     "0x82776B45": 0,
+     "0x890BE694": 0,
+     "0x8A17044B": 0,
+     "0x8AE114D6": 0,
+     "0x8C32F08A": 0,
+     "0x8F031101": 0,
+     "0x994295F8": 0,
+     "0x9DAC4663": 0,
+     "0x9EFB8684": 0,
+     "0xA29BDD92": 0,
+     "0xAB37AB4C": 0,
+     "0xB0697CA1": 0,
+     "0xBA1B284F": 0,
+     "0xBC374315": 0,
+     "0xBF7DDAEC": 0,
+     "0xC05D9FFD": 0,
+     "0xC1986A61": 0,
+     "0xC9930170": 0,
+     "0xCA209563": 0,
+     "0xD417FA52": 0,
+     "0xD5BECBBD": 0,
+     "0xE30B7F5C": 0,
+     "0xE98E03E3": 0
+    }
+   },
+   {
+    "file": "data/keys/zelda-notes-stats.json",
+    "field": "saveFile",
+    "values": {
+     "0xE573F564": 0,
+     "0xF7CB0EE2": 0,
+     "0x0B7F5726": 0,
+     "0x3EEAFADD": 0,
+     "0x1957B8C5": 0,
+     "0x55EEF6BB": 0,
+     "0xF5F1954D": 0,
+     "0x4766A777": 0,
+     "0x64B98A4E": 0,
+     "0x3F31AD53": 0,
+     "0xCAA00E60": 0,
+     "0x2A24450A": 0,
+     "0xCB183657": 0
+    }
+   }
+  ]
+ },
+ "remaining": {
+  "namedBefore": 13520,
+  "namedAfter": 13534,
+  "unnamed": 1463,
+  "byType": {
+   "Binary": 9,
+   "Bool": 1037,
+   "BoolArray": 6,
+   "BoolExp": 7,
+   "Enum": 14,
+   "EnumArray": 1,
+   "Float": 10,
+   "FloatArray": 1,
+   "Int": 106,
+   "Int64": 33,
+   "Int64Array": 4,
+   "IntArray": 92,
+   "String32": 1,
+   "String64": 15,
+   "String64Array": 1,
+   "Struct": 18,
+   "UInt": 91,
+   "UInt64": 5,
+   "UInt64Array": 1,
+   "UIntArray": 3,
+   "Vector3": 6,
+   "WString16": 2
+  },
+  "byStruct": [
+   {
+    "struct": "HavePlayedEvent",
+    "keys": 851
+   },
+   {
+    "struct": "top level",
+    "keys": 267
+   },
+   {
+    "struct": "AutoPlacementFixedSpawnAreaSpawnNum",
+    "keys": 86
+   },
+   {
+    "struct": "0xF5AB6461",
+    "keys": 42
+   },
+   {
+    "struct": "AutogenGameDataLogicNode",
+    "keys": 37
+   },
+   {
+    "struct": "0xE7162146",
+    "keys": 27
+   },
+   {
+    "struct": "0xF7236BE3",
+    "keys": 16
+   },
+   {
+    "struct": "DebugParam",
+    "keys": 15
+   },
+   {
+    "struct": "0x65136317",
+    "keys": 11
+   },
+   {
+    "struct": "PlayerStatus",
+    "keys": 7
+   },
+   {
+    "struct": "0xF80F8077",
+    "keys": 6
+   },
+   {
+    "struct": "0x3948AFF9",
+    "keys": 5
+   },
+   {
+    "struct": "0xCA62C947",
+    "keys": 5
+   },
+   {
+    "struct": "0xD61423CC",
+    "keys": 5
+   },
+   {
+    "struct": "MiniGameCuccoPositionLottery",
+    "keys": 5
+   }
+  ],
+  "smallerStructs": 31
+ }
+}
